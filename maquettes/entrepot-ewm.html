@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maquette B-007 · L'entrepôt pas à pas : réception et expédition</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<link rel="stylesheet" href="../shared/flux.css">
+<style>
+/* Maquette statique et cliquable : B-007, flux interne de l'entrepôt (dossier contenus/entrepot-ewm.md).
+   S'appuie sur le vrai style des flux (shared/flux.css). Ajouts de la maquette préfixés ou scopés.
+   Couleurs, tailles et rayons : uniquement les variables de shared/theme.css. Aucun ambre (--jalon) hors logotype. */
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:var(--t-15);line-height:1.55}
+a{color:inherit}
+[hidden]{display:none!important}
+
+/* ---------- habillage de la maquette ---------- */
+.mq-page{max-width:1240px;margin:0 auto;padding:20px 16px 80px;--k:var(--ink)}
+@media (max-width:480px){.mq-page{padding:12px 10px 60px}}
+.mq-banner{border:1px dashed var(--k-act);background:var(--aibg);border-radius:var(--r-14);padding:14px 16px;margin-bottom:20px}
+.mq-tag{font-family:var(--mono);font-size:var(--t-12);letter-spacing:.08em;text-transform:uppercase;color:var(--aiink)}
+.mq-banner h1{font-size:var(--t-24);line-height:1.25;margin:4px 0 8px}
+.mq-banner p,.mq-banner li{font-size:var(--t-14);margin:0 0 6px;max-width:92ch}
+.mq-banner ul{margin:0 0 8px;padding-left:18px}
+.mq-banner h2{font-size:var(--t-13);margin:14px 0 4px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500}
+.mq-banner code,.why code{font-family:var(--mono);font-size:var(--t-13)}
+.mq-ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:10px;font-size:var(--t-13);color:var(--muted)}
+.mq-page .seg button[aria-pressed="true"]{background:var(--k);color:var(--surface)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r-pastille);background:var(--surface);text-decoration:none;font-size:var(--t-14)}
+.toc a:hover{border-color:var(--c1)}
+.toc a:focus-visible,.zoom:focus-visible,.zb a:focus-visible,.zoom-de a:focus-visible,.hc:focus-visible,.mq-page iframe:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.screen{margin:44px 0 0;scroll-margin-top:12px}
+.screen>h2{font-size:var(--t-20);margin:0 0 4px}
+.screen>h2 .n{font-family:var(--mono);font-size:var(--t-13);color:var(--aiink);margin-right:8px;font-weight:500}
+.why{color:var(--muted);font-size:var(--t-14);margin:0 0 14px;max-width:90ch}
+.cap{font-family:var(--mono);font-size:var(--t-12);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.cap b{color:var(--aiink);font-weight:500}
+.reco{display:inline-block;font-family:var(--mono);font-size:var(--t-12);letter-spacing:.04em;color:var(--k-doc);border:1px solid var(--k-doc);border-radius:var(--r-pastille);padding:0 8px;line-height:20px;margin-left:6px;text-transform:none}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.row>div{min-width:0;max-width:100%}
+.col{flex:1 1 440px}
+pre.code{font-family:var(--mono);font-size:var(--t-13);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-10);padding:10px 12px;overflow-x:auto;max-width:100%;margin:0 0 10px;line-height:1.5}
+
+/* cadres de page : bureau fluide, téléphone 375 px */
+.pg{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-14);overflow:hidden;max-width:100%}
+.pg .fx{max-width:1040px;margin:0 auto;padding:22px 18px 32px}
+.hb{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-height:40px;flex:none}
+.logo svg{width:30px;height:30px;flex:none}
+.mot{font-weight:700;font-size:var(--t-20);letter-spacing:-.01em;line-height:1}
+.ariane{font-size:var(--t-14);color:var(--muted);display:flex;gap:6px;min-width:0;white-space:nowrap;overflow:hidden}
+.ariane b{color:var(--ink);overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.sp{flex:1}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-6);overflow:hidden;font-family:var(--mono);font-size:var(--t-12);flex:none}
+.lang span{min-width:40px;min-height:40px;display:grid;place-items:center}
+.lang span.on{background:var(--ink);color:var(--surface)}
+@media (max-width:560px){.ariane{display:none}.mot{font-size:var(--t-17)}.hb{padding:8px 12px}.pg .fx{padding:16px 12px 24px}}
+.tel-row{display:flex;flex-wrap:wrap;gap:24px}
+.tel-row figure{margin:0;max-width:100%}
+.tel-row figcaption{font-family:var(--mono);font-size:var(--t-12);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.tel-row iframe{display:block;width:375px;max-width:100%;height:1500px;border:1px solid var(--line);border-radius:22px;background:var(--bg);box-shadow:var(--page-shadow)}
+
+/* mode cadre (iframe téléphone) : seul le rendu du flux */
+body.cadre .hors-cadre,body.cadre .screen:not(#e1){display:none!important}
+body.cadre .mq-page{padding:0}
+body.cadre #e1{margin:0}
+body.cadre .pg{border:0;border-radius:0}
+
+/* ---------- ajouts proposés au gabarit des flux (à reporter dans shared/flux.css) ---------- */
+/* surtitre « Zoom entrepôt » et ligne de retour vers le flux détaillé */
+.eb .zk{color:var(--k)}
+.zoom-de{margin:-4px 0 10px;font-size:var(--t-14);color:var(--muted)}
+.zoom-de a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center;min-height:40px}
+/* bandeau « Voir le détail dans l'entrepôt » dans P2P et O2C */
+.zoom{display:flex;align-items:center;gap:12px;min-height:56px;margin:0 0 12px;padding:8px 14px;border:1px solid var(--line);border-left:4px solid var(--k);border-radius:var(--r-10);background:var(--soft);text-decoration:none;color:var(--ink)}
+.zoom:hover{border-color:var(--k)}
+.zoom .zt{flex:1;min-width:0}
+.zoom .zk2{display:block;font:500 var(--t-12) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.zoom b{display:block;font-size:var(--t-15);line-height:1.3}
+.zoom .zs{display:block;font-size:var(--t-13);color:var(--muted)}
+.zoom .zf{font-size:var(--t-20);color:var(--k);font-weight:700}
+/* variante B : lien en bas de « Dans SAP » */
+.zb{margin:8px 0 0}
+.zb a{display:inline-flex;align-items:center;min-height:40px;color:var(--accent);font-weight:600}
+/* note sous une écriture déjà montrée dans P2P ou O2C */
+.small.rep{color:var(--ink);font-weight:600}
+/* boîtes étroites (A / B côte à côte, téléphone simulé) */
+.narrow .grid,.narrow .qd,.narrow .avap{grid-template-columns:1fr}
+.narrow .avap .fl{transform:rotate(90deg);height:18px}
+.boxtel{width:375px;max-width:100%;flex:none}
+.coupe{font-size:var(--t-13);color:var(--muted);font-style:italic;margin:10px 0 0}
+
+/* ---------- couleurs A / B ---------- */
+.mini{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-14);padding:14px;margin-bottom:12px}
+.mini .eb{margin-bottom:2px}
+.mini .h{font-size:var(--t-20);font-weight:700;line-height:1.2}
+.mini .sous{margin:2px 0 10px;font-size:var(--t-15)}
+.mini .btn{pointer-events:none}
+.mn{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.mn span{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:4px 12px 4px 18px;border:1.5px solid var(--line);border-radius:var(--r-10);background:var(--surface);font-size:var(--t-13);font-weight:600}
+.mn span.done{background:var(--accent-soft)}
+.mn span.on{border:3px solid var(--k)}
+.mn span i{position:absolute;left:-8px;top:-8px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--k);background:var(--surface);font:700 11px var(--mono);font-style:normal;display:grid;place-items:center}
+.mn span.done i,.mn span.on i{background:var(--k);color:var(--surface)}
+.swatch{display:inline-flex;align-items:center;gap:6px;font:500 var(--t-12) var(--mono);color:var(--muted)}
+.swatch i{width:14px;height:14px;border-radius:3px;background:var(--k);display:inline-block}
+
+/* ---------- accueil (copie scopée de index.html, cartes renommées .hc) ---------- */
+.acc h3{font-size:var(--t-24);line-height:1.25;margin:4px 0 2px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.acc h3 .ct{font-family:var(--mono);font-size:var(--t-12);font-weight:500;color:var(--muted);letter-spacing:.06em}
+.acc .sub{color:var(--muted);margin:0 0 14px;font-size:var(--t-14)}
+.acc .sub mark{background:var(--mark);color:var(--ink);border-radius:3px;padding:0 2px}
+.acc .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.acc .g4>li{display:flex;min-width:0}
+@media (max-width:820px){.acc:not(.tel) .g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hc{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-10);overflow:hidden;min-width:0;width:100%;--kc:var(--k-doc)}
+.hc:hover{border-color:var(--kc)}
+.hc.neuf{border-color:var(--k-act);border-style:dashed}
+.thumb{display:block;aspect-ratio:16/10;background:var(--mat);padding:10px 10px 0;overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:4px 4px 0 0;filter:var(--filtre-apercu)}
+.thumb.vide{display:grid;place-items:center;padding:10px;font:500 var(--t-12) var(--mono);color:var(--muted);text-align:center}
+.cb{display:block;padding:12px 14px 14px;min-width:0}
+.kind{font-family:var(--mono);font-size:var(--t-12);letter-spacing:.06em;text-transform:uppercase;color:var(--kc)}
+.hc b{display:block;font-size:var(--t-15);line-height:1.35;margin:4px 0 2px}
+.hc .d{display:block;color:var(--muted);font-size:var(--t-14);line-height:1.45}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.bas{display:inline-block;font-family:var(--mono);font-size:var(--t-12);color:var(--c1);border:1px solid var(--c1);border-radius:var(--r-pastille);padding:0 8px;line-height:20px}
+.zt2{display:inline-block;font-family:var(--mono);font-size:var(--t-12);color:var(--muted);border:1px solid var(--line);border-radius:var(--r-pastille);padding:0 8px;line-height:20px}
+/* accueil téléphone : lignes compactes, comme index.html sous 560 px */
+.acc.tel h3{font-size:var(--t-20)}
+.acc.tel .sub{font-size:var(--t-13);margin-bottom:10px}
+.acc.tel .g4{display:block;border:1px solid var(--line);border-radius:var(--r-10);background:var(--surface);overflow:hidden}
+.acc.tel .g4>li+li{border-top:1px solid var(--line)}
+.acc.tel .hc{flex-direction:row;align-items:center;gap:10px;border:0;border-radius:0;min-height:56px;padding:8px 12px}
+.acc.tel .thumb{width:72px;flex:none;padding:4px 4px 0;border:0;border-radius:4px}
+.acc.tel .thumb.vide{font-size:0;padding:0}
+.acc.tel .cb{padding:0}
+.acc.tel .d{display:none}
+.acc.tel .hc b{font-size:var(--t-14);margin:0}
+.acc.tel .tags{margin-top:3px}
+.qs{counter-reset:q;list-style:none;padding:0;margin:0}
+.qs li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-10);padding:12px 14px;margin-bottom:10px;max-width:92ch}
+.qs li b{display:block}
+.qs li .r{display:block;margin-top:4px;font-size:var(--t-14);color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="mq-page">
+
+<header class="mq-banner hors-cadre">
+  <div class="mq-tag">Maquette · B-007 · flux interne de l'entrepôt</div>
+  <h1>L'entrepôt pas à pas : deux zooms sur P2P et O2C</h1>
+  <p>Contenu repris sans réécriture de <code>contenus/entrepot-ewm.md</code>. Chiffres de l'exemple fictifs. Les points « à vérifier » du dossier restent affichés tels quels. La maquette ne montre que ce qui change.</p>
+  <h2>Ce qui change</h2>
+  <ul>
+    <li>Deux pages de flux sur le gabarit existant : « Réception et rangement » et « Préparation et expédition ». 6 étapes chacune, avec la vue « ECC → S/4HANA ».</li>
+    <li>Tableau du bas : « Ce que voit l'entrepôt », compté en vannes. Les écritures restent en euros. Évolution du gabarit : champ <code>ui.unitBoard</code>.</li>
+    <li>P2P étape 3, O2C étapes 3 et 4 : un bandeau « Voir le détail dans l'entrepôt », dans les deux vues.</li>
+    <li>Accueil : 6 cartes dans « Principaux flux logistiques », sous-titre et compte mis à jour.</li>
+  </ul>
+  <h2>Choix faits</h2>
+  <ul>
+    <li>Couleur : la réception prend le bleu de P2P (<code>k: 1</code>), l'expédition le vert d'O2C (<code>k: 2</code>). Aucune couleur nouvelle. Le zoom se reconnaît au surtitre « Zoom entrepôt », à la ligne « Détaille : … » et à l'étiquette de la carte d'accueil.</li>
+    <li>Trois petits champs en plus dans le JSON : <code>zoom</code> (bandeau dans P2P et O2C), <code>zoomDe</code> (ligne de retour), <code>acctNote</code> (« Même écriture que l'étape 3 du flux P2P. »).</li>
+    <li>Unité du tableau en paire singulier / pluriel : « 0 vanne », « 2 vannes ».</li>
+    <li>Pas d'ambre : les flux n'ont pas de repère « Exemple fil rouge » ; l'encadré « Exemple : la vanne de carburant » reste tel quel.</li>
+  </ul>
+  <h2>Variantes écartées</h2>
+  <ul>
+    <li>Couleur propre à l'entrepôt : sarcelle (<code>--c2</code>) se confond avec les liens et « Ce que surveille le DP » ; rouge (<code>--c4</code>) est celle des risques ; gris (<code>--c0</code>) est le côté ECC de la vue avant / après. Sarcelle reste montrée en variante B.</li>
+    <li>Un repère « zoom » sur la case du dessin : la vue ECC → S/4HANA y pose déjà la pastille d'impact.</li>
+    <li>Ouvrir le zoom sur la bonne étape (O2C 4 vers « Prélèvement ») : demande un nouveau paramètre d'adresse. Plus tard, si besoin.</li>
+    <li>Tableau en euros : la valeur du stock ne bouge presque pas dans l'entrepôt.</li>
+  </ul>
+  <div class="mq-ctl">
+    <span>Thème</span>
+    <span class="seg" role="group" aria-label="Thème de la maquette" id="theme">
+      <button type="button" data-t="" aria-pressed="true">Système</button><button type="button" data-t="light" aria-pressed="false">Clair</button><button type="button" data-t="dark" aria-pressed="false">Sombre</button>
+    </span>
+  </div>
+  <ul class="toc">
+    <li><a href="#e1">1. Le flux, bureau</a></li>
+    <li><a href="#e2">2. Téléphone, clair et sombre</a></li>
+    <li><a href="#e3">3. Tableau en vannes</a></li>
+    <li><a href="#e4">4. Liens depuis P2P et O2C</a></li>
+    <li><a href="#e5">5. Couleur des flux</a></li>
+    <li><a href="#e6">6. Accueil</a></li>
+    <li><a href="#e7">7. Questions</a></li>
+  </ul>
+</header>
+
+<section class="screen" id="e1">
+  <h2 class="hors-cadre"><span class="n">1</span>Le flux, rendu complet</h2>
+  <p class="why hors-cadre">Cliquable : étapes, Précédent / Suivant, « Dérouler l'exemple », bascule « ECC → S/4HANA », mots à connaître. Les deux flux ont le même rendu ; choisissez-en un.</p>
+  <div class="mq-ctl hors-cadre" style="margin:0 0 12px">
+    <span>Flux</span>
+    <span class="seg" role="group" aria-label="Flux affiché" id="choix">
+      <button type="button" data-f="inb" aria-pressed="true">Réception et rangement</button><button type="button" data-f="outb" aria-pressed="false">Préparation et expédition</button>
+    </span>
+  </div>
+  <div class="pg">
+    <div class="hb"><a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16H30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="10.5" y="10.5" width="11" height="11" transform="rotate(45 16 16)" fill="var(--jalon)"/></svg><span class="mot">Jalon</span></a><span class="ariane">Accueil › Principaux flux logistiques › <b id="ar-titre">Réception et rangement</b></span><span class="sp"></span><span class="lang"><span class="on">FR</span><span>EN</span></span></div>
+    <div class="fx" id="fx"></div>
+  </div>
+</section>
+
+<section class="screen hors-cadre" id="e2">
+  <h2><span class="n">2</span>Téléphone, 375 px, clair et sombre</h2>
+  <p class="why">Même page, dans deux cadres de 375 px. Le dessin défile dans sa carte, comme aujourd'hui pour P2P ; la page, elle, ne défile pas en largeur. Les cadres suivent le flux choisi en 1.</p>
+  <div class="tel-row" id="tel"></div>
+</section>
+
+<section class="screen" id="e3">
+  <h2><span class="n">3</span>Le tableau du bas : en vannes</h2>
+  <p class="why">Même composant, autre unité. Le message du dossier se lit dans le tableau : à l'étape 3, les vannes sont « en stock SAP » alors qu'elles sont encore au quai ; à l'étape 2, elles sont au quai sans être en stock. L'écriture, elle, reste en euros.</p>
+  <div class="row">
+    <div class="col"><div class="cap">Aujourd'hui · P2P, étape 3 · en euros</div><div class="card bd" id="bd-p2p" style="--k:var(--c1);margin-top:0"></div></div>
+    <div class="col"><div class="cap"><b>Proposé</b> · Réception, étape 3 · en vannes</div><div class="card bd" id="bd-inb3" style="--k:var(--c1);margin-top:0"></div></div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <div class="col"><div class="cap"><b>Proposé</b> · Réception, étape 6 « Inventaire » · l'écart de 2 vannes</div><div class="card bd" id="bd-inb6" style="--k:var(--c1);margin-top:0"></div></div>
+    <div class="col"><div class="cap">Évolution du gabarit</div>
+<pre class="code">"ui": {
+  "board": "Ce que voit l'entrepôt",
+  "unitBoard": ["vanne", "vannes"],
+  "unit": "€"
+}</pre>
+      <p class="why">Dans <code>shared/flux.js</code> : le tableau prend <code>unitBoard</code> s'il existe (singulier si la valeur absolue est inférieure à 2), sinon <code>unit</code>. Les écritures gardent <code>unit</code>. P2P, PtP, O2C et R2R ne changent pas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="e4">
+  <h2><span class="n">4</span>Liens depuis P2P et O2C</h2>
+  <p class="why">Le lien doit se voir dans « Le flux », la vue par défaut : aujourd'hui, <code>s4.lien</code> n'apparaît que dans la vue « ECC → S/4HANA ». Le bandeau est rendu par un champ <code>zoom</code> de l'étape. Dans la vue « ECC → S/4HANA », le même bandeau ouvre le zoom sur cette vue (<code>?vue=s4</code>).</p>
+  <div class="cap">Vue « Le flux » · P2P, étape 3 · A / B</div>
+  <div class="row">
+    <div class="col"><div class="cap"><b>A</b> · bandeau sous « Ce qui se passe » <span class="reco">recommandé</span></div><div class="card det narrow" id="ln-a" style="--k:var(--c1);margin-top:0"></div></div>
+    <div class="col"><div class="cap"><b>B</b> · lien en bas de « Dans SAP »</div><div class="card det narrow" id="ln-b" style="--k:var(--c1);margin-top:0"></div></div>
+  </div>
+  <p class="why" style="margin-top:12px">A se voit sans chercher, avant les encadrés, sur bureau comme sur téléphone. B est plus discret, mais se perd entre les puces et prend la couleur des liens de la vue ECC → S/4HANA.</p>
+  <div class="cap">Vue « ECC → S/4HANA » · P2P, étape 3 · variante A</div>
+  <div class="card det" id="ln-s4" style="--k:var(--c1);margin-top:0"></div>
+  <p class="why" style="margin-top:8px">Le bandeau reste au même endroit. Le lien existant « Voir le schéma de l'entrepôt » reste dans « Pour le DP ».</p>
+  <div class="cap">Téléphone · O2C, étape 4 · vue « ECC → S/4HANA »</div>
+  <div class="row">
+    <div class="boxtel"><div class="card det narrow" id="ln-o2c" style="--k:var(--c5);margin-top:0"></div></div>
+    <div class="col"><p class="why">O2C étape 3 « Livraison sortante » porte le même bandeau, vers le même flux. Les deux ouvrent « Préparation et expédition » sur l'étape 1 : sur un écran étroit, le bandeau tient en deux lignes et garde 56 px de haut.</p></div>
+  </div>
+</section>
+
+<section class="screen" id="e5">
+  <h2><span class="n">5</span>Couleur des deux flux</h2>
+  <p class="why">Le gabarit a quatre couleurs (<code>k</code> = 1 à 4), toutes prises : P2P bleu (<code>--c1</code>), O2C vert (<code>--c5</code>), PtP brun (<code>--c3</code>), R2R violet (<code>--k-act</code>). Les rendus suivent le thème choisi en haut.</p>
+  <div class="row">
+    <div class="col">
+      <div class="cap"><b>A</b> · couleur du flux détaillé <span class="reco">recommandé</span></div>
+      <div class="mini" style="--k:var(--c1)"><div class="eb">Principaux flux logistiques · <span class="zk">Zoom entrepôt</span></div><div class="h">Réception et rangement</div><p class="sous">De l'annonce du fournisseur à la vanne sur son étagère</p><span class="btn pri">Dérouler l'exemple</span><div class="mn"><span class="done"><i>1</i>Annonce</span><span class="on"><i>2</i>Déchargement</span><span><i>3</i>Entrée</span></div><p class="cap"><span class="swatch"><i></i>--c1, comme P2P · k: 1</span></p></div>
+      <div class="mini" style="--k:var(--c5)"><div class="eb">Principaux flux logistiques · <span class="zk">Zoom entrepôt</span></div><div class="h">Préparation et expédition</div><p class="sous">De la livraison demandée au camion qui part</p><span class="btn pri">Dérouler l'exemple</span><div class="mn"><span class="done"><i>1</i>Demande</span><span class="on"><i>2</i>Vague</span><span><i>3</i>Prélèvement</span></div><p class="cap"><span class="swatch"><i></i>--c5, comme O2C · k: 2</span></p></div>
+      <p class="why">La parenté se voit : le zoom a la couleur du flux qu'il ouvre. Aucun code de couleur à ajouter. On distingue le zoom de son parent par le surtitre « Zoom entrepôt », le titre, les équipes du dessin et la ligne « Détaille : … ».</p>
+    </div>
+    <div class="col">
+      <div class="cap"><b>B</b> · une couleur « entrepôt » commune</div>
+      <div class="mini" style="--k:var(--c2)"><div class="eb">Principaux flux logistiques · <span class="zk">Zoom entrepôt</span></div><div class="h">Réception et rangement</div><p class="sous">De l'annonce du fournisseur à la vanne sur son étagère</p><span class="btn pri">Dérouler l'exemple</span><div class="mn"><span class="done"><i>1</i>Annonce</span><span class="on"><i>2</i>Déchargement</span><span><i>3</i>Entrée</span></div><p class="cap"><span class="swatch"><i></i>--c2 · nouveau k: 5</span></p></div>
+      <div class="mini" style="--k:var(--c2)"><div class="eb">Principaux flux logistiques · <span class="zk">Zoom entrepôt</span></div><div class="h">Préparation et expédition</div><p class="sous">De la livraison demandée au camion qui part</p><span class="btn pri">Dérouler l'exemple</span><div class="mn"><span class="done"><i>1</i>Demande</span><span class="on"><i>2</i>Vague</span><span><i>3</i>Prélèvement</span></div><p class="cap"><span class="swatch"><i></i>--c2 · nouveau k: 5</span></p></div>
+      <p class="why">Les deux zooms se ressemblent, mais perdent le lien avec P2P et O2C. Sarcelle est aussi la couleur des liens, de « Ce que surveille le DP » et de la pastille « Nouveau » : l'œil ne sait plus ce qui est flux et ce qui est signal. Demande une entrée <code>5: '--c2'</code> dans <code>COULEURS</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="e6">
+  <h2><span class="n">6</span>Accueil · « Principaux flux logistiques »</h2>
+  <p class="why">Six cartes au lieu de quatre. Les zooms ont l'étiquette « ECC → S/4HANA » (ils ont la vue) et une étiquette neutre « Zoom entrepôt » (gris, pas de couleur nouvelle). Leurs aperçus seront capturés à la livraison ; ici, un cadre vide en pointillés. Le surligné montre le texte qui change.</p>
+  <div class="cap"><b>A</b> · ordre de la décision : la chaîne actuelle garde son ordre <span class="reco">recommandé</span></div>
+  <div class="acc" id="acc-a"></div>
+  <div class="cap" style="margin-top:28px"><b>B</b> · les quatre flux logistiques en tête, PtP et R2R ensuite</div>
+  <div class="acc" id="acc-b"></div>
+  <p class="why" style="margin-top:10px">A respecte la lecture actuelle (acheter, produire, vendre, clôturer) ; sur bureau, « Préparation et expédition » passe à la 2e ligne. B groupe l'entrepôt sur la 1re ligne, mais casse l'ordre de la chaîne. Les deux respectent « juste après P2P » et « juste après O2C ».</p>
+  <div class="cap">Téléphone · variante A</div>
+  <div class="boxtel"><div class="acc tel" id="acc-tel"></div></div>
+</section>
+
+<section class="screen hors-cadre" id="e7">
+  <h2><span class="n">7</span>Questions pour Walid</h2>
+  <ol class="qs">
+    <li><b>1. Couleur : A (couleur du flux détaillé) ou B (sarcelle commune) ?</b><span class="r">Recommandation : A. Parenté visible, aucune couleur ajoutée, pas de confusion avec les liens.</span></li>
+    <li><b>2. Lien depuis P2P et O2C : A (bandeau sous « Ce qui se passe ») ou B (lien dans « Dans SAP ») ?</b><span class="r">Recommandation : A, le même dans les deux vues.</span></li>
+    <li><b>3. Ordre de l'accueil : A (P2P, Réception, PtP, O2C, Expédition, R2R) ou B (P2P, Réception, O2C, Expédition, PtP, R2R) ?</b><span class="r">Recommandation : A, qui garde la chaîne actuelle.</span></li>
+    <li><b>4. Marques du zoom : surtitre « Zoom entrepôt », ligne « Détaille : P2P, étape 3 » en haut de page et étiquette « Zoom entrepôt » sur la carte d'accueil. On garde les trois ?</b><span class="r">Recommandation : oui. Elles disent au lecteur qu'il est dans un détail, et le ramènent au flux d'origine.</span></li>
+  </ol>
+</section>
+
+</div>
+
+<script>
+(function(){
+const Q=new URLSearchParams(location.search);
+const CADRE=Q.get('cadre')==='tel';
+if(CADRE)document.body.classList.add('cadre');
+const root=document.documentElement;
+if(Q.get('theme'))root.dataset.theme=Q.get('theme');
+
+/* ---------- textes communs (shared/libelles/fr.json, ecc.*) ---------- */
+const LIB={vue:'Vue',flux:'Le flux',s4:'ECC → S/4HANA',aideFlux:'Voir ce qui change en S/4HANA, étape par étape.',aideS4:"Pastille d'impact sur chaque étape ; le détail s'ouvre au clic.",
+  faible:'Faible',moyen:'Moyen',fort:'Fort',plage:'{de} à {a}',impact:'Impact : {n}',impactAria:'impact {n}',legende:'Impact du passage à S/4HANA :',etape:'{n} étape',etapes:'{n} étapes',
+  pointilles:'Pointillés : fourchette, selon les choix du programme.',titre:'ECC → S/4HANA',impactEffort:"L'impact compte tout ce qui change à cette étape. L'effort de chaque changement, pris seul, est dans « Disparaît, remplacé, obligatoire ».",
+  prealable:'préalable',prealableNote:'Préalable : à faire dans ECC, avant la conversion.',enEcc:'En ECC',enS4:'En S/4HANA',qui:'Qui est touché',dp:'Pour le DP'};
+const T=(k,v)=>{let s=LIB[k]||k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+const UI={eb:'Principaux flux logistiques',hint:'Cliquez sur une étape du schéma, ou utilisez les flèches ← → du clavier.',prev:'Précédent',next:'Suivant',play:"Dérouler l’exemple",pause:'Pause',step:'Étape',of:'sur',who:'Qui',mod:'Module SAP',doc:'Document créé',what:'Ce qui se passe',sap:'Dans SAP',ex:'Exemple : la vanne de carburant',watch:'Ce que surveille le DP',terms:'Mots à connaître',entry:'Écriture comptable',debit:'Débit',credit:'Crédit',entryNote:'Une écriture a toujours deux côtés de même montant : le débit et le crédit.',board:'Ce que voit la comptabilité',bnote:'Exemple chiffré fictif. Les montants montrent la variation depuis le début du flux.',bnoteBase:'Exemple chiffré fictif, en euros.',lanes:'Qui fait quoi',changed:'change à cette étape',unit:'€'};
+const UI_ENTREPOT=Object.assign({},UI,{board:"Ce que voit l'entrepôt",bnote:'Exemple chiffré fictif, en nombre de vannes. Les quantités montrent la variation depuis le début du flux.',bnoteBase:'Exemple chiffré fictif, en nombre de vannes. Le stock de départ est celui laissé par le flux Réception et rangement.',unitBoard:['vanne','vannes'],unit:'€'});
+
+/* ---------- contenu : dossier contenus/entrepot-ewm.md, sections 1 et 2 ---------- */
+const INB={k:1,eb:'Principaux flux logistiques',title:'Réception et rangement',sub:"De l'annonce du fournisseur à la vanne sur son étagère",
+zoomDe:['Procure-to-Pay (P2P), étape 3 « Réception de la marchandise »','schemas/flux-p2p.html'],
+intro:"Ce qui se passe dans l'entrepôt entre l'annonce du fournisseur et la pièce rangée à sa place. Ce flux détaille l'étape « Réception de la marchandise » du flux P2P. Pensez à un hôtel : on annonce l'arrivée, on accueille au comptoir, on enregistre, on attribue une chambre, et l'on vérifie de temps en temps que chaque chambre est occupée par la personne inscrite au registre. Le flux décrit la cible S/4HANA avec EWM embarqué ; la vue « ECC → S/4HANA » montre ce qui change par rapport à LE-WM.",
+lanes:[['Achats','MM-PUR'],['Quai de réception','EWM'],['Qualité','QM'],['Magasin','EWM · MM-IM']],
+board:[{k:'annoncees',l:'Annoncées (livraison entrante)',base:0},{k:'quai',l:'Au quai, pas encore en stock SAP',base:0},{k:'stock',l:'En stock SAP',base:0},{k:'bloque',l:'Dont bloquées en contrôle',base:0},{k:'range',l:'Rangées en emplacement',base:0}],
+steps:[
+{lane:0,delta:{annoncees:1240},acct:null,t:"Annonce de l'arrivée",who:"Fournisseur (avis d'expédition), approvisionneur",mod:'MM-PUR → EWM',doc:'Livraison entrante',
+ what:"Le fournisseur annonce ce qu'il envoie, combien et quand. SAP crée une livraison entrante à partir de la commande d'achat et la transmet à l'entrepôt. L'entrepôt sait ce qui arrive avant que le camion soit là.",
+ sap:["L'avis d'expédition (ASN) arrive souvent par échange électronique (EDI) ; sinon, l'approvisionneur saisit la livraison entrante","La livraison entrante reprend la commande : article, quantité, date prévue","EWM crée sa propre livraison entrante, reliée à celle de l'ERP : c'est elle que pilote l'entrepôt"],
+ ex:'Le fournisseur annonce 1 240 vannes de carburant, sur 10 palettes de 124, livraison jeudi (chiffres fictifs).',
+ watch:'La part des réceptions annoncées à l\'avance. Une marchandise qui arrive sans annonce bloque le quai et se reçoit à la main.',
+ noAcct:"Aucune écriture comptable : une annonce n'est pas encore une entrée en stock.",
+ terms:[["Avis d'expédition (ASN)","Message du fournisseur, ce qu'il envoie et quand."],['Livraison entrante',"Document qui annonce à l'entrepôt une réception attendue."]],
+ s4:{impact:'moyen',de:'faible',precision:"selon l'entrepôt",
+  ecc:"la **Livraison entrante** est créée dans l'ERP. Avec **LE-WM**, l'entrepôt la lit dans le même système. Avec un **SCM EWM** séparé, elle part par interface.",
+  s4:"la livraison entrante ne change pas dans l'ERP. Avec **EWM embarqué**, elle passe à l'entrepôt dans le même système. Avec **EWM décentralisé**, l'interface demeure. Le fournisseur est un **Business Partner**.",
+  qui:'Approvisionneurs, équipe interfaces (échanges électroniques avec les fournisseurs), équipe EWM.',
+  dp:"Faire la liste des fournisseurs qui envoient un avis électronique, et de leurs formats : chaque échange est à retester. Pendant les tests et l'**Hypercare**, suivre chaque jour les livraisons entrantes non transmises à l'entrepôt."}},
+{lane:1,delta:{annoncees:-1240,quai:1240},acct:null,t:'Déchargement et Handling Units',who:'Réceptionnaire',mod:'EWM',doc:'Handling Units, tâche de déchargement',
+ what:"Le camion se présente à une porte du quai. Le réceptionnaire décharge, compte les palettes et vérifie leur état. Chaque palette devient une unité de manutention (Handling Unit) avec une étiquette : SAP suit ensuite la palette entière, pas chaque pièce.",
+ sap:["Les Handling Units viennent de l'avis du fournisseur, ou sont créées au quai, à la main ou selon une règle d'emballage","Le réceptionnaire scanne les étiquettes avec un terminal radiofréquence (RF)","Un écart (palette manquante, carton abîmé) se saisit ici, avant toute écriture"],
+ ex:"10 palettes déchargées, 10 Handling Units étiquetées. Un carton est abîmé : le réceptionnaire le signale avant l'entrée de marchandises (chiffres fictifs).",
+ watch:"Le temps entre l'arrivée du camion et la fin du déchargement. Un quai saturé retarde tout l'entrepôt.",
+ noAcct:"Aucune écriture comptable : la marchandise est au quai, pas encore dans le stock de l'entreprise.",
+ terms:[['Handling Unit (HU)','Palette ou carton identifié par une étiquette, avec son contenu.'],['Terminal RF','Lecteur portable qui scanne les étiquettes et dialogue avec SAP en direct.']],
+ s4:{impact:'fort',de:'faible',precision:"selon l'entrepôt",
+  ecc:"**LE-WM** ne suit pas, en général, le déchargement. Les **Handling Unit** existent dans ECC (gestion des unités de manutention, optionnelle), mais beaucoup d'entrepôts LE-WM ne s'en servent pas et gèrent des quantités en vrac.",
+  s4:"avec **Stock Room Management**, on reste proche de LE-WM. Avec **EWM**, la Handling Unit devient l'objet central : déchargement, étiquettes et suivi palette par palette, avec des tâches dès le quai.",
+  qui:"Réceptionnaires (scan systématique, nouveaux gestes), équipe matériel (terminaux RF, imprimantes d'étiquettes), fournisseurs (étiquetage des palettes).",
+  dp:"Passer à EWM sans avoir utilisé les Handling Units en ECC, c'est changer le métier du quai, pas seulement le paramétrage. Faire décider tôt : HU sur tout l'entrepôt, ou sur certaines zones seulement. Chiffrer le matériel (terminaux, imprimantes) et l'inscrire au plan d'achat : son délai de livraison peut passer sur le chemin critique."}},
+{lane:1,delta:{quai:-1240,stock:1240,bloque:1240},acct:{d:'Stock',c:'GR/IR (reçu non facturé)',a:620000},acctNote:"Même écriture que l'étape 3 du flux P2P.",t:'Entrée de marchandises',who:'Réceptionnaire, ou automatique',mod:'EWM → MM-IM',doc:'Document article, pièce comptable',
+ what:"SAP comptabilise la réception. Le stock de l'entreprise augmente et l'écriture comptable part. À partir de là, les vannes appartiennent à l'entreprise dans SAP, même si elles sont encore au quai.",
+ sap:['Le moment se choisit au paramétrage : dès le déchargement, ou seulement quand le rangement est fini','Un document article enregistre le mouvement ; la livraison entrante passe au statut « reçue »','Si l\'article est soumis au contrôle qualité, le stock entre « en contrôle », pas en stock libre'],
+ ex:'Entrée de 1 240 vannes à 500 € : 620 000 € en stock, encore bloqués en contrôle (chiffres fictifs).',
+ watch:"Le moment de l'entrée de marchandises est un choix métier. Trop tôt, le stock SAP compte des pièces encore au quai ; trop tard, la facture du fournisseur attend.",
+ terms:[['Entrée de marchandises','Comptabilisation de la réception, le stock augmente.'],['Stock en contrôle','Stock reçu, pas encore utilisable.']],
+ s4:{impact:'moyen',
+  ecc:"l'**Entrée de marchandises** écrit un document article en deux tables (en-tête et postes) et met à jour des tables de stock agrégé. Avec LE-WM, le rangement peut se faire avant ou après l'entrée de marchandises.",
+  s4:"le document article s'écrit dans **MATDOC**, la valeur dans le **Universal Journal**. Avec **EWM embarqué**, l'entrée se comptabilise depuis l'entrepôt et met à jour la livraison de l'ERP. Le moment de l'entrée (déchargement ou fin du rangement) se décide au paramétrage.",
+  qui:'Réceptionnaires, comptabilité fournisseurs (rapprochement avec la facture), équipe développement (code qui écrit dans les anciennes tables de stock).',
+  dp:"C'est l'écriture de l'étape 3 du flux P2P. Ne pas la tester deux fois, mais la tester avec l'entrepôt réel, en vérifiant le montant. Faire trancher en atelier, avec la finance, le moment de l'entrée de marchandises : il change le stock visible et le rapprochement des factures. Le code spécifique qui écrit dans les anciennes tables est à corriger dans tous les cas (analyse **ATC**).",
+  lien:['Voir le flux P2P','schemas/flux-p2p.html?vue=s4']}},
+{lane:2,delta:{bloque:-1240},acct:null,t:'Contrôle qualité',who:'Contrôleur qualité, magasinier de la zone de contrôle',mod:'QM + EWM',doc:"Lot de contrôle, décision d'emploi",
+ what:"Les vannes attendent dans une zone de contrôle, séparées du reste. Le contrôleur vérifie un échantillon et les certificats. Sa décision libère ou bloque le stock ; l'entrepôt reçoit alors l'ordre de ranger ou de mettre de côté.",
+ sap:["Le lot de contrôle est créé à l'entrée de marchandises (le flux P2P détaille la décision)","Avec EWM embarqué, QM et EWM échangent directement : la décision d'emploi déclenche le mouvement dans l'entrepôt",'Stock refusé : déplacé en zone de retour, puis renvoyé au fournisseur'],
+ ex:'Échantillon de 20 vannes conforme, certificats valides : les 1 240 vannes passent en stock libre (chiffres fictifs).',
+ watch:'Le temps passé en zone de contrôle, et la place qui y reste. Une zone pleine bloque le quai de réception.',
+ noAcct:'Aucune écriture comptable : le stock change de statut (de « en contrôle » à « libre »), pas de valeur.',
+ terms:[['Zone de contrôle','Emplacement réservé au stock qui attend la décision qualité.'],["Décision d'emploi",'Verdict de la qualité sur un lot (accepté, refusé, réserve).']],
+ s4:{impact:'faible',
+  ecc:"**QM** crée le lot de contrôle à l'entrée de marchandises. Avec LE-WM, un ordre de transfert déplace le stock après la décision d'emploi.",
+  s4:"même logique QM. Avec **EWM embarqué**, QM et EWM échangent directement, sans le moteur de contrôle propre à l'EWM séparé. Certains cas de contrôle restent limités : la liste est dans une note SAP (à vérifier pour la version cible).",
+  qui:'Contrôleurs qualité, magasiniers de la zone de contrôle, équipe EWM.',
+  dp:"Peu à construire, beaucoup à tester. Exiger un test de bout en bout réception, contrôle, libération, rangement, avec au moins un cas de refus. Faire confirmer par l'équipe EWM que les types de contrôle utilisés aujourd'hui sont couverts par la version cible."}},
+{lane:3,delta:{range:1240},acct:null,t:'Rangement',who:'Cariste, magasinier',mod:'EWM',doc:"Tâches d'entrepôt, ordre d'entrepôt",
+ what:"SAP choisit l'emplacement de chaque palette selon des règles : type d'article, place libre, rotation. Il crée une tâche d'entrepôt par palette. Le cariste prend la tâche sur son terminal, déplace la palette et confirme en scannant l'emplacement.",
+ sap:["Les tâches sont regroupées en ordres d'entrepôt : le travail d'un cariste pour une tournée",'Les règles de rangement (zone, emplacement fixe ou libre) sont du paramétrage, à concevoir avec le métier','La confirmation met à jour le stock par emplacement : SAP sait où est chaque palette'],
+ ex:"10 tâches d'entrepôt, une par palette, vers la zone des pièces critiques. Deux caristes les confirment en 40 minutes (chiffres fictifs).",
+ watch:'Le nombre de tâches ouvertes en fin de journée. Une tâche non confirmée laisse une palette « nulle part » dans SAP.',
+ noAcct:'Aucune écriture comptable : le stock change de place, pas de valeur.',
+ terms:[["Tâche d'entrepôt","Ordre de déplacer une quantité d'un endroit à un autre, confirmé par l'opérateur."],['Emplacement',"Adresse précise dans l'entrepôt (allée, colonne, niveau)."]],
+ s4:{impact:'fort',de:'faible',precision:"selon l'entrepôt",
+  ecc:"**LE-WM** crée un **Ordre de transfert** par mouvement, avec des stratégies de rangement par type de magasin. La confirmation se fait sur papier ou sur terminal.",
+  s4:"avec **Stock Room Management**, les ordres de transfert restent, sans la gestion des tâches et des ressources. Avec **EWM**, chaque mouvement devient une **Tâche d'entrepôt**, regroupée en **Ordre d'entrepôt**. Les règles de rangement sont plus riches, donc plus longues à concevoir.",
+  qui:'Caristes et magasiniers (nouveaux écrans RF), chefs d\'équipe (pilotage par moniteur), équipe EWM (conception des règles).',
+  dp:"Avec EWM, les règles de rangement se conçoivent en ateliers avec le métier, sur le plan réel de l'entrepôt. Prévoir le relevé des emplacements comme une tâche de données à part, avec un responsable. Avec Stock Room Management, vérifier tôt que l'entrepôt n'utilisait pas la gestion des tâches et des ressources de LE-WM, qui n'y existe plus.",
+  lien:["Voir la page L'entrepôt",'schemas/ecc-entrepot.html']}},
+{lane:3,delta:{stock:-2,range:-2},acct:{d:"Écart d'inventaire (charge)",c:'Stock',a:1000},t:'Inventaire',who:'Magasinier, chef d\'entrepôt, contrôle de gestion',mod:'EWM → MM-IM · FI',doc:"Document d'inventaire, écart d'inventaire",
+ what:"Régulièrement, l'entrepôt compte ce qui est sur les étagères et le compare au stock SAP. Un écart s'analyse, puis se comptabilise : le stock SAP est corrigé et l'écart passe en charge.",
+ sap:['Inventaire annuel, ou tournant : chaque emplacement est compté au moins une fois par an, par petits lots','Le comptage se fait par emplacement, au terminal RF',"Les écarts sont analysés avant d'être comptabilisés ; au-delà d'un seuil, un responsable valide"],
+ ex:"Un mois plus tard, l'inventaire tournant compte 1 238 vannes au lieu de 1 240. Deux vannes manquent : 1 000 € passent en écart d'inventaire (chiffres fictifs ; aucune vente entre-temps dans cet exemple simplifié).",
+ watch:"La valeur des écarts d'inventaire, mois par mois. Un écart qui monte signale des gestes non saisis : rangement sans scan, prélèvement non confirmé.",
+ terms:[['Inventaire tournant',"Comptage par petits lots tout au long de l'année, au lieu d'un grand comptage annuel."],["Écart d'inventaire",'Différence entre le stock compté et le stock SAP.']],
+ s4:{impact:'moyen',de:'faible',precision:"selon l'entrepôt",
+  ecc:"**LE-WM** gère l'inventaire par emplacement (annuel, permanent, tournant). L'écart se comptabilise dans la gestion des stocks (**MM-IM**).",
+  s4:"avec Stock Room Management, même logique. Avec **EWM**, l'inventaire a ses propres documents ; un outil d'analyse des écarts les comptabilise vers la gestion des stocks et la finance, dans **MATDOC** et le **Universal Journal**.",
+  qui:"Magasiniers, chefs d'entrepôt, contrôle de gestion (validation des écarts), commissaires aux comptes (inventaire de fin d'année).",
+  dp:"L'inventaire est aussi un sujet de bascule. Prévoir un comptage complet avant la migration du stock, puis une **Réconciliation** signée des quantités et des valeurs après le chargement. Caler la date de bascule de l'entrepôt sur le calendrier d'inventaire de fin d'année, avec le contrôle de gestion."}}
+],ui:UI_ENTREPOT};
+
+const OUTB={k:2,eb:'Principaux flux logistiques',title:'Préparation et expédition',sub:'De la livraison demandée au camion qui part',
+zoomDe:['Order-to-Cash (O2C), étapes 3 « Livraison sortante » et 4 « Préparation et sortie »','schemas/flux-o2c.html'],
+intro:"Ce qui se passe dans l'entrepôt entre la livraison demandée par les ventes et le départ du camion. Ce flux détaille les étapes « Livraison sortante » et « Préparation et sortie » du flux O2C. Pensez au retrait en magasin d'un supermarché : les commandes arrivent, on regroupe celles à préparer ensemble, on prélève en rayon, on emballe, on charge, et la commande part. Le flux décrit la cible S/4HANA avec EWM embarqué ; la vue « ECC → S/4HANA » montre ce qui change par rapport à LE-WM.",
+lanes:[['Expéditions','SD'],["Pilotage de l'entrepôt",'EWM'],['Préparation','EWM'],["Quai d'expédition",'EWM · MM-IM']],
+board:[{k:'stock',l:'Stock SAP total',base:1238},{k:'rayon',l:'Dont en emplacement de stockage',base:1238},{k:'aprelever',l:'À prélever',base:0},{k:'emballer',l:'Prélevées, à emballer',base:0},{k:'emballees',l:'Emballées, prêtes au départ',base:0},{k:'charge',l:'Chargées dans le camion',base:0}],
+steps:[
+{lane:0,delta:{aprelever:12},acct:null,t:"Demande de livraison à l'entrepôt",who:'Service expéditions, le plus souvent de façon automatique',mod:'SD → EWM',doc:'Livraison sortante, ordre de livraison sortante (EWM)',
+ what:"Les ventes ont créé la livraison sortante (flux O2C, étape 3). L'entrepôt la reçoit sous forme d'un ordre de livraison sortante : la liste de ce qu'il faut préparer, pour quand et pour quel transporteur.",
+ sap:["Avec EWM embarqué, la livraison passe à l'entrepôt dans le même système","L'ordre de livraison sortante reprend l'article, la quantité, la date de chargement et la priorité","Une modification côté ventes (quantité, date) doit arriver à l'entrepôt avant la préparation"],
+ ex:"La livraison des 12 vannes vendues à un client industriel arrive à l'entrepôt ; chargement prévu demain à 14 h (chiffres fictifs).",
+ watch:"Les livraisons créées mais jamais reçues par l'entrepôt. Elles ne seront pas préparées, et personne ne le voit avant la réclamation du client.",
+ noAcct:'Aucune écriture comptable : une demande de préparation ne bouge pas le stock.',
+ terms:[['Ordre de livraison sortante',"Version entrepôt de la livraison sortante, ce que l'entrepôt doit préparer."],['Date de chargement','Heure à laquelle la marchandise doit être prête au quai.']],
+ s4:{impact:'fort',de:'faible',precision:"selon l'entrepôt",
+  ecc:'la **Livraison sortante** déclenche un ordre de transfert dans **LE-WM**, ou part par interface vers un **SCM EWM** séparé.',
+  s4:"avec **EWM embarqué**, la livraison passe à l'entrepôt dans le même système, sans interface externe ; EWM en fait un ordre de livraison sortante. Avec **EWM décentralisé**, l'interface demeure. Avec **Stock Room Management**, on reste sur l'ordre de transfert.",
+  qui:'Service expéditions, équipe EWM, équipe interfaces.',
+  dp:"C'est l'étape 3 du flux O2C, vue de l'entrepôt. Pendant les tests et l'**Hypercare**, suivre chaque jour les livraisons non transmises, et celles modifiées après le début de la préparation.",
+  lien:['Voir le flux O2C','schemas/flux-o2c.html?vue=s4']}},
+{lane:1,delta:{},acct:null,t:"Vague et ordres d'entrepôt",who:"Chef d'équipe préparation",mod:'EWM',doc:"Vague, tâches et ordres d'entrepôt",
+ what:"Le chef d'équipe ne lance pas les livraisons une par une. Il les regroupe en vagues : toutes celles d'un même transporteur, ou d'une même heure de départ. Au lancement de la vague, SAP crée les tâches de prélèvement et les répartit en ordres d'entrepôt, un par préparateur et par tournée.",
+ sap:['Les vagues se forment selon des modèles : heure de départ, transporteur, zone','Le lancement est automatique, immédiat ou manuel',"Le moniteur de l'entrepôt montre l'avancement de chaque vague et ses retards"],
+ ex:'La vague de 10 h regroupe la livraison des 12 vannes et 37 autres livraisons du même transporteur (chiffres fictifs).',
+ watch:"Les vagues lancées trop tard par rapport au départ des camions. C'est le premier signe d'un entrepôt débordé.",
+ noAcct:'Aucune écriture comptable : on organise le travail, le stock ne bouge pas.',
+ terms:[['Vague','Groupe de livraisons préparées ensemble, pour un même départ.'],["Ordre d'entrepôt",'Lot de tâches confié à un opérateur pour une tournée.']],
+ s4:{impact:'fort',de:'faible',precision:"selon l'entrepôt",
+  ecc:"**LE-WM** crée un ordre de transfert par livraison, ou par groupe de livraisons (prélèvement par vague, en option). Le pilotage se fait par listes et par le savoir des chefs d'équipe.",
+  s4:"**Stock Room Management** ne reprend pas la gestion des vagues de LE-WM (à vérifier dans la note SAP de Stock Room Management). **EWM** gère les vagues par modèles et le travail par **Ordre d'entrepôt**, suivi dans un moniteur.",
+  qui:"Chefs d'équipe préparation, responsable d'entrepôt, équipe EWM.",
+  dp:"Les règles de vague traduisent l'organisation du travail : les faire décider par le responsable d'entrepôt, pas par le consultant. Si l'entrepôt LE-WM utilise les vagues, Stock Room Management n'est pas une voie sans perte : le dire tôt en comité."}},
+{lane:2,delta:{rayon:-12,aprelever:-12,emballer:12},acct:null,t:'Prélèvement',who:'Préparateur',mod:'EWM',doc:'Tâche de prélèvement confirmée',
+ what:"Le préparateur suit son ordre d'entrepôt sur son terminal : quel emplacement, quel article, combien. Il prélève, scanne l'emplacement et l'article, et dépose dans un bac ou sur une palette de prélèvement.",
+ sap:['Le parcours est trié pour limiter les déplacements','Un emplacement vide ou une quantité manquante se signale au terminal : SAP propose un autre emplacement ou note la rupture',"Pour les articles suivis par lot ou par date limite, SAP impose l'ordre de sortie, par exemple le plus ancien d'abord"],
+ ex:'Le préparateur prélève 12 vannes dans la zone des pièces critiques, en scannant chaque carton (chiffres fictifs).',
+ watch:"Le taux d'erreur de prélèvement et les prélèvements non confirmés. Une erreur ici devient une réclamation client, puis un écart d'inventaire.",
+ noAcct:"Aucune écriture comptable : les vannes ont quitté l'étagère, mais elles sont toujours dans l'entrepôt et dans le stock de l'entreprise.",
+ terms:[['Prélèvement',"Retrait d'un article de son emplacement pour une livraison."],['FIFO',"Premier entré, premier sorti, on sert d'abord le stock le plus ancien."]],
+ s4:{impact:'fort',de:'faible',precision:"selon l'entrepôt",
+  ecc:'prélèvement par **Ordre de transfert** de **LE-WM**, confirmé sur papier ou sur terminal RF.',
+  s4:"avec **Stock Room Management**, toujours par ordre de transfert. Avec **EWM**, par **Tâche d'entrepôt** sur terminal RF. Depuis S/4HANA 2021, les écrans RF d'EWM peuvent s'afficher dans un navigateur (SAP GUI pour HTML).",
+  qui:'Préparateurs (nouveaux écrans, nouveaux gestes), équipe matériel (terminaux, réseau sans fil), formateurs.',
+  dp:"Avec EWM, la formation des préparateurs et le matériel passent sur le chemin critique de la bascule de l'entrepôt. Prévoir des répétitions dans l'entrepôt réel, avec les vrais terminaux et le vrai réseau sans fil : une zone sans couverture arrête la préparation."}},
+{lane:2,delta:{emballer:-12,emballees:12},acct:null,t:'Emballage',who:"Emballeur, au poste d'emballage",mod:'EWM',doc:"Handling Unit d'expédition, étiquettes",
+ what:"Au poste d'emballage, on contrôle ce qui a été prélevé, on le met en carton ou sur palette, on pèse et on étiquette. Chaque colis devient une Handling Unit d'expédition, avec son étiquette et ses documents.",
+ sap:['Le contenu de chaque colis est enregistré : SAP sait quelle vanne est dans quel carton','Étiquettes et documents (liste de colisage, certificats) sortent à ce moment',"Le colis fermé part vers la zone de départ par une tâche d'entrepôt"],
+ ex:"Les 12 vannes sont emballées dans un carton avec leurs 12 certificats : une Handling Unit d'expédition de 18 kg (chiffres fictifs).",
+ watch:"Le nombre de modèles d'étiquettes et de documents à reprendre (colisage, étiquettes transporteur, certificats). Chaque modèle est un objet à retester.",
+ noAcct:'Aucune écriture comptable : le stock change de contenant, pas de valeur.',
+ terms:[["Poste d'emballage","Table de travail où l'on contrôle, emballe et étiquette."],['Liste de colisage','Document qui dit ce que contient chaque colis.']],
+ s4:{impact:'fort',de:'faible',precision:"selon l'entrepôt",
+  ecc:"l'emballage se fait dans la livraison, avec des **Handling Unit** si l'entreprise les utilise. Étiquettes et documents passent par le système de messages (**NAST**) ou par des programmes spécifiques.",
+  s4:"avec **EWM**, l'emballage se fait à des postes d'emballage, avec des Handling Units de prélèvement et d'expédition. Étiquettes et documents passent par le mécanisme d'édition d'EWM : chaque modèle est à refaire ou à adapter (à confirmer par l'équipe EWM pour la version cible). Avec Stock Room Management, l'emballage reste dans la livraison (à vérifier pour la version cible).",
+  qui:'Emballeurs, équipe éditions et formulaires, équipe matériel (balances, imprimantes), transporteurs (format des étiquettes).',
+  dp:"Compter dès le cadrage les modèles d'étiquettes et de documents d'expédition, y compris ceux imposés par les transporteurs et les clients. C'est un poste souvent oublié ; un démarrage avec des étiquettes illisibles bloque les camions."}},
+{lane:3,delta:{emballees:-12,charge:12},acct:null,t:'Chargement',who:'Chargeur, chef de quai',mod:'EWM',doc:'Unité de transport, tâches de chargement',
+ what:'Les colis attendent dans la zone de départ, devant la porte du quai. Le camion arrive. Le chargeur scanne chaque colis en le chargeant : SAP sait quel colis est dans quel camion.',
+ sap:['Le camion (ou la remorque) est suivi comme une unité de transport, affectée à une porte',"Le chargement colis par colis évite d'oublier ou d'intervertir une livraison",'Le transport peut être planifié dans un outil de transport (SAP TM), relié à EWM'],
+ ex:'Le carton des 12 vannes est chargé à la porte 3, dans le camion de 14 h, avec les 37 autres livraisons de la vague (chiffres fictifs).',
+ watch:"Les camions partis en retard, et les colis restés au quai après le départ. Les deux se voient chez le client avant d'apparaître dans un rapport.",
+ noAcct:"Aucune écriture comptable : les vannes sont dans le camion, mais restent à l'entreprise tant que la sortie n'est pas comptabilisée.",
+ terms:[['Unité de transport','Camion, remorque ou conteneur suivi par SAP pendant le chargement.'],['Zone de départ','Espace devant le quai où les colis attendent leur camion.']],
+ s4:{impact:'fort',de:'faible',precision:"selon l'entrepôt et le transport",
+  ecc:"**LE-WM** ne suit pas le chargement. Quand il est suivi, c'est par le document de transport d'ECC (LE-TRA) ou hors système.",
+  s4:"avec **EWM**, le chargement est suivi par porte et par unité de transport. Le transport d'ECC (LE-TRA) fait partie des **Compatibility pack** : son droit d'usage court jusqu'à fin 2030. Son successeur est SAP Transportation Management (TM).",
+  qui:'Chefs de quai, chargeurs, service transport, transporteurs.',
+  dp:"Si l'entreprise utilise les transports d'ECC, c'est une deuxième décision de cible, distincte de l'entrepôt, avec sa propre échéance (fin 2030). L'inscrire au plan dès le cadrage. Avec EWM, faire tester le chargement scanné dès les premiers tests : c'est lui qui garantit le bon colis dans le bon camion."}},
+{lane:3,delta:{charge:-12,stock:-12},acct:{d:'Coût des ventes',c:'Stock',a:6000},acctNote:"Même écriture que l'étape 4 du flux O2C.",t:'Sortie de marchandises',who:'Chef de quai, ou automatique au départ du camion',mod:'EWM → MM-IM · FI',doc:'Document article, pièce comptable',
+ what:"Quand le camion part, la sortie de marchandises est comptabilisée. Le stock diminue, le coût des pièces vendues est enregistré et la livraison est soldée. C'est ce qui permet ensuite de facturer le client.",
+ sap:['La sortie se comptabilise par livraison, par unité de transport ou au départ du camion',"EWM met à jour la livraison de l'ERP : les ventes la voient « expédiée »",'La facture du client (flux O2C, étape 5) peut partir'],
+ ex:'Sortie de 12 vannes à 500 € : le stock baisse de 6 000 €, le coût des ventes augmente d\'autant (chiffres fictifs).',
+ watch:"Les camions partis sans sortie comptabilisée. Le stock SAP est alors faux et la facture ne part pas. À suivre chaque jour pendant l'Hypercare.",
+ terms:[['Sortie de marchandises',"Comptabilisation de l'expédition, le stock diminue."],['Coût des ventes','Valeur des pièces vendues, en charge.']],
+ s4:{impact:'moyen',
+  ecc:"la **Sortie de marchandises** s'écrit dans les tables d'en-tête et de postes du document article ; le coût des ventes en comptabilité générale (**FI**) et en contrôle de gestion (**CO**).",
+  s4:"quel que soit l'entrepôt, la sortie s'écrit dans **MATDOC** et le coût des ventes dans le **Universal Journal**. Avec **EWM**, la sortie se comptabilise depuis l'entrepôt, par exemple au départ de l'unité de transport.",
+  qui:'Chefs de quai, service expéditions, facturation, contrôle de gestion.',
+  dp:"C'est l'écriture de l'étape 4 du flux O2C. La tester une fois, avec l'entrepôt réel, en vérifiant le montant. Faire décider en atelier ce qui déclenche la sortie (fin du chargement ou départ du camion) : il fixe le moment où la facture peut partir.",
+  lien:['Voir le flux O2C','schemas/flux-o2c.html?vue=s4']}}
+],ui:UI_ENTREPOT};
+/* ecc et s4 du dossier commencent par « En ECC : … » ; le bloc affiche déjà « En ECC », d'où la majuscule ajoutée à l'affichage */
+
+/* ---------- P2P étape 3 et O2C étape 4, tels qu'en ligne, plus le champ zoom proposé ---------- */
+const P2P={k:1,ui:UI,board:[{k:'stock',l:'Stock total',base:0},{k:'usable',l:'Dont utilisable',base:0},{k:'grir',l:'Reçu non facturé (GR/IR)',base:0},{k:'payable',l:'Dette fournisseur',base:0},{k:'bank',l:'Banque',base:0}],
+steps:[{delta:{}},{delta:{}},{lane:1,delta:{stock:620000,grir:620000},acct:{d:'Stock',c:'GR/IR (reçu non facturé)',a:620000},t:'Réception de la marchandise',who:'Magasinier',mod:'MM-IM + EWM',doc:'Livraison entrante, entrée de marchandises',
+ what:"Le fournisseur annonce son envoi, puis la marchandise arrive. L’entrepôt la contrôle à la porte, la comptabilise (le stock augmente dans SAP) et la range à un emplacement précis.",
+ sap:["L’avis d’expédition (ASN) crée une livraison entrante qui prévient l’entrepôt","L’entrée de marchandises augmente le stock et crée l’écriture comptable","EWM crée les tâches de rangement : MM-IM sait combien, EWM sait où"],
+ ex:"Les 1 240 vannes arrivent : réception comptabilisée, rangement vers la zone des pièces sous contrôle.",
+ watch:"Le stock SAP doit égaler l’étagère. Sinon le calcul des besoins se trompe et ne commande pas.",
+ terms:[["ASN","Avis d’expédition : le fournisseur annonce ce qu’il envoie et quand."],["GR/IR","Compte d’attente : reçu, mais pas encore facturé."]],
+ zoom:["Voir le détail dans l'entrepôt",'inb','Réception et rangement · 6 étapes'],
+ s4:{impact:'fort',de:'moyen',precision:"selon l'entrepôt",
+  ecc:"Chaque **entrée de marchandises** écrit un document article en deux tables (en-tête et postes) et met à jour des tables de stock agrégé. L'entrepôt tourne souvent avec **LE-WM**, dans l'ERP.",
+  s4:"Le document article est écrit dans une seule table, **MATDOC**. Le stock se calcule à la volée, sans tables d'agrégats. L'entrepôt passe à **Stock Room Management** (même modèle que LE-WM, avec des fonctions en moins) ou à **EWM** : le choix est dans la page « L'entrepôt ». Le reste de l'étape (livraison entrante, **ASN**) ne change pas.",
+  qui:"Magasiniers (nouveaux écrans, nouveaux terminaux si EWM), équipe développement (programmes spécifiques qui lisent les anciennes tables), équipe reporting.",
+  dp:"SAP fournit des vues de compatibilité, donc le code qui lit les anciennes tables fonctionne en général ; celui qui y écrit doit être corrigé. Faire mesurer ce point par l'analyse de code (**ATC**) dès le cadrage : cet effort existe quel que soit l'entrepôt. Le reste dépend du choix d'entrepôt. Avec Stock Room Management, l'effort se limite au code spécifique et aux fonctions LE-WM absentes, à vérifier tôt. Avec EWM, c'est un projet dans le projet.",
+  lien:["Voir le schéma de l'entrepôt",'schemas/ecc-entrepot.html']}}]};
+const O2C4={lane:1,delta:{stock:-6000,cogs:6000},acct:{d:'Coût des ventes',c:'Stock',a:6000},t:'Préparation et sortie',who:'Préparateur',mod:'EWM + MM-IM',doc:'Tâche de prélèvement, sortie de marchandises',
+ what:"L’entrepôt prélève les pièces, les emballe, puis la sortie de marchandises est comptabilisée : le stock diminue et le coût des pièces vendues est enregistré.",
+ sap:["Prélèvement guidé par des tâches : où aller, quoi prendre","Emballage dans des unités de manutention (palettes, caisses) suivies par SAP","La sortie de marchandises transfère la propriété au client"],
+ ex:"12 vannes prélevées, emballées avec leur certificat ; sortie comptabilisée pour 6 000 € de coût.",
+ watch:"Tester l’écriture produite (le bon montant), pas seulement que l’écran se valide.",
+ terms:[["Sortie de marchandises","Comptabilisation du départ du stock."],["Coût des ventes","Coût d’achat des pièces vendues, enregistré en charge."]],
+ zoom:["Voir le détail dans l'entrepôt",'outb','Préparation et expédition · 6 étapes'],
+ s4:{impact:'fort',de:'moyen',precision:"selon l'entrepôt",
+  ecc:"Prélèvement par ordres de transfert LE-WM ; **sortie de marchandises** écrite dans les tables d'en-tête et de postes.",
+  s4:"Quel que soit l'entrepôt, la sortie s'écrit dans **MATDOC** et le coût des ventes dans le **Universal Journal**. Le prélèvement dépend du choix d'entrepôt (page « L'entrepôt ») : par ordres de transfert, comme en LE-WM, avec **Stock Room Management** ; par tâches d'entrepôt, avec **Handling Units**, avec **EWM**.",
+  qui:"Préparateurs, chefs d'équipe entrepôt, équipe matériel (terminaux, imprimantes d'étiquettes).",
+  dp:"Le code spécifique qui écrit dans les anciennes tables de stock est à corriger dans tous les cas ; le faire mesurer par l'analyse de code (**ATC**). Avec Stock Room Management, les gestes des préparateurs changent peu : l'effort se limite au code spécifique et aux fonctions LE-WM absentes. Avec EWM, c'est un projet dans le projet : formation des opérateurs et matériel passent sur le chemin critique de la bascule entrepôt. Prévoir alors des répétitions en entrepôt réel, pas seulement en salle."}};
+
+/* ---------- affichage : repris de shared/flux.js, avec unitBoard, acctNote, zoom et zoomDe ---------- */
+const COULEURS={1:'--c1',2:'--c5',3:'--c3',4:'--k-act'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>new Intl.NumberFormat('fr').format(n);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const NIV={faible:1,moyen:2,fort:3};
+const impLbl=x=>x.de?T('plage',{de:T(x.de),a:T(x.impact).toLowerCase()}):T(x.impact);
+const pastLbl=x=>impLbl(x)+(x.prealable?' · '+T('prealable'):'');
+const jauge=n=>`<span class="bars" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>`;
+const ipHtml=(x,prec)=>`<span class="ip ${x.impact}${x.de?' plage':''}">${jauge(NIV[x.impact])}${esc(T('impact',{n:impLbl(x)}))}${prec&&x.precision?' · '+esc(x.precision):''}</span>`;
+const md=t=>esc(cap(t)).replace(/\*\*(.+?)\*\*/g,(m,x)=>`<button type="button" class="gl-mot" title="Dans le site : ouvre le glossaire sur ce terme">${x}</button>`);
+const site=p=>'../'+p;
+const FLUX={inb:INB,outb:OUTB};
+
+function zoomHtml(z,vueS4){
+  return `<a class="zoom" href="#e1" data-ouvre="${z[1]}" data-vue="${vueS4?1:0}"><span class="zt"><b>${esc(z[0])}</b><span class="zs">${esc(z[2])}${vueS4?' · vue ECC → S/4HANA':''}</span></span><span class="zf" aria-hidden="true">→</span></a>`;
+}
+function detHtml(D,st,i,vueS4,variante){
+  const U=D.ui;
+  let h=`<h2>${i+1}. ${esc(st.t)}</h2><div class="meta"><span class="chip"><i>${esc(U.who)}</i>${esc(st.who)}</span><span class="chip"><i>${esc(U.mod)}</i>${esc(st.mod)}</span><span class="chip"><i>${esc(U.doc)}</i>${esc(st.doc)}</span></div><p class="what">${esc(st.what)}</p>`;
+  if(st.zoom&&variante!=='B')h+=zoomHtml(st.zoom,vueS4);
+  h+='<div class="grid">';
+  const zb=st.zoom&&variante==='B'?`<p class="zb"><a href="#e1" data-ouvre="${st.zoom[1]}" data-vue="0">${esc(st.zoom[0])} →</a></p>`:'';
+  h+=`<div class="box"><h3>${esc(U.sap)}</h3><ul>${st.sap.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${zb}</div>`;
+  h+=`<div class="box"><h3>${esc(U.ex)}</h3><p>${esc(st.ex)}</p></div>`;
+  if(st.acct)h+=`<div class="box w2"><h3>${esc(U.entry)}</h3><div class="entry"><div class="side"><b>${esc(U.debit)}</b>${esc(st.acct.d)}</div><div class="amt">${fmt(st.acct.a)} ${esc(U.unit)} →</div><div class="side"><b>${esc(U.credit)}</b>${esc(st.acct.c)}</div></div>${st.acctNote?`<p class="small rep">${esc(st.acctNote)}</p>`:''}<p class="small">${esc(U.entryNote)}</p></div>`;
+  else h+=`<div class="box w2"><h3>${esc(U.entry)}</h3><p>${esc(st.noAcct||'')}</p></div>`;
+  if(vueS4&&st.s4){const x=st.s4,l=x.lien?`<p class="lien"><a href="${site(x.lien[1])}">${esc(x.lien[0])} →</a></p>`:'';
+    h+=`<div class="box w2 s4b"><div class="s4h"><h3>${esc(T('titre'))}</h3>${ipHtml(x,true)}</div><div class="avap"><div class="e"><b>${esc(T('enEcc'))}</b><p>${md(x.ecc)}</p></div><div class="fl" aria-hidden="true">→</div><div class="s"><b>${esc(T('enS4'))}</b><p>${md(x.s4)}</p></div></div><div class="qd"><div><h4>${esc(T('qui'))}</h4><p>${md(x.qui)}</p></div><div class="dp"><h4>${esc(T('dp'))}</h4><p>${md(x.dp)}</p>${l}</div></div></div>`;}
+  if(st.watch)h+=`<div class="box watch"><h3>${esc(U.watch)}</h3><p>${esc(st.watch)}</p></div>`;
+  if(st.terms)h+=`<div class="box"><h3>${esc(U.terms)}</h3><div class="terms">${st.terms.map((t,j)=>`<button type="button" class="tm" data-j="${j}" aria-expanded="false">${esc(t[0])}</button>`).join('')}</div><p class="def" hidden></p></div>`;
+  return h+'</div>';
+}
+function cum(D,k,upto){const b=D.board.find(x=>x.k===k);let v=b.base;for(let i=0;i<=upto;i++)v+=(D.steps[i].delta[k]||0);return v}
+function boardHtml(D,s){
+  const U=D.ui,st=D.steps[s],N=D.steps.length;
+  const u=v=>U.unitBoard?(Math.abs(v)<2?U.unitBoard[0]:U.unitBoard[1]):U.unit;
+  const hasBase=D.board.some(b=>b.base);
+  let b=`<h2>${esc(U.board)}</h2><p class="bn">${esc(hasBase?U.bnoteBase:U.bnote)}</p><div class="bg">`;
+  D.board.forEach(bd=>{const v=cum(D,bd.k,s);let mx=1;for(let i=-1;i<N;i++){const x=i<0?bd.base:cum(D,bd.k,i);mx=Math.max(mx,Math.abs(x))}
+    const d=st.delta[bd.k]||0;
+    b+=`<div class="bc${d?' ch':''}"><div class="bl">${esc(bd.l)}</div><div class="bv${v<0?' neg':''}">${fmt(v)} ${esc(u(v))}</div><div class="bt"><span class="${v<0?'neg':''}" style="width:${Math.round(Math.abs(v)/mx*100)}%"></span></div><div class="dl">${d?(d>0?'+':'−')+fmt(Math.abs(d))+' '+esc(u(d))+' · '+esc(U.changed):''}</div></div>`});
+  return b+'</div>';
+}
+// mots à connaître : un clic affiche la définition dans la même carte
+document.addEventListener('click',e=>{const t=e.target.closest('.tm');if(!t)return;const det=t.closest('.det');const D=det._D,st=det._st;if(!st)return;
+  const open=t.getAttribute('aria-expanded')==='true';det.querySelectorAll('.tm').forEach(x=>x.setAttribute('aria-expanded','false'));const d=det.querySelector('.def');
+  if(open){d.hidden=true}else{t.setAttribute('aria-expanded','true');const term=st.terms[+t.dataset.j];d.innerHTML='<b>'+esc(term[0])+'</b> : '+esc(term[1]);d.hidden=false}});
+
+/* rendu complet d'un flux (une seule instance sur la page) */
+let F=null;
+function monter(cle,vueInit){
+  const D=FLUX[cle],U=D.ui,N=D.steps.length,L=D.lanes.length,fx=document.getElementById('fx');
+  if(F&&F.timer)clearInterval(F.timer);
+  F={D,s:0,vueS4:!!vueInit,timer:null};
+  document.getElementById('ar-titre').textContent=D.title;
+  fx.style.setProperty('--k',`var(${COULEURS[D.k]})`);
+  fx.innerHTML=`<div class="eb">${esc(D.eb)} · <span class="zk">Zoom entrepôt</span></div><h1>${esc(D.title)}</h1><p class="sous">${esc(D.sub)}</p>`+
+    `<p class="zoom-de">Détaille : <a href="${site(D.zoomDe[1])}">${esc(D.zoomDe[0])} →</a></p><p class="intro">${esc(D.intro)}</p>`+
+    `<div class="vue" id="vue"></div><div class="card"><div class="ctl"><button class="btn" id="prev" type="button"></button><button class="btn pri" id="play" type="button"></button><button class="btn" id="next" type="button"></button><span class="cnt" id="cnt" aria-live="polite"></span></div><div class="dg" id="dg"></div><p class="hint">${esc(U.hint)}</p><div class="leg" id="leg" hidden></div></div>`+
+    `<div class="card det" id="det" aria-live="polite"></div><div class="card bd" id="bd"></div>`;
+  const $=id=>document.getElementById(id);
+  $('prev').textContent='← '+U.prev;$('next').textContent=U.next+' →';
+  const LW=132,CW=158,LH=92,NW=136,NH=64,PT=6,W=LW+N*CW+8,H=PT*2+L*LH;
+  const wrap=(t,max)=>{const w=t.split(' '),lines=[];let cur='';for(const x of w){if((cur+' '+x).trim().length>max&&cur){lines.push(cur);cur=x}else cur=(cur+' '+x).trim()}if(cur)lines.push(cur);return lines};
+  const nx=i=>LW+i*CW+(CW-NW)/2,ny=l=>PT+l*LH+(LH-NH)/2;
+  function vue(){
+    $('vue').innerHTML=`<span class="lbl" id="vue-l">${esc(T('vue'))}</span><span class="seg" role="group" aria-labelledby="vue-l"><button type="button" data-v="0" aria-pressed="${!F.vueS4}">${esc(T('flux'))}</button><button type="button" data-v="1" aria-pressed="${F.vueS4}">${esc(T('s4'))}</button></span><span class="aide">${esc(T(F.vueS4?'aideS4':'aideFlux'))}</span>`;
+  }
+  function dessin(){
+    let h=`<svg viewBox="0 0 ${W} ${H}" width="${W}" style="width:100%;min-width:${Math.min(W,760)}px" role="group" aria-label="${esc(D.title)}"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/></marker></defs>`;
+    D.lanes.forEach((ln,l)=>{h+=`<rect class="band${l%2?' alt':''}" x="0" y="${PT+l*LH}" width="${W}" height="${LH}" rx="6"/><text class="ln" x="10" y="${PT+l*LH+LH/2-3}">${esc(ln[0])}</text><text class="lm" x="10" y="${PT+l*LH+LH/2+13}">${esc(ln[1])}</text>`});
+    for(let i=0;i<N-1;i++){const a=D.steps[i],b=D.steps[i+1];const x1=nx(i)+NW,y1=ny(a.lane)+NH/2,x2=nx(i+1),y2=ny(b.lane)+NH/2,xm=(x1+x2)/2;
+      h+=`<path class="ar" data-a="${i}" d="M${x1} ${y1} H${xm} V${y2} H${x2-1}" marker-end="url(#ah)"/>`}
+    D.steps.forEach((st,i)=>{const x=nx(i),y=ny(st.lane);const lines=wrap(st.t,20).slice(0,3);const v=F.vueS4&&st.s4;const lh=14,top=y+NH/2-(lines.length*lh)/2+10-(v?5:0);
+      h+=`<g class="nd" data-i="${i}" tabindex="0" role="button" aria-label="${esc(U.step)} ${i+1} : ${esc(st.t)}${v?' · '+esc(T('impactAria',{n:pastLbl(st.s4)})):''}"><rect x="${x}" y="${y}" width="${NW}" height="${NH}" rx="10"/>`+lines.map((t,j)=>`<text class="nt" x="${x+NW/2}" y="${top+j*lh}">${esc(t)}</text>`).join('')+`<g class="nb"><circle cx="${x+4}" cy="${y+4}" r="11"/><text x="${x+4}" y="${y+8}">${i+1}</text></g>`;
+      if(v){const t=pastLbl(st.s4),w=Math.round(t.length*6.5)+34,px=x+NW/2-w/2,py=y+NH-9;
+        h+=`<g class="ipg ${st.s4.impact}${st.s4.de?' plage':''}" aria-hidden="true"><rect x="${px}" y="${py}" width="${w}" height="18" rx="9"/>${[0,1,2].map(k=>`<rect class="bar${k<NIV[st.s4.impact]?' f':''}" x="${px+8+k*5}" y="${py+5}" width="3" height="8" rx="1"/>`).join('')}<text x="${px+26+(w-34)/2}" y="${py+13}">${esc(t)}</text></g>`;}
+      h+='</g>'});
+    $('dg').innerHTML=h+'</svg>';
+    const lg=$('leg');lg.hidden=!F.vueS4;
+    if(F.vueS4){const c=new Map();D.steps.forEach(st=>{const k=st.s4.impact+'|'+(st.s4.de||'');const g=c.get(k)||{x:st.s4,n:0};g.n++;c.set(k,g)});
+      const rang=x=>NIV[x.impact]*100+(x.de?NIV[x.de]:NIV[x.impact])*10;
+      lg.innerHTML=`<span>${esc(T('legende'))}</span>`+[...c.values()].sort((a,b)=>rang(b.x)-rang(a.x)).map(g=>`<span class="ip ${g.x.impact}${g.x.de?' plage':''}">${jauge(NIV[g.x.impact])}${esc(pastLbl(g.x))} · ${esc(T(g.n>1?'etapes':'etape',{n:g.n}))}</span>`).join('')+`<span>${esc(T('pointilles'))}</span><span class="leg-n">${esc(T('impactEffort'))}</span>`;}
+  }
+  function render(){
+    const s=F.s;
+    fx.querySelectorAll('.nd').forEach(n=>{const i=+n.dataset.i;n.classList.toggle('on',i===s);n.classList.toggle('done',i<s);n.setAttribute('aria-pressed',i===s)});
+    fx.querySelectorAll('.ar').forEach(a=>a.classList.toggle('done',+a.dataset.a<s));
+    $('cnt').textContent=U.step+' '+(s+1)+' '+U.of+' '+N;
+    $('prev').disabled=s===0;$('next').disabled=s===N-1;
+    $('play').textContent=F.timer?U.pause:U.play;
+    const det=$('det');det.innerHTML=detHtml(D,D.steps[s],s,F.vueS4);det._D=D;det._st=D.steps[s];
+    $('bd').innerHTML=boardHtml(D,s);
+  }
+  F.go=i=>{F.s=Math.max(0,Math.min(N-1,i));render()};
+  F.stop=()=>{if(F.timer){clearInterval(F.timer);F.timer=null}};
+  $('dg').addEventListener('click',e=>{const n=e.target.closest('.nd');if(!n)return;F.stop();F.go(+n.dataset.i)});
+  $('dg').addEventListener('keydown',e=>{const n=e.target.closest&&e.target.closest('.nd');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();F.stop();F.go(+n.dataset.i)}});
+  $('prev').onclick=()=>{F.stop();F.go(F.s-1)};$('next').onclick=()=>{F.stop();F.go(F.s+1)};
+  $('play').onclick=()=>{if(F.timer){F.stop();render();return}if(F.s>=N-1)F.s=0;F.timer=setInterval(()=>{if(F.s>=N-1){F.stop();render();return}F.go(F.s+1)},3200);render()};
+  $('vue').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;F.vueS4=b.dataset.v==='1';vue();dessin();render();$('vue').querySelector(`[data-v="${b.dataset.v}"]`).focus()});
+  vue();dessin();render();
+}
+document.addEventListener('keydown',e=>{if(!F)return;const c=e.target.closest&&e.target.closest('button,input,textarea,select,a,iframe');if(c)return;
+  if(e.key==='ArrowRight'){e.preventDefault();F.stop();F.go(F.s+1)}else if(e.key==='ArrowLeft'){e.preventDefault();F.stop();F.go(F.s-1)}});
+
+/* ---------- cadres téléphone (clair, sombre) ---------- */
+let courant=Q.get('flux')==='outb'?'outb':'inb';
+function cadres(){
+  if(CADRE)return;
+  const box=document.getElementById('tel');
+  box.innerHTML=['light','dark'].map(th=>`<figure><figcaption>${th==='light'?'Clair':'Sombre'} · 375 px</figcaption><iframe title="${FLUX[courant].title}, téléphone, thème ${th==='light'?'clair':'sombre'}" src="entrepot-ewm.html?cadre=tel&theme=${th}&flux=${courant}" loading="lazy"></iframe></figure>`).join('');
+}
+function choisir(cle,vue){
+  courant=cle;
+  document.querySelectorAll('#choix button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===cle));
+  monter(cle,vue);cadres();
+}
+document.getElementById('choix').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)choisir(b.dataset.f,false)});
+// liens des extraits P2P / O2C : ouvrent le zoom rendu dans la maquette
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ouvre]');if(!a)return;choisir(a.dataset.ouvre,a.dataset.vue==='1')});
+
+/* ---------- thème ---------- */
+document.getElementById('theme').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;
+  if(b.dataset.t)root.dataset.theme=b.dataset.t;else delete root.dataset.theme;
+  document.querySelectorAll('#theme button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+
+/* ---------- extraits statiques ---------- */
+const poser=(id,D,st,i,vue,variante)=>{const el=document.getElementById(id);el.innerHTML=detHtml(D,st,i,vue,variante);el._D=D;el._st=st};
+if(!CADRE){
+  poser('ln-a',P2P,P2P.steps[2],2,false,'A');
+  poser('ln-b',P2P,P2P.steps[2],2,false,'B');
+  poser('ln-s4',P2P,P2P.steps[2],2,true,'A');
+  poser('ln-o2c',{ui:UI},O2C4,3,true,'A');
+  document.getElementById('bd-p2p').innerHTML=boardHtml(P2P,2);
+  document.getElementById('bd-inb3').innerHTML=boardHtml(INB,2);
+  document.getElementById('bd-inb6').innerHTML=boardHtml(INB,5);
+}
+/* P2P n'a que l'étape 3 dans la maquette : cum() lit les deltas des étapes 1 et 2, vides */
+
+/* ---------- accueil ---------- */
+const CARTES={
+  p2p:{t:'Procure-to-Pay (P2P)',d:"De la demande d'achat au paiement du fournisseur, étape par étape, avec les écritures comptables.",img:'p2p',s4:1},
+  inb:{t:'Réception et rangement',d:"De l'annonce du fournisseur à la vanne sur son étagère.",s4:1,zoom:'Zoom entrepôt',neuf:1},
+  ptp:{t:'Plan-to-Produce',d:"De la prévision de la demande au produit fini en stock, avec le coût de l'ordre de fabrication.",img:'ptp'},
+  o2c:{t:'Order-to-Cash (O2C)',d:"De la commande du client à l'encaissement, avec la marge et les écritures comptables.",img:'o2c',s4:1},
+  outb:{t:'Préparation et expédition',d:'De la livraison demandée au camion qui part.',s4:1,zoom:'Zoom entrepôt',neuf:1},
+  r2r:{t:'Record-to-Report (R2R)',d:"De l'écriture comptable au bilan : la clôture du mois, qui reçoit tous les autres flux.",img:'r2r'}
+};
+function accueil(id,ordre){
+  const li=ordre.map(k=>{const c=CARTES[k];
+    const th=c.img?`<span class="thumb"><img src="../apercus/${c.img}.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>`:`<span class="thumb vide">Aperçu capturé à la livraison</span>`;
+    return `<li><a class="hc${c.neuf?' neuf':''}" href="${c.neuf?'#e1':'#e6'}"${c.neuf?` data-ouvre="${k}" data-vue="0"`:''}>${th}<span class="cb"><span class="kind">Schéma</span><b>${esc(c.t)}</b><span class="d">${esc(c.d)}</span><span class="tags">${c.s4?'<span class="bas">ECC → S/4HANA</span>':''}${c.zoom?`<span class="zt2">${esc(c.zoom)}</span>`:''}</span></span></a></li>`}).join('');
+  document.getElementById(id).innerHTML=`<h3>Principaux flux logistiques<span class="ct"><mark>6</mark> flux</span></h3><p class="sub">Les quatre grands flux d'un ERP SAP<mark>, et deux zooms sur l'entrepôt</mark>, étape par étape : qui agit, quel document naît, quelle écriture comptable suit.</p><ul class="g4">${li}</ul>`;
+}
+if(!CADRE){
+  accueil('acc-a',['p2p','inb','ptp','o2c','outb','r2r']);
+  accueil('acc-b',['p2p','inb','o2c','outb','ptp','r2r']);
+  accueil('acc-tel',['p2p','inb','ptp','o2c','outb','r2r']);
+}
+
+choisir(courant,Q.get('vue')==='s4');
+})();
+</script>
+</body>
+</html>
