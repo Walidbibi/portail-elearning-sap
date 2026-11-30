@@ -14,8 +14,10 @@
     ],
     "flux": [
       "p2p",
+      "inb",
       "ptp",
       "o2c",
+      "outb",
       "r2r"
     ],
     "certification": [
@@ -211,6 +213,16 @@
       "langue": "fr",
       "versionEn": "p2pEN"
     },
+    "inb": {
+      "type": "schema",
+      "titre": "Réception et rangement",
+      "description": "De l'annonce du fournisseur à la vanne sur son étagère.",
+      "vueS4": true,
+      "zoom": true,
+      "fichier": "schemas/flux-reception.html",
+      "langue": "fr",
+      "versionEn": "inbEN"
+    },
     "p2pEN": {
       "type": "schema",
       "titre": "Procure-to-Pay (P2P) (EN)",
@@ -250,6 +262,16 @@
       "fichier": "schemas/flux-o2c.html",
       "langue": "fr",
       "versionEn": "o2cEN"
+    },
+    "outb": {
+      "type": "schema",
+      "titre": "Préparation et expédition",
+      "description": "De la livraison demandée au camion qui part.",
+      "vueS4": true,
+      "zoom": true,
+      "fichier": "schemas/flux-expedition.html",
+      "langue": "fr",
+      "versionEn": "outbEN"
     },
     "o2cEN": {
       "type": "schema",
@@ -337,6 +359,32 @@
       "en": {
         "titre": "Goes away, replaced, mandatory",
         "description": "The list to track in steering committees, with the effort."
+      }
+    },
+    "inbEN": {
+      "type": "schema",
+      "titre": "Réception et rangement (EN)",
+      "description": "Version anglaise du flux Réception et rangement.",
+      "vueS4": true,
+      "zoom": true,
+      "fichier": "schemas/flux-reception-en.html",
+      "langue": "en",
+      "en": {
+        "titre": "Receiving and putaway",
+        "description": "From the supplier's notice to the valve on its shelf."
+      }
+    },
+    "outbEN": {
+      "type": "schema",
+      "titre": "Préparation et expédition (EN)",
+      "description": "Version anglaise du flux Préparation et expédition.",
+      "vueS4": true,
+      "zoom": true,
+      "fichier": "schemas/flux-expedition-en.html",
+      "langue": "en",
+      "en": {
+        "titre": "Picking and shipping",
+        "description": "From the requested delivery to the truck leaving."
       }
     }
   }

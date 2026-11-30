@@ -82,6 +82,8 @@ h1{font-size:var(--t-32);line-height:1.15;margin:4px 0 2px}
 .ip.moyen{background:var(--t3);border-color:var(--c3)}
 .ip.fort{background:var(--t4);border-color:var(--risk)}
 .ip.plage{border-style:dashed}
+/* une pastille longue (fourchette + précision) passe à la ligne sur téléphone */
+.s4h .ip,.leg .ip{white-space:normal;max-width:100%}
 .ipg rect{fill:var(--t0);stroke:var(--muted);stroke-width:1}
 .ipg.moyen rect{fill:var(--t3);stroke:var(--c3)}
 .ipg.fort rect{fill:var(--t4);stroke:var(--risk)}
@@ -111,5 +113,15 @@ h1{font-size:var(--t-32);line-height:1.15;margin:4px 0 2px}
 .gl-mot{all:unset;cursor:pointer;font-weight:600;text-decoration:underline dotted var(--muted);text-underline-offset:3px;border-radius:3px}
 .gl-mot:hover{text-decoration-style:solid;text-decoration-color:var(--ink)}
 .gl-mot:focus-visible,.qd .lien a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* zooms de l'entrepôt (lot 6) : bandeau depuis P2P / O2C, ligne « Détaille : … » */
+.zoom{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin:0 0 12px;padding:8px 14px;border:1px solid var(--line);border-left:4px solid var(--k);border-radius:var(--r-10);background:var(--soft);text-decoration:none;color:var(--ink)}
+.zoom:hover{border-color:var(--k)}
+.zoom b{display:block;font-size:var(--t-15)}
+.zoom small{display:block;color:var(--muted);font-size:var(--t-13)}
+.zoom .zf{color:var(--k);font-size:var(--t-20);font-weight:700}
+.zoom:focus-visible,.zoom-de a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.eb .zm{color:var(--k)}
+.zoom-de{margin:0 0 8px;font-size:var(--t-14);color:var(--muted)}
+.zoom-de a{color:var(--ink);font-weight:600;display:inline-block;padding:10px 0;margin:-10px 0}
 @media (max-width:720px){.grid,.qd,.avap{grid-template-columns:1fr}.avap .fl{transform:rotate(90deg);height:18px}h1{font-size:var(--t-24)}.cnt{margin-left:0;width:100%}}
 @media (prefers-reduced-motion:reduce){.bt span{transition:none}}

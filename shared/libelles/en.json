@@ -10,7 +10,7 @@
     "parcoursTitre": "Recommended path",
     "parcoursSousTitre": "From the big picture to day-to-day delivery.",
     "fluxTitre": "Main logistics flows",
-    "fluxSousTitre": "The four core flows of an SAP ERP, step by step: who acts, which document is created, which accounting entry follows.",
+    "fluxSousTitre": "The four core flows of an SAP ERP, step by step: who acts, which document is created, which accounting entry follows. Two zooms detail what happens in the warehouse.",
     "certificationTitre": "SAP Activate Certification",
     "certificationSousTitre": "Revision books for the ACT100 and ACT200 certifications.",
     "frisesTitre": "Implementation scenarios",
@@ -33,7 +33,9 @@
     "compteSchemas": "{n} diagrams",
     "nouveau": "New",
     "eccFlux": "Step by step: open {p2p} or {o2c} and choose the “ECC → S/4HANA” view.",
-    "eccBascule": "ECC → S/4HANA"
+    "eccBascule": "ECC → S/4HANA",
+    "zoom": "Warehouse zoom",
+    "compteFluxZoom": "{n} flows · {z} zooms"
   },
   "glossaire": {
     "titre": "Glossary",
@@ -223,6 +225,11 @@
       "impactEffort": "The impact counts everything that changes at this step. The effort of each change, taken alone, is in “Goes away, replaced, mandatory”.",
       "prealable": "prerequisite",
       "prealableNote": "Prerequisite: to be done in ECC, before the conversion."
+    },
+    "zoom": {
+      "voir": "See the detail in the warehouse",
+      "sous": "{titre} · {n} steps",
+      "detaille": "Zooms in on:"
     }
   }
 }

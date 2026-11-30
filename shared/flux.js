@@ -4,7 +4,10 @@
    Couleur du flux : "k" (1 bleu, 2 vert, 3 brun, 4 violet), traduite en jetons de theme.css.
    Vue « ECC → S/4HANA » (US-051) : si des étapes ont un champ s4 {impact, de, precision, ecc, s4, qui, dp, lien},
    une bascule « Le flux » / « ECC → S/4HANA » s'ajoute au-dessus du dessin ; ?vue=s4 l'ouvre sur cette vue.
-   Ses textes viennent des libellés (ecc.bascule), chargés après ce script. */
+   Ses textes viennent des libellés (ecc.bascule), chargés après ce script.
+   Zooms (lot 6) : ui.unitBoard [singulier, pluriel] compte le tableau du bas dans cette unité (les écritures
+   restent en ui.unit) ; acctNote sous une écriture ; zoomDe [libellé, page] ligne « Détaille : … » en haut ;
+   zoom {href, titre, n} sur une étape : bandeau « Voir le détail dans l'entrepôt » (libellés ecc.zoom). */
 (function(){
 const me=document.currentScript,BASE=new URL('..',me.src);
 const D=JSON.parse(document.getElementById('flux-data').textContent);
@@ -49,7 +52,11 @@ function dessin(){
     const rang=x=>NIV[x.impact]*100+(x.de?NIV[x.de]:NIV[x.impact])*10+(x.prealable?1:0);
     lg.innerHTML=`<span>${esc(T('ecc.bascule.legende'))}</span>`+[...c.values()].sort((a,b)=>rang(b.x)-rang(a.x)).map(g=>`<span class="ip ${g.x.impact}${g.x.de?' plage':''}">${jauge(NIV[g.x.impact])}${esc(pastLbl(g.x))} · ${esc(T(g.n>1?'ecc.bascule.etapes':'ecc.bascule.etape',{n:g.n}))}</span>`).join('')+`<span>${esc(T('ecc.bascule.pointilles'))}</span><span class="leg-n">${esc(T('ecc.bascule.impactEffort'))}</span>`;}}
 }
+const uBoard=v=>U.unitBoard?(Math.abs(v)<2?U.unitBoard[0]:U.unitBoard[1]):U.unit;
 function cum(k,upto){const b=D.board.find(x=>x.k===k);let v=b.base;for(let i=0;i<=upto;i++)v+=(D.steps[i].delta[k]||0);return v}
+// bandeau vers un zoom (flux de l'entrepôt) ; dans la vue ECC → S/4HANA, il ouvre le zoom sur cette vue
+function zoomHtml(st){if(!st.zoom||!T)return '';const z=st.zoom,u=new URL(z.href+(vueS4?'?vue=s4':''),BASE).href;
+  return `<a class="zoom" href="${u}"><span><b>${esc(T('ecc.zoom.voir'))}</b><small>${esc(T('ecc.zoom.sous',{titre:z.titre,n:z.n}))}${vueS4?' · '+esc(T('ecc.bascule.s4')):''}</small></span><span class="zf" aria-hidden="true">→</span></a>`;}
 function render(){
   const st=D.steps[s];
   document.querySelectorAll('.nd').forEach(n=>{const i=+n.dataset.i;n.classList.toggle('on',i===s);n.classList.toggle('done',i<s);n.setAttribute('aria-pressed',i===s)});
@@ -57,10 +64,10 @@ function render(){
   $('cnt').textContent=U.step+' '+(s+1)+' '+U.of+' '+N;
   $('prev').disabled=s===0;$('next').disabled=s===N-1;
   $('play').textContent=timer?U.pause:U.play;
-  let h=`<h2>${s+1}. ${esc(st.t)}</h2><div class="meta"><span class="chip"><i>${esc(U.who)}</i>${esc(st.who)}</span><span class="chip"><i>${esc(U.mod)}</i>${esc(st.mod)}</span><span class="chip"><i>${esc(U.doc)}</i>${esc(st.doc)}</span></div><p class="what">${esc(st.what)}</p><div class="grid">`;
+  let h=`<h2>${s+1}. ${esc(st.t)}</h2><div class="meta"><span class="chip"><i>${esc(U.who)}</i>${esc(st.who)}</span><span class="chip"><i>${esc(U.mod)}</i>${esc(st.mod)}</span><span class="chip"><i>${esc(U.doc)}</i>${esc(st.doc)}</span></div><p class="what">${esc(st.what)}</p>${zoomHtml(st)}<div class="grid">`;
   h+=`<div class="box"><h3>${esc(U.sap)}</h3><ul>${st.sap.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
   h+=`<div class="box"><h3>${esc(U.ex)}</h3><p>${esc(st.ex)}</p></div>`;
-  if(st.acct)h+=`<div class="box w2"><h3>${esc(U.entry)}</h3><div class="entry"><div class="side"><b>${esc(U.debit)}</b>${esc(st.acct.d)}</div><div class="amt">${fmt(st.acct.a)} ${esc(U.unit)} →</div><div class="side"><b>${esc(U.credit)}</b>${esc(st.acct.c)}</div></div><p class="small">${esc(U.entryNote)}</p></div>`;
+  if(st.acct)h+=`<div class="box w2"><h3>${esc(U.entry)}</h3><div class="entry"><div class="side"><b>${esc(U.debit)}</b>${esc(st.acct.d)}</div><div class="amt">${fmt(st.acct.a)} ${esc(U.unit)} →</div><div class="side"><b>${esc(U.credit)}</b>${esc(st.acct.c)}</div></div><p class="small">${esc(U.entryNote)}</p>${st.acctNote?`<p class="small">${esc(st.acctNote)}</p>`:''}</div>`;
   else h+=`<div class="box w2"><h3>${esc(U.entry)}</h3><p>${esc(st.noAcct||'')}</p></div>`;
   if(vueS4&&st.s4){const x=st.s4,l=x.lien?`<p class="lien"><a href="${new URL(x.lien[1],BASE).href}">${esc(x.lien[0])} →</a></p>`:'';
     h+=`<div class="box w2 s4b"><div class="s4h"><h3>${esc(T('ecc.bascule.titre'))}</h3>${ipHtml(x,true)}</div>${x.prealable?`<p class="prea-n">${esc(T('ecc.bascule.prealableNote'))}</p>`:''}<div class="avap"><div class="e"><b>${esc(T('ecc.enEcc'))}</b><p>${md(x.ecc)}</p></div><div class="fl" aria-hidden="true">→</div><div class="s"><b>${esc(T('ecc.enS4'))}</b><p>${md(x.s4)}</p></div></div><div class="qd"><div><h4>${esc(T('ecc.qui'))}</h4><p>${md(x.qui)}</p></div><div class="dp"><h4>${esc(T('ecc.dp'))}</h4><p>${md(x.dp)}</p>${l}</div></div></div>`;}
@@ -71,7 +78,7 @@ function render(){
   let b=`<h2>${esc(U.board)}</h2><p class="bn">${esc(hasBase?U.bnoteBase:U.bnote)}</p><div class="bg">`;
   D.board.forEach(bd=>{const v=cum(bd.k,s);let mx=1;for(let i=-1;i<N;i++){const x=i<0?bd.base:cum(bd.k,i);mx=Math.max(mx,Math.abs(x))}
     const d=st.delta[bd.k]||0;
-    b+=`<div class="bc${d?' ch':''}"><div class="bl">${esc(bd.l)}</div><div class="bv${v<0?' neg':''}">${fmt(v)} ${esc(U.unit)}</div><div class="bt"><span class="${v<0?'neg':''}" style="width:${Math.round(Math.abs(v)/mx*100)}%"></span></div><div class="dl">${d?(d>0?'+':'−')+fmt(Math.abs(d))+' '+esc(U.unit)+' · '+esc(U.changed):''}</div></div>`});
+    b+=`<div class="bc${d?' ch':''}"><div class="bl">${esc(bd.l)}</div><div class="bv${v<0?' neg':''}">${fmt(v)} ${esc(uBoard(v))}</div><div class="bt"><span class="${v<0?'neg':''}" style="width:${Math.round(Math.abs(v)/mx*100)}%"></span></div><div class="dl">${d?(d>0?'+':'−')+fmt(Math.abs(d))+' '+esc(uBoard(d))+' · '+esc(U.changed):''}</div></div>`});
   $('bd').innerHTML=b+'</div>';
 }
 function go(i){s=Math.max(0,Math.min(N-1,i));render()}
@@ -90,8 +97,11 @@ function bascule(){
   const v=$('vue');
   v.innerHTML=`<span class="lbl" id="vue-l">${esc(T('ecc.bascule.vue'))}</span><span class="seg" role="group" aria-labelledby="vue-l"><button type="button" data-vue="0" aria-pressed="${!vueS4}">${esc(T('ecc.bascule.flux'))}</button><button type="button" data-vue="1" aria-pressed="${vueS4}">${esc(T('ecc.bascule.s4'))}</button></span><span class="aide">${esc(T(vueS4?'ecc.bascule.aideS4':'ecc.bascule.aideFlux'))}</span>`;
 }
-if(S4)document.addEventListener('DOMContentLoaded',()=>(window.SAP_LIBELLES||Promise.resolve(k=>k)).then(t=>{
+const ZOOM=D.zoomDe||D.steps.some(x=>x.zoom);
+if(S4||ZOOM)document.addEventListener('DOMContentLoaded',()=>(window.SAP_LIBELLES||Promise.resolve(k=>k)).then(t=>{
   T=t;
+  if(D.zoomDe){const p=document.createElement('p');p.className='zoom-de';p.innerHTML=`${esc(T('ecc.zoom.detaille'))} <a href="${new URL(D.zoomDe[1],BASE).href}${new URLSearchParams(location.search).get('vue')==='s4'?'?vue=s4':''}">${esc(D.zoomDe[0])} →</a>`;const i=document.querySelector('main .intro');if(i)i.before(p);}
+  if(!S4){render();return;}
   const v=document.createElement('div');v.className='vue';v.id='vue';
   const card=document.querySelector('main .card');card.parentNode.insertBefore(v,card);
   const lg=document.createElement('div');lg.className='leg';lg.id='leg';lg.hidden=true;$('hint').after(lg);

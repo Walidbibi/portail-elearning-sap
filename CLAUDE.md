@@ -35,7 +35,7 @@ shared/entete.js           en-tête commun : logotype, fil d'Ariane, sélecteur 
 shared/marque/             logotype, monogramme, favicon (SVG et PNG), image de partage partage.png (refaite depuis outils/partage.html)
 documents.json             manifeste : la liste des documents et l'ordre des sections de l'accueil
 shared/documents.js        chargeur du manifeste (SAP_DOCUMENTS) et SAP_HREF
-glossaire.json             les 319 termes du glossaire, un terme par ligne
+glossaire.json             les 328 termes du glossaire, un terme par ligne
 shared/glossaire.js        composant glossaire, inclus sur toutes les pages
 shared/libelles.js         chargeur des textes d'interface (SAP_T, attributs data-t), inclus avant glossaire.js
 shared/libelles/fr.json    textes d'interface (accueil, glossaire, lecteur, frises) ; en.json pour l'anglais
@@ -52,6 +52,7 @@ frises/brownfield.html     frise brownfield (SAP Activate), contenu dans frises/
 frises/bluefield.html      frise bluefield (SAP Activate), contenu dans frises/bluefield.json
 schemas/                   schémas interactifs (rôles d'un programme SAP), une page par langue (data-langue-fixe, lien rel=alternate vers l'autre langue)
 schemas/flux-<nom>.html     principaux flux logistiques (p2p, ptp, o2c, r2r), FR et -en.html ; contenu en JSON dans la page, affichage dans shared/flux.js et flux.css ; P2P et O2C ont la vue « ECC → S/4HANA » (champ s4 de chaque étape, ?vue=s4 l'ouvre)
+schemas/flux-reception.html, flux-expedition.html   zooms de l'entrepôt (lot 6, B-007) : réception et rangement, préparation et expédition, FR et -en.html, même gabarit que les flux ; contenu repris de contenus/entrepot-ewm.md
 schemas/ecc-<nom>.html      De ECC à S/4HANA : ecc-s4hana (schéma 0), ecc-entrepot (schéma 2), ecc-changements (schéma 3), FR ; contenu en JSON dans la page (id ecc-data), affichage et popup commune dans shared/ecc.js et ecc.css
 contenus/ecc-vs-s4hana.md  dossier de l'expert SAP, source des textes des quatre schémas ECC / S/4HANA (toute retouche de fond passe par l'expert)
 lecteur.html               lecteur PDF page par page (PDF.js), lecteur.html?doc=documents/<fichier>.pdf
@@ -110,6 +111,7 @@ Section de l'accueil juste après le parcours conseillé (`accueil.ecc` : `s0`, 
 - Schéma 0, `schemas/ecc-s4hana.html` : six rangées ECC / S/4HANA (`rangees` : `id`, `dimension`, `qui`, `ecc`, `s4`, `enEcc`, `enS4`, `concret`, `exemple`, `dp`) et le bandeau « Passer de l'un à l'autre » (`bandeau` : mêmes champs, plus `echeances` et `chemins`).
 - Schéma 2, `schemas/ecc-entrepot.html` : trois questions, quatre options. Les règles d'estompage sont dans le JSON de chaque option : `ecarte` et `etudier`, listes de `{si, pourquoi}` ; `si` vaut par exemple `q1=non`, `q3=oui&q2!=oui`, ou `*` (au moins une réponse). Ligne de temps : `ligne.evenements` (`date` ISO, `ancien` pour une date dépassée) ; le repère « Aujourd'hui » suit la date du jour.
 - Schéma 3, `schemas/ecc-changements.html` : 13 cartes en trois colonnes (`c` : `dis`, `rep`, `obl`), `dom` (domaines du filtre, `*` = tous), `pre` (préalable à la conversion), `lien` facultatif.
+- Zooms de l'entrepôt (lot 6) : champs du gabarit des flux `ui.unitBoard` ([singulier, pluriel] : le tableau du bas compte dans cette unité, les écritures restent en euros), `acctNote` (note sous une écriture), `zoomDe` ([libellé, page] : ligne « Détaille : … » en haut), `zoom` ({href, titre, n} sur une étape de P2P / O2C : bandeau « Voir le détail dans l'entrepôt », qui ouvre la vue ECC → S/4HANA si elle est active). Dans `documents.json`, `zoom: true` pose l'étiquette « Zoom entrepôt » sur la carte d'accueil.
 - Schéma 1 : dans `schemas/flux-p2p.html` et `flux-o2c.html`, chaque étape a un champ `s4` : `impact` (`faible`, `moyen`, `fort`), `de` (bas de la fourchette, facultatif), `precision` (facultatif), `ecc`, `s4`, `qui`, `dp`, `lien`. La bascule n'apparaît que si le flux a ces données.
 - Popup commune (`shared/ecc.js`) : Précédent / Suivant, Échap, focus rendu à l'élément cliqué, panneau du bas sur téléphone. Textes d'interface sous `ecc` dans `shared/libelles/fr.json`.
 - Les dates sont celles lues le 26/11/2026 par l'expert SAP ; les points « à vérifier » du dossier restent affichés comme tels.

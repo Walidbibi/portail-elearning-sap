@@ -22,7 +22,7 @@
 <style>html,body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title data-t="accueil.titreOnglet"></title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="shared/theme.css?v=202611301222">
+<link rel="stylesheet" href="shared/theme.css?v=202611301342">
 <style>
 /* Accueil de Jalon : bandeau d'entrée, grilles à 4 colonnes, lignes ; téléphone compact (US-032 à US-034). Couleurs : shared/theme.css. */
 *{box-sizing:border-box}
@@ -93,6 +93,7 @@ ul.parcours{list-style:none}
 .new{font-family:var(--mono);font-size:var(--t-12);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:var(--r-pastille);padding:0 8px;line-height:20px}
 .pas{margin:12px 0 0;font-size:var(--t-14)}
 .pas a{color:var(--accent);font-weight:600;display:inline-block;padding:10px 0;margin:-10px 0}
+.kl .zm{font-family:var(--mono);font-size:var(--t-12);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:var(--r-pastille);padding:0 8px;line-height:20px}
 .bas{align-self:flex-start;display:inline-block;margin-top:6px;font-family:var(--mono);font-size:var(--t-12);color:var(--c1);border:1px solid var(--c1);border-radius:var(--r-pastille);padding:0 8px;line-height:20px}
 /* pied de page */
 .foot{margin-top:36px;padding:16px 0 28px;border-top:1px solid var(--line);font-size:var(--t-13);color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
@@ -186,10 +187,10 @@ ul.parcours{list-style:none}
 </div></main>
 
 
-<script src="shared/libelles.js?v=202611301222"></script>
-<script src="shared/documents.js?v=202611301222"></script>
-<script src="shared/entete.js?v=202611301222"></script>
-<script src="shared/glossaire.js?v=202611301222"></script>
+<script src="shared/libelles.js?v=202611301342"></script>
+<script src="shared/documents.js?v=202611301342"></script>
+<script src="shared/entete.js?v=202611301342"></script>
+<script src="shared/glossaire.js?v=202611301342"></script>
 <script>
 Promise.all([SAP_LIBELLES,SAP_DOCUMENTS]).then(async([T,M])=>{
 const en=window.SAP_LANGUE==='en';
@@ -207,8 +208,8 @@ document.getElementById('path').innerHTML=parcours.map((k,i)=>{const d=M.doc(k);
   return `<li><a class="card k-${d.type}" href="${window.SAP_HREF(d.fichier)}"${tgt(d.fichier)}><span class="step tel">${i+1}</span><span class="thumb">${apercu(d)}</span><span class="cb"><span class="kl"><span class="step">${i+1}</span>${kind(d)}</span><b>${esc(d.titre)}</b><span class="d">${esc(d.description)}</span></span></a></li>`;}).join('');
 document.getElementById('ct-parcours').textContent=T('accueil.compteEtapes',{n:parcours.length});
 // carte sans numéro (De ECC à S/4HANA, flux) ; un flux qui a la vue « ECC → S/4HANA » porte son étiquette
-const carte=k=>{const d=M.doc(k);if(!d)return '';const s4=(M.documents[k]||{}).vueS4||(M.documents[d.cle]||{}).vueS4;
-  return `<li><a class="card k-${d.type}" href="${window.SAP_HREF(d.fichier)}"><span class="thumb">${apercu(d)}</span><span class="cb"><span class="kl">${kind(d)}</span><b>${esc(d.titre)}</b><span class="d">${esc(d.description)}</span>${s4?`<span class="bas">${esc(T('accueil.eccBascule'))}</span>`:''}</span></a></li>`;};
+const carte=k=>{const d=M.doc(k);if(!d)return '';const s4=(M.documents[k]||{}).vueS4||(M.documents[d.cle]||{}).vueS4,zm=(M.documents[k]||{}).zoom;
+  return `<li><a class="card k-${d.type}" href="${window.SAP_HREF(d.fichier)}"><span class="thumb">${apercu(d)}</span><span class="cb"><span class="kl">${kind(d)}${zm?`<span class="zm">${esc(T('accueil.zoom'))}</span>`:''}</span><b>${esc(d.titre)}</b><span class="d">${esc(d.description)}</span>${s4?`<span class="bas">${esc(T('accueil.eccBascule'))}</span>`:''}</span></a></li>`;};
 // De ECC à S/4HANA : trois schémas, puis le renvoi vers les flux qui ont la vue « ECC → S/4HANA »
 const ecc=M.section('ecc');
 document.getElementById("passage").innerHTML=ecc.map(carte).join('');
@@ -218,7 +219,9 @@ document.getElementById('ecc-flux').innerHTML=esc(T('accueil.eccFlux',{p2p:'\u00
 // principaux flux logistiques : mêmes cartes
 const flux=M.section('flux');
 document.getElementById('flux').innerHTML=flux.map(carte).join('');
-document.getElementById('ct-flux').textContent=T('accueil.compteFlux',{n:flux.length});
+// compte : les flux, puis les zooms de l'entrepôt
+const nz=flux.filter(k=>(M.documents[k]||{}).zoom).length;
+document.getElementById('ct-flux').textContent=nz?T('accueil.compteFluxZoom',{n:flux.length-nz,z:nz}):T('accueil.compteFlux',{n:flux.length});
 // frises : vignette schématique tirée du JSON de chaque frise (phases proportionnelles, exemple fictif)
 const frises=M.section('frises');
 document.getElementById('ct-frises').textContent=T('accueil.compteDemarches',{n:frises.length});

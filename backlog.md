@@ -1774,6 +1774,279 @@ Q1 à Q6 : tranchées par Walid le 26/11/2026 (voir en tête du lot).
 - Q8 · Publication. Option recommandée : publier le français dès US-054 livrée, les quatre schémas ensemble. Autre option : publier le schéma 1 seul plus tôt : il ne crée aucune page, la vue par défaut des flux ne change pas.
 - Q9 · (27/11/2026 : Walid publie le schéma 0 sans attendre la mise à jour du deck, en connaissance de l'écart) Deck « Migration » (US-058). Le dossier ne demande pas de remplacer 2035 par 2033 : il demande d'ajouter « jusqu'à fin 2035 sous conditions » à la période 2031 à 2033. À confirmer avant de modifier le deck.
 
+## Lot 6 · L'entrepôt pas à pas
+
+Sert B-007, partie « flux interne de l'entrepôt » (source persona-pm, importance « important ») : voir l'enchaînement livraison entrante, Handling Unit, EWM, sortie de marchandises, que P2P et O2C montrent en une ou deux cases.
+
+Sources :
+- Contenu : [`contenus/entrepot-ewm.md`](contenus/entrepot-ewm.md), dossier de l'expert SAP du 30/11/2026. Français : sections 1 et 2. Anglais : section 3. Glossaire : section 5. Les textes sont repris sans réécriture. Toute retouche de fond passe par l'expert SAP.
+- Maquette : [`maquettes/entrepot-ewm.html`](maquettes/entrepot-ewm.html), validée par Walid le 30/11/2026 (« oui ok je valide »).
+
+Décisions de Walid du 30/11/2026, sur le dossier (« ok on part là dessus ») :
+- Deux flux dans le gabarit des flux : « Réception et rangement » et « Préparation et expédition », 6 étapes chacun, avec la vue « ECC → S/4HANA ».
+- Tableau du bas « Ce que voit l'entrepôt », compté en vannes (évolution du gabarit, `ui.unitBoard`).
+- Placés dans « Principaux flux logistiques ». Liens depuis P2P (étape 3) et O2C (étapes 3 et 4).
+- Inventaire en fin de réception (6e étape). Écart de 2 vannes gardé. Points « à vérifier » du dossier affichés tels quels.
+
+Décisions de Walid du 30/11/2026, sur la maquette (les 4 recommandations) :
+- Couleur : celle du flux détaillé. Réception `k: 1` (bleu de P2P), expédition `k: 2` (vert d'O2C). Aucune couleur nouvelle.
+- Lien : bandeau sous « Ce qui se passe » (champ `zoom` de l'étape), visible dans les deux vues. Depuis la vue « ECC → S/4HANA », il ouvre le zoom avec `?vue=s4`.
+- Ordre de l'accueil : P2P, Réception et rangement, PtP, O2C, Préparation et expédition, R2R.
+- Trois marques du zoom : surtitre « Zoom entrepôt », ligne « Détaille : … » (champ `zoomDe`), étiquette « Zoom entrepôt » sur la carte d'accueil. Plus le champ `acctNote` (« Même écriture que l'étape 3 du flux P2P. »).
+- Versions anglaises dans le même lot. Elles suivent la règle Q7 du lot 5 : traduction sans maquette propre, « Validée ».
+
+Règles communes au lot :
+- Couleurs, tailles et rayons uniquement depuis `shared/theme.css`. Pas d'ambre : les flux n'ont pas de repère « Exemple fil rouge ».
+- Impact toujours écrit en mots (Faible, Moyen, Fort, fourchette et précision), jamais une couleur seule.
+- Chiffres de l'exemple marqués fictifs, comme dans le dossier.
+- Les termes en gras des blocs `s4` ouvrent le glossaire ; chacun existe dans `glossaire.json` (pages anglaises : `glossaire.en.json`).
+- Vérifié en clair et en sombre, à 375 px et à 1440 px : aucun défilement horizontal de la page (le dessin défile dans sa carte, comme P2P). Cibles d'au moins 40 px. Contraste AA, ratios notés au journal pour tout élément nouveau.
+- Tout texte d'interface nouveau est dans `fr.json` (et `en.json` dans les stories anglaises), ou dans le bloc `ui` du flux comme les textes actuels du gabarit. `node outils/verifier.mjs` passe sans erreur.
+- Aperçus `apercus/<clé>.jpg` faits comme ceux des flux existants. Captures de référence (`outils/captures/`) ajoutées ou refaites pour chaque page touchée.
+- Noms proposés : `schemas/flux-reception.html` et `schemas/flux-expedition.html` (anglais en `-en.html`) ; clés `inb`, `outb`, `inbEN`, `outbEN`. À confirmer par la session principale.
+
+Ordre de développement proposé : US-059 (glossaire), US-060 (gabarit), US-061 et US-062 (flux FR), US-063 (liens P2P et O2C), US-064 (accueil) ; puis l'anglais : US-065, US-066, US-067.
+
+### Bloc A · Socle
+
+### US-059 · Glossaire : neuf termes de l'entrepôt et Handling Unit corrigée, FR et EN
+- Statut : À tester
+- Priorité : haute (proposée)
+- Taille : S
+- Maquette nécessaire : non (données)
+- Dépend de : aucune
+- Sert : B-007
+
+En tant que chef de projet débutant en SAP, je veux trouver dans le glossaire les mots de l'entrepôt (tâche, ordre, vague, emplacement) afin de suivre un atelier EWM sans buter sur le vocabulaire.
+
+Critères d'acceptation
+- [ ] `glossaire.json` reçoit les neuf termes de la section 5 du dossier, textes repris tels quels : Tâche d'entrepôt, Ordre d'entrepôt, Ordre de transfert, Vague d'entrepôt, Emplacement, Inventaire physique, Unité de transport (`proc`), Terminal RF (`tech`), SAP TM (`proc`).
+- [ ] `glossaire.en.json` reçoit les neuf termes anglais du dossier, reliés par `termeFr`, avec `nomFr` quand le dossier le donne.
+- [ ] « Handling Unit » est corrigé en FR et en EN : définition et « Pour le DP » de la section 5 (« Optionnelle dans ECC, centrale dans EWM »).
+- [ ] Le terme « Wave » (catégorie `agile`) ne change pas. Une recherche « vague » ou « wave » trouve les deux termes.
+- [ ] Champ `documents` : les clés `inb` et `outb` n'existent pas encore. En attendant US-064, les termes citent les clés déjà déclarées (`p2p` pour la réception, `o2c` pour l'expédition, `s2` pour Ordre de transfert). US-064 pose les clés du dossier.
+- [ ] Chaque nouveau terme est trouvé par sa recherche, en français et en anglais.
+- [ ] Le glossaire compte 328 termes ; le compteur de l'accueil l'affiche. `CLAUDE.md` donne le bon nombre.
+- [ ] `node outils/verifier.mjs` passe sans erreur (anglais aligné sur le français).
+
+Journal
+- 2026-11-30 · po · story créée depuis la section 5 du dossier ; « Validée » selon la règle Q7 du lot 5 (données et traduction sans maquette, décision de Walid du 30/11/2026)
+- 2026-11-30 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; FR et EN. Non publiée.
+
+### US-060 · Gabarit des flux : tableau en vannes, note d'écriture et marques du zoom
+- Statut : À tester
+- Priorité : haute (proposée)
+- Taille : M
+- Maquette nécessaire : oui · Maquette : maquettes/entrepot-ewm.html (écrans 1, 3 et 5)
+- Dépend de : aucune
+- Sert : B-007
+
+En tant que chef de projet du domaine logistique, je veux un tableau qui compte les pièces dans l'entrepôt et des repères qui me disent que je lis un détail de P2P ou d'O2C afin de comprendre où est la marchandise sans perdre le fil du flux d'origine.
+
+Critères d'acceptation
+- [ ] `shared/flux.js` lit un champ facultatif `ui.unitBoard`, paire singulier / pluriel (`["vanne", "vannes"]`). Le tableau du bas l'utilise s'il existe : singulier si la valeur absolue est inférieure à 2 (« 0 vanne », « 2 vannes »), sinon pluriel. Sans ce champ, le tableau garde `ui.unit`.
+- [ ] Les écritures comptables gardent `ui.unit` (« € ») dans tous les cas.
+- [ ] Champ facultatif `acctNote` d'une étape : une ligne sous l'écriture, avant la note commune des écritures.
+- [ ] Champ facultatif `zoomDe` du flux (`[libellé, adresse]`) : le surtitre devient « Principaux flux logistiques · Zoom entrepôt », et une ligne « Détaille : <libellé> → » s'affiche sous le sous-titre, avec un lien vers le flux d'origine. Le lien vise la même vue (« Le flux » ou `?vue=s4`) que la page en cours.
+- [ ] L'étiquette « Zoom entrepôt » est neutre (gris de `theme.css`), sans couleur nouvelle.
+- [ ] Le champ `k` accepte toujours 1 à 4 ; aucune entrée nouvelle dans `COULEURS`.
+- [ ] Sans ces champs, rien ne change : P2P, PtP, O2C et R2R, FR et EN, dans les deux vues, restent identiques à leurs captures de référence.
+- [ ] Les textes « Zoom entrepôt » et « Détaille : » sont dans `fr.json` (ou le bloc `ui`, comme les textes du gabarit).
+- [ ] Le lien « Détaille » a une cible de 40 px de haut au moins et un focus visible.
+- [ ] `CLAUDE.md` décrit les champs `ui.unitBoard`, `acctNote` et `zoomDe`.
+
+Journal
+- 2026-11-30 · po · story créée depuis la maquette (écrans 1, 3, 5) ; « Validée » sur la maquette validée par Walid le 30/11/2026 (inscrit par le po)
+- 2026-11-30 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; FR et EN. Non publiée.
+
+### Bloc B · Français
+
+### US-061 · Flux « Réception et rangement »
+- Statut : À tester
+- Priorité : haute (proposée)
+- Taille : M
+- Maquette nécessaire : oui · Maquette : maquettes/entrepot-ewm.html (écrans 1 à 3, flux « Réception et rangement »)
+- Dépend de : US-059, US-060
+- Sert : B-007
+
+En tant que chef de projet du domaine logistique, je veux suivre pas à pas ce qui se passe dans l'entrepôt entre l'annonce du fournisseur et la pièce rangée afin de savoir qui agit, quand le stock SAP change, et où sont les risques.
+
+Critères d'acceptation
+- [ ] Une page française existe dans `schemas/`, sur le gabarit des flux, avec l'en-tête commun, le fil d'Ariane « Principaux flux logistiques / Réception et rangement », le sélecteur FR / EN et le glossaire. Contenu en JSON dans la page, repris de la section 1 du dossier.
+- [ ] En-tête : surtitre avec « Zoom entrepôt », titre, sous-titre et intro du dossier ; ligne « Détaille : Procure-to-Pay (P2P), étape 3 « Réception de la marchandise » → » vers `flux-p2p.html`.
+- [ ] Couleur `k: 1`, le bleu de P2P.
+- [ ] Quatre équipes : Achats (MM-PUR), Quai de réception (EWM), Qualité (QM), Magasin (EWM · MM-IM).
+- [ ] Six étapes dans cet ordre : Annonce de l'arrivée, Déchargement et Handling Units, Entrée de marchandises, Contrôle qualité, Rangement, Inventaire. Chacune avec toutes ses rubriques du dossier (qui, module, document, ce qui se passe, dans SAP, exemple, ce que surveille le DP, mots à connaître).
+- [ ] Écritures : étape 3, débit « Stock », crédit « GR/IR (reçu non facturé) », 620 000 €, avec `acctNote` « Même écriture que l'étape 3 du flux P2P. » ; étape 6, débit « Écart d'inventaire (charge) », crédit « Stock », 1 000 €. Les autres étapes affichent leur phrase « aucune écriture comptable ».
+- [ ] Tableau « Ce que voit l'entrepôt », en vannes, cinq lignes à base 0 : annoncées, au quai, en stock SAP, dont bloquées en contrôle, rangées. Variations du dossier, étape par étape. État final : 0, 0, 1 238, 0, 1 238.
+- [ ] Vue « ECC → S/4HANA » : 1 Faible à moyen ; 2 Faible à fort ; 3 Moyen ; 4 Faible ; 5 Faible à fort ; 6 Faible à moyen. Précision « selon l'entrepôt » sur les fourchettes. Quatre rubriques par étape, textes du dossier.
+- [ ] Liens du bloc `s4` : étape 3 « Voir le flux P2P » vers `flux-p2p.html?vue=s4` ; étape 5 « Voir la page L'entrepôt » vers `ecc-entrepot.html`.
+- [ ] Le point « à vérifier » de l'étape 4 (cas de contrôle limités, note SAP) est affiché tel quel.
+- [ ] Les termes en gras des blocs `s4` ouvrent le glossaire.
+- [ ] « Dérouler l'exemple », Précédent / Suivant, clavier (Entrée, Espace) et `?vue=s4` marchent comme sur P2P.
+- [ ] La page est ajoutée aux captures de référence, dans les deux vues.
+
+Journal
+- 2026-11-30 · po · story créée depuis la section 1 du dossier et la maquette ; « Validée » sur la maquette validée par Walid le 30/11/2026 (inscrit par le po)
+- 2026-11-30 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; FR et EN. Non publiée.
+
+### US-062 · Flux « Préparation et expédition »
+- Statut : À tester
+- Priorité : haute (proposée)
+- Taille : M
+- Maquette nécessaire : oui · Maquette : maquettes/entrepot-ewm.html (écrans 1 et 2, flux « Préparation et expédition »)
+- Dépend de : US-059, US-060
+- Sert : B-007
+
+En tant que chef de projet du domaine logistique, je veux suivre pas à pas la préparation d'une livraison jusqu'au départ du camion afin de comprendre ce qui peut retarder une expédition ou fausser le stock.
+
+Critères d'acceptation
+- [ ] Une page française existe dans `schemas/`, sur le gabarit des flux, avec l'en-tête commun, le fil d'Ariane « Principaux flux logistiques / Préparation et expédition », le sélecteur FR / EN et le glossaire. Contenu en JSON dans la page, repris de la section 2 du dossier.
+- [ ] En-tête : surtitre avec « Zoom entrepôt », titre, sous-titre et intro du dossier ; ligne « Détaille : Order-to-Cash (O2C), étapes 3 « Livraison sortante » et 4 « Préparation et sortie » → » vers `flux-o2c.html`.
+- [ ] Couleur `k: 2`, le vert d'O2C.
+- [ ] Quatre équipes : Expéditions (SD), Pilotage de l'entrepôt (EWM), Préparation (EWM), Quai d'expédition (EWM · MM-IM).
+- [ ] Six étapes dans cet ordre : Demande de livraison à l'entrepôt, Vague et ordres d'entrepôt, Prélèvement, Emballage, Chargement, Sortie de marchandises. Chacune avec toutes ses rubriques du dossier.
+- [ ] Écriture de l'étape 6 : débit « Coût des ventes », crédit « Stock », 6 000 €, avec `acctNote` « Même écriture que l'étape 4 du flux O2C. ». Les autres étapes affichent leur phrase « aucune écriture comptable ».
+- [ ] Tableau « Ce que voit l'entrepôt », en vannes, six lignes : stock SAP total et dont en emplacement (base 1 238), à prélever, prélevées à emballer, emballées, chargées (base 0). Note `bnoteBase` du dossier (stock de départ laissé par la réception). État final : 1 226, 1 226, puis 0 partout.
+- [ ] Vue « ECC → S/4HANA » : étapes 1 à 5 Faible à fort ; 6 Moyen. Précision « selon l'entrepôt », et « selon l'entrepôt et le transport » à l'étape 5. Quatre rubriques par étape, textes du dossier.
+- [ ] Liens du bloc `s4` : étapes 1 et 6 « Voir le flux O2C » vers `flux-o2c.html?vue=s4`.
+- [ ] Les points « à vérifier » sont affichés tels quels : étape 2 (vagues et Stock Room Management, note SAP), étape 4 (mécanisme d'édition d'EWM, emballage avec Stock Room Management).
+- [ ] Étape 5 : l'échéance du transport d'ECC (LE-TRA, fin 2030) et son successeur SAP TM sont ceux du dossier.
+- [ ] Les termes en gras des blocs `s4` ouvrent le glossaire.
+- [ ] « Dérouler l'exemple », Précédent / Suivant, clavier et `?vue=s4` marchent comme sur O2C.
+- [ ] La page est ajoutée aux captures de référence, dans les deux vues.
+
+Journal
+- 2026-11-30 · po · story créée depuis la section 2 du dossier et la maquette ; « Validée » sur la maquette validée par Walid le 30/11/2026 (inscrit par le po)
+- 2026-11-30 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; FR et EN. Non publiée.
+
+### US-063 · P2P et O2C : bandeau « Voir le détail dans l'entrepôt »
+- Statut : À tester
+- Priorité : moyenne (proposée)
+- Taille : S
+- Maquette nécessaire : oui · Maquette : maquettes/entrepot-ewm.html (écran 4, variante A)
+- Dépend de : US-061, US-062
+- Sert : B-007
+
+En tant que chef de projet qui lit P2P ou O2C, je veux voir, à l'étape où l'entrepôt intervient, qu'un détail existe afin de l'ouvrir sans revenir à l'accueil.
+
+Critères d'acceptation
+- [ ] `shared/flux.js` lit un champ facultatif `zoom` d'une étape (`[libellé, clé ou adresse, ligne secondaire]`) et affiche un bandeau juste sous « Ce qui se passe », avant les encadrés.
+- [ ] P2P étape 3 : « Voir le détail dans l'entrepôt », ligne « Réception et rangement · 6 étapes », vers la réception. O2C étapes 3 et 4 : même libellé, ligne « Préparation et expédition · 6 étapes », vers l'expédition.
+- [ ] Le bandeau est visible dans les deux vues. Dans la vue « Le flux », il ouvre le zoom sur sa vue par défaut ; dans la vue « ECC → S/4HANA », il l'ouvre avec `?vue=s4`. Le zoom s'ouvre sur l'étape 1.
+- [ ] Dans la vue « ECC → S/4HANA », le lien existant vers la page « L'entrepôt » reste dans « Pour le DP ».
+- [ ] Bandeau de 40 px de haut au moins ; sur téléphone, il tient en deux lignes sans débordement. Focus visible.
+- [ ] Le libellé du bandeau est dans `fr.json` (ou le bloc `ui`).
+- [ ] PtP et R2R ne changent pas. Captures de référence de P2P et O2C refaites, dans les deux vues.
+
+Journal
+- 2026-11-30 · po · story créée depuis l'écran 4 de la maquette (variante A) ; « Validée » sur la maquette validée par Walid le 30/11/2026 (inscrit par le po)
+- 2026-11-30 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; FR et EN. Non publiée.
+
+### US-064 · Accueil : deux zooms dans « Principaux flux logistiques »
+- Statut : À tester
+- Priorité : moyenne (proposée)
+- Taille : M
+- Maquette nécessaire : oui · Maquette : maquettes/entrepot-ewm.html (écran 6, variante A)
+- Dépend de : US-059, US-061, US-062
+- Sert : B-007
+
+En tant que chef de projet qui arrive sur le portail, je veux trouver les deux flux de l'entrepôt à côté des flux qu'ils détaillent afin de les ouvrir sans les chercher.
+
+Critères d'acceptation
+- [ ] `documents.json` déclare les deux pages (type `schema`, `vueS4: true`), avec titre et description de la maquette : « Réception et rangement » / « De l'annonce du fournisseur à la vanne sur son étagère. » ; « Préparation et expédition » / « De la livraison demandée au camion qui part. ».
+- [ ] Section `flux` de l'accueil, dans cet ordre : P2P, Réception et rangement, PtP, O2C, Préparation et expédition, R2R.
+- [ ] Les deux cartes portent l'étiquette « ECC → S/4HANA » et une étiquette neutre « Zoom entrepôt » (gris, sans couleur nouvelle).
+- [ ] Compteur de section : « 6 flux », calculé. Sous-titre : « Les quatre grands flux d'un ERP SAP, et deux zooms sur l'entrepôt, étape par étape : qui agit, quel document naît, quelle écriture comptable suit. »
+- [ ] Les fils d'Ariane des deux pages ramènent à cette section.
+- [ ] Aperçus `apercus/<clé>.jpg` des deux pages.
+- [ ] Les termes du glossaire de US-059 et « Handling Unit » citent les clés des deux pages, comme le propose la section 5 du dossier (clés provisoires de US-059 remplacées).
+- [ ] Sur bureau, les cartes passent sur deux lignes sans trou ; sur téléphone, la section suit le format compact de l'accueil (US-034).
+- [ ] `CLAUDE.md` décrit les deux pages et leur place sur l'accueil.
+- [ ] Captures de référence de l'accueil refaites (FR).
+
+Journal
+- 2026-11-30 · po · story créée depuis l'écran 6 de la maquette (variante A) ; « Validée » sur la maquette validée par Walid le 30/11/2026 (inscrit par le po)
+- 2026-11-30 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; FR et EN. Non publiée.
+
+### Bloc C · Anglais
+
+Règles communes au bloc : textes anglais repris de la section 3 du dossier (anglais américain, selon Q6 du lot 2). « For the PD » devient le libellé déjà en place (« For the program director »). Noms des entreprises fictives et chiffres inchangés. Les libellés d'interface nouveaux qui ne sont pas dans le dossier (marques du zoom, bandeau, sous-titre de l'accueil) sont proposés par la session principale et relus par Walid avant publication (question Q1 du lot 6).
+
+### US-065 · Flux « Receiving and putaway » en anglais
+- Statut : À tester
+- Priorité : basse (proposée)
+- Taille : M
+- Maquette nécessaire : non (traduction ; mise en page de US-061)
+- Dépend de : US-061
+- Sert : B-007, B-001
+
+En tant que visiteur anglophone, je veux le flux de réception de l'entrepôt en anglais afin de le suivre dans ma langue.
+
+Critères d'acceptation
+- [ ] Une page anglaise existe (`-en.html`), avec `data-langue-fixe` et un lien `rel=alternate` vers la page française, comme P2P. Le sélecteur bascule d'une page à l'autre.
+- [ ] Contenu repris de la section 3.1 du dossier, selon les règles du bloc : en-tête, équipes, tableau (`unitBoard` « valve » / « valves », écritures en €), six étapes, blocs `s4`.
+- [ ] Mêmes niveaux d'impact qu'en français, écrits Low / Medium / High, avec fourchettes et précision (« depending on the warehouse »).
+- [ ] Liens vers les pages anglaises : `flux-p2p-en.html?vue=s4` (étape 3), `ecc-entrepot-en.html` (étape 5) ; ligne « Détaille » vers `flux-p2p-en.html`.
+- [ ] Les termes en gras ouvrent le glossaire anglais ; `verifier.mjs` les trouve dans `glossaire.en.json`.
+- [ ] Vérifié à 375 px et à 1440 px, clair et sombre : aucun débordement. Captures de référence anglaises ajoutées, dans les deux vues.
+
+Journal
+- 2026-11-30 · po · story créée depuis la section 3.1 du dossier ; « Validée » selon la règle Q7 du lot 5 (traduction sans maquette propre, décision de Walid du 30/11/2026)
+- 2026-11-30 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; FR et EN. Non publiée.
+
+### US-066 · Flux « Picking and shipping » en anglais
+- Statut : À tester
+- Priorité : basse (proposée)
+- Taille : M
+- Maquette nécessaire : non (traduction ; mise en page de US-062)
+- Dépend de : US-062
+- Sert : B-007, B-001
+
+En tant que visiteur anglophone, je veux le flux d'expédition de l'entrepôt en anglais afin de le suivre dans ma langue.
+
+Critères d'acceptation
+- [ ] Une page anglaise existe (`-en.html`), avec `data-langue-fixe` et un lien `rel=alternate` vers la page française.
+- [ ] Contenu repris de la section 3.2 du dossier, selon les règles du bloc, avec la note `bnoteBase` anglaise.
+- [ ] Mêmes niveaux d'impact qu'en français, en anglais ; précision « depending on the warehouse and transportation » à l'étape 5.
+- [ ] Liens vers les pages anglaises : `flux-o2c-en.html?vue=s4` (étapes 1 et 6) ; ligne « Détaille » vers `flux-o2c-en.html`.
+- [ ] Les points « to be checked » sont affichés tels quels.
+- [ ] Les termes en gras ouvrent le glossaire anglais ; `verifier.mjs` les trouve dans `glossaire.en.json`.
+- [ ] Vérifié à 375 px et à 1440 px, clair et sombre : aucun débordement. Captures de référence anglaises ajoutées, dans les deux vues.
+
+Journal
+- 2026-11-30 · po · story créée depuis la section 3.2 du dossier ; « Validée » selon la règle Q7 du lot 5 (traduction sans maquette propre, décision de Walid du 30/11/2026)
+- 2026-11-30 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; FR et EN. Non publiée.
+
+### US-067 · Bandeaux, marques du zoom et accueil en anglais
+- Statut : À tester
+- Priorité : basse (proposée)
+- Taille : S
+- Maquette nécessaire : non (traduction ; mise en page de US-060, US-063, US-064)
+- Dépend de : US-063, US-064, US-065, US-066
+- Sert : B-007, B-001
+
+En tant que visiteur anglophone, je veux trouver les deux zooms de l'entrepôt depuis P2P, O2C et l'accueil anglais afin de ne pas tomber sur une page française.
+
+Critères d'acceptation
+- [ ] `flux-p2p-en.html` (étape 3) et `flux-o2c-en.html` (étapes 3 et 4) portent le bandeau, vers les pages anglaises, avec `?vue=s4` depuis la vue « ECC → S/4HANA ».
+- [ ] Textes de l'étiquette « Zoom entrepôt », de la ligne « Détaille : », du bandeau et de sa ligne secondaire dans `en.json` (ou le bloc `ui` des pages anglaises), relus par Walid (Q1 du lot 6). La ligne « Détaille » reprend les titres anglais des étapes : « Goods receipt », « Outbound delivery », « Picking and issue ».
+- [ ] `documents.json` : titres et descriptions anglais des deux cartes ; `versionEn` relie chaque page à sa version anglaise, qui n'apparaît pas une seconde fois sur l'accueil.
+- [ ] Accueil anglais : même ordre qu'en français, compteur « 6 flows », sous-titre anglais, étiquettes « ECC → S/4HANA » et zoom traduites. Aucune carte « In French ».
+- [ ] Aperçus anglais des deux pages (`apercus/<clé>.en.jpg` ou clé `EN`, comme P2P).
+- [ ] Vérifié à 375 px et à 1440 px : aucun débordement. Captures de référence anglaises de l'accueil, de P2P et d'O2C refaites.
+
+Journal
+- 2026-11-30 · po · story créée ; « Validée » selon la règle Q7 du lot 5 (traduction sans maquette propre, décision de Walid du 30/11/2026)
+- 2026-11-30 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; FR et EN. Non publiée.
+
+### Questions du lot 6
+
+- Q1 · Libellés anglais absents du dossier (marques du zoom, bandeau, sous-titre de l'accueil). Proposition : « Warehouse zoom », « Zooms into: », « See the warehouse detail », « The four main flows of an SAP ERP, and two warehouse zooms, step by step… ». Relecture par Walid ou par l'expert SAP avant publication ?
+- Q2 · Publication. Option recommandée : français et anglais ensemble, après US-067. Autre option : français dès US-064.
+- Q3 · Pastille « Nouveau » sur les deux cartes ? La maquette n'en montre pas, et Q8 du lot 4 (durée) n'est pas tranchée. Option recommandée : pas de pastille.
+- Q4 · Le dossier (section 4) classe trois faits en « connaissance d'intégrateur, non relue sur source » : LE-WM ne suit pas le chargement ; inventaire LE-WM par emplacement ; Handling Units optionnelles dans ECC. Risque jugé faible par l'expert. Les faire relire avant publication, ou publier tels quels ?
+
 ## Journal du backlog
 
 - 2026-11-24 · po · 18 stories créées (US-001 à US-018) depuis la demande de Walid « version anglaise du portail ». Lot 1 (US-001 à US-008) sans maquette ; lot 2 avec maquette pour US-009, US-010, US-012, US-013. Statut « À affiner » en attente des questions Q1 à Q8 et de l'inscription du besoin B-001 dans `besoins.md`. Suite : Walid répond aux questions et fixe les priorités ; le lot 1 peut démarrer par US-001 dès l'accord de Walid (pas de maquette).
@@ -1855,3 +2128,6 @@ Q1 à Q6 : tranchées par Walid le 26/11/2026 (voir en tête du lot).
 - 2026-11-30 · expert SAP · B-007, partie restante (décision de Walid du 30/11/2026) : dossier [contenus/entrepot-ewm.md](contenus/entrepot-ewm.md). Deux flux dans le gabarit existant, « Réception et rangement » et « Préparation et expédition », 6 étapes chacun, avec vue ECC → S/4HANA (LE-WM / Stock Room Management / EWM), FR et EN, faits sourcés, 9 termes de glossaire FR et EN prêts à coller (3 obligatoires avant de poser les pages), 7 questions pour Walid. Évolution de gabarit proposée : unité séparée pour le tableau (vannes). Site et glossaire non touchés. Suite : réponses de Walid, puis `po`.
 - 2026-11-30 · Walid · B-007, flux interne de l'entrepôt : recommandations retenues (« ok on part là dessus ») : deux flux (Réception et rangement, Préparation et expédition) dans le gabarit des flux, avec la vue ECC → S/4HANA ; tableau en vannes ; placés après P2P et après O2C dans « Principaux flux logistiques » ; liens depuis P2P (étape 3) et O2C (étapes 3 et 4) ; inventaire en fin de réception ; écart de 2 vannes gardé ; points « à vérifier » affichés. Suite : maquette ux-ui.
 - 2026-11-30 · ux-ui · B-007, flux interne de l'entrepôt : maquette prête, [maquettes/entrepot-ewm.html](maquettes/entrepot-ewm.html). Les deux flux rendus en entier et cliquables (bureau, téléphone 375 px clair et sombre, vue ECC → S/4HANA), tableau « Ce que voit l'entrepôt » en vannes (`ui.unitBoard`), bandeau « Voir le détail dans l'entrepôt » dans P2P 3 et O2C 3 et 4 (deux vues), accueil à 6 cartes. Ajouts au gabarit : `zoom`, `zoomDe`, `acctNote`. 4 questions pour Walid (couleur A / B, place du lien A / B, ordre de l'accueil A / B, marques du zoom). Site non touché. Suite : validation de Walid, puis `po`.
+- 2026-11-30 · Walid · maquette [maquettes/entrepot-ewm.html](maquettes/entrepot-ewm.html) validée avec ses 4 recommandations (« oui ok je valide ») : couleur du flux détaillé, bandeau sous « Ce qui se passe » dans les deux vues, ordre P2P, Réception, PtP, O2C, Expédition, R2R, trois marques du zoom et `acctNote`. Versions anglaises dans le même lot. (Inscrit par le po.)
+- 2026-11-30 · po · Lot 6 « L'entrepôt pas à pas » écrit pour B-007 (flux interne de l'entrepôt), depuis [contenus/entrepot-ewm.md](contenus/entrepot-ewm.md) et la maquette validée : 9 stories, toutes en « Validée » (maquette validée ; glossaire et traductions selon la règle Q7 du lot 5). Socle : US-059 glossaire, 9 termes et Handling Unit corrigée, FR et EN (S) ; US-060 gabarit, `unitBoard`, `acctNote`, `zoomDe` (M). Français : US-061 Réception et rangement (M), US-062 Préparation et expédition (M), US-063 bandeau depuis P2P et O2C (S), US-064 accueil (M). Anglais : US-065 (M), US-066 (M), US-067 bandeaux, marques et accueil (S). Questions Q1 à Q4 du lot 6 pour Walid. B-007 : « Couvert par » complété. Suite : session principale, US-059.
+- 2026-11-30 · session principale · Lot 6 livré : US-059 à US-067 en « À tester ». Pages `schemas/flux-reception.html`, `flux-expedition.html` et `-en.html` ; gabarit des flux : `unitBoard`, `acctNote`, `zoomDe`, `zoom` ; glossaire à 328 (9 termes, Handling Unit corrigée) ; bandeaux depuis P2P et O2C ; accueil : 4 flux · 2 zooms, étiquette « Zoom entrepôt » ; aperçus inb, outb, inbEN, outbEN. Q1 à Q4 du lot 6 : libellés anglais proposés par la session principale, publication FR et EN ensemble, pas de pastille « Nouveau », trois affirmations « connaissance d'intégrateur » laissées telles quelles (à trancher par Walid). Non publié.

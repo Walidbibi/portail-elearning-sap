@@ -10,7 +10,7 @@
     "parcoursTitre": "Parcours conseillé",
     "parcoursSousTitre": "Du plus général au plus opérationnel.",
     "fluxTitre": "Principaux flux logistiques",
-    "fluxSousTitre": "Les quatre grands flux d'un ERP SAP, étape par étape : qui agit, quel document naît, quelle écriture comptable suit.",
+    "fluxSousTitre": "Les quatre grands flux d'un ERP SAP, étape par étape : qui agit, quel document naît, quelle écriture comptable suit. Deux zooms détaillent ce qui se passe dans l'entrepôt.",
     "certificationTitre": "Certification SAP Activate",
     "certificationSousTitre": "Les livres de révision des certifications ACT100 et ACT200.",
     "frisesTitre": "Les scénarios de mise en œuvre",
@@ -33,7 +33,9 @@
     "compteSchemas": "{n} schémas",
     "nouveau": "Nouveau",
     "eccFlux": "Étape par étape : ouvrez {p2p} ou {o2c} et choisissez la vue « ECC → S/4HANA ».",
-    "eccBascule": "ECC → S/4HANA"
+    "eccBascule": "ECC → S/4HANA",
+    "zoom": "Zoom entrepôt",
+    "compteFluxZoom": "{n} flux · {z} zooms"
   },
   "glossaire": {
     "titre": "Glossaire",
@@ -223,6 +225,11 @@
       "impactEffort": "L'impact compte tout ce qui change à cette étape. L'effort de chaque changement, pris seul, est dans « Disparaît, remplacé, obligatoire ».",
       "prealable": "préalable",
       "prealableNote": "Préalable : à faire dans ECC, avant la conversion."
+    },
+    "zoom": {
+      "voir": "Voir le détail dans l'entrepôt",
+      "sous": "{titre} · {n} étapes",
+      "detaille": "Détaille :"
     }
   }
 }
