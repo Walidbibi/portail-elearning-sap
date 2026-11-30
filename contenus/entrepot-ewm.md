@@ -624,3 +624,88 @@ Lignes prêtes à coller, `glossaire.en.json` (anglais américain) :
 5. Exemple : l'écart de 2 vannes à l'inventaire fait passer le stock restant à 1 226 après la vente. Aucune autre page n'affiche ce stock restant ; garder cet écart, qui illustre bien le risque, ou un inventaire sans écart ?
 6. Les points « à vérifier » (fonctions de Stock Room Management, restrictions QM avec EWM, partage basique / avancé d'EWM) demandent l'accès aux notes SAP (compte S-user). Les garder affichés comme tels, comme pour le lot 5 ?
 7. Suite du circuit : `po` pour les stories, `ux-ui` pour une maquette limitée au tableau en quantités et au lien depuis P2P / O2C (le reste reprend le gabarit), puis versions EN en même temps que le FR ?
+
+---
+
+## 7. Corrections du 30/11/2026 (rapport du lot 6, points 1, 10 et 12)
+
+Source : `rapports/2026-11-30-lot-6-entrepot.md`, décision de Walid du 30/11/2026 (« corriger »). Textes prêts à reporter dans le JSON `flux-data` des pages indiquées. Apostrophes : les champs `what`, `sap` et `ex` de P2P utilisent l'apostrophe typographique (’), les champs `s4` l'apostrophe droite, comme aujourd'hui.
+
+### 7.1 Ordre contrôle / rangement (point 1)
+
+**Ce qui est juste côté SAP.** Avec QM, un article soumis au contrôle entre en stock « en contrôle » à l'entrée de marchandises, et un lot de contrôle est créé. Physiquement, deux conceptions existent, toutes deux standard :
+
+- Contrôle avant rangement : le stock passe par une zone ou un poste de contrôle. La décision d'emploi déclenche ensuite le rangement à l'emplacement définitif (stock accepté) ou vers une zone de litige ou de retour (stock refusé). Dans EWM, cet enchaînement se paramètre dans le pilotage du stockage par processus (étape de contrôle avant le rangement final). C'est ce que montre le zoom.
+- Rangement avant décision : le stock est rangé à son emplacement définitif, toujours « en contrôle » ; seul l'échantillon reste en zone de contrôle. La décision d'emploi change alors le statut du stock sans le déplacer (sauf stock refusé). Possible en LE-WM comme en EWM.
+
+Le choix dépend de la place disponible, de la taille de l'échantillon et du risque sur la pièce. Pour une pièce critique comme la vanne, la première conception est la plus courante, et c'est celle du zoom. Le texte actuel de P2P étape 3 ne décrit aucune des deux de façon claire (« contrôle à la porte », puis « rangement vers la zone des pièces sous contrôle », puis contrôle qualité). La correction aligne P2P sur le zoom, sans dire que l'autre conception est fausse.
+
+Champs qui changent, `schemas/flux-p2p.html`, étape 3 « Réception de la marchandise » (les autres champs, dont `s4`, `watch` et `terms`, ne changent pas, sauf l'ajout de 7.2 dans `s4.dp`) :
+
+- `what` : Le fournisseur annonce son envoi, puis la marchandise arrive. L’entrepôt la vérifie au quai (nombre de palettes, état) et la comptabilise : le stock augmente dans SAP. Une pièce sans contrôle qualité part à son emplacement ; une pièce soumise au contrôle attend d’abord en zone de contrôle (étape suivante).
+- `sap` :
+  1. L’avis d’expédition (ASN) crée une livraison entrante qui prévient l’entrepôt
+  2. L’entrée de marchandises augmente le stock et crée l’écriture comptable
+  3. EWM crée les tâches de rangement, d’abord vers la zone de contrôle si la pièce est contrôlée : MM-IM sait combien, EWM sait où
+- `ex` : Les 1 240 vannes arrivent : réception comptabilisée en stock « en contrôle », vannes déposées en zone de contrôle. Elles seront rangées après la décision qualité (étape 4).
+
+`schemas/flux-p2p-en.html`, step 3 "Goods receipt" (American English):
+
+- `what`: The supplier announces the shipment, then the goods arrive. The warehouse checks them at the dock (pallet count, condition) and posts the receipt: stock goes up in SAP. A part with no quality inspection goes to its bin; a part subject to inspection first waits in an inspection area (next step).
+- `sap`:
+  1. The advance shipping notice (ASN) creates an inbound delivery that warns the warehouse
+  2. The goods receipt raises stock and creates the accounting entry
+  3. EWM creates putaway tasks, first to the inspection area if the part is inspected: MM-IM knows how many, EWM knows where
+- `ex`: The 1,240 valves arrive: receipt posted as stock in inspection, valves moved to the inspection area. They will be put away after the quality decision (step 4).
+
+Le zoom `flux-reception` (étapes 4 et 5) ne change pas : il est déjà juste.
+
+### 7.2 Niveau du parent et niveaux du zoom (point 10)
+
+Phrase à ajouter à la fin de `s4.dp`, après le texte actuel.
+
+P2P étape 3 (`flux-p2p.html`) :
+> Le niveau ne descend pas sous « moyen » parce que le code spécifique qui écrit dans les anciennes tables de stock est à corriger quel que soit l'entrepôt. Dans le zoom « Réception et rangement », chaque étape purement entrepôt, prise seule, peut rester faible (avec Stock Room Management) : le plancher vient de l'entrée de marchandises (étape 3 du zoom), pas de l'entrepôt.
+
+O2C étape 4 (`flux-o2c.html`) :
+> Le niveau ne descend pas sous « moyen » parce que le code spécifique qui écrit dans les anciennes tables de stock est à corriger quel que soit l'entrepôt. Dans le zoom « Préparation et expédition », le prélèvement, l'emballage et le chargement, pris seuls, peuvent rester faibles (avec Stock Room Management) ; seule la sortie de marchandises (étape 6 du zoom) reste « moyen » dans tous les cas.
+
+P2P step 3 (`flux-p2p-en.html`):
+> The level never drops below medium because custom code that writes to the old stock tables must be fixed whatever the warehouse. In the “Receiving and putaway” zoom, each purely warehouse step, taken alone, can stay low (with Stock Room Management): the floor comes from the goods receipt (step 3 of the zoom), not from the warehouse.
+
+O2C step 4 (`flux-o2c-en.html`):
+> The level never drops below medium because custom code that writes to the old stock tables must be fixed whatever the warehouse. In the “Picking and shipping” zoom, picking, packing and loading, taken alone, can stay low (with Stock Room Management); only the goods issue (step 6 of the zoom) stays medium in every case.
+
+Les guillemets anglais sont typographiques (“ ”) pour éviter l'échappement dans le JSON.
+
+### 7.3 Trois termes de glossaire (point 12)
+
+Vérifié le 30/11/2026 : aucun des trois n'existe dans `glossaire.json` ni dans `glossaire.en.json` (ni comme terme, ni comme nom complet). Catégorie `proc`. Ils ne sont pas utilisés en gras dans les blocs `s4` : leur ajout n'est pas bloquant pour `verifier.mjs`, mais il comble le manque relevé par le persona.
+
+`glossaire.json` :
+
+```
+{"terme":"Lot de contrôle","nomComplet":"Inspection lot","categorie":"proc","definition":"Dans QM, demande de contrôle créée automatiquement, par exemple à l'entrée de marchandises d'un article soumis au contrôle qualité. Il porte la quantité à contrôler, ce qu'il faut vérifier et les résultats. Tant que la décision d'emploi n'est pas prise, le stock reste « en contrôle ».","pourLeDP":"Suivre le nombre de lots de contrôle ouverts et leur âge : un lot qui traîne, c'est du stock reçu mais inutilisable, et une zone de contrôle qui se remplit.","documents":["inb","p2p"]},
+{"terme":"Décision d'emploi","nomComplet":"Usage decision (UD)","categorie":"proc","definition":"Dans QM, verdict qui clôt un lot de contrôle : accepté, refusé ou accepté avec réserve. Elle fait passer le stock « en contrôle » en stock libre ou bloqué, et peut déclencher un mouvement dans l'entrepôt (rangement, mise en zone de retour).","pourLeDP":"Sur une pièce critique, la décision d'emploi ne se force pas pour tenir une date. Exiger un test de bout en bout réception, contrôle, décision, rangement, avec au moins un refus.","documents":["inb","p2p"]},
+{"terme":"Document article","nomComplet":"Material document","categorie":"proc","definition":"Pièce créée par SAP à chaque mouvement de stock : entrée, sortie, transfert, écart d'inventaire. Elle dit quel article, combien, où et quand. Un mouvement valorisé crée aussi une pièce comptable. Dans S/4HANA, les documents article s'écrivent dans la table MATDOC.","pourLeDP":"C'est la preuve de chaque mouvement de stock. Dans les tests, vérifier le document article et la pièce comptable qui l'accompagne, pas seulement que la transaction passe.","documents":["inb","outb","p2p","o2c"]}
+```
+
+`glossaire.en.json` :
+
+```
+{"terme": "Inspection lot", "nomComplet": "", "categorie": "proc", "definition": "In QM, an inspection request created automatically, for example at the goods receipt of an item subject to quality inspection. It holds the quantity to inspect, what to check and the results. Until the usage decision is made, the stock stays “in inspection”.", "pourLeDP": "Track open inspection lots and their age: a lingering lot is stock received but unusable, and an inspection area filling up.", "documents": ["inb", "p2p"], "termeFr": "Lot de contrôle", "nomFr": "Lot de contrôle"},
+{"terme": "Usage decision", "nomComplet": "UD", "categorie": "proc", "definition": "In QM, the verdict that closes an inspection lot: accepted, rejected or accepted with reservations. It moves the stock from “in inspection” to unrestricted or blocked stock, and can trigger a move in the warehouse (putaway, transfer to a returns area).", "pourLeDP": "On a critical part, never force the usage decision to hold a date. Require an end-to-end test of receipt, inspection, decision and putaway, with at least one rejection.", "documents": ["inb", "p2p"], "termeFr": "Décision d'emploi", "nomFr": "Décision d'emploi"},
+{"terme": "Material document", "nomComplet": "", "categorie": "proc", "definition": "Document SAP creates for every stock movement: receipt, issue, transfer, inventory difference. It records which item, how many, where and when. A valuated movement also creates an accounting document. In S/4HANA, material documents are written to the MATDOC table.", "pourLeDP": "It is the proof of every stock movement. In testing, check the material document and its accounting document, not just that the transaction goes through.", "documents": ["inb", "outb", "p2p", "o2c"], "termeFr": "Document article", "nomFr": "Document article"}
+```
+
+Glossaire après ajout : 331 termes (compteur et `CLAUDE.md` à mettre à jour par la session principale).
+
+### 7.4 Faits vérifiés pour cette section
+
+Lus le 30/11/2026, résumés de recherche seulement : help.sap.com et learning.sap.com ne sont pas joignables depuis cette session.
+
+| Fait | Source | Statut |
+|---|---|---|
+| EWM avec QM : la décision d'emploi déclenche le rangement à l'emplacement définitif (accepté) ou vers une zone de litige (refusé) | SAP Learning, « Carrying out Quality Management Processes in Warehousing (3M0, 5OK) » : https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-warehouse-management/introducing-quality-management-in-warehousing_ead9d6f0-625c-4f6c-86bf-814be08a7715 | Vérifié (résumé, cloud public ; principe identique en EWM embarqué, déjà noté section 4) |
+| EWM : contrôle qualité avant le rangement final, par une étape de contrôle du pilotage du stockage par processus | Blog SAP Community « EWM & QM integration: quality inspection after GR from production » : https://community.sap.com/t5/supply-chain-management-blog-posts-by-members/ewm-amp-qm-integration-quality-inspection-after-gr-from-production/ba-p/14114995 ; help.sap.com, EWM 9.4 (pilotage par processus) : https://help.sap.com/doc/saphelp_ewm94/9.4/en-US/48/d220690128581de10000000a42189c/content.htm | Vérifié (source secondaire et documentation d'une version ancienne) |
+| Rangement du stock en contrôle avant la décision d'emploi, l'échantillon restant en zone de réception | help.sap.com, documentation QM / WM R/3 4.70 : https://help.sap.com/saphelp_470/helpdata/en/c6/f843154afa11d182b90000e829fbfe/content.htm | Vérifié (résumé de recherche, version ancienne ; principe toujours valable, à confirmer pour la version cible) |

@@ -53,7 +53,9 @@ const PAGES = {
   'flux-o2c-s4': { url: `schemas/flux-o2c${LANGUE === 'en' ? '-en' : ''}.html?vue=s4`, plein: true, attente: `!!document.querySelector('.ipg')` },
   // zooms de l'entrepôt (lot 6)
   'flux-reception': { url: `schemas/flux-reception${LANGUE === 'en' ? '-en' : ''}.html`, plein: true },
-  'flux-expedition': { url: `schemas/flux-expedition${LANGUE === 'en' ? '-en' : ''}.html?vue=s4`, plein: true, attente: `!!document.querySelector('.ipg')` },
+  'flux-reception-s4': { url: `schemas/flux-reception${LANGUE === 'en' ? '-en' : ''}.html?vue=s4`, plein: true, attente: `!!document.querySelector('.ipg')` },
+  'flux-expedition': { url: `schemas/flux-expedition${LANGUE === 'en' ? '-en' : ''}.html`, plein: true },
+  'flux-expedition-s4': { url: `schemas/flux-expedition${LANGUE === 'en' ? '-en' : ''}.html?vue=s4`, plein: true, attente: `!!document.querySelector('.ipg')` },
 };
 for (const f of FRISES) {
   PAGES[f] = { url: `frises/${f}.html`, plein: true };
