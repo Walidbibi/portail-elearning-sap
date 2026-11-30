@@ -171,7 +171,9 @@
       "detail": "Détail",
       "cliquez": "Cliquez pour le détail.",
       "rangeeAria": "{dim} : ECC, {ecc} ; S/4HANA, {s4}. Qui le voit : {qui}. Ouvrir le détail.",
-      "aide": "Cliquez sur une ligne pour le détail."
+      "aide": "Cliquez sur une ligne pour le détail.",
+      "labEcc": "ECC :",
+      "labS4": "S/4HANA :"
     },
     "s2": {
       "oui": "Oui",

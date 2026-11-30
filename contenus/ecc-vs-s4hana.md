@@ -366,9 +366,11 @@ Un entrepôt géré en LE-WM dans ECC a quatre devenirs en S/4HANA. Le schéma l
 
 **Ligne de temps (pied du schéma)**
 - 31/12/2025 : fin du droit d'usage des compatibility packs annoncée à l'origine.
-- 31/05/2026 : fin effective hors contrat cloud, pour les éléments autres que LE-TRA, CS et PP-PI.
+- 31/05/2026 : fin effective hors contrat cloud, sauf transport (LE-TRA), service après-vente (CS) et production des industries de process (PP-PI).
 - 31/12/2027 : fin de la maintenance standard d'ECC ; fin annoncée de SCM EWM 9.5 (à vérifier).
 - 31/12/2030 : fin du droit d'usage des compatibility packs sous contrat cloud ; fin de la maintenance étendue d'ECC.
+
+Reformulation du 30/11/2026 (rapport du lot 5, décision de Walid) : la ligne du 31/05/2026 disait « pour les éléments autres que LE-TRA, CS et PP-PI ». Libellé court pour la page : « Fin effective hors contrat cloud, sauf transport (LE-TRA), service après-vente (CS) et production des industries de process (PP-PI) ». Sigles vérifiés : LE-TRA = Logistics Execution, Transportation (transport d'ECC : expéditions, frais de transport) ; CS = Customer Service (service après-vente : interventions, réparations, contrats de service ; nommé « Service clients » dans la documentation SAP en français) ; PP-PI = Production Planning for Process Industries (production par recettes et lots : chimie, pharmacie, agroalimentaire). Ces trois domaines gardent leur droit d'usage jusqu'à fin 2030 selon un blog SAP de 2022 (sources : section 5, termes du 30/11/2026) ; leur sort exact sans contrat cloud reste à confirmer dans la note 2269324.
 
 ### 2.2 English
 
@@ -403,7 +405,9 @@ Questions:
 
 **Timeline (footer)**
 - 31/12/2025: originally announced end of compatibility pack use rights.
-- 31/05/2026: actual end without a cloud contract, for items other than LE-TRA, CS and PP-PI.
+- 31/05/2026: actual end without a cloud contract, except transportation (LE-TRA), customer service (CS) and process manufacturing (PP-PI).
+
+Rewording of 30/11/2026: short label for the page: "Actual end without a cloud contract, except transportation (LE-TRA), customer service (CS) and process manufacturing (PP-PI)". In SAP, CS (Customer Service) means after-sales service: field service, repairs, service contracts. PP-PI is Production Planning for Process Industries.
 - 31/12/2027: end of ECC mainstream maintenance; announced end of SCM EWM 9.5 (to be checked).
 - 31/12/2030: end of compatibility pack use rights under a cloud contract; end of ECC extended maintenance.
 

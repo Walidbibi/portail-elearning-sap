@@ -58,9 +58,9 @@ function schema0(){
   <div class="s0-head" aria-hidden="true"><div class="col"><b>${esc(D.colEcc[0])}</b><span>${esc(D.colEcc[1])}</span></div><div></div><div class="col s4"><b>${esc(D.colS4[0])}</b><span>${esc(D.colS4[1])}</span></div></div>
   <ol class="s0-rows">`;
   R.forEach((r,i)=>{h+=`<li><button type="button" class="s0-row" data-i="${i}" aria-label="${esc(T('ecc.s0.rangeeAria',{dim:r.dimension,ecc:r.ecc,s4:r.s4,qui:r.qui.join(', ')}))}">
-    <span class="v ecc"><span class="lab">ECC :</span>${esc(r.ecc)}</span>
+    <span class="v ecc"><span class="lab">${esc(T('ecc.s0.labEcc'))}</span>${esc(r.ecc)}</span>
     <span class="dim"><span class="nm">${esc(r.dimension)}</span>${ARR}<span class="qui">${esc(T('ecc.quiVoit'))} : <b>${r.qui.map(esc).join(' · ')}</b></span></span>
-    <span class="v s4"><span class="lab">S/4HANA :</span>${esc(r.s4)}</span><span class="ouv" aria-hidden="true">${esc(T('ecc.s0.detail'))} →</span></button></li>`;});
+    <span class="v s4"><span class="lab">${esc(T('ecc.s0.labS4'))}</span>${esc(r.s4)}</span><span class="ouv" aria-hidden="true">${esc(T('ecc.s0.detail'))} →</span></button></li>`;});
   h+=`</ol><section class="s0-band" aria-labelledby="band-t"><button type="button" class="bh" data-i="${R.length}"><h2 id="band-t">${esc(B.dimension)}</h2><span>${esc(B.sousTitre)} ${esc(T('ecc.quiVoit'))} : <b>${B.qui.map(esc).join(' · ')}</b>. ${esc(T('ecc.s0.cliquez'))}</span></button>
     <ol class="ech"><li class="now"><b>${esc(mois.charAt(0).toUpperCase()+mois.slice(1))}</b><span>${esc(T('ecc.aujourdhui'))}</span></li>${B.echeances.map(e=>`<li${e[2]?` class="${e[2]}"`:''}><b>${esc(e[0])}</b><span>${esc(e[1])}</span></li>`).join('')}</ol>
     <div class="chem"><span class="lbl">${esc(B.cheminsTitre)}</span>${B.chemins.map(c=>`<a class="b" href="${href(c[2])}">${esc(c[0])} <small>${esc(c[1])}</small></a>`).join('')}</div></section>

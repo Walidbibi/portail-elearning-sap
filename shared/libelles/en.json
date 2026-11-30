@@ -171,7 +171,9 @@
       "detail": "Details",
       "cliquez": "Click for details.",
       "rangeeAria": "{dim}: ECC, {ecc}; S/4HANA, {s4}. Who sees it: {qui}. Open the details.",
-      "aide": "Click a row for details."
+      "aide": "Click a row for details.",
+      "labEcc": "ECC:",
+      "labS4": "S/4HANA:"
     },
     "s2": {
       "oui": "Yes",
