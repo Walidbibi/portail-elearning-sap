@@ -91,6 +91,7 @@ h1{font-size:var(--t-32);line-height:1.15;margin:4px 0 2px}
 .leg{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:10px;font-size:var(--t-13);color:var(--muted)}
 .leg .leg-n{flex-basis:100%}
 .box.s4b{border:1.5px solid var(--c1);padding:12px 14px}
+.prea-n{margin:-4px 0 10px;font-size:var(--t-13);font-weight:600}
 .s4h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
 .s4b .s4h h3{margin:0;font:600 var(--t-13) var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--c1)}
 .avap{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px;align-items:stretch;margin-bottom:10px}

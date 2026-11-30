@@ -217,7 +217,9 @@
       "etapes": "{n} étapes",
       "pointilles": "Pointillés : fourchette, selon les choix du programme.",
       "titre": "ECC → S/4HANA",
-      "impactEffort": "L'impact compte tout ce qui change à cette étape. L'effort de chaque changement, pris seul, est dans « Disparaît, remplacé, obligatoire »."
+      "impactEffort": "L'impact compte tout ce qui change à cette étape. L'effort de chaque changement, pris seul, est dans « Disparaît, remplacé, obligatoire ».",
+      "prealable": "préalable",
+      "prealableNote": "Préalable : à faire dans ECC, avant la conversion."
     }
   }
 }

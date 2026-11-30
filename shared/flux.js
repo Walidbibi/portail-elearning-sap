@@ -21,8 +21,10 @@ const S4=D.steps.some(st=>st.s4);let vueS4=false,T=null;
 const NIV={faible:1,moyen:2,fort:3};
 const niv=k=>T('ecc.bascule.'+k);
 const impLbl=x=>x.de?T('ecc.bascule.plage',{de:niv(x.de),a:niv(x.impact).toLowerCase()}):niv(x.impact);
+// pastille du dessin et de la légende : le niveau, et « préalable » pour une étape à faire dans ECC avant la conversion
+const pastLbl=x=>impLbl(x)+(x.prealable?' · '+T('ecc.bascule.prealable'):'');
 const jauge=n=>`<span class="bars" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>`;
-const ipHtml=(x,prec)=>`<span class="ip ${x.impact}${x.de?' plage':''}">${jauge(NIV[x.impact])}${esc(T('ecc.bascule.impact',{n:impLbl(x)}))}${prec&&x.precision?' · '+esc(x.precision):''}</span>`;
+const ipHtml=(x,prec)=>`<span class="ip ${x.impact}${x.de?' plage':''}">${jauge(NIV[x.impact])}${esc(T('ecc.bascule.impact',{n:impLbl(x)}))}${x.prealable?' · '+esc(T('ecc.bascule.prealable')):''}${prec&&x.precision?' · '+esc(x.precision):''}</span>`;
 const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,(m,x)=>`<button type="button" class="gl-mot" data-gl-terme="${x}">${x}</button>`);
 // géométrie du dessin : une bande par équipe, une colonne par étape
 const LW=132,CW=158,LH=92,NW=136,NH=64,PT=6,L=D.lanes.length;
@@ -35,17 +37,17 @@ function dessin(){
   for(let i=0;i<N-1;i++){const a=D.steps[i],b=D.steps[i+1];const x1=nx(i)+NW,y1=ny(a.lane)+NH/2,x2=nx(i+1),y2=ny(b.lane)+NH/2,xm=(x1+x2)/2;
     h+=`<path class="ar" data-a="${i}" d="M${x1} ${y1} H${xm} V${y2} H${x2-1}" marker-end="url(#ah)"/>`}
   D.steps.forEach((st,i)=>{const x=nx(i),y=ny(st.lane);const lines=wrap(st.t,20).slice(0,3);const v=vueS4&&st.s4;const lh=14,top=y+NH/2-(lines.length*lh)/2+10-(v?5:0);
-    h+=`<g class="nd" data-i="${i}" tabindex="0" role="button" aria-label="${esc(U.step)} ${i+1} : ${esc(st.t)}${v?' · '+esc(T('ecc.bascule.impactAria',{n:impLbl(st.s4)})):''}"><rect x="${x}" y="${y}" width="${NW}" height="${NH}" rx="10"/>`+lines.map((t,j)=>`<text class="nt" x="${x+NW/2}" y="${top+j*lh}">${esc(t)}</text>`).join('')+`<g class="nb"><circle cx="${x+4}" cy="${y+4}" r="11"/><text x="${x+4}" y="${y+8}">${i+1}</text></g>`;
+    h+=`<g class="nd" data-i="${i}" tabindex="0" role="button" aria-label="${esc(U.step)} ${i+1} : ${esc(st.t)}${v?' · '+esc(T('ecc.bascule.impactAria',{n:pastLbl(st.s4)})):''}"><rect x="${x}" y="${y}" width="${NW}" height="${NH}" rx="10"/>`+lines.map((t,j)=>`<text class="nt" x="${x+NW/2}" y="${top+j*lh}">${esc(t)}</text>`).join('')+`<g class="nb"><circle cx="${x+4}" cy="${y+4}" r="11"/><text x="${x+4}" y="${y+8}">${i+1}</text></g>`;
     // pastille d'impact : un mot et une jauge, jamais la couleur seule
-    if(v){const t=impLbl(st.s4),w=Math.round(t.length*6.5)+34,px=x+NW/2-w/2,py=y+NH-9;
+    if(v){const t=pastLbl(st.s4),w=Math.round(t.length*6.5)+34,px=x+NW/2-w/2,py=y+NH-9;
       h+=`<g class="ipg ${st.s4.impact}${st.s4.de?' plage':''}" aria-hidden="true"><rect x="${px}" y="${py}" width="${w}" height="18" rx="9"/>${[0,1,2].map(k=>`<rect class="bar${k<NIV[st.s4.impact]?' f':''}" x="${px+8+k*5}" y="${py+5}" width="3" height="8" rx="1"/>`).join('')}<text x="${px+26+(w-34)/2}" y="${py+13}">${esc(t)}</text></g>`;}
     h+='</g>'});
   $('dg').innerHTML=h+'</svg>';
   const lg=$('leg');
   // légende : un compte par niveau tel qu'affiché (une fourchette compte à part, pas à son niveau haut)
-  if(lg){lg.hidden=!vueS4;if(vueS4){const c=new Map();D.steps.forEach(st=>{if(!st.s4)return;const k=st.s4.impact+'|'+(st.s4.de||'');const g=c.get(k)||{x:st.s4,n:0};g.n++;c.set(k,g);});
-    const rang=x=>NIV[x.impact]*10+(x.de?NIV[x.de]:NIV[x.impact]);
-    lg.innerHTML=`<span>${esc(T('ecc.bascule.legende'))}</span>`+[...c.values()].sort((a,b)=>rang(b.x)-rang(a.x)).map(g=>`<span class="ip ${g.x.impact}${g.x.de?' plage':''}">${jauge(NIV[g.x.impact])}${esc(impLbl(g.x))} · ${esc(T(g.n>1?'ecc.bascule.etapes':'ecc.bascule.etape',{n:g.n}))}</span>`).join('')+`<span>${esc(T('ecc.bascule.pointilles'))}</span><span class="leg-n">${esc(T('ecc.bascule.impactEffort'))}</span>`;}}
+  if(lg){lg.hidden=!vueS4;if(vueS4){const c=new Map();D.steps.forEach(st=>{if(!st.s4)return;const k=st.s4.impact+'|'+(st.s4.de||'')+'|'+(st.s4.prealable?1:'');const g=c.get(k)||{x:st.s4,n:0};g.n++;c.set(k,g);});
+    const rang=x=>NIV[x.impact]*100+(x.de?NIV[x.de]:NIV[x.impact])*10+(x.prealable?1:0);
+    lg.innerHTML=`<span>${esc(T('ecc.bascule.legende'))}</span>`+[...c.values()].sort((a,b)=>rang(b.x)-rang(a.x)).map(g=>`<span class="ip ${g.x.impact}${g.x.de?' plage':''}">${jauge(NIV[g.x.impact])}${esc(pastLbl(g.x))} · ${esc(T(g.n>1?'ecc.bascule.etapes':'ecc.bascule.etape',{n:g.n}))}</span>`).join('')+`<span>${esc(T('ecc.bascule.pointilles'))}</span><span class="leg-n">${esc(T('ecc.bascule.impactEffort'))}</span>`;}}
 }
 function cum(k,upto){const b=D.board.find(x=>x.k===k);let v=b.base;for(let i=0;i<=upto;i++)v+=(D.steps[i].delta[k]||0);return v}
 function render(){
@@ -61,7 +63,7 @@ function render(){
   if(st.acct)h+=`<div class="box w2"><h3>${esc(U.entry)}</h3><div class="entry"><div class="side"><b>${esc(U.debit)}</b>${esc(st.acct.d)}</div><div class="amt">${fmt(st.acct.a)} ${esc(U.unit)} →</div><div class="side"><b>${esc(U.credit)}</b>${esc(st.acct.c)}</div></div><p class="small">${esc(U.entryNote)}</p></div>`;
   else h+=`<div class="box w2"><h3>${esc(U.entry)}</h3><p>${esc(st.noAcct||'')}</p></div>`;
   if(vueS4&&st.s4){const x=st.s4,l=x.lien?`<p class="lien"><a href="${new URL(x.lien[1],BASE).href}">${esc(x.lien[0])} →</a></p>`:'';
-    h+=`<div class="box w2 s4b"><div class="s4h"><h3>${esc(T('ecc.bascule.titre'))}</h3>${ipHtml(x,true)}</div><div class="avap"><div class="e"><b>${esc(T('ecc.enEcc'))}</b><p>${md(x.ecc)}</p></div><div class="fl" aria-hidden="true">→</div><div class="s"><b>${esc(T('ecc.enS4'))}</b><p>${md(x.s4)}</p></div></div><div class="qd"><div><h4>${esc(T('ecc.qui'))}</h4><p>${md(x.qui)}</p></div><div class="dp"><h4>${esc(T('ecc.dp'))}</h4><p>${md(x.dp)}</p>${l}</div></div></div>`;}
+    h+=`<div class="box w2 s4b"><div class="s4h"><h3>${esc(T('ecc.bascule.titre'))}</h3>${ipHtml(x,true)}</div>${x.prealable?`<p class="prea-n">${esc(T('ecc.bascule.prealableNote'))}</p>`:''}<div class="avap"><div class="e"><b>${esc(T('ecc.enEcc'))}</b><p>${md(x.ecc)}</p></div><div class="fl" aria-hidden="true">→</div><div class="s"><b>${esc(T('ecc.enS4'))}</b><p>${md(x.s4)}</p></div></div><div class="qd"><div><h4>${esc(T('ecc.qui'))}</h4><p>${md(x.qui)}</p></div><div class="dp"><h4>${esc(T('ecc.dp'))}</h4><p>${md(x.dp)}</p>${l}</div></div></div>`;}
   h+=`<div class="box watch"><h3>${esc(U.watch)}</h3><p>${esc(st.watch)}</p></div>`;
   h+=`<div class="box"><h3>${esc(U.terms)}</h3><div class="terms">${st.terms.map((t,j)=>`<button type="button" class="tm" data-j="${j}" aria-expanded="false">${esc(t[0])}</button>`).join('')}</div><p class="def" id="def" hidden></p></div></div>`;
   $('det').innerHTML=h;

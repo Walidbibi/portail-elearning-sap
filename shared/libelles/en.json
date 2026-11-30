@@ -217,7 +217,9 @@
       "etapes": "{n} steps",
       "pointilles": "Dashed: a range, depending on the program's choices.",
       "titre": "ECC → S/4HANA",
-      "impactEffort": "The impact counts everything that changes at this step. The effort of each change, taken alone, is in “Goes away, replaced, mandatory”."
+      "impactEffort": "The impact counts everything that changes at this step. The effort of each change, taken alone, is in “Goes away, replaced, mandatory”.",
+      "prealable": "prerequisite",
+      "prealableNote": "Prerequisite: to be done in ECC, before the conversion."
     }
   }
 }
