@@ -752,6 +752,8 @@ Faits vérifiés pour ces termes, lus le 30/11/2026 (résumés de recherche ; pa
 | SCM EWM 9.5 : fin de maintenance standard au 31/12/2027 | Blog SAP de la série FAQ EWM (« end of mainstream maintenance ») ; fil SAP Community citant la Product Availability Matrix ; Westernacher | À vérifier dans la Product Availability Matrix (accès S-user). Un ancien blog SAP annonçait fin 2025 : plan dépassé. Disponibilité d'une maintenance étendue pour 9.5 : inconnue, à vérifier dans la PAM |
 | LE-TRA = transport, CS = Customer Service, PP-PI = Production Planning for Process Industries ; droit d'usage de ces trois domaines prolongé jusqu'à fin 2030 | Blog SAP « Compatibility scope: what happens after 2025/2030 » (09/08/2022) : https://blogs.sap.com/2022/08/09/compatibility-scope-what-happens-after-2025-2030/ ; présentation SAP aux groupes d'utilisateurs (07/05/2024) | Vérifié pour les noms. Application hors contrat cloud après le 31/05/2026 : à vérifier dans la note 2269324 |
 
+Terme existant corrigé, `EWM` (point 18 du rapport du lot 5 du 30/11/2026, décision de Walid du 30/11/2026) : la définition disait « Remplace LE-WM ». C'est incomplet : LE-WM a plusieurs successeurs (section 2 : Stock Room Management, EWM embarqué, EWM décentralisé). Nouvelle définition et nouveau pourLeDP en FR et EN, transmis à la session principale qui modifie `glossaire.json` et `glossaire.en.json`. Aucun fait nouveau : tout est repris des sections 2 et 4. Clé `s2` ajoutée à `documents`.
+
 ---
 
 ## 6. Points ouverts pour Walid

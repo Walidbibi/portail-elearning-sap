@@ -189,7 +189,9 @@
       "repondez": "Répondez aux questions",
       "repondezTexte": "pour trier les options.",
       "vosReponses": "Vos réponses",
-      "ligne": "Ligne de temps · {de} à {a}"
+      "ligne": "Ligne de temps · {de} à {a}",
+      "sansReponse": "Sans réponse, la question reste ouverte : répondez quand vous savez.",
+      "pourquoi": "Pourquoi"
     },
     "s3": {
       "domaine": "Domaine",

@@ -189,7 +189,9 @@
       "repondez": "Answer the questions",
       "repondezTexte": "to sort the options.",
       "vosReponses": "Your answers",
-      "ligne": "Timeline · {de} to {a}"
+      "ligne": "Timeline · {de} to {a}",
+      "sansReponse": "No answer means the question stays open: answer when you know.",
+      "pourquoi": "Why"
     },
     "s3": {
       "domaine": "Area",

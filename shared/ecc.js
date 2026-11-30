@@ -18,7 +18,8 @@ let T=k=>k;
 
 const rub=(cls,titre,html)=>`<div class="rub ${cls}"><h3>${esc(titre)}</h3><p>${html}</p></div>`;
 const fil=t=>t?`<div class="fr"><div class="frl">${LOS}${esc(T('ecc.exemple'))}</div><p>${md(t)}</p></div>`:'';
-const eff=(lbl,n)=>`<span class="eff"><span class="bars" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>${esc(T('ecc.effort',{n:lbl}))}</span>`;
+// jauge d'effort : une fourchette (« Moyen à fort ») a un cadre en pointillés, comme dans les flux
+const eff=(lbl,n)=>`<span class="eff${/ à | to /.test(lbl)?' plage':''}"><span class="bars" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>${esc(T('ecc.effort',{n:lbl}))}</span>`;
 const plus=()=>D.plus&&D.plus.length?`<nav class="plus" aria-labelledby="plus-t"><h2 id="plus-t">${esc(T('ecc.plus'))}</h2><div class="pop-l">${D.plus.map(([l,u])=>`<a class="b" href="${href(u)}">${esc(l)}</a>`).join('')}</div>${D.plusNote?`<p class="plus-n">${esc(D.plusNote)}</p>`:''}</nav>`:'';
 const lien=l=>l?` <a class="ln" href="${href(l[1])}">${esc(l[0])} →</a>`:'';
 
@@ -92,7 +93,7 @@ function schema2(){
   const auj=new Date(),iso=auj.toISOString().slice(0,10),dateFr=new Intl.DateTimeFormat(D.lang,{day:'2-digit',month:'2-digit',year:'numeric'}).format(auj);
   root.innerHTML=`<div class="eb">${esc(D.eb)}</div><h1>${esc(D.titre)}</h1><p class="lead">${md(D.intro)}</p>
   <ul class="qs" id="qs"></ul>
-  <div class="qbar"><button type="button" class="b" id="raz">${esc(T('ecc.s2.effacer'))}</button><span>${esc(D.avertissement)}</span></div>
+  <div class="qbar"><button type="button" class="b" id="raz">${esc(T('ecc.s2.effacer'))}</button><span>${esc(D.avertissement)} ${esc(T('ecc.s2.sansReponse'))}</span></div>
   <ul class="opts" id="opts"></ul><p class="sr" id="annonce" aria-live="polite"></p>
   <section class="tl" aria-labelledby="tl-t"><h2 id="tl-t">${esc(T('ecc.s2.ligne',{de:D.ligne.de,a:D.ligne.a}))}</h2><div class="tlw" id="tlw" aria-hidden="true"></div><ol class="tll" id="tll"></ol></section>
   <p class="dated">${esc(D.date)}</p>${plus()}`;
@@ -116,8 +117,10 @@ function schema2(){
   const rendu=o=>{const e=etat(o);
     let tags=`<span class="tag"><i>${esc(T('ecc.dateLimite'))}</i>${esc(o.lim)}</span>${eff(o.eff,o.n)}`;
     if(e.off.length)tags+=`<span class="tag"><i>${esc(T('ecc.s2.vosReponses'))}</i>${esc(T('ecc.s2.ecartee'))}</span>`;
-    return {eb:T('ecc.s2.optionSur',{k:o.k}),titre:o.t,tags,
-      corps:`<div class="duo">${rub('ecc',T('ecc.enEcc'),md(o.ecc))}${rub('s4',T('ecc.enS4'),md(o.s4))}</div>`+rub('',T('ecc.qui'),md(o.qui))+rub('dp',T('ecc.dp'),md(o.dp))};};
+    // option écartée : la raison est redite dans la popup
+    const pq=e.off.length?`<p class="pq"><b>${esc(T('ecc.s2.ecartee'))}.</b> ${esc(e.off[0])}</p>`:'';
+    return {eb:T('ecc.s2.option',{k:o.k}),titre:o.t,tags,
+      corps:pq+`<div class="duo">${rub('ecc',T('ecc.enEcc'),md(o.ecc))}${rub('s4',T('ecc.enS4'),md(o.s4))}</div>`+rub('',T('ecc.qui'),md(o.qui))+rub('dp',T('ecc.dp'),md(o.dp))};};
   root.addEventListener('click',e=>{
     const q=e.target.closest('[data-q]');
     if(q){const i=+q.dataset.q;REP[i]=REP[i]===q.dataset.r?null:q.dataset.r;render(true);root.querySelector(`[data-q="${i}"][data-r="${q.dataset.r}"]`).focus();return;}

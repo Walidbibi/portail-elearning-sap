@@ -38,6 +38,8 @@ h1{font-size:var(--t-32);line-height:1.15;margin:4px 0 8px}
 .bars{display:inline-flex;gap:2px}
 .bars i{display:block;width:8px;height:12px;border-radius:2px;background:var(--line)}
 .bars i.f{background:var(--ink)}
+.eff.plage .bars{outline:1px dashed var(--muted);outline-offset:2px;border-radius:2px}
+.pq{margin:0;padding:8px 12px;border:1px dashed var(--line);border-radius:var(--r-10);font-size:var(--t-14)}
 
 /* exemple fil rouge : seul usage de l'ambre avec le logotype */
 .fr{border-left:3px solid var(--jalon);padding:2px 0 2px 12px;margin:0}
