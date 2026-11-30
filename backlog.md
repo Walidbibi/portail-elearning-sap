@@ -1507,6 +1507,7 @@ Journal
 - 2026-11-26 · po · story créée depuis le dossier de l'expert SAP (schéma 0) et l'écran 2 de la maquette
 - 2026-11-26 · Walid · maquette validée, Q1 à Q6 tranchées (« ok vasy avec les recommandations ») ; statut « Validée » (inscrit par le po)
 - 2026-11-27 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; ratios notés : texte ECC sur fond ECC 13,9:1 (clair) et 12,4:1 (sombre) ; S/4HANA 13,6:1 et 12,6:1 ; titre S/4HANA 5,7:1 et 7,7:1. Non publiée.
+- 2026-11-30 · persona-pm · testée : « Prêt avec réserves » (points 6 à 10, 14, 17 du rapport) : [rapports/2026-11-30-lot-5-ecc-s4hana.md](rapports/2026-11-30-lot-5-ecc-s4hana.md)
 
 
 ### US-050 · Glossaire : six termes du schéma 0, FR et EN
@@ -1532,6 +1533,7 @@ Journal
 - 2026-11-26 · po · story créée depuis la section 5 du dossier de l'expert SAP
 - 2026-11-27 · Walid · Q7 : « Validée » sans maquette (« Oui »)
 - 2026-11-27 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; six termes FR et EN ajoutés, glossaire à 314. Non publiée.
+- 2026-11-30 · persona-pm · testée : critères tenus ; termes absents ou non reliés listés (points 11, 12, 18) : [rapports/2026-11-30-lot-5-ecc-s4hana.md](rapports/2026-11-30-lot-5-ecc-s4hana.md)
 
 
 ### US-051 · Schéma 1 : bascule ECC → S/4HANA dans les flux P2P et O2C
@@ -1561,6 +1563,7 @@ Journal
 - 2026-11-26 · po · story créée depuis le dossier de l'expert SAP (schéma 1) et l'écran 3 de la maquette
 - 2026-11-26 · Walid · maquette validée, Q1 à Q6 tranchées (« ok vasy avec les recommandations ») ; statut « Validée » (inscrit par le po)
 - 2026-11-27 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; pastilles Faible 13,9:1 / 12,4:1, Moyen 14,2:1 / 12,1:1, Fort 13,3:1 / 12,5:1 (clair / sombre) ; bascule active 6,2:1 (P2P) et 5,6:1 (O2C) en clair, 6,9:1 et 7,7:1 en sombre ; bascule de 40 px. Non publiée.
+- 2026-11-30 · persona-pm · testée : « Prêt avec réserves » ; précision absente des pastilles du dessin (critère tenu à moitié), niveaux discordants avec le schéma 3, légende (points 1 à 5) : [rapports/2026-11-30-lot-5-ecc-s4hana.md](rapports/2026-11-30-lot-5-ecc-s4hana.md)
 
 
 ### US-052 · Schéma 2 : page « L'entrepôt : quelle cible pour un LE-WM d'ECC »
@@ -1597,6 +1600,7 @@ Journal
 - 2026-11-26 · po · story créée depuis le dossier de l'expert SAP (schéma 2) et l'écran 4 de la maquette
 - 2026-11-26 · Walid · maquette validée, Q1 à Q6 tranchées (« ok vasy avec les recommandations ») ; statut « Validée » (inscrit par le po)
 - 2026-11-27 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; règles d'estompage dans le JSON de chaque option, testées (tout à Non ne laisse que C). Non publiée.
+- 2026-11-30 · persona-pm · testée : critères tenus ; réserves sur « à vérifier » de LE-WM, Q2, jauge, popup (points 8, 13, 15, 16, 19) : [rapports/2026-11-30-lot-5-ecc-s4hana.md](rapports/2026-11-30-lot-5-ecc-s4hana.md)
 
 
 ### US-053 · Schéma 3 : page « Disparaît, remplacé, devient obligatoire »
@@ -1627,6 +1631,7 @@ Journal
 - 2026-11-26 · po · story créée depuis le dossier de l'expert SAP (schéma 3) et l'écran 5 de la maquette
 - 2026-11-26 · Walid · maquette validée, Q1 à Q6 tranchées (« ok vasy avec les recommandations ») ; statut « Validée » (inscrit par le po)
 - 2026-11-27 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; 13 cartes (3, 6, 4), Business Partner dans « Devient obligatoire » seulement. Non publiée.
+- 2026-11-30 · persona-pm · testée : critères tenus ; efforts discordants avec les flux, jauge (points 1, 13) : [rapports/2026-11-30-lot-5-ecc-s4hana.md](rapports/2026-11-30-lot-5-ecc-s4hana.md)
 
 
 ### US-054 · Accueil : section « De ECC à S/4HANA »
@@ -1657,6 +1662,7 @@ Journal
 - 2026-11-26 · po · story créée depuis l'écran 1 de la maquette (option A)
 - 2026-11-26 · Walid · maquette validée, Q1 à Q6 tranchées (« ok vasy avec les recommandations ») ; statut « Validée » (inscrit par le po)
 - 2026-11-27 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; section, cartes, ligne vers P2P et O2C, étiquettes, aperçus s0, s2, s3 ; termes reliés aux schémas. Non publiée.
+- 2026-11-30 · persona-pm · testée : critères tenus sauf durée de la pastille (connu) ; renvoi PAM vers `s2` inexact (point 18) : [rapports/2026-11-30-lot-5-ecc-s4hana.md](rapports/2026-11-30-lot-5-ecc-s4hana.md)
 
 
 ### Bloc B · Anglais
@@ -1664,7 +1670,7 @@ Journal
 Règles communes au bloc : textes anglais repris du dossier (S0.2, 1.3, 1.4, 2.2, 3.2), mis en anglais américain selon Q6 du lot 2 (« program », « organized », « authorizations », « license », « labor », « decentralized »). « For the PD » devient le libellé déjà en place sur le portail (« For the program director »). Noms des entreprises fictives inchangés.
 
 ### US-055 · Schéma 0 et section d'accueil en anglais
-- Statut : Validée
+- Statut : À tester
 - Priorité : basse (proposée)
 - Taille : M
 - Maquette nécessaire : non (traduction ; mise en page de US-049 et US-054)
@@ -1674,21 +1680,22 @@ Règles communes au bloc : textes anglais repris du dossier (S0.2, 1.3, 1.4, 2.2
 En tant que visiteur anglophone, je veux la comparaison ECC / S/4HANA et sa section d'accueil en anglais afin de comprendre le passage dans ma langue.
 
 Critères d'acceptation
-- [ ] Une page anglaise du schéma 0 existe (`-en.html`), avec `data-langue-fixe` et un lien `rel=alternate` vers la page française, comme le schéma des rôles. Le sélecteur bascule d'une page à l'autre.
-- [ ] Textes repris de la section S0.2 du dossier, selon les règles du bloc.
-- [ ] Les textes d'interface de la popup commune et de la page sont dans `en.json`.
-- [ ] En anglais, la section d'accueil, ses trois cartes, la ligne vers P2P et O2C et l'étiquette « ECC → S/4HANA » sont traduites (titres et descriptions anglais dans `documents.json`).
-- [ ] Une page des schémas 2 ou 3 pas encore traduite s'ouvre en français avec l'étiquette « In French ».
-- [ ] Aperçu anglais du schéma 0 (`apercus/<clé>.en.jpg`). Captures de référence anglaises refaites.
-- [ ] Vérifié à 375 px et à 1440 px : aucun débordement.
+- [x] Une page anglaise du schéma 0 existe (`-en.html`), avec `data-langue-fixe` et un lien `rel=alternate` vers la page française, comme le schéma des rôles. Le sélecteur bascule d'une page à l'autre.
+- [x] Textes repris de la section S0.2 du dossier, selon les règles du bloc.
+- [x] Les textes d'interface de la popup commune et de la page sont dans `en.json`.
+- [x] En anglais, la section d'accueil, ses trois cartes, la ligne vers P2P et O2C et l'étiquette « ECC → S/4HANA » sont traduites (titres et descriptions anglais dans `documents.json`).
+- [x] Une page des schémas 2 ou 3 pas encore traduite s'ouvre en français avec l'étiquette « In French ».
+- [x] Aperçu anglais du schéma 0 (`apercus/<clé>.en.jpg`). Captures de référence anglaises refaites.
+- [x] Vérifié à 375 px et à 1440 px : aucun débordement.
 
 Journal
 - 2026-11-26 · po · story créée
 - 2026-11-27 · Walid · Q7 : « Validée » sans maquette (« Oui »)
+- 2026-11-30 · session principale · livrée : textes des sections anglaises du dossier, en anglais américain ; règles d'estompage identiques au français (testées) ; vérifiée à 375 et 1440 px, clair et sombre, sans débordement ; aperçus s0EN, s2EN, s3EN. Non publiée.
 
 
 ### US-056 · Schéma 1 en anglais (P2P et O2C)
-- Statut : Validée
+- Statut : À tester
 - Priorité : basse (proposée)
 - Taille : S
 - Maquette nécessaire : non (traduction ; mise en page de US-051)
@@ -1698,19 +1705,20 @@ Journal
 En tant que visiteur anglophone, je veux la vue « ECC → S/4HANA » des flux P2P et O2C en anglais afin de suivre le changement étape par étape dans ma langue.
 
 Critères d'acceptation
-- [ ] Le JSON de `schemas/flux-p2p-en.html` et `schemas/flux-o2c-en.html` reçoit les champs `s4` des 12 étapes, repris des sections 1.3 et 1.4 du dossier, selon les règles du bloc.
-- [ ] Mêmes niveaux d'impact qu'en français, écrits Low / Medium / High, avec fourchettes et précisions (« prerequisite », « finance side », « depending on the warehouse »).
-- [ ] Textes de la bascule et des rubriques dans `en.json`.
-- [ ] La bascule apparaît sur les deux pages anglaises ; Plan-to-Produce et Record-to-Report n'en ont toujours pas.
-- [ ] Vérifié à 375 px et à 1440 px : aucun débordement. Captures de référence anglaises refaites.
+- [x] Le JSON de `schemas/flux-p2p-en.html` et `schemas/flux-o2c-en.html` reçoit les champs `s4` des 12 étapes, repris des sections 1.3 et 1.4 du dossier, selon les règles du bloc.
+- [x] Mêmes niveaux d'impact qu'en français, écrits Low / Medium / High, avec fourchettes et précisions (« prerequisite », « finance side », « depending on the warehouse »).
+- [x] Textes de la bascule et des rubriques dans `en.json`.
+- [x] La bascule apparaît sur les deux pages anglaises ; Plan-to-Produce et Record-to-Report n'en ont toujours pas.
+- [x] Vérifié à 375 px et à 1440 px : aucun débordement. Captures de référence anglaises refaites.
 
 Journal
 - 2026-11-26 · po · story créée
 - 2026-11-27 · Walid · Q7 : « Validée » sans maquette (« Oui »)
+- 2026-11-30 · session principale · livrée : textes des sections anglaises du dossier, en anglais américain ; règles d'estompage identiques au français (testées) ; vérifiée à 375 et 1440 px, clair et sombre, sans débordement ; aperçus s0EN, s2EN, s3EN. Non publiée.
 
 
 ### US-057 · Schémas 2 et 3 en anglais
-- Statut : Validée
+- Statut : À tester
 - Priorité : basse (proposée)
 - Taille : M
 - Maquette nécessaire : non (traduction ; mise en page de US-052 et US-053)
@@ -1720,16 +1728,17 @@ Journal
 En tant que visiteur anglophone, je veux les pages de l'entrepôt et des changements imposés en anglais afin de les utiliser en comité avec une équipe internationale.
 
 Critères d'acceptation
-- [ ] Une page anglaise de chaque schéma existe (`-en.html`), avec `data-langue-fixe` et un lien `rel=alternate` vers la page française.
-- [ ] Textes repris des sections 2.2 et 3.2 du dossier, selon les règles du bloc. Questions, statuts des options (« Ruled out », « Worth studying »… libellés relus par Walid) et filtres traduits.
-- [ ] Schéma 3 : une seule carte Business Partner, dans « Becomes mandatory », construite comme en français (Q6).
-- [ ] Les règles d'estompage du schéma 2 donnent les mêmes résultats qu'en français.
-- [ ] Aperçus anglais des deux pages. L'étiquette « In French » disparaît de leurs cartes.
-- [ ] Vérifié à 375 px et à 1440 px : aucun débordement. Captures de référence anglaises refaites.
+- [x] Une page anglaise de chaque schéma existe (`-en.html`), avec `data-langue-fixe` et un lien `rel=alternate` vers la page française.
+- [x] Textes repris des sections 2.2 et 3.2 du dossier, selon les règles du bloc. Questions, statuts des options (« Ruled out », « Worth studying »… libellés relus par Walid) et filtres traduits.
+- [x] Schéma 3 : une seule carte Business Partner, dans « Becomes mandatory », construite comme en français (Q6).
+- [x] Les règles d'estompage du schéma 2 donnent les mêmes résultats qu'en français.
+- [x] Aperçus anglais des deux pages. L'étiquette « In French » disparaît de leurs cartes.
+- [x] Vérifié à 375 px et à 1440 px : aucun débordement. Captures de référence anglaises refaites.
 
 Journal
 - 2026-11-26 · po · story créée
 - 2026-11-27 · Walid · Q7 : « Validée » sans maquette (« Oui »)
+- 2026-11-30 · session principale · livrée : textes des sections anglaises du dossier, en anglais américain ; règles d'estompage identiques au français (testées) ; vérifiée à 375 et 1440 px, clair et sombre, sans débordement ; aperçus s0EN, s2EN, s3EN. Non publiée.
 
 
 ### Bloc C · Supports existants
@@ -1827,3 +1836,6 @@ Q1 à Q6 : tranchées par Walid le 26/11/2026 (voir en tête du lot).
 - 2026-11-27 · Walid · « Je veux déployer la comparaison ECC S4 » : développement du lot 5 en français lancé ; Q7 oui (US-050, US-055 à US-057 en « Validée ») ; Q9 : publier le schéma 0 sans attendre la mise à jour du deck `mig`.
 - 2026-11-27 · session principale · Lot 5 français livré : US-049 à US-054 en « À tester ». Pages `schemas/ecc-s4hana.html`, `ecc-entrepot.html`, `ecc-changements.html` ; popup commune `shared/ecc.js` / `ecc.css` ; bascule « ECC → S/4HANA » dans `shared/flux.js` ; section d'accueil ; un terme en gras ouvre le glossaire (`data-gl-terme`), contrôlé par `verifier.mjs` ; captures de référence ajoutées (`ecc-*`, `flux-*-s4`). Non publié. Suite : accord de Walid pour publier, puis persona-pm en mode test.
 - 2026-11-30 · Walid · publication accordée (« Publie sur main ») : lot 5 français (US-049 à US-054). Suite : persona-pm en mode test.
+- 2026-11-30 · persona-pm · test du lot 5 français (US-049 à US-054) : « Prêt avec réserves », aucun bloquant, 10 points importants (niveaux d'impact et d'effort discordants entre flux et schéma 3, entrepôt « Fort » d'office dans les flux, légende qui compte les fourchettes en haut, « préalable » d'O2C 1 inexpliqué et absent des pastilles du dessin, renvois « schéma 2 / 3 » invisibles, popup fermée par un clic glossaire, « à vérifier » du dossier non affichés, deck `mig` contradictoire, rangées du schéma 0 sans indice de clic). B-007 couvert en partie. Rapport : [rapports/2026-11-30-lot-5-ecc-s4hana.md](rapports/2026-11-30-lot-5-ecc-s4hana.md). Suite : Walid trie les points avec la session principale.
+- 2026-11-30 · Walid · demande d'un schéma SAP Activate brownfield (6 phases, gates, livrables) abandonnée : le scénario brownfield existant (Ternova) le couvre déjà.
+- 2026-11-30 · session principale · Bloc anglais du lot 5 livré : US-055 à US-057 en « À tester » (`schemas/ecc-*-en.html`, vue ECC → S/4HANA de P2P et O2C en anglais, libellés `ecc` dans en.json, documents s0EN, s2EN, s3EN). `verifier.mjs` contrôle aussi les termes des pages anglaises. Non publié.

@@ -45,12 +45,12 @@ const PAGES = {
   // schéma des rôles : une page par langue (la version anglaise est un autre fichier)
   schema: { url: LANGUE === 'en' ? 'schemas/sap-program-roles.html' : 'schemas/roles-programme-sap.html', plein: true },
   // De ECC à S/4HANA (lot 5) : schémas 0, 2 et 3, la popup commune, et la vue « ECC → S/4HANA » de P2P et O2C
-  'ecc-s4hana': { url: 'schemas/ecc-s4hana.html', plein: true, attente: `!!document.querySelector('.s0-row')` },
-  'ecc-s4hana-popup': { url: 'schemas/ecc-s4hana.html', plein: false, attente: `!!document.querySelector('.s0-row')`, action: `document.querySelector('.s0-row').click()`, groupe: 'ecc-s4hana' },
-  'ecc-entrepot': { url: 'schemas/ecc-entrepot.html', plein: true, attente: `!!document.querySelector('.opt')` },
-  'ecc-changements': { url: 'schemas/ecc-changements.html', plein: true, attente: `!!document.querySelector('.c3')` },
-  'flux-p2p-s4': { url: 'schemas/flux-p2p.html?vue=s4', plein: true, attente: `!!document.querySelector('.ipg')` },
-  'flux-o2c-s4': { url: 'schemas/flux-o2c.html?vue=s4', plein: true, attente: `!!document.querySelector('.ipg')` },
+  'ecc-s4hana': { url: `schemas/ecc-s4hana${LANGUE === 'en' ? '-en' : ''}.html`, plein: true, attente: `!!document.querySelector('.s0-row')` },
+  'ecc-s4hana-popup': { url: `schemas/ecc-s4hana${LANGUE === 'en' ? '-en' : ''}.html`, plein: false, attente: `!!document.querySelector('.s0-row')`, action: `document.querySelector('.s0-row').click()`, groupe: 'ecc-s4hana' },
+  'ecc-entrepot': { url: `schemas/ecc-entrepot${LANGUE === 'en' ? '-en' : ''}.html`, plein: true, attente: `!!document.querySelector('.opt')` },
+  'ecc-changements': { url: `schemas/ecc-changements${LANGUE === 'en' ? '-en' : ''}.html`, plein: true, attente: `!!document.querySelector('.c3')` },
+  'flux-p2p-s4': { url: `schemas/flux-p2p${LANGUE === 'en' ? '-en' : ''}.html?vue=s4`, plein: true, attente: `!!document.querySelector('.ipg')` },
+  'flux-o2c-s4': { url: `schemas/flux-o2c${LANGUE === 'en' ? '-en' : ''}.html?vue=s4`, plein: true, attente: `!!document.querySelector('.ipg')` },
 };
 for (const f of FRISES) {
   PAGES[f] = { url: `frises/${f}.html`, plein: true };

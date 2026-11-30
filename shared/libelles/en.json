@@ -27,7 +27,13 @@
     "compteFlux": "{n} flows",
     "compteDemarches": "{n} scenarios",
     "autresSousTitre": "To practice before an interview.",
-    "exemple": "Example: {texte}"
+    "exemple": "Example: {texte}",
+    "eccTitre": "From ECC to S/4HANA",
+    "eccSousTitre": "What changes when you move from ECC to S/4HANA, seen from the logistics domain.",
+    "compteSchemas": "{n} diagrams",
+    "nouveau": "New",
+    "eccFlux": "Step by step: open {p2p} or {o2c} and choose the “ECC → S/4HANA” view.",
+    "eccBascule": "ECC → S/4HANA"
   },
   "glossaire": {
     "titre": "Glossary",
@@ -130,7 +136,8 @@
     "certification": "Certification",
     "frises": "Scenarios",
     "autres": "Resources",
-    "signature": "Running SAP® programs"
+    "signature": "Running SAP® programs",
+    "ecc": "From ECC to S/4HANA"
   },
   "categoriesCourtes": {
     "meth": "Method",
@@ -140,5 +147,72 @@
     "test": "Testing",
     "run": "Run",
     "agile": "Agile"
+  },
+  "ecc": {
+    "exemple": "Running example",
+    "effort": "Effort: {n}",
+    "plus": "Going further",
+    "fermer": "Close",
+    "precedent": "Previous",
+    "suivant": "Next",
+    "surN": "{i} of {n}",
+    "enEcc": "In ECC",
+    "enS4": "In S/4HANA",
+    "concret": "What it changes in practice",
+    "qui": "Who is affected",
+    "dp": "For the program director",
+    "quiVoit": "Who sees it",
+    "aujourdhui": "Today",
+    "dateLimite": "Deadline",
+    "prealable": "Conversion prerequisite",
+    "s0": {
+      "rangee": "Row {i} of {n}",
+      "bandeau": "Footer banner",
+      "detail": "Details",
+      "cliquez": "Click for details.",
+      "rangeeAria": "{dim}: ECC, {ecc}; S/4HANA, {s4}. Who sees it: {qui}. Open the details."
+    },
+    "s2": {
+      "oui": "Yes",
+      "non": "No",
+      "effacer": "Clear answers",
+      "option": "Option {k}",
+      "optionSur": "Option {k} of D",
+      "ecartee": "Ruled out",
+      "etudier": "Worth studying",
+      "nonTranchee": "Not settled",
+      "nonTrancheeTexte": "Your answers do not rule it out.",
+      "repondez": "Answer the questions",
+      "repondezTexte": "to sort the options.",
+      "vosReponses": "Your answers",
+      "ligne": "Timeline · {de} to {a}"
+    },
+    "s3": {
+      "domaine": "Area",
+      "tous": "All",
+      "prealables": "Prerequisites only",
+      "compte": "{n} cards of {total}",
+      "compteUn": "{n} card of {total}",
+      "vide": "No card for this filter.",
+      "carte": "{col} · card {n}"
+    },
+    "bascule": {
+      "vue": "View",
+      "flux": "The flow",
+      "s4": "ECC → S/4HANA",
+      "aideFlux": "See what changes in S/4HANA, step by step.",
+      "aideS4": "Impact badge on each step; click a step for details.",
+      "faible": "Low",
+      "moyen": "Medium",
+      "fort": "High",
+      "plage": "{de} to {a}",
+      "impact": "Impact: {n}",
+      "impactAria": "impact {n}",
+      "legende": "Impact of the move to S/4HANA:",
+      "etape": "{n} step",
+      "etapes": "{n} steps",
+      "pointilles": "Dashed: a range, depending on the program's choices.",
+      "titre": "ECC → S/4HANA"
+    }
   }
 }

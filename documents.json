@@ -215,6 +215,7 @@
       "type": "schema",
       "titre": "Procure-to-Pay (P2P) (EN)",
       "description": "Version anglaise du flux Procure-to-Pay.",
+      "vueS4": true,
       "fichier": "schemas/flux-p2p-en.html",
       "langue": "en",
       "en": {
@@ -254,6 +255,7 @@
       "type": "schema",
       "titre": "Order-to-Cash (O2C) (EN)",
       "description": "Version anglaise du flux Order-to-Cash.",
+      "vueS4": true,
       "fichier": "schemas/flux-o2c-en.html",
       "langue": "en",
       "en": {
@@ -285,21 +287,57 @@
       "titre": "ECC et S/4HANA en un coup d'œil",
       "description": "Six différences et le passage de l'un à l'autre.",
       "fichier": "schemas/ecc-s4hana.html",
-      "langue": "fr"
+      "langue": "fr",
+      "versionEn": "s0EN"
     },
     "s2": {
       "type": "schema",
       "titre": "L'entrepôt : quelle cible pour LE-WM",
       "description": "Quatre options, trois questions, les échéances.",
       "fichier": "schemas/ecc-entrepot.html",
-      "langue": "fr"
+      "langue": "fr",
+      "versionEn": "s2EN"
     },
     "s3": {
       "type": "schema",
       "titre": "Disparaît, remplacé, obligatoire",
       "description": "La liste à suivre en comité, avec l'effort.",
       "fichier": "schemas/ecc-changements.html",
-      "langue": "fr"
+      "langue": "fr",
+      "versionEn": "s3EN"
+    },
+    "s0EN": {
+      "type": "schema",
+      "titre": "ECC et S/4HANA en un coup d'œil (EN)",
+      "description": "Version anglaise du schéma.",
+      "fichier": "schemas/ecc-s4hana-en.html",
+      "langue": "en",
+      "en": {
+        "titre": "At a glance: ECC and S/4HANA",
+        "description": "Six differences, and how to move from one to the other."
+      }
+    },
+    "s2EN": {
+      "type": "schema",
+      "titre": "L'entrepôt : quelle cible pour LE-WM (EN)",
+      "description": "Version anglaise du schéma.",
+      "fichier": "schemas/ecc-entrepot-en.html",
+      "langue": "en",
+      "en": {
+        "titre": "The warehouse: which target for LE-WM",
+        "description": "Four options, three questions, the deadlines."
+      }
+    },
+    "s3EN": {
+      "type": "schema",
+      "titre": "Disparaît, remplacé, obligatoire (EN)",
+      "description": "Version anglaise du schéma.",
+      "fichier": "schemas/ecc-changements-en.html",
+      "langue": "en",
+      "en": {
+        "titre": "Goes away, replaced, mandatory",
+        "description": "The list to track in steering committees, with the effort."
+      }
     }
   }
 }

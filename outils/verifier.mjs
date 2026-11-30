@@ -203,12 +203,14 @@ for (const m of readFileSync(join(RACINE, 'shared', 'theme.css'), 'utf8').matchA
 // 4 septies. Schémas : chaque **terme** du contenu existe dans le glossaire (il ouvre sa définition)
 if (G?.data?.termes) {
   const sansAccent = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  const noms = G.data.termes.map(t => sansAccent(t.terme));
-  const trouve = x => noms.some(n => n === x || n.startsWith(x) || x.startsWith(n) || n.endsWith(' ' + x));
-  for (const f of readdirSync(join(RACINE, 'schemas')).filter(f => f.endsWith('.html') && !f.endsWith('-en.html'))) {
-    const t = readFileSync(join(RACINE, 'schemas', f), 'utf8');
+  // pages anglaises (-en.html) : contre glossaire.en.json, termes et nom français affiché (nomFr)
+  const NOMS = { fr: G.data.termes.map(t => sansAccent(t.terme)),
+    en: (J['glossaire.en.json']?.data?.termes || []).flatMap(t => [t.terme, t.nomFr].filter(Boolean)).map(sansAccent) };
+  const trouve = (x, noms) => noms.some(n => n === x || n.startsWith(x) || x.startsWith(n) || n.endsWith(' ' + x));
+  for (const f of readdirSync(join(RACINE, 'schemas')).filter(f => f.endsWith('.html'))) {
+    const t = readFileSync(join(RACINE, 'schemas', f), 'utf8'), en = f.endsWith('-en.html');
     for (const m of new Set([...t.matchAll(/\*\*(.+?)\*\*/g)].map(m => m[1])))
-      if (!trouve(sansAccent(m))) erreur(`schemas/${f}`, ligneDe(t, `**${m}**`), `le terme « ${m} » n'est pas dans glossaire.json : son lien vers le glossaire ne trouvera rien`);
+      if (!trouve(sansAccent(m), en ? NOMS.en : NOMS.fr)) erreur(`schemas/${f}`, ligneDe(t, `**${m}**`), `le terme « ${m} » n'est pas dans ${en ? 'glossaire.en.json' : 'glossaire.json'} : son lien vers le glossaire ne trouvera rien`);
   }
 }
 
