@@ -170,7 +170,8 @@
       "bandeau": "Footer banner",
       "detail": "Details",
       "cliquez": "Click for details.",
-      "rangeeAria": "{dim}: ECC, {ecc}; S/4HANA, {s4}. Who sees it: {qui}. Open the details."
+      "rangeeAria": "{dim}: ECC, {ecc}; S/4HANA, {s4}. Who sees it: {qui}. Open the details.",
+      "aide": "Click a row for details."
     },
     "s2": {
       "oui": "Yes",

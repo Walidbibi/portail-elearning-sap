@@ -170,7 +170,8 @@
       "bandeau": "Bandeau de pied",
       "detail": "Détail",
       "cliquez": "Cliquez pour le détail.",
-      "rangeeAria": "{dim} : ECC, {ecc} ; S/4HANA, {s4}. Qui le voit : {qui}. Ouvrir le détail."
+      "rangeeAria": "{dim} : ECC, {ecc} ; S/4HANA, {s4}. Qui le voit : {qui}. Ouvrir le détail.",
+      "aide": "Cliquez sur une ligne pour le détail."
     },
     "s2": {
       "oui": "Oui",

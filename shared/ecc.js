@@ -54,7 +54,7 @@ dlg.addEventListener('close',()=>{const gl=document.getElementById('gl');
 function schema0(){
   const R=D.rangees,B=D.bandeau,tous=R.concat([B]);
   const mois=new Intl.DateTimeFormat(D.lang,{month:'short',year:'numeric'}).format(new Date());
-  let h=`<div class="eb">${esc(D.eb)}</div><h1>${esc(D.titre)}</h1><p class="msg">${md(D.message)}</p>
+  let h=`<div class="eb">${esc(D.eb)}</div><h1>${esc(D.titre)}</h1><p class="msg">${md(D.message)}</p><p class="aide0">${esc(T('ecc.s0.aide'))}</p>
   <div class="s0-head" aria-hidden="true"><div class="col"><b>${esc(D.colEcc[0])}</b><span>${esc(D.colEcc[1])}</span></div><div></div><div class="col s4"><b>${esc(D.colS4[0])}</b><span>${esc(D.colS4[1])}</span></div></div>
   <ol class="s0-rows">`;
   R.forEach((r,i)=>{h+=`<li><button type="button" class="s0-row" data-i="${i}" aria-label="${esc(T('ecc.s0.rangeeAria',{dim:r.dimension,ecc:r.ecc,s4:r.s4,qui:r.qui.join(', ')}))}">
