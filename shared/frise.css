@@ -104,3 +104,8 @@ h1{font-size:var(--t-32);line-height:1.2;margin:0 0 8px;text-wrap:balance;font-w
 #f-exemple b{color:var(--jalon-texte)}
 /* glossaire épinglé : la popup se centre dans la colonne de contenu */
 body.gl-pinned .ov{right:var(--gl-w)}
+
+/* termes du glossaire en liens dans les popups */
+.gl-mot{all:unset;cursor:pointer;font-weight:600;text-decoration:underline dotted var(--muted);text-underline-offset:3px;border-radius:3px}
+.gl-mot:hover{text-decoration-style:solid;text-decoration-color:var(--ink)}
+.gl-mot:focus-visible{outline:3px solid var(--focus);outline-offset:2px}

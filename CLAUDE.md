@@ -102,6 +102,7 @@ Le lecteur n'ouvre que les PDF listés dans le manifeste et rangés sous `docume
 - Si `glossaire.json` ne se charge pas, le panneau affiche un message d'erreur au lieu de la liste.
 - Les clés de documents renvoient à `documents.json`. Un lien local (sans `http`) est résolu par rapport à la racine du site.
 - La recherche ignore les accents et cherche aussi dans les définitions.
+- Liens automatiques (`SAP_GL_LIER` dans `glossaire.js`) : dans les flux (tous les textes du détail), les popups des frises et des pages ECC / S/4HANA, la première apparition d'un terme du glossaire dans chaque bloc devient un lien. Sigles en casse exacte ; autres termes aussi avec une initiale en minuscule ; mots trop courants exclus (liste `EXCLUS`). Les popups des frises sont marquées `data-gl-popup` : la définition s'y affiche comme dans les autres popups.
 - Dans le contenu des schémas, `**terme**` devient un bouton qui ouvre le glossaire sur ce terme (`data-gl-terme`). Dans une popup, la définition s'affiche dans la popup, avec un bouton « Ouvrir dans le glossaire ». `verifier.mjs` refuse un terme absent du glossaire (pages anglaises : contre `glossaire.en.json`).
 
 ### De ECC à S/4HANA (lot 5, B-007)

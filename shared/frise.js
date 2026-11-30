@@ -91,18 +91,22 @@ wrap.addEventListener('scroll',majDebord,{passive:true});window.addEventListener
 
 // popups
 const ov=$('ov'),dlg=$('dlg'),body=$('dlg-body'),X=$('x');
+// un terme du glossaire cliqué dans la popup y affiche sa définition ; « Ouvrir dans le glossaire » ferme la popup
+body.setAttribute('data-gl-popup','');body.addEventListener('sap-gl-fermer',()=>close());
 let last=null;
-const list=a=>'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+// GL : termes du glossaire en liens (définition affichée dans la popup, voir glossaire.js)
+const GL=h=>window.SAP_GL_LIER?window.SAP_GL_LIER(h):h;
+const list=a=>'<ul>'+a.map(x=>`<li>${GL(esc(x))}</li>`).join('')+'</ul>';
 function open(k,src){
   const d=S[k];if(!d)return;last=src;
   dlg.style.cssText=pcol(d.p);
   const ph=PH[d.p].name;
   const eb=k==='transverse'?T('frise.transverse'):(d.gate&&!d.n?T('frise.surtitreGate',{gate:nomGate,phase:ph}):T('frise.surtitreEtape',{n:d.n,phase:ph}));
-  body.innerHTML=`<div class="dlg-h"><div class="eyebrow">${esc(eb)}</div><h2 id="dlg-title">${esc(d.t)}</h2><p>${esc(d.obj)}</p><span class="owner"><span class="l">${esc(T('frise.quiPorteLabel'))}</span>${esc(d.own)}</span></div>
+  body.innerHTML=`<div class="dlg-h"><div class="eyebrow">${esc(eb)}</div><h2 id="dlg-title">${esc(d.t)}</h2><p>${GL(esc(d.obj))}</p><span class="owner"><span class="l">${esc(T('frise.quiPorteLabel'))}</span>${esc(d.own)}</span></div>
   <div class="grid"><section><h3>${esc(T('frise.activites'))}</h3>${list(d.act)}</section><section><h3>${esc(T('frise.prerequis'))}</h3>${list(d.pre)}</section><section><h3>${esc(T('frise.livrables'))}</h3>${list(d.liv)}</section></div>
   ${d.ai?`<div class="ai"><h3>${esc(T('frise.apportIA'))} <span class="gain">${esc(T('frise.gain',{gain:d.aig}))}</span></h3>${list(d.ai)}</div>`:''}
-  <div class="risks"><h3>${esc(T('frise.risques'))}</h3>${d.r.map(r=>`<div class="risk"><div><span class="risk-l">${esc(T('frise.risque'))}</span>${esc(r[0])}</div><div><span class="risk-l">${esc(T('frise.parade'))}</span>${esc(r[1])}</div></div>`).join('')}</div>
-  ${d.ex?`<div class="ex"><h3>${esc(T('frise.dansExemple',{entreprise:(([nom,...reste])=>T('frise.fictif',{nom})+(reste.length?', '+reste.join(', '):''))(F.exemple.entreprise.split(', '))}))}</h3><p>${esc(d.ex)}</p></div>`:''}`;
+  <div class="risks"><h3>${esc(T('frise.risques'))}</h3>${d.r.map(r=>`<div class="risk"><div><span class="risk-l">${esc(T('frise.risque'))}</span>${GL(esc(r[0]))}</div><div><span class="risk-l">${esc(T('frise.parade'))}</span>${GL(esc(r[1]))}</div></div>`).join('')}</div>
+  ${d.ex?`<div class="ex"><h3>${esc(T('frise.dansExemple',{entreprise:(([nom,...reste])=>T('frise.fictif',{nom})+(reste.length?', '+reste.join(', '):''))(F.exemple.entreprise.split(', '))}))}</h3><p>${GL(esc(d.ex))}</p></div>`:''}`;
   const i=SEQ.indexOf(k);
   if(i>=0){body.insertAdjacentHTML('beforeend',`<div class="nav"><button type="button" class="nb" ${i===0?'disabled':''} data-go="${SEQ[i-1]||''}">${esc(T('frise.precedent'))}</button><span>${i+1} / ${SEQ.length}</span><button type="button" class="nb" ${i===SEQ.length-1?'disabled':''} data-go="${SEQ[i+1]||''}">${esc(T('frise.suivant'))}</button></div>`);}
   ov.hidden=false;dlg.scrollTop=0;X.focus();

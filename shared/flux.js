@@ -30,7 +30,9 @@ const impLbl=x=>x.de?T('ecc.bascule.plage',{de:niv(x.de),a:niv(x.impact).toLower
 const pastLbl=x=>impLbl(x)+(x.prealable?' · '+T('ecc.bascule.prealable'):'');
 const jauge=n=>`<span class="bars" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>`;
 const ipHtml=(x,prec)=>`<span class="ip ${x.impact}${x.de?' plage':''}">${jauge(NIV[x.impact])}${esc(T('ecc.bascule.impact',{n:impLbl(x)}))}${x.prealable?' · '+esc(T('ecc.bascule.prealable')):''}${prec&&x.precision?' · '+esc(x.precision):''}</span>`;
-const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,(m,x)=>`<button type="button" class="gl-mot" data-gl-terme="${x}">${x}</button>`);
+// GL : termes du glossaire en liens (glossaire.js, une fois chargé)
+const GL=h=>window.SAP_GL_LIER?window.SAP_GL_LIER(h):h;
+const md=t=>GL(esc(t).replace(/\*\*(.+?)\*\*/g,(m,x)=>`<button type="button" class="gl-mot" data-gl-terme="${x}">${x}</button>`));
 // géométrie du dessin : une bande par équipe, une colonne par étape
 const LW=132,CW=158,LH=92,NW=136,NH=64,PT=6,L=D.lanes.length;
 const W=LW+N*CW+8,H=PT*2+L*LH;
@@ -68,14 +70,14 @@ function render(){
   $('cnt').textContent=U.step+' '+(s+1)+' '+U.of+' '+N;
   $('prev').disabled=s===0;$('next').disabled=s===N-1;
   $('play').textContent=timer?U.pause:U.play;
-  let h=`<h2>${s+1}. ${esc(st.t)}</h2><div class="meta"><span class="chip"><i>${esc(U.who)}</i>${esc(st.who)}</span><span class="chip"><i>${esc(U.mod)}</i>${esc(st.mod)}</span><span class="chip"><i>${esc(U.doc)}</i>${esc(st.doc)}</span></div><p class="what">${esc(st.what)}</p>${zoomHtml(st)}<div class="grid">`;
-  h+=`<div class="box"><h3>${esc(U.sap)}</h3><ul>${st.sap.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
-  h+=`<div class="box"><h3>${esc(U.ex)}</h3><p>${esc(st.ex)}</p></div>`;
+  let h=`<h2>${s+1}. ${esc(st.t)}</h2><div class="meta"><span class="chip"><i>${esc(U.who)}</i>${esc(st.who)}</span><span class="chip"><i>${esc(U.mod)}</i>${esc(st.mod)}</span><span class="chip"><i>${esc(U.doc)}</i>${esc(st.doc)}</span></div><p class="what">${GL(esc(st.what))}</p>${zoomHtml(st)}<div class="grid">`;
+  h+=`<div class="box"><h3>${esc(U.sap)}</h3><ul>${st.sap.map(x=>`<li>${GL(esc(x))}</li>`).join('')}</ul></div>`;
+  h+=`<div class="box"><h3>${esc(U.ex)}</h3><p>${GL(esc(st.ex))}</p></div>`;
   if(st.acct)h+=`<div class="box w2"><h3>${esc(U.entry)}</h3><div class="entry"><div class="side"><b>${esc(U.debit)}</b>${esc(st.acct.d)}</div><div class="amt">${fmt(st.acct.a)} ${esc(U.unit)} →</div><div class="side"><b>${esc(U.credit)}</b>${esc(st.acct.c)}</div></div>${st.acctNote?`<p class="small">${esc(st.acctNote)}</p>`:''}<p class="small">${esc(U.entryNote)}</p></div>`;
-  else h+=`<div class="box w2"><h3>${esc(U.entry)}</h3><p>${esc(st.noAcct||'')}</p></div>`;
+  else h+=`<div class="box w2"><h3>${esc(U.entry)}</h3><p>${GL(esc(st.noAcct||''))}</p></div>`;
   if(vueS4&&st.s4){const x=st.s4,l=x.lien?`<p class="lien"><a href="${new URL(x.lien[1],BASE).href}">${esc(x.lien[0])} →</a></p>`:'';
     h+=`<div class="box w2 s4b"><div class="s4h"><h3>${esc(T('ecc.bascule.titre'))}</h3>${ipHtml(x,true)}</div>${x.prealable?`<p class="prea-n">${esc(T('ecc.bascule.prealableNote'))}</p>`:''}<div class="avap"><div class="e"><b>${esc(T('ecc.enEcc'))}</b><p>${md(x.ecc)}</p></div><div class="fl" aria-hidden="true">→</div><div class="s"><b>${esc(T('ecc.enS4'))}</b><p>${md(x.s4)}</p></div></div><div class="qd"><div><h4>${esc(T('ecc.qui'))}</h4><p>${md(x.qui)}</p></div><div class="dp"><h4>${esc(T('ecc.dp'))}</h4><p>${md(x.dp)}</p>${l}</div></div></div>`;}
-  h+=`<div class="box watch"><h3>${esc(U.watch)}</h3><p>${esc(st.watch)}</p></div>`;
+  h+=`<div class="box watch"><h3>${esc(U.watch)}</h3><p>${GL(esc(st.watch))}</p></div>`;
   h+=`<div class="box"><h3>${esc(U.terms)}</h3><div class="terms">${st.terms.map((t,j)=>`<button type="button" class="tm" data-j="${j}" aria-expanded="false">${esc(t[0])}</button>`).join('')}</div><p class="def" id="def" hidden></p></div></div>`;
   $('det').innerHTML=h;
   const hasBase=D.board.some(b=>b.base);
@@ -96,6 +98,8 @@ $('det').addEventListener('click',e=>{const t=e.target.closest('.tm');if(!t)retu
 document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('button,input,textarea,select,[contenteditable]');if(c)return;
   if(e.key==='ArrowRight'){e.preventDefault();stop();go(s+1)}else if(e.key==='ArrowLeft'){e.preventDefault();stop();go(s-1)}});
 dessin();render();
+// le glossaire chargé, le détail se redessine avec ses liens
+document.addEventListener('sap-glossaire-pret',()=>render());
 // la bascule n'apparaît que si le flux a des données s4 ; elle attend les libellés (chargés après ce script)
 function bascule(){
   const v=$('vue');

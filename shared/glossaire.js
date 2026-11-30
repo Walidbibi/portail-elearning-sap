@@ -130,15 +130,15 @@ function ouvrirTerme(v){const g=chercher(v);
   q.value=g?g.t:v;if(g)opened.add(g.i);render();show();}
 document.addEventListener('click',e=>{
   const o=e.target.closest&&e.target.closest('[data-gl-ouvrir]');
-  if(o){e.preventDefault();const dl=o.closest('dialog[open]');if(dl)dl.close();ouvrirTerme(o.dataset.glOuvrir);return;}
+  if(o){e.preventDefault();const dl=o.closest('dialog[open],[data-gl-popup]');if(dl){if(dl.close)dl.close();else dl.dispatchEvent(new Event('sap-gl-fermer',{bubbles:true}));}ouvrirTerme(o.dataset.glOuvrir);return;}
   const b=e.target.closest&&e.target.closest('[data-gl-terme]');if(!b)return;e.preventDefault();
-  const dl=b.closest('dialog[open]'),g=chercher(b.dataset.glTerme);
+  const dl=b.closest('dialog[open],[data-gl-popup]'),g=chercher(b.dataset.glTerme);
   if(dl&&g){const zone=dl.querySelector('.pop-b')||dl;let box=zone.querySelector('.gl-inline');
     if(!box){box=document.createElement('div');box.className='gl-inline';box.setAttribute('role','region');box.setAttribute('aria-live','polite');zone.appendChild(box);}
     box.setAttribute('aria-label',T('glossaire.titre')+' : '+g.t);
     box.innerHTML=`<p><b>${esc(g.t)}</b>${g.f?` <span class="gl-f">${esc(g.f)}</span>`:''}</p><p>${esc(g.d)}</p>${g.dp?`<p class="gl-dp"><span class="gl-dp-l">${esc(T('glossaire.pourLeDP'))}</span>${esc(g.dp)}</p>`:''}<button type="button" class="gl-inline-b" data-gl-ouvrir="${esc(g.t)}">${esc(T('glossaire.ouvrirDans'))} →</button>`;
     box.scrollIntoView({block:'nearest'});box.querySelector('.gl-inline-b').focus({preventScroll:true});return;}
-  if(dl)dl.close();
+  if(dl){if(dl.close)dl.close();else dl.dispatchEvent(new Event('sap-gl-fermer',{bubbles:true}));}
   ouvrirTerme(b.dataset.glTerme);});
 document.addEventListener('keydown',e=>{
   const t=e.target;const typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable);
@@ -146,5 +146,20 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='Escape'&&aside.classList.contains('open')){hide();}
 });
 layout();render();
+/* Liens automatiques (SAP_GL_LIER) : dans un texte déjà échappé, la première apparition de chaque terme du
+   glossaire devient un bouton data-gl-terme. Sigles : casse exacte. Autres termes : casse exacte, et aussi
+   initiale en minuscule (« livraison entrante »). Mots trop courants exclus pour éviter les faux liens.
+   Les pages qui l'utilisent écoutent l'événement « sap-glossaire-pret » pour se redessiner. */
+const EXCLUS=new Set(['Run','Lot','Task','Wave','Epic','Écart','Gap','Transport','Shell','Mapping','Release','Daily','Batch','Phased','Vanilla','Exhaustive','Passthrough','Feature','Deliverable','Sprint','Backlog','Roadmap','Sandbox','Basis','Upgrade','Rollback','Discover','Prepare','Explore','Realize','Deploy','Accelerator','Joule','Concur','Daily','Story']);
+const echap=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const formes=new Map();
+G.forEach(g=>{const t=g.terme;if(!t||EXCLUS.has(t)||t.includes(' / ')||t.length<2)return;
+  const e=esc(t);formes.set(e,t);
+  if(!/^[A-Z0-9&+\-]+$/.test(t)&&t.length>5&&/^\p{Lu}/u.test(t)){const m=e.charAt(0).toLowerCase()+e.slice(1);if(!formes.has(m))formes.set(m,t);}});
+const motif=formes.size?new RegExp('(?<![\\p{L}\\p{N}])('+[...formes.keys()].sort((a,b)=>b.length-a.length).map(echap).join('|')+')(?![\\p{L}\\p{N}])','gu'):null;
+window.SAP_GL_LIER=function(html){if(!motif||!html)return html;const vus=new Set();
+  // ne touche ni aux balises ni au contenu d'un bouton ou d'un lien existant
+  return html.split(/(<(?:button|a)\b[^>]*>[\s\S]*?<\/(?:button|a)>|<[^>]+>)/).map((part,i)=>i%2?part:part.replace(motif,m=>{const t=formes.get(m);if(vus.has(t))return m;vus.add(t);return `<button type="button" class="gl-mot" data-gl-terme="${esc(t)}">${m}</button>`;})).join('');};
+document.dispatchEvent(new Event('sap-glossaire-pret'));
 });
 })();

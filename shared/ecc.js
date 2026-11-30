@@ -10,7 +10,9 @@ const BASE=new URL('..',me.src);
 const D=JSON.parse(document.getElementById('ecc-data').textContent);
 const root=document.getElementById('ecc');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,(m,t)=>`<button type="button" class="gl-mot" data-gl-terme="${t}">${t}</button>`);
+// les termes en gras du dossier, puis les autres termes du glossaire (glossaire.js, une fois chargé)
+const GL=h=>window.SAP_GL_LIER?window.SAP_GL_LIER(h):h;
+const md=s=>GL(esc(s).replace(/\*\*(.+?)\*\*/g,(m,t)=>`<button type="button" class="gl-mot" data-gl-terme="${t}">${t}</button>`));
 const href=u=>/^https?:/.test(u)?u:new URL((window.SAP_HREF||(x=>x))(u),BASE).href;
 const LOS='<svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="2" y="2" width="6" height="6" transform="rotate(45 5 5)" fill="var(--jalon)"/></svg>';
 const ARR='<svg viewBox="0 0 160 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 5H154M148 1L155 5L148 9"/></svg>';
