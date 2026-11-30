@@ -19,6 +19,8 @@ document.querySelector('main').style.setProperty('--k',`var(${COULEURS[D.k]||'--
 $('hint').textContent=U.hint;
 $('prev').textContent='← '+U.prev;$('next').textContent=U.next+' →';
 let s=0,timer=null;const N=D.steps.length;
+// ?etape=N ouvre directement l'étape N (bandeau d'un flux parent vers un zoom)
+{const e=+new URLSearchParams(location.search).get('etape');if(e>=1&&e<=N)s=e-1;}
 // vue ECC → S/4HANA
 const S4=D.steps.some(st=>st.s4);let vueS4=false,T=null;
 const NIV={faible:1,moyen:2,fort:3};
@@ -55,9 +57,11 @@ function dessin(){
 const uBoard=v=>U.unitBoard?(Math.abs(v)<2?U.unitBoard[0]:U.unitBoard[1]):U.unit;
 function cum(k,upto){const b=D.board.find(x=>x.k===k);let v=b.base;for(let i=0;i<=upto;i++)v+=(D.steps[i].delta[k]||0);return v}
 // bandeau vers un zoom (flux de l'entrepôt) ; dans la vue ECC → S/4HANA, il ouvre le zoom sur cette vue
-function zoomHtml(st){if(!st.zoom||!T)return '';const z=st.zoom,u=new URL(z.href+(vueS4?'?vue=s4':''),BASE).href;
+function zoomHtml(st){if(!st.zoom||!T)return '';const z=st.zoom,q=[vueS4?'vue=s4':'',z.etape?'etape='+z.etape:''].filter(Boolean).join('&'),u=new URL(z.href+(q?'?'+q:''),BASE).href;
   return `<a class="zoom" href="${u}"><span><b>${esc(T('ecc.zoom.voir'))}</b><small>${esc(T('ecc.zoom.sous',{titre:z.titre,n:z.n}))}${vueS4?' · '+esc(T('ecc.bascule.s4')):''}</small></span><span class="zf" aria-hidden="true">→</span></a>`;}
 function render(){
+  // la ligne « Détaille : … » vise la même vue que la page
+  const zd=document.querySelector('.zoom-de a');if(zd&&D.zoomDe)zd.href=new URL(D.zoomDe[1]+(vueS4?'?vue=s4':''),BASE).href;
   const st=D.steps[s];
   document.querySelectorAll('.nd').forEach(n=>{const i=+n.dataset.i;n.classList.toggle('on',i===s);n.classList.toggle('done',i<s);n.setAttribute('aria-pressed',i===s)});
   document.querySelectorAll('.ar').forEach(a=>a.classList.toggle('done',+a.dataset.a<s));
@@ -67,7 +71,7 @@ function render(){
   let h=`<h2>${s+1}. ${esc(st.t)}</h2><div class="meta"><span class="chip"><i>${esc(U.who)}</i>${esc(st.who)}</span><span class="chip"><i>${esc(U.mod)}</i>${esc(st.mod)}</span><span class="chip"><i>${esc(U.doc)}</i>${esc(st.doc)}</span></div><p class="what">${esc(st.what)}</p>${zoomHtml(st)}<div class="grid">`;
   h+=`<div class="box"><h3>${esc(U.sap)}</h3><ul>${st.sap.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
   h+=`<div class="box"><h3>${esc(U.ex)}</h3><p>${esc(st.ex)}</p></div>`;
-  if(st.acct)h+=`<div class="box w2"><h3>${esc(U.entry)}</h3><div class="entry"><div class="side"><b>${esc(U.debit)}</b>${esc(st.acct.d)}</div><div class="amt">${fmt(st.acct.a)} ${esc(U.unit)} →</div><div class="side"><b>${esc(U.credit)}</b>${esc(st.acct.c)}</div></div><p class="small">${esc(U.entryNote)}</p>${st.acctNote?`<p class="small">${esc(st.acctNote)}</p>`:''}</div>`;
+  if(st.acct)h+=`<div class="box w2"><h3>${esc(U.entry)}</h3><div class="entry"><div class="side"><b>${esc(U.debit)}</b>${esc(st.acct.d)}</div><div class="amt">${fmt(st.acct.a)} ${esc(U.unit)} →</div><div class="side"><b>${esc(U.credit)}</b>${esc(st.acct.c)}</div></div>${st.acctNote?`<p class="small">${esc(st.acctNote)}</p>`:''}<p class="small">${esc(U.entryNote)}</p></div>`;
   else h+=`<div class="box w2"><h3>${esc(U.entry)}</h3><p>${esc(st.noAcct||'')}</p></div>`;
   if(vueS4&&st.s4){const x=st.s4,l=x.lien?`<p class="lien"><a href="${new URL(x.lien[1],BASE).href}">${esc(x.lien[0])} →</a></p>`:'';
     h+=`<div class="box w2 s4b"><div class="s4h"><h3>${esc(T('ecc.bascule.titre'))}</h3>${ipHtml(x,true)}</div>${x.prealable?`<p class="prea-n">${esc(T('ecc.bascule.prealableNote'))}</p>`:''}<div class="avap"><div class="e"><b>${esc(T('ecc.enEcc'))}</b><p>${md(x.ecc)}</p></div><div class="fl" aria-hidden="true">→</div><div class="s"><b>${esc(T('ecc.enS4'))}</b><p>${md(x.s4)}</p></div></div><div class="qd"><div><h4>${esc(T('ecc.qui'))}</h4><p>${md(x.qui)}</p></div><div class="dp"><h4>${esc(T('ecc.dp'))}</h4><p>${md(x.dp)}</p>${l}</div></div></div>`;}

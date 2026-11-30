@@ -227,7 +227,7 @@
       "prealableNote": "Prerequisite: to be done in ECC, before the conversion."
     },
     "zoom": {
-      "voir": "See the detail in the warehouse",
+      "voir": "See the warehouse detail",
       "sous": "{titre} · {n} steps",
       "detaille": "Zooms in on:"
     }
