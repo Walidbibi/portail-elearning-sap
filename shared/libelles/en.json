@@ -46,7 +46,8 @@
     "aucun": "No term matches “{q}”.",
     "pourLeDP": "For the Program Director · ",
     "erreur": "The glossary could not be loaded. Reload the page.",
-    "marqueFr": "FR"
+    "marqueFr": "FR",
+    "ouvrirDans": "Open in the glossary"
   },
   "lecteur": {
     "titreOnglet": "Reader · {portail}",

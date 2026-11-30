@@ -19,7 +19,7 @@ let T=k=>k;
 const rub=(cls,titre,html)=>`<div class="rub ${cls}"><h3>${esc(titre)}</h3><p>${html}</p></div>`;
 const fil=t=>t?`<div class="fr"><div class="frl">${LOS}${esc(T('ecc.exemple'))}</div><p>${md(t)}</p></div>`:'';
 const eff=(lbl,n)=>`<span class="eff"><span class="bars" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>${esc(T('ecc.effort',{n:lbl}))}</span>`;
-const plus=()=>D.plus&&D.plus.length?`<nav class="plus" aria-labelledby="plus-t"><h2 id="plus-t">${esc(T('ecc.plus'))}</h2><div class="pop-l">${D.plus.map(([l,u])=>`<a class="b" href="${href(u)}">${esc(l)}</a>`).join('')}</div></nav>`:'';
+const plus=()=>D.plus&&D.plus.length?`<nav class="plus" aria-labelledby="plus-t"><h2 id="plus-t">${esc(T('ecc.plus'))}</h2><div class="pop-l">${D.plus.map(([l,u])=>`<a class="b" href="${href(u)}">${esc(l)}</a>`).join('')}</div>${D.plusNote?`<p class="plus-n">${esc(D.plusNote)}</p>`:''}</nav>`:'';
 const lien=l=>l?` <a class="ln" href="${href(l[1])}">${esc(l[0])} →</a>`:'';
 
 /* ---------- popup commune ----------

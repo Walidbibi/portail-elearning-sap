@@ -101,7 +101,7 @@ Le lecteur n'ouvre que les PDF listés dans le manifeste et rangés sous `docume
 - Si `glossaire.json` ne se charge pas, le panneau affiche un message d'erreur au lieu de la liste.
 - Les clés de documents renvoient à `documents.json`. Un lien local (sans `http`) est résolu par rapport à la racine du site.
 - La recherche ignore les accents et cherche aussi dans les définitions.
-- Dans le contenu des schémas, `**terme**` devient un bouton qui ouvre le glossaire sur ce terme (`data-gl-terme`). `verifier.mjs` refuse un terme absent du glossaire.
+- Dans le contenu des schémas, `**terme**` devient un bouton qui ouvre le glossaire sur ce terme (`data-gl-terme`). Dans une popup, la définition s'affiche dans la popup, avec un bouton « Ouvrir dans le glossaire ». `verifier.mjs` refuse un terme absent du glossaire (pages anglaises : contre `glossaire.en.json`).
 
 ### De ECC à S/4HANA (lot 5, B-007)
 
@@ -196,7 +196,7 @@ Quand Walid dit « fais avancer US-XXX », la session principale lit le statut e
 - Vérifier que « Jalon » n'est pas déjà déposé (INPI, EUIPO, classe 41) avant une diffusion large : à faire par Walid.
 - Convertir le mot « Jalon » du logotype en tracés : demande d'installer fontTools, en attente de l'accord de Walid.
 - Contrôler l'aperçu de partage avec LinkedIn Post Inspector.
-- Lot 5 (De ECC à S/4HANA) : le deck `mig` n'est pas à jour sur deux points (transition option jusqu'en 2035 sous conditions ; compatibility packs arrêtés le 31/05/2026 hors contrat cloud), alors que le schéma 0 y renvoie. Publié quand même sur décision de Walid du 27/11/2026 ; à corriger par Walid (US-058). Versions anglaises à faire (US-055 à US-057). Durée de la pastille « Nouveau » : selon Q8 du lot 4, pas encore tranchée. Publié sur main le 30/11/2026.
+- Lot 5 (De ECC à S/4HANA) : le deck `mig` n'est pas à jour sur deux points (transition option jusqu'en 2035 sous conditions ; compatibility packs arrêtés le 31/05/2026 hors contrat cloud), alors que le schéma 0 y renvoie. Publié quand même sur décision de Walid du 27/11/2026 ; à corriger par Walid (US-058). Versions anglaises à faire (US-055 à US-057). Durée de la pastille « Nouveau » : selon Q8 du lot 4, pas encore tranchée. Publié sur main le 30/11/2026 (FR et EN). Phrase provisoire sous le lien du deck au schéma 0 (`plusNote`) : à retirer quand US-058 sera faite.
 - Lot 4 : Walid choisit parmi les besoins B-003 à B-010 de `besoins.md` (B-007, flux logistiques, en partie couvert par la section « Principaux flux logistiques »).
 - Flux Order-to-Cash : l'exemple cite « une compagnie aérienne » ; à remplacer par « un client industriel » si Walid le souhaite.
 - Les PDF sont des copies anonymisées des supports claude.ai (les originaux citent le client, l'employeur et des sites réels). Si un original change, il faut refaire l'export puis l'anonymisation avant de remplacer le PDF.

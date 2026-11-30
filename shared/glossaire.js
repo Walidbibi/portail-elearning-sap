@@ -21,6 +21,11 @@ const css=`
 :root{--gl-w:380px}
 #gl{position:fixed;top:0;right:0;bottom:0;width:var(--gl-w);background:var(--surface);color:var(--ink);border-left:1px solid var(--line);display:flex;flex-direction:column;z-index:15;font-family:"IBM Plex Sans",-apple-system,"Segoe UI",Arial,sans-serif;font-size:var(--t-15);line-height:1.55}
 #gl *{box-sizing:border-box}
+.gl-inline{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r-10);background:var(--bg);padding:10px 12px;font-size:var(--t-14)}
+.gl-inline p{margin:0 0 6px}.gl-inline .gl-f{color:var(--muted);font-size:var(--t-13)}
+.gl-inline .gl-dp-l{display:block;font-family:var(--mono);font-size:var(--t-12);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.gl-inline-b{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:40px;color:var(--accent);font-weight:600}
+.gl-inline-b:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
 body.gl-pinned{padding-right:var(--gl-w)}
 .gl-head{padding:18px 18px 10px;padding-top:max(18px,env(safe-area-inset-top,0px));padding-right:max(18px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line)}
 .gl-title{margin:0 0 10px;font-size:var(--t-17);font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -115,13 +120,26 @@ btnHide.addEventListener('click',hide);
 voile.addEventListener('click',hide);
 openBtn.addEventListener('click',show);
 window.addEventListener('resize',layout);
-// un terme cité dans une page (data-gl-terme) ouvre le glossaire sur sa définition ; une popup ouverte se ferme
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gl-terme]');if(!b)return;e.preventDefault();
-  const dl=b.closest('dialog[open]');if(dl)dl.close();
-  // exact, puis début du terme, puis pluriel (« Handling Units »), puis fin du terme (« GR/IR » pour « Compte GR/IR »)
-  const t=norm(b.dataset.glTerme),g=items.find(x=>norm(x.t)===t||norm(x.fr)===t)||items.find(x=>norm(x.t).startsWith(t))||items.find(x=>t.startsWith(norm(x.t)))||items.find(x=>norm(x.t).endsWith(' '+t));
+// un terme cité dans une page (data-gl-terme) ouvre le glossaire sur sa définition.
+// Dans une popup ouverte (dialog), la définition s'affiche dans la popup, qui reste ouverte ;
+// le bouton « Ouvrir dans le glossaire » (data-gl-ouvrir) ferme alors la popup et ouvre le panneau.
+// exact, puis début du terme, puis pluriel (« Handling Units »), puis fin du terme (« GR/IR » pour « Compte GR/IR »)
+const chercher=v=>{const t=norm(v);return items.find(x=>norm(x.t)===t||norm(x.fr)===t)||items.find(x=>norm(x.t).startsWith(t))||items.find(x=>t.startsWith(norm(x.t)))||items.find(x=>norm(x.t).endsWith(' '+t));};
+function ouvrirTerme(v){const g=chercher(v);
   cat='all';chips.querySelectorAll('.gl-chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.c==='all'));
-  q.value=g?g.t:b.dataset.glTerme;if(g)opened.add(g.i);render();show();});
+  q.value=g?g.t:v;if(g)opened.add(g.i);render();show();}
+document.addEventListener('click',e=>{
+  const o=e.target.closest&&e.target.closest('[data-gl-ouvrir]');
+  if(o){e.preventDefault();const dl=o.closest('dialog[open]');if(dl)dl.close();ouvrirTerme(o.dataset.glOuvrir);return;}
+  const b=e.target.closest&&e.target.closest('[data-gl-terme]');if(!b)return;e.preventDefault();
+  const dl=b.closest('dialog[open]'),g=chercher(b.dataset.glTerme);
+  if(dl&&g){const zone=dl.querySelector('.pop-b')||dl;let box=zone.querySelector('.gl-inline');
+    if(!box){box=document.createElement('div');box.className='gl-inline';box.setAttribute('role','region');box.setAttribute('aria-live','polite');zone.appendChild(box);}
+    box.setAttribute('aria-label',T('glossaire.titre')+' : '+g.t);
+    box.innerHTML=`<p><b>${esc(g.t)}</b>${g.f?` <span class="gl-f">${esc(g.f)}</span>`:''}</p><p>${esc(g.d)}</p>${g.dp?`<p class="gl-dp"><span class="gl-dp-l">${esc(T('glossaire.pourLeDP'))}</span>${esc(g.dp)}</p>`:''}<button type="button" class="gl-inline-b" data-gl-ouvrir="${esc(g.t)}">${esc(T('glossaire.ouvrirDans'))} →</button>`;
+    box.scrollIntoView({block:'nearest'});box.querySelector('.gl-inline-b').focus({preventScroll:true});return;}
+  if(dl)dl.close();
+  ouvrirTerme(b.dataset.glTerme);});
 document.addEventListener('keydown',e=>{
   const t=e.target;const typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable);
   if(e.key==='/'&&!typing){e.preventDefault();show();}

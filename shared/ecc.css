@@ -78,6 +78,7 @@ dialog.pop::backdrop{background:var(--marque);opacity:.55}
 .plus{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
 .plus h2{margin:0 0 6px;font:500 var(--t-12) var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .plus .b{font-weight:500}
+.plus-n{margin:8px 0 0;font-size:var(--t-13);color:var(--muted)}
 
 /* ================= SCHÉMA 0 ================= */
 .s0-head,.s0-row{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr) 72px;gap:12px;align-items:center}

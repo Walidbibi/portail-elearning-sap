@@ -46,7 +46,8 @@
     "aucun": "Aucun terme ne correspond à « {q} ».",
     "pourLeDP": "Pour le directeur de programme · ",
     "erreur": "Le glossaire n'a pas pu se charger. Rechargez la page ; si le problème persiste, vérifiez que le site est servi par un serveur.",
-    "marqueFr": "FR"
+    "marqueFr": "FR",
+    "ouvrirDans": "Ouvrir dans le glossaire"
   },
   "lecteur": {
     "titreOnglet": "Lecteur · {portail}",
