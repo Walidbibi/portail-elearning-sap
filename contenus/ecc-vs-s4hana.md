@@ -11,6 +11,8 @@ Exemple fil rouge : la vanne de carburant des flux du portail (1 240 vannes à 5
 
 Mise à jour du 26/11/2026 : un schéma 0 de vue générale s'ajoute en tête, à la demande de Walid. Les schémas 1 à 3 ne changent pas.
 
+Mise à jour du 30/11/2026 (schéma 1, décision de Walid après le rapport `rapports/2026-11-30-lot-5-ecc-s4hana.md`, point « étapes Fort d'office ») : P2P étape 3 « Réception de la marchandise » et O2C étape 4 « Préparation et sortie » passent de « fort » à « moyen à fort », précision « selon l'entrepôt ». Raison : le schéma 2 laisse Stock Room Management (effort faible à moyen) à côté d'EWM ; MATDOC et le code spécifique restent un effort quel que soit l'entrepôt, d'où le bas de fourchette « moyen ». « En S/4HANA » ne présente plus EWM comme seul chemin ; « Pour le DP » distingue Stock Room Management et EWM. Sections 1.1 à 1.4 ; autres étapes inchangées. Les vues `flux-p2p` et `flux-o2c` (FR et EN) sont à reprendre par la session principale.
+
 | Rang | Schéma | Forme | Pourquoi ce rang |
 |---|---|---|---|
 | 0 | ECC et S/4HANA en un coup d'œil | Deux colonnes ECC / S/4HANA reliées par six dimensions, plus un bandeau « Passer de l'un à l'autre » en pied | La porte d'entrée. Un DP débutant en SAP doit d'abord savoir ce qui distingue les deux produits avant de lire le détail logistique. Il renvoie vers les schémas 1 à 3 et vers les scénarios de mise en œuvre. |
@@ -180,11 +182,11 @@ Les deux flux existants, avec les mêmes étapes et le même exemple. Une bascul
 - Qui est touché : acheteurs, équipe données de base, équipe interfaces (tout échange qui lit les fiches fournisseurs).
 - Pour le DP : la conversion des fiches (**CVI**) est un préalable bloquant d'un brownfield. Lancer le nettoyage des fournisseurs des mois avant la conversion. Indicateur : nombre de fiches en erreur de conversion, à suivre chaque semaine.
 
-**Étape 3 · Réception de la marchandise** · Impact : fort
+**Étape 3 · Réception de la marchandise** · Impact : moyen à fort (selon l'entrepôt) · retouché le 30/11/2026
 - En ECC : chaque **entrée de marchandises** écrit un document article en deux tables (en-tête et postes) et met à jour des tables de stock agrégé. L'entrepôt tourne souvent avec **LE-WM**, dans l'ERP.
-- En S/4HANA : le document article est écrit dans une seule table, **MATDOC**. Le stock se calcule à la volée, sans tables d'agrégats. L'entrepôt passe à **EWM** (ou à Stock Room Management, voir schéma 2). Le reste de l'étape (livraison entrante, **ASN**) ne change pas.
+- En S/4HANA : le document article est écrit dans une seule table, **MATDOC**. Le stock se calcule à la volée, sans tables d'agrégats. L'entrepôt passe à **Stock Room Management** (même modèle que LE-WM, avec des fonctions en moins) ou à **EWM** : le choix est dans le schéma 2. Le reste de l'étape (livraison entrante, **ASN**) ne change pas.
 - Qui est touché : magasiniers (nouveaux écrans, nouveaux terminaux si EWM), équipe développement (programmes spécifiques qui lisent les anciennes tables), équipe reporting.
-- Pour le DP : SAP fournit des vues de compatibilité, donc le code qui lit les anciennes tables fonctionne en général ; celui qui y écrit doit être corrigé. Faire mesurer ce point par l'analyse de code (**ATC**) dès le cadrage. Le vrai coût de l'étape est le passage à EWM, souvent un projet dans le projet.
+- Pour le DP : SAP fournit des vues de compatibilité, donc le code qui lit les anciennes tables fonctionne en général ; celui qui y écrit doit être corrigé. Faire mesurer ce point par l'analyse de code (**ATC**) dès le cadrage : cet effort existe quel que soit l'entrepôt. Le reste dépend du choix d'entrepôt. Avec Stock Room Management, l'effort se limite au code spécifique et aux fonctions LE-WM absentes, à vérifier tôt. Avec EWM, c'est un projet dans le projet.
 
 **Étape 4 · Contrôle qualité** · Impact : faible
 - En ECC : **QM** crée le lot de contrôle à la réception ; la décision d'emploi libère ou bloque le stock.
@@ -224,11 +226,11 @@ Les deux flux existants, avec les mêmes étapes et le même exemple. Une bascul
 - Qui est touché : service expéditions, équipe EWM, équipe interfaces.
 - Pour le DP : le choix d'entrepôt (schéma 2) décide de la charge de cette étape. Suivre le nombre de livraisons non transmises à l'entrepôt pendant les tests et l'**hypercare**.
 
-**Étape 4 · Préparation et sortie** · Impact : fort
+**Étape 4 · Préparation et sortie** · Impact : moyen à fort (selon l'entrepôt) · retouché le 30/11/2026
 - En ECC : prélèvement par ordres de transfert LE-WM ; **sortie de marchandises** écrite dans les tables d'en-tête et de postes.
-- En S/4HANA : prélèvement par tâches EWM, avec **Handling Units** ; la sortie s'écrit dans **MATDOC**, le coût des ventes dans le **Universal Journal**.
+- En S/4HANA : quel que soit l'entrepôt, la sortie s'écrit dans **MATDOC** et le coût des ventes dans le **Universal Journal**. Le prélèvement dépend du choix d'entrepôt (schéma 2) : par ordres de transfert, comme en LE-WM, avec **Stock Room Management** ; par tâches d'entrepôt, avec **Handling Units**, avec **EWM**.
 - Qui est touché : préparateurs, chefs d'équipe entrepôt, équipe matériel (terminaux, imprimantes d'étiquettes).
-- Pour le DP : formation des opérateurs et matériel sur le chemin critique de la bascule entrepôt. Prévoir des répétitions en entrepôt réel, pas seulement en salle.
+- Pour le DP : le code spécifique qui écrit dans les anciennes tables de stock est à corriger dans tous les cas ; le faire mesurer par l'analyse de code (**ATC**). Avec Stock Room Management, les gestes des préparateurs changent peu : l'effort se limite au code spécifique et aux fonctions LE-WM absentes. Avec EWM, c'est un projet dans le projet : formation des opérateurs et matériel passent sur le chemin critique de la bascule entrepôt. Prévoir alors des répétitions en entrepôt réel, pas seulement en salle.
 
 **Étape 5 · Facturation** · Impact : faible à moyen
 - En ECC : la facture SD crée la créance, le chiffre d'affaires et la TVA ; l'impression passe par le système de messages (NAST).
@@ -256,11 +258,11 @@ Les deux flux existants, avec les mêmes étapes et le même exemple. Une bascul
 - Who is affected: buyers, master data team, interface team (any exchange that reads vendor records).
 - For the PD: converting the records (**CVI**) is a blocking prerequisite of a brownfield. Start supplier clean-up months before the conversion. Indicator: number of records failing conversion, tracked weekly.
 
-**Step 3 · Goods receipt** · Impact: high
+**Step 3 · Goods receipt** · Impact: medium to high (depending on the warehouse) · revised 11/30/2026
 - In ECC: each **goods receipt** writes a material document in two tables (header and items) and updates aggregated stock tables. The warehouse often runs on **LE-WM**, inside the ERP.
-- In S/4HANA: the material document goes into a single table, **MATDOC**. Stock is computed on the fly, with no aggregate tables. The warehouse moves to **EWM** (or Stock Room Management, see diagram 2). The rest of the step (inbound delivery, **ASN**) does not change.
+- In S/4HANA: the material document goes into a single table, **MATDOC**. Stock is computed on the fly, with no aggregate tables. The warehouse moves to **Stock Room Management** (same model as LE-WM, with fewer functions) or to **EWM**: the choice is in diagram 2. The rest of the step (inbound delivery, **ASN**) does not change.
 - Who is affected: warehouse clerks (new screens, new devices if EWM), development team (custom programs reading the old tables), reporting team.
-- For the PD: SAP provides compatibility views, so code that reads the old tables usually still works; code that writes to them must be fixed. Have this measured by code analysis (**ATC**) during scoping. The real cost of this step is the move to EWM, often a project within the project.
+- For the PD: SAP provides compatibility views, so code that reads the old tables usually still works; code that writes to them must be fixed. Have this measured by code analysis (**ATC**) during scoping: this effort exists whatever the warehouse. The rest depends on the warehouse choice. With Stock Room Management, the effort is limited to custom code and to the missing LE-WM functions, to be checked early. With EWM, it is a project within the project.
 
 **Step 4 · Quality inspection** · Impact: low
 - In ECC: **QM** creates the inspection lot at receipt; the usage decision releases or blocks the stock.
@@ -300,11 +302,11 @@ Les deux flux existants, avec les mêmes étapes et le même exemple. Une bascul
 - Who is affected: shipping, EWM team, interface team.
 - For the PD: the warehouse choice (diagram 2) sets the load of this step. Track deliveries not passed to the warehouse during testing and **hypercare**.
 
-**Step 4 · Picking and issue** · Impact: high
+**Step 4 · Picking and issue** · Impact: medium to high (depending on the warehouse) · revised 11/30/2026
 - In ECC: picking by LE-WM transfer orders; **goods issue** written to header and item tables.
-- In S/4HANA: picking by EWM tasks, with **Handling Units**; the goods issue goes to **MATDOC**, the cost of goods sold to the **Universal Journal**.
+- In S/4HANA: whatever the warehouse, the goods issue goes to **MATDOC** and the cost of goods sold to the **Universal Journal**. Picking depends on the warehouse choice (diagram 2): by transfer orders, as in LE-WM, with **Stock Room Management**; by warehouse tasks, with **Handling Units**, with **EWM**.
 - Who is affected: pickers, warehouse team leads, hardware team (scanners, label printers).
-- For the PD: operator training and hardware sit on the critical path of the warehouse cutover. Plan rehearsals in the real warehouse, not only in a training room.
+- For the PD: custom code that writes to the old stock tables must be fixed in every case; have it measured by code analysis (**ATC**). With Stock Room Management, pickers' work changes little: the effort is limited to custom code and to the missing LE-WM functions. With EWM, it is a project within the project: operator training and hardware sit on the critical path of the warehouse cutover. Then plan rehearsals in the real warehouse, not only in a training room.
 
 **Step 5 · Billing** · Impact: low to medium
 - In ECC: the SD invoice creates the receivable, revenue and VAT; printing goes through the message system (NAST).
