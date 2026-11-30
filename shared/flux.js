@@ -1,6 +1,7 @@
 /* Principaux flux logistiques : affichage commun des huit pages (quatre flux, FR et EN).
    Chaque page porte son contenu dans <script type="application/json" id="flux-data"> et un squelette :
-   #ctl (boutons), #dg (dessin), #hint, #det (détail de l'étape), #bd (ce que voit la comptabilité).
+   #start (suivre l'exemple), #hint, #dg (dessin). Le détail d'une étape s'ouvre dans une popup créée ici (US-068) :
+   mini-parcours des étapes (champ "court"), détail, « Ce que voit la comptabilité » en version compacte.
    Couleur du flux : "k" (1 bleu, 2 vert, 3 brun, 4 violet), traduite en jetons de theme.css.
    Vue « ECC → S/4HANA » (US-051) : si des étapes ont un champ s4 {impact, de, precision, ecc, s4, qui, dp, lien},
    une bascule « Le flux » / « ECC → S/4HANA » s'ajoute au-dessus du dessin ; ?vue=s4 l'ouvre sur cette vue.
@@ -17,10 +18,10 @@ const fmt=n=>new Intl.NumberFormat(D.lang).format(n);
 const COULEURS={1:'--c1',2:'--c5',3:'--c3',4:'--k-act'};
 document.querySelector('main').style.setProperty('--k',`var(${COULEURS[D.k]||'--c1'})`);
 $('hint').textContent=U.hint;
-$('prev').textContent='← '+U.prev;$('next').textContent=U.next+' →';
-let s=0,timer=null;const N=D.steps.length;
-// ?etape=N ouvre directement l'étape N (bandeau d'un flux parent vers un zoom)
-{const e=+new URLSearchParams(location.search).get('etape');if(e>=1&&e<=N)s=e-1;}
+$('start').textContent=U.play;
+let s=0,last=null;const N=D.steps.length;
+// ?etape=N ouvre directement l'étape N dans la popup (bandeau d'un flux parent vers un zoom)
+const ETAPE=(e=>e>=1&&e<=N?e:0)(+new URLSearchParams(location.search).get('etape'));if(ETAPE)s=ETAPE-1;
 // vue ECC → S/4HANA
 const S4=D.steps.some(st=>st.s4);let vueS4=false,T=null;
 const NIV={faible:1,moyen:2,fort:3};
@@ -44,7 +45,7 @@ function dessin(){
   for(let i=0;i<N-1;i++){const a=D.steps[i],b=D.steps[i+1];const x1=nx(i)+NW,y1=ny(a.lane)+NH/2,x2=nx(i+1),y2=ny(b.lane)+NH/2,xm=(x1+x2)/2;
     h+=`<path class="ar" data-a="${i}" d="M${x1} ${y1} H${xm} V${y2} H${x2-1}" marker-end="url(#ah)"/>`}
   D.steps.forEach((st,i)=>{const x=nx(i),y=ny(st.lane);const lines=wrap(st.t,20).slice(0,3);const v=vueS4&&st.s4;const lh=14,top=y+NH/2-(lines.length*lh)/2+10-(v?5:0);
-    h+=`<g class="nd" data-i="${i}" tabindex="0" role="button" aria-label="${esc(U.step)} ${i+1} : ${esc(st.t)}${v?' · '+esc(T('ecc.bascule.impactAria',{n:pastLbl(st.s4)})):''}"><rect x="${x}" y="${y}" width="${NW}" height="${NH}" rx="10"/>`+lines.map((t,j)=>`<text class="nt" x="${x+NW/2}" y="${top+j*lh}">${esc(t)}</text>`).join('')+`<g class="nb"><circle cx="${x+4}" cy="${y+4}" r="11"/><text x="${x+4}" y="${y+8}">${i+1}</text></g>`;
+    h+=`<g class="nd" data-i="${i}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="${esc(U.step)} ${i+1} : ${esc(st.t)}${v?' · '+esc(T('ecc.bascule.impactAria',{n:pastLbl(st.s4)})):''}"><rect x="${x}" y="${y}" width="${NW}" height="${NH}" rx="10"/>`+lines.map((t,j)=>`<text class="nt" x="${x+NW/2}" y="${top+j*lh}">${esc(t)}</text>`).join('')+`<g class="nb"><circle cx="${x+4}" cy="${y+4}" r="11"/><text x="${x+4}" y="${y+8}">${i+1}</text></g>`;
     // pastille d'impact : un mot et une jauge, jamais la couleur seule
     if(v){const t=pastLbl(st.s4),w=Math.round(t.length*6.5)+34,px=x+NW/2-w/2,py=y+NH-9;
       h+=`<g class="ipg ${st.s4.impact}${st.s4.de?' plage':''}" aria-hidden="true"><rect x="${px}" y="${py}" width="${w}" height="18" rx="9"/>${[0,1,2].map(k=>`<rect class="bar${k<NIV[st.s4.impact]?' f':''}" x="${px+8+k*5}" y="${py+5}" width="3" height="8" rx="1"/>`).join('')}<text x="${px+26+(w-34)/2}" y="${py+13}">${esc(t)}</text></g>`;}
@@ -61,16 +62,28 @@ function cum(k,upto){const b=D.board.find(x=>x.k===k);let v=b.base;for(let i=0;i
 // bandeau vers un zoom (flux de l'entrepôt) ; dans la vue ECC → S/4HANA, il ouvre le zoom sur cette vue
 function zoomHtml(st){if(!st.zoom||!T)return '';const z=st.zoom,q=[vueS4?'vue=s4':'',z.etape?'etape='+z.etape:''].filter(Boolean).join('&'),u=new URL(z.href+(q?'?'+q:''),BASE).href;
   return `<a class="zoom" href="${u}"><span><b>${esc(T('ecc.zoom.voir'))}</b><small>${esc(T('ecc.zoom.sous',{titre:z.titre,n:z.n}))}${vueS4?' · '+esc(T('ecc.bascule.s4')):''}</small></span><span class="zf" aria-hidden="true">→</span></a>`;}
+// popup du détail, ajoutée à la fin de la page
+const K=`var(${COULEURS[D.k]||'--c1'})`;
+document.body.insertAdjacentHTML('beforeend',`<div class="ov" id="ov" hidden><div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-titre">
+<button class="x" id="x" type="button" aria-label="${esc(U.close)}">×</button>
+<div class="dlg-h"><div class="eb" id="dlg-eb"></div><h2 id="dlg-titre" tabindex="-1"></h2></div>
+<ol class="mini" id="mini" aria-label="${esc(U.mini)}">${D.steps.map((st,i)=>`<li><button type="button" class="mp" data-i="${i}" aria-label="${esc(U.step)} ${i+1} : ${esc(st.t)}"><b>${i+1}</b><span>${esc(st.court||st.t)}</span></button></li>`).join('')}</ol>
+<div class="corps" id="corps" aria-live="polite"></div>
+<div class="nav"><button type="button" class="nv" id="prev">← ${esc(U.prev)}</button><span id="cnt"></span><button type="button" class="nv" id="next">${esc(U.next)} →</button></div>
+</div></div>`);
+const ov=$('ov'),dlg=$('dlg');ov.style.setProperty('--k',K);
 function render(){
   // la ligne « Détaille : … » vise la même vue que la page
   const zd=document.querySelector('.zoom-de a');if(zd&&D.zoomDe)zd.href=new URL(D.zoomDe[1]+(vueS4?'?vue=s4':''),BASE).href;
   const st=D.steps[s];
-  document.querySelectorAll('.nd').forEach(n=>{const i=+n.dataset.i;n.classList.toggle('on',i===s);n.classList.toggle('done',i<s);n.setAttribute('aria-pressed',i===s)});
+  document.querySelectorAll('.nd').forEach(n=>{const i=+n.dataset.i;n.classList.toggle('on',i===s);n.classList.toggle('done',i<s)});
   document.querySelectorAll('.ar').forEach(a=>a.classList.toggle('done',+a.dataset.a<s));
-  $('cnt').textContent=U.step+' '+(s+1)+' '+U.of+' '+N;
+  document.querySelectorAll('.mp').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('done',i<s);if(i===s)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.parentNode.classList.toggle('done',i<s)});
+  $('dlg-eb').textContent=`${U.step} ${s+1} ${U.of} ${N} · ${D.lanes[st.lane][0]}`;
+  $('dlg-titre').textContent=st.t;
+  $('cnt').innerHTML=`${s+1} / ${N}<span class="kbd"> · ${esc(U.keys)}</span>`;
   $('prev').disabled=s===0;$('next').disabled=s===N-1;
-  $('play').textContent=timer?U.pause:U.play;
-  let h=`<h2>${s+1}. ${esc(st.t)}</h2><div class="meta"><span class="chip"><i>${esc(U.who)}</i>${esc(st.who)}</span><span class="chip"><i>${esc(U.mod)}</i>${esc(st.mod)}</span><span class="chip"><i>${esc(U.doc)}</i>${esc(st.doc)}</span></div><p class="what">${GL(esc(st.what))}</p>${zoomHtml(st)}<div class="grid">`;
+  let h=`<div class="meta"><span class="chip"><i>${esc(U.who)}</i>${esc(st.who)}</span><span class="chip"><i>${esc(U.mod)}</i>${esc(st.mod)}</span><span class="chip"><i>${esc(U.doc)}</i>${esc(st.doc)}</span></div><p class="what">${GL(esc(st.what))}</p>${zoomHtml(st)}<div class="grid">`;
   h+=`<div class="box"><h3>${esc(U.sap)}</h3><ul>${st.sap.map(x=>`<li>${GL(esc(x))}</li>`).join('')}</ul></div>`;
   h+=`<div class="box"><h3>${esc(U.ex)}</h3><p>${GL(esc(st.ex))}</p></div>`;
   if(st.acct)h+=`<div class="box w2"><h3>${esc(U.entry)}</h3><div class="entry"><div class="side"><b>${esc(U.debit)}</b>${esc(st.acct.d)}</div><div class="amt">${fmt(st.acct.a)} ${esc(U.unit)} →</div><div class="side"><b>${esc(U.credit)}</b>${esc(st.acct.c)}</div></div>${st.acctNote?`<p class="small">${esc(st.acctNote)}</p>`:''}<p class="small">${esc(U.entryNote)}</p></div>`;
@@ -79,25 +92,45 @@ function render(){
     h+=`<div class="box w2 s4b"><div class="s4h"><h3>${esc(T('ecc.bascule.titre'))}</h3>${ipHtml(x,true)}</div>${x.prealable?`<p class="prea-n">${esc(T('ecc.bascule.prealableNote'))}</p>`:''}<div class="avap"><div class="e"><b>${esc(T('ecc.enEcc'))}</b><p>${md(x.ecc)}</p></div><div class="fl" aria-hidden="true">→</div><div class="s"><b>${esc(T('ecc.enS4'))}</b><p>${md(x.s4)}</p></div></div><div class="qd"><div><h4>${esc(T('ecc.qui'))}</h4><p>${md(x.qui)}</p></div><div class="dp"><h4>${esc(T('ecc.dp'))}</h4><p>${md(x.dp)}</p>${l}</div></div></div>`;}
   h+=`<div class="box watch"><h3>${esc(U.watch)}</h3><p>${GL(esc(st.watch))}</p></div>`;
   h+=`<div class="box"><h3>${esc(U.terms)}</h3><div class="terms">${st.terms.map((t,j)=>`<button type="button" class="tm" data-j="${j}" aria-expanded="false">${esc(t[0])}</button>`).join('')}</div><p class="def" id="def" hidden></p></div></div>`;
-  $('det').innerHTML=h;
+  // ce que voit la comptabilité : version compacte, soldes cumulés jusqu'à l'étape
   const hasBase=D.board.some(b=>b.base);
-  let b=`<h2>${esc(U.board)}</h2><p class="bn">${esc(hasBase?U.bnoteBase:U.bnote)}</p><div class="bg">`;
-  D.board.forEach(bd=>{const v=cum(bd.k,s);let mx=1;for(let i=-1;i<N;i++){const x=i<0?bd.base:cum(bd.k,i);mx=Math.max(mx,Math.abs(x))}
-    const d=st.delta[bd.k]||0;
-    b+=`<div class="bc${d?' ch':''}"><div class="bl">${esc(bd.l)}</div><div class="bv${v<0?' neg':''}">${fmt(v)} ${esc(uBoard(v))}</div><div class="bt"><span class="${v<0?'neg':''}" style="width:${Math.round(Math.abs(v)/mx*100)}%"></span></div><div class="dl">${d?(d>0?'+':'−')+fmt(Math.abs(d))+' '+esc(uBoard(d))+' · '+esc(U.changed):''}</div></div>`});
-  $('bd').innerHTML=b+'</div>';
+  h+=`<div class="bdc"><h3>${esc(U.board)}</h3><p class="bn">${esc(hasBase?U.bnoteBase:U.bnote)}</p><div class="bg">`;
+  D.board.forEach(bd=>{const v=cum(bd.k,s),d=st.delta[bd.k]||0;
+    h+=`<div class="bc${d?' ch':''}"><div class="bl">${esc(bd.l)}</div><div class="bv${v<0?' neg':''}">${fmt(v)} ${esc(uBoard(v))}</div><div class="dl">${d?(d>0?'+':'−')+fmt(Math.abs(d))+' '+esc(uBoard(d))+' · '+esc(U.changed):''}</div></div>`});
+  $('corps').innerHTML=h+'</div></div>';
+  dlg.scrollTop=0;
 }
-function go(i){s=Math.max(0,Math.min(N-1,i));render()}
-function stop(){if(timer){clearInterval(timer);timer=null}}
-$('dg').addEventListener('click',e=>{const n=e.target.closest('.nd');if(!n)return;stop();go(+n.dataset.i)});
-$('dg').addEventListener('keydown',e=>{const n=e.target.closest&&e.target.closest('.nd');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();stop();go(+n.dataset.i)}});
-$('prev').onclick=()=>{stop();go(s-1)};$('next').onclick=()=>{stop();go(s+1)};
-$('play').onclick=()=>{if(timer){stop();render();return}if(s>=N-1)s=0;timer=setInterval(()=>{if(s>=N-1){stop();render();return}go(s+1)},3200);render()};
-$('det').addEventListener('click',e=>{const t=e.target.closest('.tm');if(!t)return;const open=t.getAttribute('aria-expanded')==='true';document.querySelectorAll('.tm').forEach(x=>x.setAttribute('aria-expanded','false'));const d=$('def');if(open){d.hidden=true}else{t.setAttribute('aria-expanded','true');const term=D.steps[s].terms[+t.dataset.j];d.innerHTML='<b>'+esc(term[0])+'</b> : '+esc(term[1]);d.hidden=false}});
-// flèches gauche / droite : étape précédente / suivante, sauf dans un champ (recherche du glossaire)
-document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('button,input,textarea,select,[contenteditable]');if(c)return;
-  if(e.key==='ArrowRight'){e.preventDefault();stop();go(s+1)}else if(e.key==='ArrowLeft'){e.preventDefault();stop();go(s-1)}});
+function open(i,src){
+  s=Math.max(0,Math.min(N-1,i));if(src)last=src;
+  const etaitFerme=ov.hidden;ov.hidden=false;document.body.classList.add('modal-ouverte');render();
+  if(etaitFerme)$('dlg-titre').focus();
+}
+function close(){
+  ov.hidden=true;document.body.classList.remove('modal-ouverte');
+  const n=document.querySelector(`.nd[data-i="${s}"]`);(n||last||$('start')).focus();
+}
+$('dg').addEventListener('click',e=>{const n=e.target.closest('.nd');if(n)open(+n.dataset.i,n)});
+$('dg').addEventListener('keydown',e=>{const n=e.target.closest&&e.target.closest('.nd');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(+n.dataset.i,n)}});
+$('start').onclick=e=>open(0,e.currentTarget);
+$('prev').onclick=()=>open(s-1);$('next').onclick=()=>open(s+1);
+$('x').onclick=close;
+$('mini').addEventListener('click',e=>{const b=e.target.closest('.mp');if(b){open(+b.dataset.i);b.focus()}});
+ov.addEventListener('click',e=>{if(e.target===ov)close()});
+$('corps').addEventListener('click',e=>{const t=e.target.closest('.tm');if(!t)return;const open=t.getAttribute('aria-expanded')==='true';document.querySelectorAll('.tm').forEach(x=>x.setAttribute('aria-expanded','false'));const d=$('def');if(open){d.hidden=true}else{t.setAttribute('aria-expanded','true');const term=D.steps[s].terms[+t.dataset.j];d.innerHTML='<b>'+esc(term[0])+'</b> : '+esc(term[1]);d.hidden=false}});
+// clavier dans la popup : Échap ferme, ← → changent d'étape, Tab boucle dans la popup.
+// Le glossaire garde ses touches : tiroir ouvert par-dessus, ou focus dans le glossaire épinglé.
+document.addEventListener('keydown',e=>{
+  if(ov.hidden||document.querySelector('#gl.open'))return;
+  if(!dlg.contains(e.target)&&e.target!==document.body)return;
+  if(e.key==='Escape'){e.preventDefault();close();return}
+  if(e.key==='ArrowRight'&&s<N-1){e.preventDefault();open(s+1)}
+  else if(e.key==='ArrowLeft'&&s>0){e.preventDefault();open(s-1)}
+  else if(e.key==='Tab'){const f=[...dlg.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&(document.activeElement===a||!dlg.contains(document.activeElement))){e.preventDefault();z.focus()}
+    else if(!e.shiftKey&&(document.activeElement===z||!dlg.contains(document.activeElement))){e.preventDefault();a.focus()}}
+});
 dessin();render();
+if(ETAPE)open(ETAPE-1);
 // le glossaire chargé, le détail se redessine avec ses liens
 document.addEventListener('sap-glossaire-pret',()=>render());
 // la bascule n'apparaît que si le flux a des données s4 ; elle attend les libellés (chargés après ce script)

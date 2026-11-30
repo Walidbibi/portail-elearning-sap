@@ -27,6 +27,7 @@
   --page-blanc:#FFFFFF;
   /* ombres */
   --shadow:0 12px 40px rgba(17,26,40,.22);--shadow-fort:0 18px 50px rgba(17,26,40,.28);--page-shadow:0 6px 28px rgba(17,26,40,.18);
+  --voile:rgba(10,15,25,.5);
   /* schéma des rôles, harmonisé avec le site (US-037) : instances en gris, client en violet, intégrateur en sarcelle */
   --sch-bg:#F3F5F8;--sch-card:#FFFFFF;--sch-text:#17202E;--sch-muted:#5A6577;--sch-line:#D5DBE4;--sch-arrow:#8A94A6;
   --sch-gray-f:#EBEFF5;--sch-gray-s:#8A94A6;--sch-gray-t:#17202E;--sch-gray-st:#5A6577;
@@ -51,6 +52,7 @@
   --t0:#222936;--t1:#1C2740;--t2:#16303A;--t3:#33291A;--t4:#3A2220;--t5:#183224;
   --gate:#E9EDF3;--gate-ink:#12161D;--ph-ink:#12161D;--aibg:#25213A;--aiink:#B7A9F2;--risk:#EC8A7C;
   --shadow:0 12px 40px rgba(0,0,0,.55);--shadow-fort:0 18px 50px rgba(0,0,0,.55);--page-shadow:0 6px 28px rgba(0,0,0,.6);
+  --voile:rgba(0,0,0,.6);
   --sch-bg:#12161D;--sch-card:#1B212B;--sch-text:#E9EDF3;--sch-muted:#A3ADBD;--sch-line:#323B49;--sch-arrow:#7D8798;
   --sch-gray-f:#222936;--sch-gray-s:#7D8798;--sch-gray-t:#E9EDF3;--sch-gray-st:#A3ADBD;
   --sch-pur-f:#25213A;--sch-pur-s:#B7A9F2;--sch-pur-t:#E4DEFF;--sch-pur-st:#C9BEF7;
@@ -68,6 +70,7 @@
   --t0:#222936;--t1:#1C2740;--t2:#16303A;--t3:#33291A;--t4:#3A2220;--t5:#183224;
   --gate:#E9EDF3;--gate-ink:#12161D;--ph-ink:#12161D;--aibg:#25213A;--aiink:#B7A9F2;--risk:#EC8A7C;
   --shadow:0 12px 40px rgba(0,0,0,.55);--shadow-fort:0 18px 50px rgba(0,0,0,.55);--page-shadow:0 6px 28px rgba(0,0,0,.6);
+  --voile:rgba(0,0,0,.6);
   --sch-bg:#12161D;--sch-card:#1B212B;--sch-text:#E9EDF3;--sch-muted:#A3ADBD;--sch-line:#323B49;--sch-arrow:#7D8798;
   --sch-gray-f:#222936;--sch-gray-s:#7D8798;--sch-gray-t:#E9EDF3;--sch-gray-st:#A3ADBD;
   --sch-pur-f:#25213A;--sch-pur-s:#B7A9F2;--sch-pur-t:#E4DEFF;--sch-pur-st:#C9BEF7;

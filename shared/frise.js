@@ -118,6 +118,10 @@ svg.addEventListener('keydown',e=>{const g=e.target.closest('[data-k]');if(g&&(e
 body.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&g.dataset.go)open(g.dataset.go,last);});
 $('start').addEventListener('click',e=>open(SEQ[0],e.currentTarget));
 ov.addEventListener('click',e=>{if(e.target===ov)close();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close();});
+document.addEventListener('keydown',e=>{if(ov.hidden||document.querySelector('#gl.open'))return;if(e.key==='Escape'){close();return}
+  // Tab boucle dans la popup : le focus ne repart pas derrière le voile
+  if(e.key==='Tab'&&(dlg.contains(e.target)||e.target===document.body)){const f=[...dlg.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&(document.activeElement===a||!dlg.contains(document.activeElement))){e.preventDefault();z.focus()}
+    else if(!e.shiftKey&&(document.activeElement===z||!dlg.contains(document.activeElement))){e.preventDefault();a.focus()}}});
 }
 })();

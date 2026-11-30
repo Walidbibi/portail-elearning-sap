@@ -182,6 +182,16 @@ for (const [cle, d] of Object.entries(docs)) {
   if (versions.size > 1) erreur('index.html', 1, `numéros de version différents selon les pages (${[...versions.keys()].join(', ')}) : lancer node outils/version.mjs`);
 }
 
+// 4 quater bis. Flux logistiques : chaque étape a un libellé court (mini-parcours de la popup, US-068)
+for (const f of readdirSync(join(RACINE, 'schemas')).filter(x => /^flux-.*\.html$/.test(x)).map(x => `schemas/${x}`)) {
+  const t = readFileSync(join(RACINE, f), 'utf8');
+  const m = t.match(/<script type="application\/json" id="flux-data">([\s\S]*?)<\/script>/);
+  if (!m) { erreur(f, 1, 'contenu du flux (id="flux-data") introuvable'); continue; }
+  let D; try { D = JSON.parse(m[1]); } catch (e) { erreur(f, ligneDe(t, 'flux-data'), `JSON du flux mal formé : ${e.message}`); continue; }
+  (D.steps || []).forEach((st, i) => { if (!st.court) erreur(f, ligneDe(t, 'flux-data'), `étape ${i + 1} (« ${st.t} ») sans libellé court ("court")`); });
+  for (const k of ['play', 'close', 'mini', 'keys']) if (!D.ui || !D.ui[k]) erreur(f, ligneDe(t, 'flux-data'), `texte d'interface « ui.${k} » absent`);
+}
+
 // 4 quinquies. Couleurs : seulement dans shared/theme.css (les JSON de données ne sont pas concernés)
 for (const f of ['index.html', 'lecteur.html', ...['frises', 'schemas'].flatMap(d => readdirSync(join(RACINE, d)).filter(x => x.endsWith('.html')).map(x => `${d}/${x}`)),
   ...readdirSync(join(RACINE, 'shared')).filter(x => /\.(js|css)$/.test(x) && x !== 'theme.css').map(x => `shared/${x}`)]) {

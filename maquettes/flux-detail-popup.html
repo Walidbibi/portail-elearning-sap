@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maquette · Flux logistiques : le détail d'une étape en popup</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+/* Maquette statique : détail d'une étape des flux logistiques dans une popup (retour de Walid, 30/11/2026).
+   Couleurs, tailles et rayons : uniquement les variables de shared/theme.css. Couleur du flux P2P : --c1. */
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:var(--t-15)/1.5 var(--sans)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+body.modal-ouverte{overflow:hidden}
+
+/* ---------- habillage de la maquette ---------- */
+.mq{max-width:1040px;margin:0 auto;padding:16px 16px 0}
+.mq-banner{border:1px dashed var(--k-act);background:var(--aibg);border-radius:var(--r-14);padding:14px 16px}
+.mq-tag{font:500 var(--t-12) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--aiink)}
+.mq-banner h1{font-size:var(--t-20);line-height:1.25;margin:4px 0 8px}
+.mq-banner p,.mq-banner li{font-size:var(--t-14);margin:0 0 6px;max-width:92ch}
+.mq-banner ul{margin:0 0 8px;padding-left:18px}
+.mq-banner h2{font:500 var(--t-12) var(--mono);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mq-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px;font-size:var(--t-13);color:var(--muted)}
+.mq-ctl>span{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r-6);overflow:hidden;background:var(--surface)}
+.seg button{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;font-size:var(--t-14);font-weight:600;color:var(--ink)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.seg button:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+
+/* ---------- en-tête simplifié de Jalon ---------- */
+.ent{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1040px;margin:0 auto;padding:14px 16px 0;font-size:var(--t-14)}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:var(--t-17)}
+.logo i{width:12px;height:12px;background:var(--jalon);transform:rotate(45deg);display:inline-block}
+.ariane{color:var(--muted)}
+.lg{margin-left:auto;font:500 var(--t-12) var(--mono);color:var(--muted)}
+
+/* ---------- page du flux (reprend shared/flux.css) ---------- */
+main{max-width:1040px;margin:0 auto;padding:20px 16px 48px;--k:var(--c1)}
+.eb{font:500 var(--t-12) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+main h1{font-size:var(--t-32);line-height:1.15;margin:4px 0 2px}
+.sous{font-size:var(--t-17);color:var(--k);font-weight:600;margin:0 0 8px}
+.intro{color:var(--muted);margin:0 0 16px;max-width:76ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-14);padding:14px}
+.ctl{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:40px;border:1px solid var(--line);border-radius:var(--r-6);padding:6px 12px;background:var(--surface);color:var(--ink);font:600 var(--t-14) var(--sans)}
+.btn:hover{border-color:var(--k)}
+.btn.pri{background:var(--k);border-color:var(--k);color:var(--surface)}
+.btn[disabled]{opacity:.45;cursor:default;border-style:dashed}
+.btn:focus-visible,.nd:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.hint{color:var(--muted);font-size:var(--t-13);margin:0}
+.dg{overflow-x:auto}
+.dg svg{display:block;margin:0 auto}
+.band{fill:var(--bg)}.band.alt{fill:var(--soft)}
+.ln{fill:var(--ink);font:600 12.5px var(--sans)}.lm{fill:var(--muted);font:500 11px var(--mono)}
+.nd{cursor:pointer;outline:none}
+.nd rect{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.nd:hover rect{stroke:var(--k)}
+.nd.done rect{fill:var(--accent-soft)}
+.nd.on rect{stroke:var(--k);stroke-width:3;fill:var(--surface)}
+.nd:focus-visible rect{stroke:var(--focus);stroke-width:3}
+.nt{fill:var(--ink);font:600 12px var(--sans);text-anchor:middle}
+.nb circle{fill:var(--surface);stroke:var(--k);stroke-width:1.5}
+.nd.done .nb circle,.nd.on .nb circle{fill:var(--k)}
+.nb text{fill:var(--ink);font:700 11px var(--mono);text-anchor:middle}
+.nd.done .nb text,.nd.on .nb text{fill:var(--surface)}
+.ar{fill:none;stroke:var(--muted);stroke-width:1.6}
+.ar.done{stroke:var(--k);stroke-width:2.2}
+.foot{margin-top:14px;font-size:var(--t-13);color:var(--muted)}
+/* variante B : place sous le schéma pour que le tiroir ne le cache pas */
+body.mode-b.tiroir-ouvert main{padding-bottom:62vh}
+
+/* ---------- popup du détail ---------- */
+.ov{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:color-mix(in srgb,var(--marque) 55%,transparent);--k:var(--c1)}
+.dlg{background:var(--surface);color:var(--ink);border-radius:var(--r-14);box-shadow:var(--shadow-fort);width:100%;max-width:820px;max-height:100%;overflow:auto;position:relative;border-top:6px solid var(--k);display:flex;flex-direction:column}
+.dlg-h{padding:16px 60px 10px 24px}
+.dlg-h .eb{color:var(--k)}
+.dlg-h h2{margin:2px 0 0;font-size:var(--t-24);line-height:1.25;text-wrap:balance}
+.x{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:var(--r-6);display:grid;place-items:center;font-size:var(--t-24);color:var(--muted)}
+.x:hover,.x:focus-visible{background:var(--bg);color:var(--ink)}
+.x:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* mini-parcours : le schéma résumé reste visible dans la popup */
+.mini{list-style:none;margin:0;padding:6px 24px 12px;display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line)}
+.mini li{display:flex;align-items:center;gap:4px;flex:1 1 0;min-width:0}
+.mini li:last-child{flex:0 1 auto}
+.mini li:not(:last-child)::after{content:"";flex:1;min-width:6px;height:2px;background:var(--line);border-radius:1px}
+.mini li.done::after{background:var(--k)}
+.mp{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;min-width:40px;padding:0 10px 0 4px;border:1px solid var(--line);border-radius:var(--r-pastille);background:var(--surface);font-size:var(--t-13);font-weight:600;white-space:nowrap}
+.mp b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--k);font:700 var(--t-12) var(--mono)}
+.mp:hover{border-color:var(--k)}
+.mp.done b{background:var(--k);color:var(--surface)}
+.mp[aria-current="step"]{border-color:var(--k);box-shadow:inset 0 0 0 1px var(--k)}
+.mp[aria-current="step"] b{background:var(--k);color:var(--surface)}
+.mp:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media (max-width:900px){.mp span{display:none}.mp{padding:0;justify-content:center}.mp b{width:30px;height:30px}}
+
+.corps{padding:12px 24px 16px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{font-size:var(--t-13);background:var(--soft);border-radius:var(--r-6);padding:2px 9px}
+.chip i{font:500 11px var(--mono);font-style:normal;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-right:5px}
+.what{margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{border:1px solid var(--line);border-radius:var(--r-10);padding:10px 12px;font-size:var(--t-14);min-width:0}
+.box h3{margin:0 0 5px;font:500 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.box p{margin:0}.box ul{margin:0;padding-left:18px}.box li{margin:2px 0}
+.box.w2{grid-column:1/-1}
+.watch{background:var(--accent-soft);border-color:transparent}.watch h3{color:var(--accent)}
+.entry{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.side{flex:1;min-width:150px;border-radius:var(--r-6);padding:8px 10px;border:1.5px solid var(--k)}
+.side b{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--k)}
+.amt{align-self:center;font:700 var(--t-15) var(--mono)}
+.small{font-size:var(--t-13);color:var(--muted);margin-top:6px}
+.terms{display:flex;flex-wrap:wrap;gap:6px}
+.tm{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:40px;border:1px dashed var(--muted);border-radius:var(--r-6);padding:2px 10px;font-size:var(--t-14)}
+.tm[aria-expanded=true]{background:var(--soft);border-style:solid}
+.tm:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.def{margin:8px 0 0;font-size:var(--t-14)}
+/* ce que voit la comptabilité : version compacte dans la popup */
+.bdc h3{margin:14px 0 2px;font:500 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.bdc .bn{color:var(--muted);font-size:var(--t-13);margin:0 0 8px}
+.bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.bc{border:1px solid var(--line);border-radius:var(--r-10);padding:7px 10px}
+.bc.ch{border-color:var(--k);box-shadow:inset 0 -3px 0 var(--k)}
+.bl{font-size:12.5px;color:var(--muted);line-height:1.3}
+.bv{font:700 var(--t-15) var(--mono);margin:2px 0 0}.bv.neg{color:var(--risk)}
+.dl{font:500 var(--t-12) var(--mono);color:var(--k);min-height:16px}
+/* navigation collée en bas de la popup, comme dans les frises */
+.nav{position:sticky;bottom:0;margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 24px;background:var(--surface);border-top:1px solid var(--line);font:500 var(--t-12) var(--mono);color:var(--muted)}
+.nv{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;background:var(--gate);color:var(--gate-ink);border-radius:var(--r-6);padding:0 14px;font:600 var(--t-14) var(--sans)}
+.nv:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.nv[disabled]{background:transparent;color:var(--muted);outline:1px dashed var(--muted);outline-offset:-1px;cursor:default}
+.kbd{display:none}
+@media (min-width:721px){.kbd{display:inline}}
+
+/* variante B : tiroir du bas, sans voile, le schéma reste visible et cliquable au-dessus */
+body.mode-b .ov{background:none;pointer-events:none;align-items:flex-end;padding-bottom:0}
+body.mode-b .dlg{pointer-events:auto;max-width:1008px;max-height:58vh;border-radius:var(--r-14) var(--r-14) 0 0;box-shadow:var(--shadow)}
+
+/* glossaire épinglé simulé (au-delà de 1100 px) : la popup se centre dans la colonne de contenu */
+.gl{display:none}
+@media (min-width:1100px){
+  body.gl-pinned{--gl-w:340px}
+  body.gl-pinned .gl{display:block;position:fixed;top:0;right:0;bottom:0;width:var(--gl-w);background:var(--surface);border-left:1px solid var(--line);padding:18px 16px;z-index:30;font-size:var(--t-14)}
+  body.gl-pinned .mq,body.gl-pinned .ent,body.gl-pinned main{margin-right:calc(var(--gl-w) + 16px)}
+  body.gl-pinned .ov{right:var(--gl-w)}
+}
+@media (min-width:1100px) and (max-width:1400px){body.gl-pinned .mq,body.gl-pinned .ent,body.gl-pinned main{margin-left:16px}}
+.gl h2{font-size:var(--t-17);margin:0 0 10px}
+.gl .rch{border:1px solid var(--line);border-radius:var(--r-6);min-height:40px;padding:8px 10px;color:var(--muted);margin-bottom:12px}
+.gl dt{font-weight:600;margin-top:10px}.gl dd{margin:2px 0 0;color:var(--muted)}
+
+/* téléphone : popup plein écran, une colonne */
+@media (max-width:720px){
+  main h1{font-size:var(--t-24)}
+  .ov{padding:0}
+  .dlg{max-height:100%;height:100%;border-radius:0}
+  body.mode-b .dlg{height:auto;max-height:72vh}
+  .dlg-h{padding:14px 56px 8px 16px}
+  .dlg-h h2{font-size:var(--t-20)}
+  .mini{padding:4px 16px 10px}
+  .corps{padding:12px 16px 16px}
+  .nav{padding:10px 16px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="mq">
+ <section class="mq-banner" aria-labelledby="mq-titre">
+  <div class="mq-tag">Maquette · flux logistiques · détail en popup</div>
+  <h1 id="mq-titre">Le détail d'une étape s'ouvre dans une popup, le schéma ne quitte plus l'écran</h1>
+  <p>Retour de Walid : il faut trop défiler pour lire le détail, et on perd le schéma. Ici, la page ne montre plus que le schéma. Un clic sur une étape ouvre son détail dans une popup, comme dans les scénarios de mise en œuvre.</p>
+  <h2>Ce qui change</h2>
+  <ul>
+   <li>Le détail et « Ce que voit la comptabilité » passent dans la popup. La page tient en un écran.</li>
+   <li>En tête de popup, un mini-parcours des 6 étapes : on voit où l'on est, on saute à une étape en un clic.</li>
+   <li>Précédent / Suivant collés en bas de la popup. Clavier : ← → pour changer d'étape, Échap pour fermer. Le focus revient sur l'étape du schéma.</li>
+   <li>« Dérouler l'exemple » (défilement automatique) devient « Suivre l'exemple pas à pas » : il ouvre l'étape 1. Un texte qui change seul dans une popup gêne la lecture et les lecteurs d'écran.</li>
+  </ul>
+  <h2>Variantes à comparer</h2>
+  <ul>
+   <li><b>A, recommandée</b> : popup centrée avec voile, sur le modèle des frises. Plein écran sur téléphone.</li>
+   <li><b>B</b> : tiroir du bas sans voile. Le schéma reste visible et cliquable au-dessus. Plus serré dès que l'écran est bas ou que le glossaire est épinglé.</li>
+   <li>Écartées : panneau latéral (trois colonnes avec le glossaire épinglé, schéma illisible entre 1100 et 1500 px) ; schéma collant en haut (il prend la moitié de la hauteur, impossible sur téléphone).</li>
+  </ul>
+  <div class="mq-ctl">
+   <span>Variante <span class="seg" id="seg-mode"><button type="button" data-mode="a" aria-pressed="true">A · Popup</button><button type="button" data-mode="b" aria-pressed="false">B · Tiroir du bas</button></span></span>
+   <span>Glossaire <span class="seg" id="seg-gl"><button type="button" data-gl="0" aria-pressed="true">Masqué</button><button type="button" data-gl="1" aria-pressed="false">Épinglé (≥ 1100 px)</button></span></span>
+   <span>Thème <span class="seg" id="seg-th"><button type="button" data-th="" aria-pressed="true">Auto</button><button type="button" data-th="light" aria-pressed="false">Clair</button><button type="button" data-th="dark" aria-pressed="false">Sombre</button></span></span>
+  </div>
+ </section>
+</div>
+
+<header class="ent">
+ <span class="logo"><i aria-hidden="true"></i>Jalon</span>
+ <span class="ariane">Accueil › Principaux flux logistiques › Procure-to-Pay</span>
+ <span class="lg">FR · EN</span>
+</header>
+
+<main>
+ <div class="eb">Principaux flux logistiques</div>
+ <h1>Procure-to-Pay (P2P)</h1>
+ <p class="sous">De l’achat au paiement</p>
+ <p class="intro">Tout ce qui se passe entre le moment où l’entreprise a besoin d’une pièce et celui où elle a payé son fournisseur. Pensez à un restaurateur : il note ce qui manque, commande, vérifie la livraison, vérifie la facture, puis paie. SAP garde la trace de chaque étape et empêche de sauter un contrôle.</p>
+ <div class="card" id="carte">
+  <div class="ctl">
+   <button class="btn pri" id="start" type="button">Suivre l’exemple pas à pas</button>
+   <p class="hint">Cliquez sur une étape pour ouvrir son détail. Au clavier : Tab, puis Entrée.</p>
+  </div>
+  <div class="dg" id="dg"></div>
+ </div>
+ <p class="foot">Exemple chiffré fictif, en euros. Les écritures comptables et les soldes sont dans le détail de chaque étape.</p>
+</main>
+
+<div class="ov" id="ov" hidden>
+ <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-titre">
+  <button class="x" id="x" type="button" aria-label="Fermer">×</button>
+  <div class="dlg-h">
+   <div class="eb" id="dlg-eb"></div>
+   <h2 id="dlg-titre" tabindex="-1"></h2>
+  </div>
+  <ol class="mini" id="mini" aria-label="Les étapes du flux"></ol>
+  <div class="corps" id="corps" aria-live="polite"></div>
+  <div class="nav">
+   <button type="button" class="nv" id="prev">← Précédent</button>
+   <span id="cnt"></span>
+   <button type="button" class="nv" id="next">Suivant →</button>
+  </div>
+ </div>
+</div>
+
+<aside class="gl" aria-label="Glossaire (simulé)">
+ <h2>Glossaire</h2>
+ <div class="rch">Rechercher un terme</div>
+ <dl>
+  <dt>GR/IR</dt><dd>Compte d’attente entre la réception et la facture.</dd>
+  <dt>MRP</dt><dd>Calcul automatique des besoins.</dd>
+  <dt>Cutover</dt><dd>Bascule vers le nouveau système.</dd>
+ </dl>
+</aside>
+
+<script>
+(function(){
+// Contenu réel de schemas/flux-p2p.html (français). "court" : libellé court du mini-parcours, champ nouveau à ajouter au JSON.
+const D={lanes:[["Achats","MM-PUR"],["Entrepôt","MM-IM · EWM"],["Qualité","QM"],["Comptabilité","MM · FI-AP"]],
+board:[{k:"stock",l:"Stock total"},{k:"usable",l:"Dont utilisable"},{k:"grir",l:"Reçu non facturé (GR/IR)"},{k:"payable",l:"Dette fournisseur"},{k:"bank",l:"Banque"}],
+steps:[
+{lane:0,court:"Besoin",delta:{},acct:null,t:"Besoin d’achat",who:"Utilisateur ou calcul automatique (MRP)",mod:"MM-PUR",doc:"Demande d’achat (PR)",what:"Quelqu’un constate qu’il manque une pièce. Le besoin est noté dans SAP sous forme de demande interne, pas encore adressée à un fournisseur.",sap:["Créée à la main, ou automatiquement par le calcul des besoins (MRP) quand le stock passe sous le seuil","Contient l’article, la quantité, la date souhaitée, le service demandeur","Peut exiger l’accord d’un responsable au-dessus d’un montant"],ex:"Le stock de vannes de carburant passe sous le seuil de sécurité : une demande d’achat de 1 240 vannes est créée.",watch:"Qui approuve, et à partir de quel montant ? Sans circuit de validation, les achats échappent au contrôle.",noAcct:"Aucune écriture comptable : une demande n’engage personne.",terms:[["MRP","Calcul automatique des besoins : compare stock et commandes prévues, propose quoi acheter."],["Demande d’achat","Demande interne « j’ai besoin de ça ». Elle ne lie personne."]]},
+{lane:0,court:"Commande",delta:{},acct:null,t:"Commande au fournisseur",who:"Acheteur",mod:"MM-PUR",doc:"Commande d’achat (PO)",what:"L’acheteur transforme la demande en commande adressée à un fournisseur précis, avec prix, quantité, date et délai de paiement. C’est un engagement : le fournisseur promet de livrer, l’entreprise promet de payer.",sap:["Prix et conditions repris automatiquement du contrat s’il existe","Devient la référence de contrôle pour la réception puis la facture","Beaucoup d’entreprises appliquent « pas de commande, pas de paiement »"],ex:"1 240 vannes à 500 € l’unité, livraison dans 6 semaines, paiement à 30 jours : 620 000 € engagés (chiffres fictifs).",watch:"Part des commandes hors contrat : elles échappent aux prix négociés.",noAcct:"Aucune écriture comptable : une commande est un engagement, pas encore une dépense.",terms:[["Contrat","Accord négocié (prix, volumes) que SAP applique à chaque commande."],["Conditions de paiement","Délai accordé pour payer, par exemple 30 jours."]]},
+{lane:1,court:"Réception",delta:{stock:620000,grir:620000},acct:{d:"Stock",c:"GR/IR (reçu non facturé)",a:620000},t:"Réception de la marchandise",who:"Magasinier",mod:"MM-IM + EWM",doc:"Livraison entrante, entrée de marchandises",what:"Le fournisseur annonce son envoi, puis la marchandise arrive. L’entrepôt la contrôle à la porte, la comptabilise (le stock augmente dans SAP) et la range à un emplacement précis.",sap:["L’avis d’expédition (ASN) crée une livraison entrante qui prévient l’entrepôt","L’entrée de marchandises augmente le stock et crée l’écriture comptable","EWM crée les tâches de rangement : MM-IM sait combien, EWM sait où"],ex:"Les 1 240 vannes arrivent : réception comptabilisée, rangement vers la zone des pièces sous contrôle.",watch:"Le stock SAP doit égaler l’étagère. Sinon le calcul des besoins se trompe et ne commande pas.",terms:[["ASN","Avis d’expédition : le fournisseur annonce ce qu’il envoie et quand."],["GR/IR","Compte d’attente : reçu, mais pas encore facturé."]]},
+{lane:2,court:"Qualité",delta:{usable:620000},acct:null,t:"Contrôle qualité",who:"Contrôleur qualité",mod:"QM",doc:"Lot de contrôle, décision d’emploi",what:"Les pièces critiques restent bloquées en contrôle. Le contrôleur vérifie, puis décide : accepté, refusé ou accepté avec réserve. Seul le stock accepté peut être utilisé.",sap:["Un lot de contrôle est créé automatiquement à la réception","La décision d’emploi fait passer le stock en « libre » ou en « bloqué »","Stock refusé : retour au fournisseur"],ex:"Les vannes ne deviennent utilisables qu’avec un numéro de certificat valide, même si elles semblent parfaites.",watch:"Ne jamais relativiser un contrôle sur une pièce critique. Une date menacée se traite en planning, pas en levant le contrôle.",noAcct:"Pas de nouvelle écriture : le stock change de statut (de « sous contrôle » à « libre »), pas de valeur.",terms:[["Décision d’emploi","Verdict de la qualité sur un lot : accepté, refusé, réserve."],["Stock libre","Stock que la production a le droit d’utiliser."]]},
+{lane:3,court:"Facture",delta:{grir:-620000,payable:620000},acct:{d:"GR/IR (reçu non facturé)",c:"Dette fournisseur",a:620000},t:"Facture du fournisseur",who:"Comptable fournisseurs",mod:"MM + FI",doc:"Facture entrante",what:"Le fournisseur envoie sa facture. SAP la compare automatiquement à la commande et à la réception : c’est le contrôle à trois voies. Si tout concorde, elle est validée ; sinon elle est bloquée pour paiement.",sap:["Trois documents comparés : commande (ce qu’on a demandé), réception (ce qu’on a reçu), facture (ce qu’on réclame)","Une tolérance de quelques pour cent est paramétrable","La dette envers le fournisseur est créée, le compte d’attente GR/IR est soldé"],ex:"Facture de 620 000 € : validée car quantité et prix concordent avec la commande et la réception.",watch:"Nombre et ancienneté des factures bloquées : beaucoup de blocages signalent des erreurs en amont.",terms:[["Contrôle à 3 voies","Commande, réception et facture comparées avant tout paiement."],["Facture bloquée","Facture en écart, retenue jusqu’à explication."]]},
+{lane:3,court:"Paiement",delta:{payable:-620000,bank:-620000},acct:{d:"Dette fournisseur",c:"Banque",a:620000},t:"Paiement",who:"Comptable fournisseurs",mod:"FI-AP",doc:"Exécution de paiement",what:"À l’échéance, SAP lance une exécution de paiement qui regroupe toutes les factures arrivées à terme et prépare les virements envoyés à la banque. La dette est soldée.",sap:["Respecte les conditions de paiement de la commande (30 jours, escompte éventuel)","Produit un fichier de virements transmis à la banque","Le compte fournisseur revient à zéro"],ex:"Le fournisseur est payé à 30 jours : 620 000 € sortent de la banque.",watch:"Trop tôt coûte de la trésorerie ; trop tard abîme la relation avec un fournisseur de pièce critique.",terms:[["Exécution de paiement","Traitement SAP qui paie en une fois toutes les factures à échéance."],["Escompte","Petite remise si l’on paie plus vite."]]}]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>new Intl.NumberFormat('fr').format(n);
+const N=D.steps.length;let s=-1,last=null;
+
+// schéma : même dessin que shared/flux.js
+const LW=132,CW=158,LH=92,NW=136,NH=64,PT=6,L=D.lanes.length,W=LW+N*CW+8,H=PT*2+L*LH;
+function wrap(t,max){const w=t.split(' ');const r=[];let c='';for(const x of w){if((c+' '+x).trim().length>max&&c){r.push(c);c=x}else c=(c+' '+x).trim()}if(c)r.push(c);return r}
+const nx=i=>LW+i*CW+(CW-NW)/2,ny=l=>PT+l*LH+(LH-NH)/2;
+let h=`<svg viewBox="0 0 ${W} ${H}" width="${W}" style="width:100%;min-width:${Math.min(W,760)}px" role="group" aria-label="Procure-to-Pay (P2P)"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/></marker></defs>`;
+D.lanes.forEach((ln,l)=>{h+=`<rect class="band${l%2?' alt':''}" x="0" y="${PT+l*LH}" width="${W}" height="${LH}" rx="6"/><text class="ln" x="10" y="${PT+l*LH+LH/2-3}">${esc(ln[0])}</text><text class="lm" x="10" y="${PT+l*LH+LH/2+13}">${esc(ln[1])}</text>`});
+for(let i=0;i<N-1;i++){const a=D.steps[i],b=D.steps[i+1];const x1=nx(i)+NW,y1=ny(a.lane)+NH/2,x2=nx(i+1),y2=ny(b.lane)+NH/2,xm=(x1+x2)/2;h+=`<path class="ar" data-a="${i}" d="M${x1} ${y1} H${xm} V${y2} H${x2-1}" marker-end="url(#ah)"/>`}
+D.steps.forEach((st,i)=>{const x=nx(i),y=ny(st.lane);const lines=wrap(st.t,20).slice(0,3);const top=y+NH/2-(lines.length*14)/2+10;
+ h+=`<g class="nd" data-i="${i}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Étape ${i+1} : ${esc(st.t)}"><rect x="${x}" y="${y}" width="${NW}" height="${NH}" rx="10"/>`+lines.map((t,j)=>`<text class="nt" x="${x+NW/2}" y="${top+j*14}">${esc(t)}</text>`).join('')+`<g class="nb"><circle cx="${x+4}" cy="${y+4}" r="11"/><text x="${x+4}" y="${y+8}">${i+1}</text></g></g>`});
+$('dg').innerHTML=h+'</svg>';
+
+// mini-parcours
+$('mini').innerHTML=D.steps.map((st,i)=>`<li><button type="button" class="mp" data-i="${i}" aria-label="Étape ${i+1} : ${esc(st.t)}"><b>${i+1}</b><span>${esc(st.court)}</span></button></li>`).join('');
+
+function cum(k,upto){let v=0;for(let i=0;i<=upto;i++)v+=(D.steps[i].delta[k]||0);return v}
+function marquer(){
+ document.querySelectorAll('.nd').forEach(n=>{const i=+n.dataset.i;n.classList.toggle('on',i===s);n.classList.toggle('done',s>=0&&i<s)});
+ document.querySelectorAll('.ar').forEach(a=>a.classList.toggle('done',+a.dataset.a<s));
+}
+function render(){
+ const st=D.steps[s];marquer();
+ $('dlg-eb').textContent=`Étape ${s+1} sur ${N} · ${D.lanes[st.lane][0]}`;
+ $('dlg-titre').textContent=st.t;
+ document.querySelectorAll('.mp').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('done',i<s);if(i===s)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.parentNode.classList.toggle('done',i<s)});
+ $('cnt').innerHTML=`${s+1} / ${N}<span class="kbd"> · ← → pour changer d’étape</span>`;
+ $('prev').disabled=s===0;$('next').disabled=s===N-1;
+ let c=`<div class="meta"><span class="chip"><i>Qui</i>${esc(st.who)}</span><span class="chip"><i>Module SAP</i>${esc(st.mod)}</span><span class="chip"><i>Document créé</i>${esc(st.doc)}</span></div><p class="what">${esc(st.what)}</p><div class="grid">`;
+ c+=`<div class="box"><h3>Dans SAP</h3><ul>${st.sap.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+ c+=`<div class="box"><h3>Exemple : la vanne de carburant</h3><p>${esc(st.ex)}</p></div>`;
+ c+=st.acct?`<div class="box w2"><h3>Écriture comptable</h3><div class="entry"><div class="side"><b>Débit</b>${esc(st.acct.d)}</div><div class="amt">${fmt(st.acct.a)} € →</div><div class="side"><b>Crédit</b>${esc(st.acct.c)}</div></div><p class="small">Une écriture a toujours deux côtés de même montant : le débit et le crédit.</p></div>`
+            :`<div class="box w2"><h3>Écriture comptable</h3><p>${esc(st.noAcct||'')}</p></div>`;
+ c+=`<div class="box watch"><h3>Ce que surveille le DP</h3><p>${esc(st.watch)}</p></div>`;
+ c+=`<div class="box"><h3>Mots à connaître</h3><div class="terms">${st.terms.map((t,j)=>`<button type="button" class="tm" data-j="${j}" aria-expanded="false">${esc(t[0])}</button>`).join('')}</div><p class="def" id="def" hidden></p></div></div>`;
+ c+=`<div class="bdc"><h3>Ce que voit la comptabilité</h3><p class="bn">Exemple chiffré fictif. Soldes cumulés depuis le début du flux.</p><div class="bg">`;
+ D.board.forEach(b=>{const v=cum(b.k,s),d=st.delta[b.k]||0;c+=`<div class="bc${d?' ch':''}"><div class="bl">${esc(b.l)}</div><div class="bv${v<0?' neg':''}">${fmt(v)} €</div><div class="dl">${d?(d>0?'+':'−')+fmt(Math.abs(d))+' € · change ici':''}</div></div>`});
+ $('corps').innerHTML=c+'</div></div>';
+ $('dlg').scrollTop=0;
+}
+const modeB=()=>document.body.classList.contains('mode-b');
+function open(i,src){
+ s=Math.max(0,Math.min(N-1,i));if(src)last=src;
+ const etaitFerme=$('ov').hidden;$('ov').hidden=false;render();
+ if(modeB()){document.body.classList.add('tiroir-ouvert');$('dlg').setAttribute('aria-modal','false');if(etaitFerme)$('carte').scrollIntoView({block:'start',behavior:'smooth'})}
+ else{document.body.classList.add('modal-ouverte');$('dlg').setAttribute('aria-modal','true')}
+ if(etaitFerme)$('dlg-titre').focus();
+}
+function close(){
+ $('ov').hidden=true;document.body.classList.remove('modal-ouverte','tiroir-ouvert');
+ const n=document.querySelector(`.nd[data-i="${s}"]`);(n||last||$('start')).focus();
+}
+$('dg').addEventListener('click',e=>{const n=e.target.closest('.nd');if(n)open(+n.dataset.i,n)});
+$('dg').addEventListener('keydown',e=>{const n=e.target.closest&&e.target.closest('.nd');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(+n.dataset.i,n)}});
+$('start').onclick=e=>open(0,e.currentTarget);
+$('prev').onclick=()=>open(s-1);$('next').onclick=()=>open(s+1);
+$('x').onclick=close;
+$('mini').addEventListener('click',e=>{const b=e.target.closest('.mp');if(b){open(+b.dataset.i);b.focus()}});
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))close()});
+$('corps').addEventListener('click',e=>{const t=e.target.closest('.tm');if(!t)return;const o=t.getAttribute('aria-expanded')==='true';document.querySelectorAll('.tm').forEach(x=>x.setAttribute('aria-expanded','false'));const d=$('def');if(o){d.hidden=true}else{t.setAttribute('aria-expanded','true');const term=D.steps[s].terms[+t.dataset.j];d.innerHTML='<b>'+esc(term[0])+'</b> : '+esc(term[1]);d.hidden=false}});
+document.addEventListener('keydown',e=>{
+ if($('ov').hidden)return;
+ if(e.key==='Escape'){e.preventDefault();close();return}
+ if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;
+ if(e.key==='ArrowRight'&&s<N-1){e.preventDefault();open(s+1)}
+ else if(e.key==='ArrowLeft'&&s>0){e.preventDefault();open(s-1)}
+ // variante A : le focus reste dans la popup (Tab boucle)
+ else if(e.key==='Tab'&&!modeB()){const f=[...$('dlg').querySelectorAll('button:not([disabled]),[tabindex="0"]')];if(!f.length)return;const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&(document.activeElement===a||!$('dlg').contains(document.activeElement))){e.preventDefault();z.focus()}
+  else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+});
+
+// commandes de la maquette
+function seg(id,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b)})}
+seg('seg-mode',b=>{const ouvert=!$('ov').hidden;if(ouvert)close();document.body.classList.toggle('mode-b',b.dataset.mode==='b')});
+seg('seg-gl',b=>document.body.classList.toggle('gl-pinned',b.dataset.gl==='1'));
+seg('seg-th',b=>{if(b.dataset.th)document.documentElement.setAttribute('data-theme',b.dataset.th);else document.documentElement.removeAttribute('data-theme')});
+})();
+</script>
+</body>
+</html>

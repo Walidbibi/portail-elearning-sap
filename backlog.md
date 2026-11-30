@@ -2056,6 +2056,39 @@ Journal
 - Q3 · Pastille « Nouveau » sur les deux cartes ? La maquette n'en montre pas, et Q8 du lot 4 (durée) n'est pas tranchée. Option recommandée : pas de pastille.
 - Q4 · Le dossier (section 4) classe trois faits en « connaissance d'intégrateur, non relue sur source » : LE-WM ne suit pas le chargement ; inventaire LE-WM par emplacement ; Handling Units optionnelles dans ECC. Risque jugé faible par l'expert. Les faire relire avant publication, ou publier tels quels ?
 
+## Confort de lecture des flux
+
+### US-068 · Flux logistiques : le détail d'une étape en popup
+- Statut : Publiée le 30/11/2026 (accord de Walid)
+- Priorité : haute (demande directe de Walid, à confirmer)
+- Taille : L
+- Maquette nécessaire : oui ([maquettes/flux-detail-popup.html](maquettes/flux-detail-popup.html), variante A choisie par Walid le 30/11/2026)
+- Dépend de : US-051, US-060, US-063
+- Sert : B-007
+
+En tant que chef de projet qui découvre un flux logistique, je veux lire le détail d'une étape dans une popup, sans quitter le schéma des yeux, afin de ne pas défiler loin du schéma et de garder l'enchaînement en tête.
+
+Critères d'acceptation
+- [x] Les 12 pages `schemas/flux-*.html` (p2p, o2c, ptp, r2r, reception, expedition, FR et EN) ne montrent plus que l'intro, le bouton et le schéma.
+- [x] Clic, Entrée ou Espace sur une étape ouvre une popup modale avec voile (`role="dialog"`, `aria-modal`, `aria-labelledby`).
+- [x] En tête de popup, un mini-parcours des étapes : pastille numérotée et libellé court (`court`), `aria-current="step"` sur l'étape ouverte, cibles de 40 px, numéros seuls sous 900 px.
+- [x] `verifier.mjs` signale une étape sans `court` et l'absence des textes `ui.play`, `ui.close`, `ui.mini`, `ui.keys`.
+- [x] La popup contient le détail complet, le bloc « ECC → S/4HANA » de US-051 (vue `?vue=s4`), le bandeau vers les zooms de l'entrepôt, les liens du glossaire et « Ce que voit la comptabilité » en version compacte.
+- [x] Précédent / Suivant collés en bas de la popup, avec un compteur.
+- [x] Clavier : ← et → changent d'étape, Échap ferme, le focus revient à l'étape du schéma, Tab reste dans la popup. Le glossaire garde ses touches quand son tiroir est ouvert.
+- [x] « Dérouler l'exemple » devient « Suivre l'exemple pas à pas » / « Follow the example step by step » et ouvre l'étape 1.
+- [x] `?etape=N` ouvre la popup sur l'étape N.
+- [x] Popup recentrée quand le glossaire est épinglé ; plein écran sous 720 px.
+- [x] Jeton `--voile` dans `shared/theme.css` (clair et sombre), utilisé par les flux et les frises ; `frise.css` sans `rgba` (dégradé vers `transparent`) ; Tab bouclé dans les popups des frises.
+- [x] Contrôlé : `verifier.mjs` sans erreur ; P2P FR en vue ECC → S/4HANA (popup, bloc S/4, bandeau zoom, liens du glossaire, ← →, Échap, retour du focus) ; Réception FR avec `?etape=3` ; PtP EN à 375 px (aucun défilement horizontal, pastilles de 40 px).
+- [ ] Captures de référence refaites.
+- [ ] Contraste mesuré (voile, popup, mini-parcours ; clair et sombre).
+- [ ] Glossaire épinglé vérifié à 1440 px.
+- [ ] Frises re-testées au clavier (Tab bouclé, Échap, retour du focus).
+
+Journal
+- 2026-11-30 · po · story créée a posteriori depuis la demande de Walid du 30/11/2026 (« il faut trop défiler pour voir le détail d'une étape, on perd le schéma ») et la maquette ux-ui, variante A (« ok pour option A »). Une première version avait reçu « Oui, publie » mais n'a pas pu être envoyée (dépôt en ligne en avance) ; story redéveloppée sur la version à jour. Statut : développée, en attente de l'accord de Walid pour publier. Quatre critères restent ouverts.
+
 ## Journal du backlog
 
 - 2026-11-24 · po · 18 stories créées (US-001 à US-018) depuis la demande de Walid « version anglaise du portail ». Lot 1 (US-001 à US-008) sans maquette ; lot 2 avec maquette pour US-009, US-010, US-012, US-013. Statut « À affiner » en attente des questions Q1 à Q8 et de l'inscription du besoin B-001 dans `besoins.md`. Suite : Walid répond aux questions et fixe les priorités ; le lot 1 peut démarrer par US-001 dès l'accord de Walid (pas de maquette).
@@ -2151,3 +2184,4 @@ Journal
 - 2026-11-30 · Walid · publication accordée (« ok publie sur main ») : liens automatiques vers le glossaire.
 - 2026-11-30 · Walid · recherche du glossaire limitée au nom du terme (« ERP » ne doit pas trouver Enterprise ni ECC). Session principale : le texte cherché doit commencer le terme ou l'un de ses mots ; nom français pris en compte en anglais ; définitions et noms complets exclus. Non publié.
 - 2026-11-30 · Walid · publication accordée (« publie ») : recherche du glossaire sur le nom du terme.
+- 2026-11-30 · po · US-068 « Flux logistiques : le détail d'une étape en popup » écrite pour B-007 (demande de Walid du 30/11/2026, maquette [maquettes/flux-detail-popup.html](maquettes/flux-detail-popup.html), variante A). Numéro repris de zéro : l'US-059 d'une session précédente n'existe plus, ce numéro sert au lot 6. Développée sur la version à jour du dépôt ; l'accord « Oui, publie » donné sur la première version, non envoyée, est à redemander. Restent ouverts : captures de référence, contraste, glossaire épinglé à 1440 px, frises au clavier. Suite : Walid décide de publier, avec ou sans ces quatre contrôles.
