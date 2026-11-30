@@ -136,7 +136,7 @@ function schema3(){
     <label class="chk"><input type="checkbox" id="pre"> ${esc(T('ecc.s3.prealables'))}</label>
     <span class="nb3" id="nb" aria-live="polite"></span></div>
   <div class="cols" id="cols"></div>
-  <p class="pied3">${md(D.pied)}</p>${plus()}`;
+  <p class="pied3">${esc(T('ecc.s3.effortImpact'))}</p><p class="pied3">${md(D.pied)}</p>${plus()}`;
   function render(){
     S.vis=C.filter(c=>(!S.dom||c.dom.includes(S.dom)||c.dom.includes('*'))&&(!S.pre||c.pre));
     document.getElementById('nb').textContent=T(S.vis.length>1?'ecc.s3.compte':'ecc.s3.compteUn',{n:S.vis.length,total:C.length});

@@ -194,7 +194,8 @@
       "compte": "{n} cartes sur {total}",
       "compteUn": "{n} carte sur {total}",
       "vide": "Aucune carte pour ce filtre.",
-      "carte": "{col} · carte {n}"
+      "carte": "{col} · carte {n}",
+      "effortImpact": "L'effort porte sur un changement pris seul. Une étape de flux qui en cumule plusieurs peut avoir un impact plus fort."
     },
     "bascule": {
       "vue": "Vue",
@@ -212,7 +213,8 @@
       "etape": "{n} étape",
       "etapes": "{n} étapes",
       "pointilles": "Pointillés : fourchette, selon les choix du programme.",
-      "titre": "ECC → S/4HANA"
+      "titre": "ECC → S/4HANA",
+      "impactEffort": "L'impact compte tout ce qui change à cette étape. L'effort de chaque changement, pris seul, est dans « Disparaît, remplacé, obligatoire »."
     }
   }
 }

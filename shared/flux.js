@@ -45,7 +45,7 @@ function dessin(){
   // légende : un compte par niveau tel qu'affiché (une fourchette compte à part, pas à son niveau haut)
   if(lg){lg.hidden=!vueS4;if(vueS4){const c=new Map();D.steps.forEach(st=>{if(!st.s4)return;const k=st.s4.impact+'|'+(st.s4.de||'');const g=c.get(k)||{x:st.s4,n:0};g.n++;c.set(k,g);});
     const rang=x=>NIV[x.impact]*10+(x.de?NIV[x.de]:NIV[x.impact]);
-    lg.innerHTML=`<span>${esc(T('ecc.bascule.legende'))}</span>`+[...c.values()].sort((a,b)=>rang(b.x)-rang(a.x)).map(g=>`<span class="ip ${g.x.impact}${g.x.de?' plage':''}">${jauge(NIV[g.x.impact])}${esc(impLbl(g.x))} · ${esc(T(g.n>1?'ecc.bascule.etapes':'ecc.bascule.etape',{n:g.n}))}</span>`).join('')+`<span>${esc(T('ecc.bascule.pointilles'))}</span>`;}}
+    lg.innerHTML=`<span>${esc(T('ecc.bascule.legende'))}</span>`+[...c.values()].sort((a,b)=>rang(b.x)-rang(a.x)).map(g=>`<span class="ip ${g.x.impact}${g.x.de?' plage':''}">${jauge(NIV[g.x.impact])}${esc(impLbl(g.x))} · ${esc(T(g.n>1?'ecc.bascule.etapes':'ecc.bascule.etape',{n:g.n}))}</span>`).join('')+`<span>${esc(T('ecc.bascule.pointilles'))}</span><span class="leg-n">${esc(T('ecc.bascule.impactEffort'))}</span>`;}}
 }
 function cum(k,upto){const b=D.board.find(x=>x.k===k);let v=b.base;for(let i=0;i<=upto;i++)v+=(D.steps[i].delta[k]||0);return v}
 function render(){
