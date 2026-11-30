@@ -84,7 +84,10 @@ document.body.append(voile,aside,openBtn);
 const list=aside.querySelector('#gl-list'),q=aside.querySelector('#gl-q'),chips=aside.querySelector('#gl-chips'),count=aside.querySelector('#gl-count');
 let cat='all';const opened=new Set();
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const hl=(t,qq)=>{if(!qq)return esc(t);const i=norm(t).indexOf(qq);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+qq.length))+'</mark>'+esc(t.slice(i+qq.length));};
+// recherche sur le nom du terme seulement (décision de Walid du 30/11/2026) : le texte cherché doit commencer
+// le terme ou l'un de ses mots (« ERP » trouve ERP, pas Enterprise ; « entrante » trouve Livraison entrante)
+const debut=(t,qq)=>{const n=norm(t);let i=n.indexOf(qq);while(i>=0){if(i===0||!/[\p{L}\p{N}]/u.test(n[i-1]))return i;i=n.indexOf(qq,i+1);}return -1;};
+const hl=(t,qq)=>{if(!qq)return esc(t);const i=debut(t,qq);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+qq.length))+'</mark>'+esc(t.slice(i+qq.length));};
 // pastilles courtes sur une ligne qui défile ; le nom complet reste en infobulle et pour les lecteurs d'écran
 chips.innerHTML=[['all',T('glossaire.tout'),T('glossaire.tout')],...Object.entries(CAT).map(([k,v])=>[k,T('categoriesCourtes.'+k),v])].map(([k,court,long])=>`<button type="button" class="gl-chip" data-c="${k}" aria-pressed="${k==='all'}" title="${esc(long)}" aria-label="${esc(long)}">${esc(court)}</button>`).join('');
 chips.addEventListener('click',e=>{const b=e.target.closest('.gl-chip');if(!b)return;cat=b.dataset.c;chips.querySelectorAll('.gl-chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render();});
@@ -92,7 +95,7 @@ const items=G.map((g,i)=>({i,t:g.terme,f:g.nomComplet||'',fr:g.nomFr||'',c:g.cat
 function render(){
   if(!termes){count.textContent='';list.innerHTML=`<p class="gl-empty">${esc(T('glossaire.erreur'))}</p>`;return;}
   const qq=norm(q.value.trim());
-  const its=items.filter(g=>(cat==='all'||g.c===cat)&&(!qq||norm(g.t+' '+g.f+' '+g.fr+' '+g.d+' '+g.dp).includes(qq)));
+  const its=items.filter(g=>(cat==='all'||g.c===cat)&&(!qq||debut(g.t,qq)>=0||(g.fr&&debut(g.fr,qq)>=0)));
   count.textContent=its.length+' / '+G.length;
   if(!its.length){list.innerHTML=`<p class="gl-empty">${esc(T('glossaire.aucun',{q:q.value}))}</p>`;return;}
   const auto=qq&&its.length<=3;let h='',L='';
@@ -100,8 +103,8 @@ function render(){
     const c=norm(g.t)[0].toUpperCase(),letter=/[A-Z]/.test(c)?c:'#';
     if(letter!==L){L=letter;h+=`<div class="gl-letter">${letter}</div>`;}
     const o=opened.has(g.i)||auto;
-    h+=`<div><button type="button" class="gl-term-btn" data-i="${g.i}" aria-expanded="${o}"><b>${hl(g.t,qq)}</b>${g.f?`<span class="gl-f">${hl(g.f,qq)}</span>`:''}${g.fr?`<span class="gl-fr" lang="fr"><i>${esc(T('glossaire.marqueFr'))}</i>${hl(g.fr,qq)}</span>`:''}</button>`;
-    if(o){h+=`<div class="gl-body"><p>${hl(g.d,qq)}</p>${g.dp?`<p class="gl-dp"><span class="gl-dp-l">${esc(T('glossaire.pourLeDP'))}</span>${esc(g.dp)}</p>`:''}${g.l.map(doc).filter(Boolean).length?`<div class="gl-links">${g.l.map(doc).filter(Boolean).map(d=>{const u=abs((window.SAP_HREF||(x=>x))(d.fichier));return `<a class="gl-link" href="${u}"${tgt(d.fichier)}>${T('types.'+d.type)} · ${esc(d.titre)}${d.enFrancais?`<span class="infr" lang="en">${esc(T('documents.enFrancais'))}</span>`:''}</a>`;}).join('')}</div>`:''}</div>`;}
+    h+=`<div><button type="button" class="gl-term-btn" data-i="${g.i}" aria-expanded="${o}"><b>${hl(g.t,qq)}</b>${g.f?`<span class="gl-f">${esc(g.f)}</span>`:''}${g.fr?`<span class="gl-fr" lang="fr"><i>${esc(T('glossaire.marqueFr'))}</i>${hl(g.fr,qq)}</span>`:''}</button>`;
+    if(o){h+=`<div class="gl-body"><p>${esc(g.d)}</p>${g.dp?`<p class="gl-dp"><span class="gl-dp-l">${esc(T('glossaire.pourLeDP'))}</span>${esc(g.dp)}</p>`:''}${g.l.map(doc).filter(Boolean).length?`<div class="gl-links">${g.l.map(doc).filter(Boolean).map(d=>{const u=abs((window.SAP_HREF||(x=>x))(d.fichier));return `<a class="gl-link" href="${u}"${tgt(d.fichier)}>${T('types.'+d.type)} · ${esc(d.titre)}${d.enFrancais?`<span class="infr" lang="en">${esc(T('documents.enFrancais'))}</span>`:''}</a>`;}).join('')}</div>`:''}</div>`;}
     h+='</div>';
   }
   list.innerHTML=h;

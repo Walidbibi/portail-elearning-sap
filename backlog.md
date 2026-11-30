@@ -2149,3 +2149,4 @@ Journal
 - 2026-11-30 · Walid · publication accordée (« ok publie sur main ») : corrections de la revue du lot 6, FR et EN.
 - 2026-11-30 · Walid · remarque : des termes du glossaire ne sont pas cliquables (exemple : « Dans SAP » de Réception et rangement). Session principale : liens automatiques vers le glossaire dans tous les textes des flux (6 flux et 2 zooms, FR et EN), les popups des quatre frises et les popups ECC / S/4HANA ; première apparition par bloc ; mots courants exclus. Vérifié à 375 et 1440 px, sans débordement. Non publié.
 - 2026-11-30 · Walid · publication accordée (« ok publie sur main ») : liens automatiques vers le glossaire.
+- 2026-11-30 · Walid · recherche du glossaire limitée au nom du terme (« ERP » ne doit pas trouver Enterprise ni ECC). Session principale : le texte cherché doit commencer le terme ou l'un de ses mots ; nom français pris en compte en anglais ; définitions et noms complets exclus. Non publié.
