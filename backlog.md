@@ -1832,6 +1832,7 @@ Critères d'acceptation
 Journal
 - 2026-11-30 · po · story créée depuis la section 5 du dossier ; « Validée » selon la règle Q7 du lot 5 (données et traduction sans maquette, décision de Walid du 30/11/2026)
 - 2026-11-30 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; FR et EN. Non publiée.
+- 2026-11-30 · persona-pm · testée : critères tenus ; termes absents ou non reliés (Lot de contrôle, Décision d'emploi, Document article, SAP TM non en gras), « vague » à trois sens (points 12, 13) : [rapports/2026-11-30-lot-6-entrepot.md](rapports/2026-11-30-lot-6-entrepot.md)
 
 ### US-060 · Gabarit des flux : tableau en vannes, note d'écriture et marques du zoom
 - Statut : À tester
@@ -1858,6 +1859,7 @@ Critères d'acceptation
 Journal
 - 2026-11-30 · po · story créée depuis la maquette (écrans 1, 3, 5) ; « Validée » sur la maquette validée par Walid le 30/11/2026 (inscrit par le po)
 - 2026-11-30 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; FR et EN. Non publiée.
+- 2026-11-30 · persona-pm · testée : « Prêt avec réserves » ; ligne « Détaille » qui ne suit pas la bascule, `acctNote` après la note commune (points 5, 8) : [rapports/2026-11-30-lot-6-entrepot.md](rapports/2026-11-30-lot-6-entrepot.md)
 
 ### Bloc B · Français
 
@@ -1889,6 +1891,7 @@ Critères d'acceptation
 Journal
 - 2026-11-30 · po · story créée depuis la section 1 du dossier et la maquette ; « Validée » sur la maquette validée par Walid le 30/11/2026 (inscrit par le po)
 - 2026-11-30 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; FR et EN. Non publiée.
+- 2026-11-30 · persona-pm · testée : « Prêt avec réserves » ; chiffres et niveaux justes ; ordre contrôle / rangement contraire à P2P, captures de référence introuvables, inventaire non annoncé (points 1, 4, 14) : [rapports/2026-11-30-lot-6-entrepot.md](rapports/2026-11-30-lot-6-entrepot.md)
 
 ### US-062 · Flux « Préparation et expédition »
 - Statut : À tester
@@ -1919,6 +1922,7 @@ Critères d'acceptation
 Journal
 - 2026-11-30 · po · story créée depuis la section 2 du dossier et la maquette ; « Validée » sur la maquette validée par Walid le 30/11/2026 (inscrit par le po)
 - 2026-11-30 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; FR et EN. Non publiée.
+- 2026-11-30 · persona-pm · testée : « Prêt avec réserves » ; chiffres et niveaux justes ; captures de référence introuvables, stock de départ 1 238 présenté comme total (points 4, 9) : [rapports/2026-11-30-lot-6-entrepot.md](rapports/2026-11-30-lot-6-entrepot.md)
 
 ### US-063 · P2P et O2C : bandeau « Voir le détail dans l'entrepôt »
 - Statut : À tester
@@ -1942,6 +1946,7 @@ Critères d'acceptation
 Journal
 - 2026-11-30 · po · story créée depuis l'écran 4 de la maquette (variante A) ; « Validée » sur la maquette validée par Walid le 30/11/2026 (inscrit par le po)
 - 2026-11-30 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; FR et EN. Non publiée.
+- 2026-11-30 · persona-pm · testée : comportement conforme ; deux liens « entrepôt » aux noms voisins, niveau du parent non expliqué, format du champ `zoom` différent de la story (points 2, 10, 11, 15) : [rapports/2026-11-30-lot-6-entrepot.md](rapports/2026-11-30-lot-6-entrepot.md)
 
 ### US-064 · Accueil : deux zooms dans « Principaux flux logistiques »
 - Statut : À tester
@@ -1968,6 +1973,7 @@ Critères d'acceptation
 Journal
 - 2026-11-30 · po · story créée depuis l'écran 6 de la maquette (variante A) ; « Validée » sur la maquette validée par Walid le 30/11/2026 (inscrit par le po)
 - 2026-11-30 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; FR et EN. Non publiée.
+- 2026-11-30 · persona-pm · testée : compteur « 4 flux · 2 zooms » et sous-titre différents du critère, sans décision notée (point 6) : [rapports/2026-11-30-lot-6-entrepot.md](rapports/2026-11-30-lot-6-entrepot.md)
 
 ### Bloc C · Anglais
 
@@ -1994,6 +2000,7 @@ Critères d'acceptation
 Journal
 - 2026-11-30 · po · story créée depuis la section 3.1 du dossier ; « Validée » selon la règle Q7 du lot 5 (traduction sans maquette propre, décision de Walid du 30/11/2026)
 - 2026-11-30 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; FR et EN. Non publiée.
+- 2026-11-30 · persona-pm · testée : anglais clair, niveaux et liens conformes ; captures anglaises introuvables (points 4, 16) : [rapports/2026-11-30-lot-6-entrepot.md](rapports/2026-11-30-lot-6-entrepot.md)
 
 ### US-066 · Flux « Picking and shipping » en anglais
 - Statut : À tester
@@ -2017,6 +2024,7 @@ Critères d'acceptation
 Journal
 - 2026-11-30 · po · story créée depuis la section 3.2 du dossier ; « Validée » selon la règle Q7 du lot 5 (traduction sans maquette propre, décision de Walid du 30/11/2026)
 - 2026-11-30 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; FR et EN. Non publiée.
+- 2026-11-30 · persona-pm · testée : anglais clair, « to be checked » affichés, niveaux conformes ; captures anglaises introuvables (points 4, 16) : [rapports/2026-11-30-lot-6-entrepot.md](rapports/2026-11-30-lot-6-entrepot.md)
 
 ### US-067 · Bandeaux, marques du zoom et accueil en anglais
 - Statut : À tester
@@ -2039,6 +2047,7 @@ Critères d'acceptation
 Journal
 - 2026-11-30 · po · story créée ; « Validée » selon la règle Q7 du lot 5 (traduction sans maquette propre, décision de Walid du 30/11/2026)
 - 2026-11-30 · session principale · livrée, vérifiée à 375 et 1440 px en clair et en sombre, sans débordement ; FR et EN. Non publiée.
+- 2026-11-30 · persona-pm · testée : « 4 flows · 2 zooms » au lieu de « 6 flows », relecture Q1 de Walid non tracée, captures anglaises introuvables (points 4, 6, 7) : [rapports/2026-11-30-lot-6-entrepot.md](rapports/2026-11-30-lot-6-entrepot.md)
 
 ### Questions du lot 6
 
@@ -2133,3 +2142,4 @@ Journal
 - 2026-11-30 · session principale · Lot 6 livré : US-059 à US-067 en « À tester ». Pages `schemas/flux-reception.html`, `flux-expedition.html` et `-en.html` ; gabarit des flux : `unitBoard`, `acctNote`, `zoomDe`, `zoom` ; glossaire à 328 (9 termes, Handling Unit corrigée) ; bandeaux depuis P2P et O2C ; accueil : 4 flux · 2 zooms, étiquette « Zoom entrepôt » ; aperçus inb, outb, inbEN, outbEN. Q1 à Q4 du lot 6 : libellés anglais proposés par la session principale, publication FR et EN ensemble, pas de pastille « Nouveau », trois affirmations « connaissance d'intégrateur » laissées telles quelles (à trancher par Walid). Non publié.
 - 2026-11-30 · session principale · Lot 6 : les trois affirmations « connaissance d'intégrateur » vérifiées sur sources publiques (inventaire WM par emplacement, HU optionnelles dans ECC, chargement suivi par EWM et non par WM) ; dossier mis à jour, section 4.
 - 2026-11-30 · Walid · publication accordée (« ok publie ») : lot 6, US-059 à US-067, FR et EN.
+- 2026-11-30 · persona-pm · test du lot 6 (US-059 à US-067) : « Prêt avec réserves », aucun bloquant, 7 points importants (ordre contrôle / rangement contraire à P2P étape 3 ; deux liens « entrepôt » aux noms voisins ; `ecc-entrepot` sans lien vers les zooms ; captures de référence des nouvelles pages et anglaises introuvables ; ligne « Détaille » qui ne suit pas la bascule ; compteur « 4 flux · 2 zooms » et sous-titre différents des critères, sans décision notée ; relecture Q1 non tracée), 9 mineurs. Chiffres de l'exemple et niveaux d'impact cohérents. B-007 couvert pour l'essentiel. Rapport : [rapports/2026-11-30-lot-6-entrepot.md](rapports/2026-11-30-lot-6-entrepot.md). Suite : Walid trie les points avec la session principale.
