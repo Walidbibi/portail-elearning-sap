@@ -34,9 +34,9 @@
     "nouveau": "New",
     "eccFlux": "Step by step: open {p2p} or {o2c} and choose the “ECC → S/4HANA” view.",
     "eccBascule": "ECC → S/4HANA",
-    "zoomTitre": "Warehouse close-up",
+    "zoomTitre": "Warehouse focus",
     "zoomSousTitre": "Two flows seen from inside the warehouse. “Receiving and putaway” details the “Goods receipt” step of P2P. “Picking and shipping” details the “Outbound delivery” and “Picking and issue” steps of O2C.",
-    "compteZooms": "{n} close-ups",
+    "compteZooms": "{n} focus pages",
     "detailp2p": "P2P in detail",
     "detailo2c": "O2C in detail"
   },
