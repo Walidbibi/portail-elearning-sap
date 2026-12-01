@@ -2818,11 +2818,12 @@ Critères d'acceptation
 Journal
 - 2026-12-01 · po · story créée depuis les sujets 5, 6, 9 et la section 6 de [contenus/manques-portail.md](contenus/manques-portail.md)
 - 2026-12-01 · po · Q6 tranchée (mots courants hors des liens automatiques), critère ajusté. À noter : SIT déjà corrigé dans `glossaire.json` par la session principale sur décision de Walid du 01/12/2026 (le SIT est mené par l'intégrateur, avec les key users ; le métier fait l'UAT, aussi appelé BAT). Cette correction est la référence ; `contenus/demarrer-tests.md` dit déjà la même chose (marche SIT : « Intégrateur, avec les key users » ; UAT menée par le métier, aussi appelée BAT). Statut inchangé.
+- 2026-12-01 · ux-ui · maquette du sous-lot : [maquettes/demarrer-recette.html](maquettes/demarrer-recette.html). Liste des termes à créer (section 3 des trois dossiers, 15 termes, total 381) : Anomalie, Scénario de bout en bout, Taux de réussite, Courbe d'arrivée et de clôture, Âge des anomalies (`test`) ; EDI, Interface, Registre des interfaces (`tech`), Supervision des interfaces (`run`) ; Habilitation, Rôle, SoD, GRC, Contrôle compensatoire, Accès d'urgence (`tech`). « Interface » et « Rôle » vont dans `EXCLUS`. Deux retouches proposées par l'expert à des termes existants (PI/PO, Business Roles / Business Catalogs), à trancher par Walid. Statut inchangé (Q8 : validée avec la maquette).
 
 ### Bloc B · Français
 
 ### US-090 · Page « Lire un tableau de bord de recette »
-- Statut : Prête pour maquette
+- Statut : Maquette prête
 - Priorité : haute (proposée)
 - Taille : L
 - Maquette nécessaire : oui (`maquettes/demarrer-recette.html`)
@@ -2845,9 +2846,10 @@ Critères d'acceptation
 Journal
 - 2026-12-01 · po · story créée depuis le sujet 6 de [contenus/manques-portail.md](contenus/manques-portail.md), points 1 et 3 (forme suggérée : schéma « tableau de bord de recette », quatre graphiques cliquables)
 - 2026-12-01 · po · critère des niveaux de test précisé sur la décision de Walid du 01/12/2026 (SIT mené par l'intégrateur avec les key users ; UAT, ou BAT, par le métier). Q9 tranchée : le composant des tuiles vient de US-085 (`shared/demarrer.js`). Statut inchangé.
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/demarrer-recette.html](maquettes/demarrer-recette.html), écran 1 (escalier en sept marches, tableau de bord en tuiles d'hypercare avec graphique, variantes A tuile et graphique / B tuiles seules, bascule « Semaine 6 / Projection »). Écarts suivis (dossier, Q-G) : exemple Ternova, pas Calvane (mêmes chiffres en semaine 6) ; titre « Les tests » ; popups avec « La question à poser ». Valeur, tendance et statut des tuiles déduits par la maquette (Q-K). Suite : validation de Walid.
 
 ### US-091 · Recette : quand elle dérape, les options du DP
-- Statut : Prête pour maquette
+- Statut : Maquette prête
 - Priorité : haute (proposée)
 - Taille : M
 - Maquette nécessaire : oui (`maquettes/demarrer-recette.html`)
@@ -2866,9 +2868,10 @@ Critères d'acceptation
 
 Journal
 - 2026-12-01 · po · story créée depuis le sujet 6 de [contenus/manques-portail.md](contenus/manques-portail.md), points 4 et 5 ; découpée de US-090 pour tenir en une session
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/demarrer-recette.html](maquettes/demarrer-recette.html), écran 1 (cinq signaux avec la question à poser, quatre options cliquables avec « Ce qu'on gagne / Ce que ça coûte », conclusion Ternova en fil rouge). Écarts : quatre options (avec « Démarrer avec des réserves ») ; « Ce qui est propre à l'entrepôt » n'est pas un bloc du dossier mais une rubrique de chaque marche, rassemblée en bloc dans la maquette (Q-M). Suite : validation de Walid.
 
 ### US-092 · Recette : les scénarios de bout en bout de la logistique
-- Statut : Prête pour maquette
+- Statut : Maquette prête
 - Priorité : moyenne (proposée)
 - Taille : M
 - Maquette nécessaire : oui (`maquettes/demarrer-recette.html`)
@@ -2886,9 +2889,10 @@ Critères d'acceptation
 
 Journal
 - 2026-12-01 · po · story créée depuis le sujet 6 de [contenus/manques-portail.md](contenus/manques-portail.md), point 2 (forme suggérée : fiche « Les dix scénarios de bout en bout »)
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/demarrer-recette.html](maquettes/demarrer-recette.html), écran 1 (liste des dix scénarios, flux du portail sur chaque ligne, popup chemin, preuve, piège et « Voir le flux »). Liens du dossier vérifiés : étapes 6 de « Réception et rangement » (Inventaire) et 2 de Plan-to-Produce (Calcul des besoins) existent. Écart : les scénarios 5 (retour, vers O2C) et 6 (transfert, vers « Réception et rangement ») visent un flux sans cette étape (Q-N). Suite : validation de Walid.
 
 ### US-093 · Carte « Les interfaces de la logistique »
-- Statut : Prête pour maquette
+- Statut : Maquette prête
 - Priorité : moyenne (proposée)
 - Taille : L
 - Maquette nécessaire : oui (`maquettes/demarrer-recette.html`)
@@ -2909,9 +2913,10 @@ Critères d'acceptation
 
 Journal
 - 2026-12-01 · po · story créée depuis le sujet 5 de [contenus/manques-portail.md](contenus/manques-portail.md), points 1, 2 et 6 (forme suggérée : carte interactive des échanges, filtre par famille)
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/demarrer-recette.html](maquettes/demarrer-recette.html), écran 2 (S/4HANA au centre, anneau du middleware cliquable, huit partenaires, sens écrit sur chaque carte, filtre par famille avec `aria-pressed`, couleurs « Avant / après la conversion » et inventaire de 46 interfaces ; liste par famille sur téléphone). Écarts (dossier, Q-G) : trois familles et huit partenaires, pas de MES ; exemple de la vanne : Ternova garde le numéro d'article sur 18 caractères (numéro long non activé), « à vérifier » posé sur cette option. Suite : validation de Walid.
 
 ### US-094 · Interfaces : technologies, supervision et ce qui change en S/4HANA
-- Statut : Prête pour maquette
+- Statut : Maquette prête
 - Priorité : moyenne (proposée)
 - Taille : M
 - Maquette nécessaire : oui (`maquettes/demarrer-recette.html`)
@@ -2930,9 +2935,10 @@ Critères d'acceptation
 
 Journal
 - 2026-12-01 · po · story créée depuis le sujet 5 de [contenus/manques-portail.md](contenus/manques-portail.md), points 3, 4, 5 et 6 ; découpée de US-093 pour tenir en une session
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/demarrer-recette.html](maquettes/demarrer-recette.html), écran 2 (six technologies en pastilles, « La vie d'une interface » en six étapes, « Les dates à connaître »). Écarts (dossier) : pas de bloc « Ce qui change en S/4HANA » à part (bascule de couleurs, inventaire, rubrique de chaque partenaire) ; la supervision est l'étape 6, avec un lien proposé vers l'hypercare (absent du dossier) ; « Le piège du partenaire externe » est dans les rubriques « Pour le DP », pas en bloc ; l'après-2030 de PI/PO n'est que dans la section 4 du dossier, ligne proposée. Suite : validation de Walid.
 
 ### US-095 · Schéma « De l'utilisateur à l'écran » : rôles et séparation des tâches
-- Statut : Prête pour maquette
+- Statut : Maquette prête
 - Priorité : moyenne (proposée)
 - Taille : L
 - Maquette nécessaire : oui (`maquettes/demarrer-recette.html`)
@@ -2953,9 +2959,10 @@ Critères d'acceptation
 
 Journal
 - 2026-12-01 · po · story créée depuis le sujet 9 de [contenus/manques-portail.md](contenus/manques-portail.md), points 1 et 2 (forme suggérée : schéma « de l'utilisateur à l'écran », flèche rouge pour le conflit)
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/demarrer-recette.html](maquettes/demarrer-recette.html), écran 3 (cinq personnes, six rôles, huit droits reliés par des traits, chemin allumé au survol et au clavier ; deux conflits en arcs `--c4` avec bouton « ! » ; bascule « Conception initiale / Après la revue des rôles » ; « Comment ça marche » ; liste par personne sur téléphone). Écarts : le rôle du magasinier s'appelle « Réception entrepôt TN10 » ; le lien vers la structure organisationnelle est à l'étape 2 du calendrier ; après la revue, « Lancement des paiements TN01 » n'a pas de titulaire dans le schéma. Suite : validation de Walid.
 
 ### US-096 · Autorisations : calendrier du chantier, S/4HANA et outils
-- Statut : Prête pour maquette
+- Statut : Maquette prête
 - Priorité : moyenne (proposée)
 - Taille : M
 - Maquette nécessaire : oui (`maquettes/demarrer-recette.html`)
@@ -2973,9 +2980,10 @@ Critères d'acceptation
 
 Journal
 - 2026-12-01 · po · story créée depuis le sujet 9 de [contenus/manques-portail.md](contenus/manques-portail.md), points 3, 4 et 5 ; découpée de US-095 pour tenir en une session
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/demarrer-recette.html](maquettes/demarrer-recette.html), écran 3 (calendrier en six étapes sous les phases Explore, Realize, Deploy, Run, liste sur téléphone ; « Le lundi matin » en cinq heures réussi / bloqué ; « Les outils et leurs dates », tous « à vérifier »). Écarts : six étapes, pas quatre, avec risque et parade ; pas de bloc « Ce qui change en S/4HANA » (case « Applications » et lien de l'étape 1 vers le schéma 0) ; ouvrir la rangée 3 demande un paramètre absent de `ecc.js` ; lien vers la bascule à l'étape 5, et lien proposé à l'étape 4 vers « Ce qui se charge avant le gel » (Q-O). Suite : validation de Walid.
 
 ### US-097 · Accueil : place des pages du sous-lot 8b
-- Statut : Prête pour maquette
+- Statut : Maquette prête
 - Priorité : moyenne (proposée)
 - Taille : S
 - Maquette nécessaire : oui (`maquettes/demarrer-recette.html`, ou reprise de la place validée pour US-086)
@@ -2995,6 +3003,7 @@ Critères d'acceptation
 
 Journal
 - 2026-12-01 · po · story créée ; dépend de la place choisie pour US-086 (Q3 du lot)
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/demarrer-recette.html](maquettes/demarrer-recette.html), écran 4 (section « Démarrer sans casse » à sept cartes, sans pastille « Nouveau » ; variantes A à la suite de l'hypercare, ordre de la story / B ordre du programme, recommandée, car le sous-titre publié dit « dans l'ordre où ils arrivent »). Noms proposés : `schemas/demarrer-tests.html`, `demarrer-interfaces.html`, `demarrer-autorisations.html`, clés `tst`, `itf`, `aut` (Q-I). Liens masqués du 8a à activer : listés dans la note de la maquette. Suite : validation de Walid.
 
 ### Bloc C · Anglais
 
@@ -3020,6 +3029,7 @@ Critères d'acceptation
 
 Journal
 - 2026-12-01 · po · story créée ; sans maquette propre, peut passer en « Validée » sur accord de Walid (règle Q7 du lot 5)
+- 2026-12-01 · ux-ui · mise en page de référence : [maquettes/demarrer-recette.html](maquettes/demarrer-recette.html), écran 1 ; textes anglais dans la section 2 de `contenus/demarrer-tests.md` (dont les libellés de la bascule « Week 6 · Projection to week 8 »). Libellés des tuiles déduits par la maquette (« Tendance inquiétante », repère de sortie) à traduire s'ils sont retenus. Statut inchangé (Q8).
 
 ### US-099 · Carte des interfaces en anglais
 - Statut : À affiner
@@ -3040,6 +3050,7 @@ Critères d'acceptation
 
 Journal
 - 2026-12-01 · po · story créée ; sans maquette propre, peut passer en « Validée » sur accord de Walid (règle Q7 du lot 5)
+- 2026-12-01 · ux-ui · mise en page de référence : [maquettes/demarrer-recette.html](maquettes/demarrer-recette.html), écran 2 ; textes anglais dans la section 2 de `contenus/demarrer-interfaces.md`. Le dossier anglais vise `demarrer-cutover-en.html` : viser `demarrer-bascule-en.html`. Statut inchangé (Q8).
 
 ### US-100 · Autorisations en anglais
 - Statut : À affiner
@@ -3060,6 +3071,7 @@ Critères d'acceptation
 
 Journal
 - 2026-12-01 · po · story créée ; sans maquette propre, peut passer en « Validée » sur accord de Walid (règle Q7 du lot 5)
+- 2026-12-01 · ux-ui · mise en page de référence : [maquettes/demarrer-recette.html](maquettes/demarrer-recette.html), écran 3 ; textes anglais dans la section 2 de `contenus/demarrer-autorisations.md`. Même écart qu'en français : le lien « rangée 3 » demande un paramètre absent de `ecc.js`. Statut inchangé (Q8).
 
 ### Questions du lot 8 (tranchées par Walid le 01/12/2026)
 
