@@ -12,8 +12,21 @@
       "s2",
       "s3"
     ],
-    "flux": ["p2p", "ptp", "o2c", "r2r"],
-    "zoom": ["inb", "outb"],
+    "donnees": [
+      "dfam",
+      "dorg",
+      "dbase"
+    ],
+    "flux": [
+      "p2p",
+      "ptp",
+      "o2c",
+      "r2r"
+    ],
+    "zoom": [
+      "inb",
+      "outb"
+    ],
     "certification": [
       "act",
       "act2"
@@ -322,6 +335,30 @@
       "langue": "fr",
       "versionEn": "s3EN"
     },
+    "dfam": {
+      "type": "schema",
+      "titre": "Les trois familles de données",
+      "description": "La charpente, les fiches, les documents, et à part le paramétrage : ce qui se migre et qui en répond.",
+      "fichier": "schemas/donnees-familles.html",
+      "langue": "fr",
+      "versionEn": "dfamEN"
+    },
+    "dorg": {
+      "type": "schema",
+      "titre": "La structure organisationnelle",
+      "description": "Société, division, magasin, entrepôt : la charpente de l'entreprise dans SAP, niveau par niveau.",
+      "fichier": "schemas/donnees-organisation.html",
+      "langue": "fr",
+      "versionEn": "dorgEN"
+    },
+    "dbase": {
+      "type": "schema",
+      "titre": "Les données de base logistiques",
+      "description": "La fiche de la vanne et ses huit vues, ce qui l'entoure, et un test qui échoue.",
+      "fichier": "schemas/donnees-base.html",
+      "langue": "fr",
+      "versionEn": "dbaseEN"
+    },
     "s0EN": {
       "type": "schema",
       "titre": "ECC et S/4HANA en un coup d'œil (EN)",
@@ -353,6 +390,39 @@
       "en": {
         "titre": "Goes away, replaced, mandatory",
         "description": "The list to track in steering committees, with the effort."
+      }
+    },
+    "dfamEN": {
+      "type": "schema",
+      "titre": "Les trois familles de données (EN)",
+      "description": "Version anglaise du schéma.",
+      "fichier": "schemas/donnees-familles-en.html",
+      "langue": "en",
+      "en": {
+        "titre": "The three kinds of data",
+        "description": "The framework, the records, the documents, and apart from them configuration: what is migrated and who answers for it."
+      }
+    },
+    "dorgEN": {
+      "type": "schema",
+      "titre": "La structure organisationnelle (EN)",
+      "description": "Version anglaise du schéma.",
+      "fichier": "schemas/donnees-organisation-en.html",
+      "langue": "en",
+      "en": {
+        "titre": "The organizational structure",
+        "description": "Company code, plant, storage location, warehouse: the company's framework in SAP, unit by unit."
+      }
+    },
+    "dbaseEN": {
+      "type": "schema",
+      "titre": "Les données de base logistiques (EN)",
+      "description": "Version anglaise du schéma.",
+      "fichier": "schemas/donnees-base-en.html",
+      "langue": "en",
+      "en": {
+        "titre": "Logistics master data",
+        "description": "The valve record and its eight views, what surrounds it, and a failing test."
       }
     },
     "inbEN": {

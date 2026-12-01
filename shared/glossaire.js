@@ -153,7 +153,7 @@ layout();render();
    glossaire devient un bouton data-gl-terme. Sigles : casse exacte. Autres termes : casse exacte, et aussi
    initiale en minuscule (« livraison entrante »). Mots trop courants exclus pour éviter les faux liens.
    Les pages qui l'utilisent écoutent l'événement « sap-glossaire-pret » pour se redessiner. */
-const EXCLUS=new Set(['Run','Lot','Task','Wave','Epic','Écart','Gap','Transport','Shell','Mapping','Release','Daily','Batch','Phased','Vanilla','Exhaustive','Passthrough','Feature','Deliverable','Sprint','Backlog','Roadmap','Sandbox','Basis','Upgrade','Rollback','Discover','Prepare','Explore','Realize','Deploy','Accelerator','Joule','Concur','Daily','Story']);
+const EXCLUS=new Set(['Run','Lot','Task','Wave','Epic','Écart','Gap','Transport','Shell','Mapping','Release','Daily','Batch','Phased','Vanilla','Exhaustive','Passthrough','Feature','Deliverable','Sprint','Backlog','Roadmap','Sandbox','Basis','Upgrade','Rollback','Discover','Prepare','Explore','Realize','Deploy','Accelerator','Joule','Concur','Daily','Story','Société','Division','Magasin','Gamme','Paramétrage','Vue','Mandant','Plant','Routing','Configuration','Client','View','Contract']);
 const echap=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const formes=new Map();
 G.forEach(g=>{const t=g.terme;if(!t||EXCLUS.has(t)||t.includes(' / ')||t.length<2)return;

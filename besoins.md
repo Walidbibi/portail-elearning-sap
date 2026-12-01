@@ -147,3 +147,16 @@ Ce que je voudrais pouvoir faire : pour chaque rôle clé, savoir ce que j'atten
 
 Suivi
 - 2026-11-24 · persona-pm · besoin exprimé
+
+### B-011 · Comprendre les données sur lesquelles tournent les flux
+- Source : Walid (choix du lot « Données » le 01/12/2026, sur l'inventaire de l'expert SAP)
+- Importance : vital (Walid, 01/12/2026)
+- Couvert par : US-070 à US-078
+
+Situation : atelier de conception, comité d'architecture, cadrage de la migration, préparation d'un roll-out. Les consultants parlent de société, de division, de magasin, de fiche article, de données de base et de paramétrage.
+Ce qui bloque : le portail montre la vanne qui bouge dans les flux, pas sa fiche ni la charpente de l'entreprise. Aucun de ces mots n'est défini dans le glossaire. Je ne sais pas ce qui se migre, ce qui se paramètre, ce qui coûte cher à changer, ni pourquoi un test échoue « alors que le paramétrage est bon ».
+Ce que je voudrais pouvoir faire : distinguer les familles de données, voir comment s'emboîte la structure organisationnelle, comprendre la fiche article et ses vues, et savoir ce que chacune change pour mon pilotage. En français et en anglais.
+
+Suivi
+- 2026-12-01 · po · besoin proposé dans `backlog.md` (lot 7)
+- 2026-12-01 · session principale · inscrit avec l'accord de Walid, importance « vital »

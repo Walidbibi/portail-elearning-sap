@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maquette · Lot 7 « Données » (US-071 à US-075)</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<link rel="stylesheet" href="../shared/ecc.css">
+<style>
+/* Maquette statique du lot 7 « Données ». Reprend shared/ecc.css (popup commune, boutons, pastilles, fil rouge).
+   Couleurs, tailles et rayons : uniquement les variables de shared/theme.css.
+   Familles : charpente --c1, fiches --c5, documents --c2, règles --c0 en pointillés. Ambre : repère « Exemple fil rouge » seulement. */
+html,body{margin:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+ul,ol{padding-left:18px}
+
+/* ---------- habillage de la maquette ---------- */
+.mq{max-width:1100px;margin:0 auto;padding:16px 16px 8px}
+.mq-banner{border:1px dashed var(--muted);background:var(--soft);border-radius:var(--r-14);padding:14px 16px}
+.mq-tag{font:500 var(--t-12) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mq-banner h1{font-size:var(--t-20);line-height:1.25;margin:4px 0 8px}
+.mq-banner p,.mq-banner li{font-size:var(--t-14);margin:0 0 6px;max-width:96ch}
+.mq-banner ul{margin:0 0 8px}
+.mq-banner h2{font:500 var(--t-12) var(--mono);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mq-d summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:var(--t-14);font-weight:600}
+.mq-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px;font-size:var(--t-13);color:var(--muted)}
+.mq-ctl .seg button{min-width:0}
+.mq-ctl .seg button[aria-pressed="true"],.acc-ctl .seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.mq-ar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:var(--t-13);margin:4px 0 8px}
+.mq-ar dt{font-family:var(--mono);color:var(--muted)}
+.mq-ar dd{margin:0;overflow-wrap:anywhere}
+.mq-banner code,.mq-ar code{font-family:var(--mono);font-size:var(--t-12)}
+.mq-var{font:500 var(--t-12) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--muted);border-radius:var(--r-pastille);padding:0 8px;line-height:20px}
+.mq-trou{border:1px dashed var(--risk);background:var(--t4);border-radius:var(--r-10);padding:8px 12px;margin:0;font-size:var(--t-13)}
+.mq-trou b{font-family:var(--mono);font-size:var(--t-12);text-transform:uppercase;letter-spacing:.05em}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:calc(100vw - 32px);background:var(--ink);color:var(--surface);border-radius:var(--r-10);padding:8px 14px;font-size:var(--t-14);box-shadow:var(--shadow);z-index:5}
+dialog #toast{position:sticky;bottom:8px;left:auto;transform:none;margin:0 20px 10px;display:block}
+
+/* ---------- cadre : grand écran ou téléphone 375 px ---------- */
+.stage{background:var(--bg)}
+body.tel .stage{width:375px;max-width:100%;margin:12px auto 32px;border:1px solid var(--line);border-radius:var(--r-14);box-shadow:var(--page-shadow);overflow-x:auto}
+body.tel .stage h1{font-size:var(--t-24)}
+body.tel .stage .msg{font-size:var(--t-15)}
+body.tel dialog.pop{width:375px;max-width:100vw;margin:auto auto 0;border-radius:var(--r-14) var(--r-14) 0 0;max-height:92vh}
+body.tel .duo{grid-template-columns:1fr}
+body.tel .pop-f .cnt{order:-1;width:100%;margin:0}
+body.tel .pop-f .b{flex:1;justify-content:center}
+
+/* ---------- en-tête commun (simplifié) ---------- */
+.ent{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--surface);font-size:var(--t-14)}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:var(--t-17)}
+.logo i{width:11px;height:11px;background:var(--jalon);transform:rotate(45deg);display:inline-block}
+.ari{display:flex;gap:6px;flex-wrap:wrap;align-items:center;color:var(--muted);min-width:0}
+.ari a{color:var(--accent);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
+.ari b{color:var(--ink);font-weight:500}
+.lg{margin-left:auto;font:500 var(--t-12) var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:var(--r-6);padding:0 8px;line-height:28px}
+
+/* ---------- commun aux trois pages ---------- */
+.f-org{--fc:var(--c1);--ft:var(--t1)}
+.f-base{--fc:var(--c5);--ft:var(--t5)}
+.f-trans{--fc:var(--c2);--ft:var(--t2)}
+.f-param{--fc:var(--c0);--ft:var(--t0)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--fc);flex:none}
+.dot.p{background:var(--surface);border:2px dashed var(--fc)}
+h2.h{font-size:var(--t-20);line-height:1.25;margin:30px 0 4px}
+.lead{margin-bottom:12px}
+.av{border-style:dashed}
+.ip{display:inline-flex;align-items:center;gap:6px;font:600 var(--t-12) var(--mono);border-radius:var(--r-pastille);padding:1px 9px;line-height:20px;border:1px solid var(--muted);background:var(--t0);color:var(--ink);white-space:nowrap}
+.ip.moyen{background:var(--t3);border-color:var(--c3)}
+.ip.fort{background:var(--t4);border-color:var(--risk)}
+.ip.plage{border-style:dashed}
+.ip .bars i{width:3px;height:9px;border-radius:1px}
+.rub ul,.rub ol{margin:0;padding-left:18px;font-size:var(--t-15)}
+.rub.casse{border-left:4px solid var(--risk);padding-left:12px}
+.rub.casse h3{color:var(--risk)}
+.img{margin:0;font-size:var(--t-15);color:var(--muted);font-style:italic}
+.nivl{margin:0;font-size:var(--t-14)}
+.nivl b{font:500 var(--t-12) var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:6px}
+dialog.pop.sm{width:min(540px,calc(100vw - 24px))}
+.ouv{font-size:var(--t-13);color:var(--accent);font-weight:600}
+
+/* ================= 1. LES TROIS FAMILLES ================= */
+.fam{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;margin-top:14px}
+.colh{display:flex;justify-content:space-between;align-items:end;gap:8px 12px;flex-wrap:wrap;min-height:26px;margin:0 0 6px;font-size:var(--t-13);color:var(--muted)}
+.colh .fr,.pod-h .fr{border:0;padding:0}
+.colh .frl{margin:0}
+.pile{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:10px}
+.etg{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,34%);gap:4px 12px;width:100%;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--fc);border-radius:var(--r-10);padding:12px}
+.etg:hover{border-color:var(--fc)}
+.etg:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.etg-n{width:32px;height:32px;border-radius:50%;background:var(--ft);border:2px solid var(--fc);display:grid;place-items:center;font:700 var(--t-14) var(--mono);color:var(--ink)}
+.etg-c{display:flex;flex-direction:column;gap:2px;min-width:0}
+.eb2{display:block;font:500 var(--t-12) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fc)}
+.etg-c b{font-size:var(--t-17);line-height:1.25}
+.etg-q{font-size:var(--t-14);line-height:1.45}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;margin-top:6px;font-size:var(--t-13);line-height:1.4}
+.kv .k{font:500 var(--t-12) var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding-top:1px}
+.etg-v{grid-column:3;grid-row:1 / span 2;position:relative;margin:-12px 0;padding:12px 0 12px 14px;border-left:3px solid var(--jalon);font-size:var(--t-14);line-height:1.45}
+.etg-v::before{content:"";position:absolute;left:-7px;top:17px;width:9px;height:9px;background:var(--jalon);transform:rotate(45deg)}
+.etg-v b{display:block;font-size:var(--t-13);margin-bottom:2px}
+.etg.f-base .etg-v::after,.etg.f-trans .etg-v::after{content:"";position:absolute;left:-3px;top:100%;width:3px;height:12px;background:var(--jalon)}
+.etg .ouv{grid-column:2;margin-top:4px}
+.param{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;width:100%;height:calc(100% - 32px);border:2px dashed var(--fc);border-radius:var(--r-10);background:var(--surface);padding:12px}
+.param:hover{background:var(--soft)}
+.param:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.param b{font-size:var(--t-17);line-height:1.25}
+.param .ouv{margin-top:auto;padding-top:6px}
+.sous{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px;font-size:var(--t-13);color:var(--muted)}
+.leg2{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0 12px;font-size:var(--t-13)}
+.leg2 span{display:inline-flex;align-items:center;gap:6px}
+.pod{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-10);overflow:hidden}
+.pod-h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--soft)}
+.pod-h b{font-size:var(--t-15)}
+.pod-g{padding:4px 14px 14px}
+.pod-g h3{font:500 var(--t-12) var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:10px 0 6px}
+.champs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chp{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;width:100%;min-height:56px;padding:6px 10px;border:1px solid var(--line);border-left:5px solid var(--fc);border-radius:var(--r-6);background:var(--surface)}
+.chp:hover{background:var(--ft)}
+.chp:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.chp .cl{font:500 var(--t-12) var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.chp .cv{grid-column:1;font-size:var(--t-15);font-weight:600;line-height:1.3}
+.chp .cf{grid-column:2;grid-row:1 / span 2;display:inline-flex;align-items:center;gap:6px;font:500 var(--t-12) var(--mono);white-space:nowrap}
+.concl{margin:12px 0 0;font-size:var(--t-15);max-width:80ch}
+@container (max-width:680px){
+  .fam{grid-template-columns:1fr}
+  .etg{grid-template-columns:32px minmax(0,1fr)}
+  .etg-v{grid-column:1 / -1;grid-row:auto;margin:6px 0 0;padding:2px 0 2px 14px}
+  .etg-v::before{top:6px}
+  .etg-v::after{display:none}
+  .param{height:auto}
+  .champs{grid-template-columns:1fr}
+  .chp .cf{grid-column:1;grid-row:auto}
+}
+
+/* ================= 2. STRUCTURE ORGANISATIONNELLE ================= */
+.otb{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:4px 0 12px}
+.otb .aide{font-size:var(--t-13);color:var(--muted)}
+.tog[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.org-d{margin-bottom:8px}
+.bx{border:1px solid var(--line);border-radius:var(--r-10);padding:6px 8px 8px}
+.bx.nv0{background:var(--soft)}
+.bx.nv1{background:var(--bg);margin-top:6px}
+.bx.nv2{background:var(--surface)}
+.bxh{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
+.bxh>.nb{flex:1 1 180px;width:auto}
+.nb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;width:100%;min-height:40px;padding:5px 8px;border-radius:var(--r-6)}
+.nb:hover{background:var(--accent-soft)}
+.nb:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.nb b{font-size:var(--t-15);line-height:1.25}
+.nb .sap{font:500 var(--t-12) var(--mono);color:var(--muted)}
+.nb .vv{flex-basis:100%;font-size:var(--t-13);color:var(--muted);line-height:1.35}
+.nb .cd{font:700 var(--t-12) var(--mono);background:var(--ink);color:var(--surface);border-radius:var(--r-6);padding:0 6px;line-height:20px}
+.nb .ls{width:9px;height:9px;background:var(--jalon);transform:rotate(45deg);display:inline-block;margin-left:2px}
+.leaf{border:1px solid var(--line);background:var(--surface)}
+.lkb{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:40px;padding:0 2px;flex:none}
+.lkb span{font:600 var(--t-12) var(--mono);border:1px solid var(--sch-arrow);border-radius:var(--r-pastille);background:var(--surface);padding:0 8px;line-height:20px;white-space:nowrap;color:var(--ink)}
+.lkb:hover span{border-color:var(--ink)}
+.lkb:focus-visible{outline:3px solid var(--focus);outline-offset:0;border-radius:var(--r-6)}
+.sg{display:grid;grid-template-columns:minmax(0,1fr) 112px minmax(0,2.1fr) 112px minmax(0,1fr);grid-template-areas:"l cl m cr r" ". . b . .";gap:0;align-items:center;margin-top:6px}
+.sg .l{grid-area:l}.sg .cl{grid-area:cl}.sg .m{grid-area:m}.sg .cr{grid-area:cr}.sg .r{grid-area:r}.sg .bt{grid-area:b}
+.cn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:stretch}
+.cn::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed var(--sch-arrow)}
+.m{display:flex;gap:8px;align-items:stretch}
+.m .div{flex:1;min-width:0}
+.mags{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;padding:6px;border-radius:var(--r-6);background:var(--soft)}
+.mags .leaf{flex:1 1 140px;width:auto}
+.ghost{border:1px dashed var(--line);border-radius:var(--r-6);padding:6px 8px;font-size:var(--t-13);color:var(--muted);display:flex;align-items:center;min-height:40px}
+.ghost.gd{width:118px;flex:none;align-items:flex-start}
+.mags .ghost{flex:0 1 130px}
+.cs{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.bt{display:flex;gap:10px;align-items:flex-start}
+.upc{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.upc .vl{height:10px;border-left:2px dashed var(--sch-arrow)}
+.upc .lkb{min-height:40px;isolation:isolate}
+.upc .lkb::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed var(--sch-arrow);z-index:-1}
+.upc .nb{margin-top:2px}
+.olist{display:none;list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r-10);background:var(--surface);overflow:hidden}
+.olist>li+li{border-top:1px solid var(--line)}
+.orow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:6px 12px 6px calc(12px + var(--d) * 14px)}
+.orow:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.orow .nm{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.orow .nm b{font-size:var(--t-15)}
+.orow .sap,.orow .dans{font:500 var(--t-12) var(--mono);color:var(--muted)}
+.orow .dans{flex-basis:100%;font-family:var(--sans);font-size:var(--t-13)}
+.orow .cd{font:700 var(--t-12) var(--mono);background:var(--ink);color:var(--surface);border-radius:var(--r-6);padding:0 6px;line-height:20px}
+.orow .ch{font-size:var(--t-14);color:var(--muted);transition:transform .15s}
+.orow[aria-expanded="true"] .ch{transform:rotate(90deg)}
+.opan{padding:0 12px 12px calc(12px + var(--d) * 14px);font-size:var(--t-14);display:grid;gap:6px}
+.opan p{margin:0}
+.opan .rel b{font:500 var(--t-12) var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-right:4px}
+.liens{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r-10);background:var(--surface)}
+.liens li{display:grid;grid-template-columns:minmax(0,230px) 110px minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:8px 12px;font-size:var(--t-14)}
+.liens li+li{border-top:1px solid var(--line)}
+.liens .q{font-weight:600}
+.liens .c{font:600 var(--t-12) var(--mono)}
+.chg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chg details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-10)}
+.chg summary{cursor:pointer;min-height:48px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 12px;font-weight:600}
+.chg summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:var(--r-10)}
+.chg .in{padding:0 12px 12px;display:grid;gap:8px;font-size:var(--t-14)}
+.chg .in p{margin:0}
+.s4l{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.s4r{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:4px 14px;width:100%;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c1);border-radius:var(--r-10);padding:10px 12px}
+.s4r:hover{border-color:var(--c1)}
+.s4r:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.s4r .t{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.s4r .t b{font-size:var(--t-15)}
+.s4r .x{font-size:var(--t-14);line-height:1.45}
+.ro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ro>div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-10);padding:10px 14px}
+.ro h3{margin:0 0 4px;font:500 var(--t-12) var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.ro ul{margin:0;font-size:var(--t-14)}
+.blk{display:grid;gap:10px;margin-top:10px}
+@container (max-width:760px){
+  .org-d{display:none}
+  .olist{display:block}
+  .liens li{grid-template-columns:1fr auto}
+  .liens li .x{grid-column:1 / -1}
+  .chg,.ro{grid-template-columns:1fr}
+  .s4r{grid-template-columns:1fr}
+}
+
+/* ================= 3. DONNÉES DE BASE ================= */
+.mdg{display:grid;grid-template-columns:minmax(0,180px) minmax(0,180px) minmax(0,1fr);grid-template-areas:"tit tit nom" "bp ia fiche" ". . ent";gap:28px;align-items:center;margin-top:12px}
+.fiche{grid-area:fiche;background:var(--surface);border:2px solid var(--ink);border-radius:var(--r-14);overflow:hidden}
+.o-bp{grid-area:bp}.o-ia{grid-area:ia}.o-nom{grid-area:nom}.o-ent{grid-area:ent}
+.o-tit{grid-area:tit;align-self:end;margin:0;font:500 var(--t-12) var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.obj{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:40px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-10);padding:10px 12px}
+.obj:hover{border-color:var(--ink)}
+.obj:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.obj b{font-size:var(--t-15);line-height:1.25}
+.obj .sap{font:500 var(--t-12) var(--mono);color:var(--muted)}
+.obj .q{font-size:var(--t-13);color:var(--muted);line-height:1.4}
+.o-bp::after,.o-ia::after{content:"";position:absolute;left:100%;top:50%;width:28px;border-top:2px solid var(--sch-arrow)}
+.o-nom::after{content:"";position:absolute;left:50%;top:100%;height:28px;border-left:2px solid var(--sch-arrow)}
+.o-ent::before{content:"";position:absolute;left:50%;bottom:100%;height:28px;border-left:2px solid var(--sch-arrow)}
+.o-nom,.o-ent{max-width:420px;justify-self:center}
+.fiche-h{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;width:100%;min-height:40px;padding:10px 14px;background:var(--soft);border-bottom:1px solid var(--line)}
+.fiche-h:hover b{text-decoration:underline}
+.fiche-h:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.fiche-h .eb{flex-basis:100%}
+.fiche-h b{font-size:var(--t-17)}
+.fiche-h .sap{font:500 var(--t-12) var(--mono);color:var(--muted)}
+.vh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:10px 14px 0;font-size:var(--t-13);color:var(--muted)}
+.vh b{font:500 var(--t-12) var(--mono);text-transform:uppercase;letter-spacing:.07em}
+.vues{list-style:none;margin:0;padding:8px 14px 14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vue{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;height:100%;min-height:76px;padding:8px 10px;border:1px solid var(--line);border-top:4px solid var(--c0);border-radius:var(--r-6);background:var(--surface)}
+.vue:hover{border-color:var(--ink)}
+.vue:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.vue .vn{font:500 var(--t-12) var(--mono);color:var(--muted)}
+.vue b{font-size:var(--t-15);line-height:1.25}
+.vue .nv{font-size:var(--t-12);font-family:var(--mono);color:var(--ink);background:var(--soft);border-radius:var(--r-6);padding:0 6px;line-height:20px}
+.stw{display:inline-flex;font:600 var(--t-12) var(--mono);border-radius:var(--r-pastille);padding:0 8px;line-height:20px;border:1px solid;color:var(--ink);white-space:nowrap}
+.stw.ok{border-color:var(--c5);background:var(--t5)}
+.stw.ko{border-color:var(--risk);background:var(--t4)}
+.vue.ok{border-color:var(--c5);border-top-color:var(--c5);background:var(--t5)}
+.vue.ko{border-color:var(--risk);border-top-color:var(--risk);background:var(--t4)}
+.vue.cur{box-shadow:0 0 0 2px var(--ink)}
+.scn{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-14);padding:14px 16px}
+.scn h2{margin:4px 0 4px;font-size:var(--t-20)}
+.scn .lead{margin:0 0 10px}
+.scn ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.scn li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:baseline;padding:8px 10px;border-radius:var(--r-6);border:1px solid var(--line);font-size:var(--t-14)}
+.scn li .vl{font:500 var(--t-12) var(--mono);color:var(--muted);display:block}
+.scn .fin{display:grid;gap:10px;margin-top:12px}
+.scn .fin p{margin:0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@container (max-width:1000px){.vues{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:760px){
+  .mdg{grid-template-columns:1fr;grid-template-areas:"fiche" "tit" "bp" "ia" "nom" "ent";gap:8px}
+  .o-tit{margin-top:12px}
+  .obj::after,.obj::before{display:none!important}
+  .o-nom,.o-ent{max-width:none}
+  .vues{grid-template-columns:1fr;gap:6px}
+  .vue{flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 8px;min-height:48px;border-top-width:1px;border-left:4px solid var(--c0)}
+  .vue.ok{border-left-color:var(--c5)}.vue.ko{border-left-color:var(--risk)}
+  .vue b{flex:1 1 120px}
+}
+
+/* ================= 4. ACCUEIL (repris d'index.html) ================= */
+main.acc{max-width:none;padding:0}
+.inner{max-width:1080px;margin:0 auto;padding-left:16px;padding-right:16px}
+.acc-ctl{padding-top:14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:var(--t-13);color:var(--muted)}
+.hero{background:var(--marque);color:var(--marque-texte);border-bottom:1px solid var(--marque-trait);margin-top:14px}
+.hero .inner{padding-top:30px;padding-bottom:26px}
+.hero .ey{font-family:var(--mono);font-size:var(--t-12);letter-spacing:.08em;text-transform:uppercase;color:var(--jalon-clair)}
+.hero h1{font-size:var(--t-32);line-height:1.15;margin:8px 0 10px;max-width:22ch}
+.hero p{color:var(--marque-doux);max-width:60ch;margin:0 0 14px}
+.hero .stats{font-family:var(--mono);font-size:var(--t-12);letter-spacing:.06em;text-transform:uppercase;color:var(--marque-doux)}
+.sec{container-type:inline-size}
+h2.st{font-size:var(--t-24);line-height:1.25;margin:30px 0 2px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2.st .ct{font-family:var(--mono);font-size:var(--t-12);font-weight:500;color:var(--muted);letter-spacing:.06em}
+.sub{color:var(--muted);margin:0 0 14px;font-size:var(--t-14);max-width:80ch}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.g4.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.g4>li{display:flex;min-width:0}
+@container (max-width:820px){.g4,.g4.g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-10);overflow:hidden;min-width:0;width:100%}
+.card:hover{border-color:var(--k-doc)}
+.thumb{display:block;aspect-ratio:16/10;background:var(--mat);padding:10px 10px 0;overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:4px 4px 0 0;box-shadow:var(--shadow);filter:var(--filtre-apercu)}
+.cb{display:block;padding:12px 14px 14px;min-width:0}
+.kl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.step{font-family:var(--mono);font-size:var(--t-12);font-weight:500;color:var(--surface);background:var(--ink);border-radius:var(--r-pastille);min-width:26px;height:22px;display:inline-grid;place-items:center;padding:0 7px;flex:none}
+.step.tel{display:none}
+.kind{font-family:var(--mono);font-size:var(--t-12);letter-spacing:.06em;text-transform:uppercase;color:var(--k-doc)}
+.k-deck .kind{color:var(--k-deck)}.k-doc .kind{color:var(--k-doc)}
+.card b{display:block;font-size:var(--t-15);line-height:1.35;margin:4px 0 2px}
+.card .d{display:block;color:var(--muted);font-size:var(--t-14);line-height:1.45}
+.bas{align-self:flex-start;display:inline-block;margin-top:6px;font-family:var(--mono);font-size:var(--t-12);color:var(--c1);border:1px solid var(--c1);border-radius:var(--r-pastille);padding:0 8px;line-height:20px}
+.new{font-family:var(--mono);font-size:var(--t-12);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:var(--r-pastille);padding:0 8px;line-height:20px}
+.pas{margin:12px 0 0;font-size:var(--t-14)}
+.pas a{color:var(--accent);font-weight:600}
+.reste{margin:30px 0 30px;font-size:var(--t-13);color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
+/* vignettes dessinées des trois nouvelles pages (en attendant les aperçus) */
+.dthumb{display:grid;place-items:center;aspect-ratio:16/10;background:var(--mat);border-bottom:1px solid var(--line);padding:12px}
+.dthumb .pl{display:grid;grid-template-columns:1fr 26%;gap:6px;width:82%}
+.dthumb .pl span{display:block;height:14px;border-radius:3px;background:var(--fc)}
+.dthumb .pl .pp{grid-column:2;grid-row:1 / span 3;height:auto;background:transparent;border:2px dashed var(--c0)}
+.dthumb .ne{width:80%;height:72%;border:2px solid var(--c0);border-radius:6px;padding:5px;display:flex}
+.dthumb .ne i{flex:1;border:2px solid var(--c1);border-radius:4px;padding:5px;display:flex;gap:4px}
+.dthumb .ne i b{display:block;flex:1;border:2px solid var(--c5);border-radius:3px;margin:0}
+.dthumb .fi{width:64%;border:2px solid var(--ink);border-radius:6px;padding:5px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.dthumb .fi i{display:block;height:16px;border-radius:2px;border:1px solid var(--line);border-top:3px solid var(--c0);background:var(--surface)}
+.dthumb .fi i.ko{border-top-color:var(--risk)}
+@media (max-width:560px){
+  h2.st{font-size:var(--t-20)}
+}
+@container (max-width:560px){
+  .g4.parcours,.g4.g5{display:block;border:1px solid var(--line);border-radius:var(--r-10);background:var(--surface);overflow:hidden}
+  .g4.parcours>li+li{border-top:1px solid var(--line)}
+  .parcours .card{flex-direction:row;align-items:center;gap:10px;border:0;border-radius:0;min-height:56px;padding:8px 12px}
+  .parcours .thumb,.parcours .dthumb{width:72px;min-height:0;aspect-ratio:16/10;flex:none;padding:4px;border:0;border-radius:4px}
+  .parcours .cb{padding:0}
+  .parcours .kl .step,.parcours .d,.parcours .bas{display:none}
+  .parcours .step.tel{display:inline-grid}
+  .parcours .card b{font-size:var(--t-14);margin:0}
+  .dthumb .pl span{height:6px}.dthumb .ne,.dthumb .fi{padding:2px;gap:2px}.dthumb .ne i{padding:2px}.dthumb .fi i{height:6px}
+}
+body.tel .hero h1{font-size:26px}
+body.tel h2.st{font-size:var(--t-20)}
+@media (prefers-reduced-motion:reduce){.orow .ch{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="mq">
+  <div class="mq-banner">
+    <div class="mq-tag">Maquette US-071 à US-075 · lot 7 « Données »</div>
+    <h1>Trois pages « Données » et leur place sur l'accueil</h1>
+    <p>Ce qui change : trois pages nouvelles dans <code>schemas/</code>, construites sur le style des pages ECC / S/4HANA (<code>ecc.css</code>) et sur leur popup commune. Une page d'entrée (les trois familles), le schéma de la structure organisationnelle, le schéma des données de base. Puis une section d'accueil. Tous les textes viennent des trois dossiers de l'expert SAP, sans réécriture. Les cadres rouges en pointillés signalent un texte demandé par une story mais absent des dossiers.</p>
+    <div class="mq-ctl">
+      <span>Écran</span>
+      <span class="seg" role="group" aria-label="Écran de la maquette" id="ecrans">
+        <button type="button" data-ecran="1" aria-pressed="true">1 · Familles</button>
+        <button type="button" data-ecran="2" aria-pressed="false">2 · Structure</button>
+        <button type="button" data-ecran="3" aria-pressed="false">3 · Données de base</button>
+        <button type="button" data-ecran="4" aria-pressed="false">4 · Accueil A / B</button>
+      </span>
+      <span>Largeur</span>
+      <span class="seg" role="group" aria-label="Largeur d'affichage" id="largeur">
+        <button type="button" data-tel="0" aria-pressed="true">Grand écran</button>
+        <button type="button" data-tel="1" aria-pressed="false">Téléphone 375 px</button>
+      </span>
+    </div>
+    <details class="mq-d">
+      <summary>Choix faits, variantes écartées, questions pour Walid</summary>
+      <h2>Choix faits</h2>
+      <ul>
+        <li>Une seule popup pour les trois pages : celle d'<code>ecc.js</code> (en-tête, rubriques, Précédent / Suivant, compteur, Échap, focus rendu, panneau du bas sur téléphone). Rubriques « En ECC » / « En S/4HANA » et « Pour le DP » identiques aux pages ECC.</li>
+        <li>Couleurs des familles, prises dans <code>--c0</code> à <code>--c5</code> : charpente en bleu (<code>--c1</code>), fiches en vert (<code>--c5</code>), documents en sarcelle (<code>--c2</code>), règles en gris et en pointillés (<code>--c0</code>). <code>--c3</code> est écarté (trop proche de l'ambre en sombre), <code>--c4</code> aussi (réservé à l'alerte). Chaque couleur va avec un mot : jamais la couleur seule.</li>
+        <li>Page d'entrée : la pile se lit de bas en haut. L'ordre du clavier et des lecteurs d'écran suit la lecture (charpente d'abord). Sur téléphone, la pile reste une pile, dans le même ordre visuel.</li>
+        <li>Le fil rouge relie les trois étages par un trait ambre continu : division TN10, fiche de la vanne, commande de 1 240 vannes.</li>
+        <li>Structure : un dessin emboîté sur grand écran, une liste à déplier sur téléphone (« Relié à : … » dans chaque niveau). Les pastilles « 1 → n », « n ↔ n » sont des boutons ; la liste « Les liens, en mots » les redit en clair.</li>
+        <li>Les deux vues gardent mandant, société et division à la même place ; les cases de côté changent de contenu.</li>
+        <li>Données de base : la fiche au centre, ses 8 vues dedans comme des onglets, les 4 objets autour, reliés par un trait. Chaque vue affiche son niveau d'organisation. Le test qui échoue s'allume étape par étape dans la fiche (OK en vert, Bloqué en rouge, avec le mot).</li>
+        <li>Impact du passage à S/4HANA : même pastille que la vue « ECC → S/4HANA » des flux (mot et jauge, pointillés pour une fourchette).</li>
+      </ul>
+      <h2>Écarté</h2>
+      <ul>
+        <li>Une couleur par métier sur les vues (dossier) : 8 métiers pour 4 couleurs libres. Le niveau d'organisation suffit et répond au critère de US-073.</li>
+        <li>Sur téléphone, des étages « à déplier » (dossier) : la popup en panneau du bas fait le même travail, comme sur les pages ECC.</li>
+        <li>Des traits SVG entre toutes les boîtes de la structure : illisibles en dessous de 900 px. Les traits restent pour les liens de côté, en pointillés.</li>
+        <li>Une page séparée pour le « test qui échoue » : il perd son intérêt loin de la fiche.</li>
+      </ul>
+      <h2>Questions pour Walid</h2>
+      <ul>
+        <li>Q-A · Place sur l'accueil : variante A (section « Les données de l'entreprise » avant les flux, recommandée) ou B (page d'entrée dans le parcours conseillé). Écran 4.</li>
+        <li>Q-B · Couleurs des familles ci-dessus : d'accord ?</li>
+        <li>Q-C · Ordre des rubriques de la popup d'un niveau : celui du dossier (l'exemple Ternova juste avant « Pour le DP », comme sur les pages ECC), ou celui de US-072 (l'exemple en 2e position) ? La maquette suit le dossier.</li>
+        <li>Q-D · Deux textes demandés par US-072 manquent au dossier : l'introduction du bloc « Ce qui change en S/4HANA », et l'exemple Nordval du bloc « Dans un roll-out ». Les demander à l'expert SAP, ou retirer ces deux critères ?</li>
+        <li>Q-E · Pastille « Nouveau » sur la section : toujours suspendue à Q8 du lot 4.</li>
+      </ul>
+      <h2>Développement</h2>
+      <dl class="mq-ar">
+        <dt>pages</dt><dd><code>schemas/donnees-familles.html</code>, <code>donnees-organisation.html</code>, <code>donnees-base.html</code> ; contenu en JSON dans la page (<code>id="ecc-data"</code>), champs des dossiers, section 0</dd>
+        <dt>script</dt><dd>trois rendus de plus dans <code>shared/ecc.js</code> (<code>data-schema="familles|organisation|base"</code>), qui réutilisent <code>ouvrir()</code>, <code>rub()</code>, <code>fil()</code> ; styles en fin d'<code>ecc.css</code></dd>
+        <dt>accueil A</dt><dd>clé <code>donnees</code> dans <code>documents.json</code> (après <code>ecc</code>) ; <code>ANCRES</code> : <code>donnees:'donnees'</code> ; libellés <code>entete.donnees</code> « Données », <code>accueil.donneesTitre</code>, <code>donneesSousTitre</code> ; compteur <code>compteSchemas</code> déjà existant</dd>
+        <dt>fil d'Ariane</dt><dd>Jalon / Données / Les trois familles de données</dd>
+        <dt>stats</dt><dd><code>donnees</code> ajoutée à la somme des supports : 19 supports, 345 termes après US-070</dd>
+      </dl>
+    </details>
+  </div>
+</div>
+
+<div class="stage" id="stage">
+  <header class="ent" aria-label="En-tête de Jalon (simplifié)">
+    <span class="logo"><i aria-hidden="true"></i>Jalon</span>
+    <nav class="ari" id="ari" aria-label="Fil d'Ariane"></nav>
+    <span class="lg">FR | EN</span>
+  </header>
+  <main id="m"></main>
+</div>
+<p id="toast" role="status" hidden></p>
+
+<script>
+/* ======================= CONTENU (repris des dossiers de l'expert SAP, 01/12/2026) ======================= */
+const FAM=[
+{id:'org',nom:"Données organisationnelles",nomCourt:"La charpente",
+ image:"Le plan de l'immeuble : on le dessine avant d'emménager, et on ne déplace pas un mur porteur un lundi matin.",
+ quoi:"La structure de l'entreprise dans SAP : sociétés, divisions, magasins, entrepôts, organisations d'achats et de ventes. Chaque fiche et chaque document s'y rattache. Une commande sans division n'existe pas.",
+ qui:"Conçue en Explore par l'architecte de la solution, les process owners et la finance. Validée en **Design authority**. Créée par le paramétrage, puis transportée de développement en test, puis en production. Dans un roll-out, le **Core model** en fixe les règles ; le site ajoute ses propres niveaux.",
+ frequence:"Rarement. Ajouter un site arrive quelques fois par an au plus. Fusionner ou découper deux niveaux est un projet à part entière.",
+ reprise:"Ne se migre pas. Elle se paramètre et voyage par **Transport**, comme les règles du système.",
+ risque:"Une structure décidée tard, ou remise en cause en Realize, bloque tout le reste : les fiches, les autorisations, les interfaces et le reporting s'appuient dessus. Après le démarrage, la changer coûte un projet.",
+ exemples:["Société : Ternova France (TN01)","Division : Entrepôt central (TN10)","Magasins : Pièces (0001) et Quarantaine (0002)","Numéro d'entrepôt EWM : TN10","Organisation d'achats centrale (TA01), point d'expédition du quai (TN1E)"],
+ vanne:"La vanne est stockée dans la division TN10, magasin Pièces. Sans cette division, impossible de créer la fiche de la vanne pour ce site.",
+ dp:"Faire figer la structure par la design authority avant de lancer la migration et les autorisations. En faire un jalon du planning, signé par la finance et la logistique. Tout changement après ce jalon passe en **Change request**.",
+ lien:["Voir la structure organisationnelle","#2"],ex:1},
+{id:'base',nom:"Données de base",nomCourt:"Les fiches",
+ image:"Le répertoire de l'immeuble : qui habite où, qui livre quoi. Il change de temps en temps, et une erreur dedans fait sonner chez le mauvais voisin.",
+ quoi:"Les fiches durables qui décrivent ce que l'entreprise achète, stocke, fabrique et vend, et avec qui. Fiche article, **Business Partner** (fournisseur, client), **Nomenclature**, fiche info-achat, contrats, emplacements d'entrepôt.",
+ qui:"Créées par le métier : achats, ventes, méthodes, entrepôt, comptabilité, chacun pour sa partie. Sous la responsabilité d'un **Data owner** par objet. Pendant le projet, elles arrivent par la migration ; après le démarrage, le métier les crée au fil de l'eau.",
+ frequence:"De temps en temps. De nouvelles fiches chaque semaine, des modifications (prix, délais, emplacements) chaque mois.",
+ reprise:"Se migre. Extraction, nettoyage, **Mapping**, chargement, **Réconciliation**, sur plusieurs cycles de **Migration à blanc**. En brownfield, elles sont converties avec le système, mais il faut les nettoyer avant.",
+ risque:"Une fiche fausse ou incomplète bloque un flux alors que le paramétrage est bon. C'est la première cause d'anomalies d'un démarrage logistique : unité de mesure, poids, type d'approvisionnement, emplacement, prix.",
+ exemples:["Fiche article de la vanne, avec ses vues achats, stockage, entrepôt, comptabilité","Business Partner du fournisseur de vannes","Nomenclature du kit vanne (une vanne, deux joints, une notice)","Fiche info-achat : 500 € la vanne, délai de 15 jours","Emplacements de l'entrepôt central"],
+ vanne:"La fiche de la vanne existe une fois, puis s'étend à chaque division, magasin et entrepôt où la vanne vit.",
+ dp:"Exiger un data owner nommé par objet, côté métier. Suivre un indicateur simple chaque semaine : la part de fiches complètes pour les flux à tester. Un test qui échoue « sans raison » vient souvent d'une fiche, pas du paramétrage.",
+ lien:["Voir les données de base logistiques","#3"],ex:0},
+{id:'trans',nom:"Données transactionnelles",nomCourt:"Les documents",
+ image:"Le courrier de l'immeuble : des centaines de lettres par jour, chacune adressée à partir du répertoire.",
+ quoi:"Les documents du quotidien, qui racontent ce qui s'est passé. **Commande d'achat**, **Livraison entrante**, **Document article**, tâche d'entrepôt, facture, écriture comptable. Chacun combine la charpente et les fiches, et y ajoute une quantité, une date, un prix.",
+ qui:"Créées chaque jour par les utilisateurs, les interfaces et les traitements automatiques (calcul des besoins, par exemple).",
+ frequence:"En continu. Des centaines à des milliers de documents par jour dans un domaine logistique.",
+ reprise:"Dépend du scénario. En greenfield, seules les **Données ouvertes** se reprennent, au moment de la bascule : stock, commandes non soldées, livraisons en cours. En brownfield, tout l'historique est converti avec le système. En bluefield, on choisit ce qu'on garde.",
+ risque:"Une donnée ouverte mal soldée ou mal reprise se voit dès le lundi : livraison en double, stock faux, facture bloquée. Le volume d'historique allonge aussi la durée de la bascule.",
+ exemples:["Commande d'achat de 1 240 vannes","Livraison entrante et entrée de marchandises","Tâches d'entrepôt de rangement","Commande client de 12 vannes, livraison sortante, facture","Écritures comptables : 620 000 € de stock à l'entrée"],
+ vanne:"Chaque mouvement de la vanne crée un document. Le flux P2P en montre six, de la demande d'achat au paiement.",
+ dp:"Faire lister les données ouvertes dans le **Runbook**, avec un responsable par type. Faire signer leur réconciliation par le métier pendant la bascule. Arbitrer tôt la reprise d'historique : elle pèse sur la fenêtre de coupure et sur le coût.",
+ lien:["Voir la frise greenfield (migration de données)","../frises/greenfield.html"],ex:0},
+{id:'param',nom:"Le paramétrage",nomCourt:"Les règles",
+ image:"Le règlement de l'immeuble : il dit comment on vit dedans, mais ce n'est le nom de personne.",
+ quoi:"Les règles du système, pas des données de l'entreprise. Types de commande, règles de détermination des comptes, stratégies de rangement, contrôles de disponibilité. La structure organisationnelle se crée elle aussi par le paramétrage.",
+ qui:"Les consultants de l'intégrateur, à partir des décisions des ateliers **Fit-to-standard**.",
+ frequence:"Figé au démarrage. Ensuite, chaque changement suit le circuit des transports et des tests.",
+ reprise:"Ne se migre pas. Il voyage par **Transport**, de développement en test, puis en production. En brownfield, il est converti avec le système et ajusté.",
+ risque:"La confusion entre donnée et règle. « Le paramétrage est faux » quand c'est la fiche, ou l'inverse : on corrige au mauvais endroit et le défaut revient. Exemple : la stratégie de rangement est une règle ; l'indicateur qui l'affecte à la vanne est une donnée de la fiche.",
+ exemples:["Le type de commande d'achat « standard »","La règle qui envoie l'entrée de marchandises au compte de stock","La stratégie de rangement « palette complète en rayonnage »"],
+ vanne:"Le paramétrage dit comment ranger une palette. La fiche de la vanne dit quelle règle s'applique à elle.",
+ dp:"Dans chaque revue d'anomalies, demander : donnée, paramétrage ou programme ? Le correctif, son responsable et son délai en dépendent. Une donnée se corrige en production le jour même ; un paramétrage demande un transport et un test.",
+ lien:null}];
+const ORDRE={titre:"Dans quel ordre ?",texte:"De bas en haut, toujours. On ne crée pas une fiche pour une division qui n'existe pas. On ne passe pas une commande pour un article sans vue achats dans la division. Le même ordre vaut pour la migration et pour la bascule.",
+ etapes:["La structure organisationnelle et le paramétrage arrivent par transport, avant toute migration.","Les données de base se chargent ensuite : Business Partners, articles, puis ce qui en dépend (nomenclatures, fiches info-achat, contrats).","Les données ouvertes se chargent en dernier, pendant la bascule : stock, commandes en cours, livraisons."]};
+const CH={
+ societe:["Société","TN01 · Ternova France","org","De l'organisation d'achats et de la division. L'acheteur ne la choisit pas.","La dette du fournisseur part dans les comptes d'une autre entité juridique."],
+ orgAchats:["Organisation d'achats","TA01 · Achats centraux","org","Du profil de l'acheteur. Elle dit qui négocie et sous quelles conditions.","Les prix et conditions négociés ne sont pas trouvés."],
+ division:["Division","TN10 · Entrepôt central","org","Saisie ou proposée par la demande d'achat. Elle dit où la vanne sera reçue.","La vanne arrive dans le mauvais site, ou la commande refuse l'article."],
+ magasin:["Magasin","0001 · Pièces","org","Proposé par la fiche article ou saisi.","Le stock apparaît dans le mauvais magasin, ou l'entrepôt ne reçoit pas l'annonce."],
+ fournisseur:["Fournisseur","Business Partner du fournisseur de vannes (fictif)","base","De la fiche Business Partner, rôle fournisseur. Elle apporte adresse, conditions de paiement, devise.","Mauvaise adresse de commande, paiement à la mauvaise échéance."],
+ article:["Article","Vanne de carburant","base","De la fiche article. Elle apporte la désignation, l'unité, le groupe de marchandises.","Unité de commande fausse : on commande des cartons au lieu de pièces."],
+ prix:["Prix","500 € la vanne","base","De la fiche info-achat ou du contrat, proposé automatiquement.","Prix faux ; l'écart se découvre à la facture du fournisseur."],
+ quantite:["Quantité","1 240 vannes","trans","Saisie par l'acheteur ou reprise du calcul des besoins. Propre à cette commande.","Rupture ou surstock : c'est une décision, pas une donnée de base."],
+ date:["Date de livraison","Calculée : date du jour + 15 jours","trans","Propre à la commande, calculée à partir du délai de la fiche info-achat.","Le calcul des besoins et l'entrepôt attendent la marchandise au mauvais moment."],
+ typeCommande:["Type de commande","Commande standard","param","Du paramétrage. Il fixe les règles : numérotation, champs obligatoires, contrôles.","Hors du champ du métier : un défaut ici se corrige par transport."]};
+// disposition d'une vraie commande : l'en-tête, puis le poste
+const POD=[["En-tête",["typeCommande","fournisseur","orgAchats","societe"]],["Poste 10",["article","quantite","prix","date","division","magasin"]]];
+const ANA={titre:"Anatomie d'une commande d'achat",intro:"La commande de 1 240 vannes de Ternova (fictive). Un acheteur ne saisit que trois ou quatre champs. Le reste vient des deux étages du dessous. Cliquez sur un champ pour voir d'où il vient.",
+ document:"Commande d'achat · Ternova France · 1 240 vannes de carburant",
+ conclusion:"Trois champs saisis, sept hérités. Une commande juste demande une charpente juste et des fiches justes. Quand une commande « sort fausse », regardez d'abord d'où vient le champ en cause."};
+
+/* ---------- structure organisationnelle ---------- */
+const NV={
+mandant:{o:1,v:'lf',nom:"Mandant",sap:"Client",dans:"niveau le plus haut",
+ def:"Le niveau le plus haut. Un compartiment étanche d'un système SAP : ses données, et la plupart de son paramétrage, ne se voient pas depuis un autre mandant.",
+ vv:"Le groupe entier, ou une copie de travail (formation, test).",
+ card:"Un système contient plusieurs mandants. Un mandant contient toutes les sociétés qui travaillent ensemble. En production, il y a en général un seul mandant productif.",
+ cond:["Un utilisateur se connecte à un mandant, pas à un autre.","Pas de reporting d'un mandant à l'autre.","Aucune directement.","Un nouveau site entre dans le mandant existant."],
+ qui:"L'architecte technique et l'équipe Basis, en cadrage.",ecc:"Même principe.",s4:"Même principe. En brownfield, la conversion porte sur le système entier, avec ses mandants.",impact:'faible',
+ dp:"Rarement un sujet de comité. Une question à poser quand même : quel mandant sert à la recette, et qui le tient propre ? Un mandant de recette pollué par d'anciens tests fausse les résultats.",
+ code:"100",nomEx:"Mandant de production",ex:"Ternova travaille dans un seul mandant de production, le 100. Les systèmes de test ont leurs propres mandants."},
+societe:{o:2,v:'lf',nom:"Société",sap:"Company code",dans:"dans le mandant",
+ def:"Une entité juridique qui publie ses propres comptes : bilan, compte de résultat, déclarations fiscales. C'est le niveau de la comptabilité générale.",
+ vv:"Une filiale, avec son immatriculation.",
+ card:"Une société appartient à un mandant. Elle a une ou plusieurs divisions ; une division n'appartient qu'à une société. Un plan comptable peut servir plusieurs sociétés.",
+ cond:["Droits comptables par société.","Comptes légaux, consolidation du groupe.","Toute écriture porte une société.","Une nouvelle entité juridique, c'est une nouvelle société, avec sa fiscalité locale."],
+ qui:"La direction financière, avec le juridique et la fiscalité.",
+ ecc:"Les écritures de la comptabilité générale (FI) et du contrôle de gestion (CO) vivent dans des tables séparées, qu'il faut réconcilier.",
+ s4:"La société ne change pas. Ses écritures FI et CO vont ensemble dans le **Universal Journal**. Le schéma « Disparaît, remplacé, obligatoire » détaille ce changement.",
+ impact:'faible',precision:"la comptabilité qui s'y rattache change davantage",lien:["Voir ce qui change en finance","../schemas/ecc-changements.html"],
+ dp:"Dès que deux sociétés s'échangent de la marchandise, il y a de l'intersociété : factures internes, prix de cession, écritures des deux côtés. Demander en cadrage combien de flux traversent deux sociétés. Chacun est un scénario de test à part.",
+ code:"TN01",nomEx:"Ternova France",ex:"Ternova France (TN01). Une filiale fictive, Ternova Benelux (TN02), forme une seconde société dans le même mandant."},
+valorisation:{o:3,v:'f',nom:"Domaine de valorisation",sap:"Valuation area",dans:"dans la société",
+ def:"Le niveau où SAP donne une valeur au stock : un prix par article et par domaine. Le domaine est soit la division (choix le plus courant), soit la société entière.",
+ vv:"Le périmètre où une vanne a un seul prix de stock.",
+ card:"Valorisation par division : un domaine par division. Valorisation par société : un domaine pour toutes les divisions de la société. Le choix vaut pour tout le mandant et se fait avant de créer les articles.",
+ cond:["Peu concernées.","Valeur du stock par domaine.","Le compte de stock et le prix se déterminent par domaine.","Une nouvelle division crée un nouveau domaine, à activer avant tout mouvement."],
+ qui:"Le contrôle de gestion.",ecc:"Le **Material Ledger** est optionnel.",
+ s4:"Le Material Ledger est obligatoire. Chaque nouveau domaine doit l'avoir actif avant le premier mouvement. Certaines applications Fiori de la fiche produit ne gèrent pas la valorisation au niveau de la société (article SAP 3405799, aperçu public) : à vérifier pour la version cible.",
+ impact:'moyen',av:1,
+ dp:"Ce choix est presque irréversible. Si l'ECC valorise au niveau de la société, le sujet doit sortir en cadrage, pas en Realize. Ne pas oublier, à chaque nouvelle division, l'activation du Material Ledger : c'est une ligne de la check-list de bascule.",
+ code:"TN10",nomEx:"Valorisation par division",ex:"Ternova valorise par division. La vanne vaut 500 € dans TN10. Elle peut avoir un autre prix dans TN20."},
+division:{o:4,v:'lf',nom:"Division",sap:"Plant",dans:"dans la société",vanne:1,
+ def:"Un site physique ou une unité logistique : usine, entrepôt, agence. C'est le niveau central de la logistique : stock, planification, achats, production.",
+ vv:"Un site, avec une adresse.",
+ card:"Une division appartient à une seule société. Elle a un ou plusieurs magasins. Elle peut être servie par plusieurs organisations d'achats et avoir plusieurs points d'expédition. Elle peut livrer pour plusieurs organisations commerciales.",
+ cond:["Le niveau le plus utilisé. Un magasinier n'a de droits que sur sa division.","Stock, rotation et taux de service par site.","La division donne la société, et souvent le domaine de valorisation.","Un nouveau site, c'est d'abord une nouvelle division."],
+ qui:"La direction logistique et la finance, en **Design authority**.",ecc:"Même niveau.",
+ s4:"Même niveau. Le Material Ledger s'active pour chaque nouvelle division. Avec EWM, chaque division est aussi représentée par un **Business Partner** : à vérifier dans la documentation EWM de la version cible.",
+ impact:'faible',av:1,
+ dp:"Une division par site réel, sauf raison forte. Deux sites dans une division : stock mélangé, droits impossibles à séparer. Un site coupé en deux divisions : transferts internes et écritures en plus, chaque jour. Faire trancher par la design authority, et noter la raison.",
+ code:"TN10",nomEx:"Entrepôt central",ex:"TN10 Entrepôt central, où la vanne est stockée. TN20 Atelier kits, qui assemble les kits vanne. Les deux appartiennent à TN01."},
+magasin:{o:5,v:'l',nom:"Magasin",sap:"Storage location",dans:"dans la division",vanne:1,
+ def:"Un lieu de stockage dans une division. Il sépare le stock pour la gestion des stocks : pièces, quarantaine, retours, stock chez un prestataire.",
+ vv:"Une zone, un bâtiment, ou un usage (la quarantaine).",
+ card:"Un magasin appartient à une division ; son code n'est unique que dans sa division. Une division a un ou plusieurs magasins. Un couple division / magasin est géré au plus par un numéro d'entrepôt.",
+ cond:["Possibles par magasin, rarement utilisées.","Stock par magasin.","Aucune propre. Un transfert entre deux magasins d'une même division ne change pas la valeur du stock (valorisation par division).","Le core model donne la liste type des magasins ; le site la reprend."],
+ qui:"La logistique du site, dans le cadre du core model.",ecc:"La fiche article peut demander une planification séparée pour un magasin.",
+ s4:"Même niveau. La planification séparée d'un magasin passe par les zones MRP (MRP areas) ; l'ancien réglage de la fiche article disparaît (simplification item « Storage location MRP »). Avec EWM, chaque magasin géré par l'entrepôt est relié à un statut de stock EWM, par des groupes de disponibilité.",
+ impact:'moyen',de:'faible',precision:"selon l'entrepôt et la planification",av:1,
+ dp:"Un magasin de trop, c'est un transfert de trop chaque jour. Faire justifier chaque magasin par un usage métier. Avec EWM, faire valider la correspondance magasin / statut de stock par la qualité et l'entrepôt : c'est elle qui dit si une vanne est vendable.",
+ code:"0001",nomEx:"Pièces",ex:"Dans TN10 : 0001 Pièces et 0002 Quarantaine. Avec EWM, la quarantaine correspond au stock bloqué de l'entrepôt."},
+orgAchats:{o:6,v:'l',nom:"Organisation d'achats",sap:"Purchasing organization",dans:"dans la société",
+ def:"L'unité qui négocie avec les fournisseurs : prix, conditions, contrats. Elle est responsable des achats vis-à-vis du fournisseur.",
+ vv:"Une direction des achats, centrale ou locale.",
+ card:"Rattachée à une société, ou à aucune : elle peut alors acheter pour plusieurs sociétés. Elle achète pour une ou plusieurs divisions ; une division peut avoir plusieurs organisations d'achats.",
+ cond:["Droits de commande et de signature.","Volume d'achat par fournisseur.","Indirectement, par la division de la commande.","Le nouveau site réutilise souvent l'organisation centrale."],
+ qui:"La direction des achats.",ecc:"Les données d'achat du fournisseur sont dans la fiche fournisseur.",
+ s4:"Même niveau. Le fournisseur est un Business Partner, avec ses données par organisation d'achats.",impact:'faible',
+ dp:"Achats centralisés ou locaux : c'est une décision d'organisation, pas de paramétrage. La faire trancher par la direction des achats avant les ateliers. Chaque organisation en plus multiplie les données fournisseurs et les prix à migrer.",
+ code:"TA01",nomEx:"Achats centraux",ex:"TA01 Achats centraux achète pour TN10 et TN20. C'est elle qui a négocié les 500 € de la vanne."},
+orgCommerciale:{o:7,v:'l',nom:"Organisation commerciale",sap:"Sales organization",dans:"dans la société",
+ def:"L'unité qui vend. Elle porte les prix de vente, les conditions et la responsabilité envers le client.",
+ vv:"Une direction commerciale, souvent une par pays.",
+ card:"Rattachée à une seule société ; une société peut en avoir plusieurs. Avec un canal et un secteur, elle forme le domaine commercial. Elle vend à partir d'une ou plusieurs divisions.",
+ cond:["Droits par domaine commercial.","Chiffre d'affaires par organisation, canal et secteur.","La facture part dans la société de l'organisation commerciale.","Un nouveau pays, c'est souvent une nouvelle organisation commerciale."],
+ qui:"La direction commerciale, avec la finance.",ecc:"Le contrôle de crédit est fait dans SD, par domaine de contrôle de crédit.",
+ s4:"L'organisation ne change pas. Le client est un Business Partner. Le contrôle de crédit passe à **SAP Credit Management** ; le segment de crédit y remplace le domaine de contrôle de crédit (à vérifier pour la version cible).",
+ impact:'moyen',de:'faible',precision:"faible pour le niveau, moyen pour le crédit",av:1,
+ dp:"Chaque domaine commercial multiplie les fiches client et les prix à créer, migrer et tester. En limiter le nombre. Une organisation commerciale et une division de deux sociétés différentes, c'est de l'intersociété : le signaler.",
+ code:"TV01",nomEx:"Ventes France",ex:"TV01 Ventes France vend les 12 vannes à 900 €, livrées depuis TN10."},
+canal:{o:8,v:'l',nom:"Canal de distribution",sap:"Distribution channel",dans:"dans l'organisation commerciale",
+ def:"Le chemin par lequel le produit atteint le client : distributeurs, vente directe, en ligne.",
+ vv:"Une façon de vendre, avec ses prix et ses règles.",
+ card:"Une organisation commerciale a un ou plusieurs canaux ; un canal peut servir plusieurs organisations.",
+ cond:["Possibles par canal.","Ventes par canal.","Aucune propre.","Le core model fixe la liste des canaux."],
+ qui:"La direction commerciale.",ecc:"Même niveau.",s4:"Même niveau.",impact:'faible',
+ dp:"Un canal, c'est un jeu de données client et de prix de plus. Ne pas créer un canal pour un simple besoin de reporting : un champ d'analyse suffit souvent.",
+ code:"10, 20",nomEx:"Distributeurs, Vente en ligne",ex:"10 Distributeurs et 20 Vente en ligne. Les 12 vannes partent par le canal 10."},
+secteur:{o:9,v:'l',nom:"Secteur d'activité",sap:"Division",dans:"dans l'organisation commerciale",
+ def:"Une gamme de produits. Chaque article appartient à un secteur. Avec l'organisation commerciale et le canal, il forme le domaine commercial.",
+ vv:"Une ligne de produits suivie par une équipe commerciale.",
+ card:"Une organisation commerciale a un ou plusieurs secteurs ; un secteur peut servir plusieurs organisations. Un article a un seul secteur.",
+ cond:["Possibles par secteur.","Ventes par gamme.","Aucune propre.","Le core model fixe la liste."],
+ qui:"La direction commerciale.",ecc:"Même niveau.",s4:"Aucun changement de structure connu de l'expert ; à confirmer dans la liste des simplification items de la version cible.",impact:'faible',av:1,
+ dp:"Attention au piège de vocabulaire. En anglais, SAP appelle « Division » le secteur, et « Plant » la division. Dans un atelier bilingue, « division » ne veut pas dire la même chose pour tout le monde. Fixer les mots dans le glossaire du projet.",
+ code:"01",nomEx:"Pièces carburant",ex:"01 Pièces carburant. La vanne appartient à ce secteur."},
+pointExpedition:{o:10,v:'l',nom:"Point d'expédition",sap:"Shipping point",dans:"dans la division",
+ def:"Le lieu d'où partent les livraisons : un quai, un groupe de portes. Toute livraison sortante en a un.",
+ vv:"Le quai de chargement.",
+ card:"Une division peut avoir plusieurs points d'expédition ; un point d'expédition peut servir plusieurs divisions.",
+ cond:["Possibles par point d'expédition.","Livraisons par quai.","Aucune.","Un nouveau site a au moins un point d'expédition."],
+ qui:"La logistique du site.",ecc:"Même niveau.",s4:"Même niveau. Avec EWM, la livraison garde son point d'expédition dans l'ERP ; l'entrepôt organise le quai (portes, zones de préparation).",impact:'faible',
+ dp:"Le point d'expédition porte des délais (préparation, chargement) qui calculent la date promise au client. Les faire valider par l'entrepôt réel, pas recopier d'ECC.",
+ code:"TN1E",nomEx:"Quai expédition",ex:"TN1E Quai expédition de l'entrepôt central. Les 12 vannes en partent."},
+entrepot:{o:11,v:'l',nom:"Numéro d'entrepôt",sap:"Warehouse number",dans:"dans la division",
+ def:"Un entrepôt géré emplacement par emplacement. Il se découpe en types de magasin, sections et emplacements (voir la page « Données de base »).",
+ vv:"Un bâtiment d'entrepôt, avec ses allées et ses quais.",
+ card:"Un numéro d'entrepôt gère un ou plusieurs couples division / magasin, y compris de plusieurs divisions. Un couple division / magasin dépend au plus d'un numéro. Avec EWM, le numéro de l'ERP (3 caractères) est relié à un numéro EWM (4 caractères).",
+ cond:["Tous les droits de l'entrepôt se donnent par numéro d'entrepôt.","Activité et productivité de l'entrepôt.","Aucune propre ; les écritures restent celles de l'entrée et de la sortie de marchandises.","Un nouveau site avec entrepôt, c'est un nouveau numéro. Automates, terminaux et transporteurs parlent à ce numéro."],
+ qui:"La direction logistique et l'équipe entrepôt.",ecc:"**LE-WM** : un numéro d'entrepôt de 3 caractères, relié aux couples division / magasin.",
+ s4:"Trois voies (schéma « L'entrepôt »). LE-WM en **Compatibility pack**, pour une durée limitée. **Stock Room Management** : même modèle que LE-WM. **EWM** : un numéro EWM relié au numéro de l'ERP ; les magasins sont reliés aux statuts de stock EWM.",
+ impact:'fort',de:'faible',precision:"selon l'entrepôt",av:1,avTexte:"Correspondance 1 ↔ 1 entre numéro ERP et numéro EWM ; un numéro EWM pour plusieurs divisions, voire plusieurs sociétés : à vérifier dans la documentation EWM de la version cible.",
+ lien:["Voir le choix de l'entrepôt","../schemas/ecc-entrepot.html"],
+ dp:"En règle générale, un numéro par entrepôt physique. Le décider avec l'entrepôt avant le relevé des emplacements. Pièges : les écrans SAP en français peuvent afficher « numéro de magasin » pour ce niveau (à vérifier selon la version) ; et un magasin rattaché par erreur à l'entrepôt fait apparaître des étapes d'entrepôt inattendues dans la réception.",
+ code:"TN10 (EWM)",nomEx:"Entrepôt EWM embarqué",ex:"Après la conversion, Ternova passe à EWM embarqué. Le numéro EWM TN10 gère les magasins 0001 et 0002 de la division TN10. Les 1 240 vannes y sont rangées."},
+centreProfit:{o:12,v:'f',nom:"Centre de profit",sap:"Profit center",dans:"dans la société",
+ def:"Une partie de l'entreprise dont on mesure le résultat : une activité, une gamme, un site.",
+ vv:"Une ligne de métier qui a son propre compte de résultat interne.",
+ card:"Rattaché à un périmètre analytique, qui peut couvrir plusieurs sociétés. La fiche article porte un centre de profit par division ; chaque mouvement de stock en hérite.",
+ cond:["Possibles par centre de profit.","Résultat par activité.","Chaque ligne d'écriture porte un centre de profit.","Le core model fixe la hiérarchie ; le site s'y range."],
+ qui:"Le contrôle de gestion.",ecc:"La comptabilité par centre de profit était souvent un livre à part, alimenté en parallèle.",s4:"Le centre de profit est un champ de chaque ligne du Universal Journal.",impact:'moyen',
+ dp:"Une fiche article sans centre de profit, c'est un mouvement de stock mal attribué dans le reporting. Le contrôle de gestion doit valider ce champ dans la migration des articles, pas après.",
+ code:"TP-CARB",nomEx:"Pièces carburant",ex:"TP-CARB Pièces carburant. La fiche de la vanne le porte dans TN10."},
+centreCouts:{o:13,v:'f',nom:"Centre de coûts",sap:"Cost center",dans:"dans la société",
+ def:"Un lieu où l'on dépense : un service, une équipe, un atelier. Il porte les charges qui ne vont pas dans un produit.",
+ vv:"Le budget d'un responsable : l'équipe de l'entrepôt, par exemple.",
+ card:"Rattaché à une société et à un périmètre analytique. Relié à un centre de profit.",
+ cond:["Le responsable voit ses charges.","Budget contre réel.","Charges de l'entrepôt (énergie, intérim), mises au rebut, écarts d'inventaire selon le paramétrage.","Le site a ses propres centres de coûts."],
+ qui:"Le contrôle de gestion.",ecc:"Les natures comptables sont des objets à part du contrôle de gestion.",s4:"Les natures comptables deviennent des comptes généraux. Les écritures de coûts vont dans le Universal Journal.",
+ impact:'moyen',de:'faible',precision:"faible pour la logistique, moyen pour la finance",
+ dp:"Pour le DP logistique, un cas compte : mises au rebut, écarts d'inventaire et consommations internes tombent sur un centre de coûts. Faire fixer lequel en atelier, avec la finance. Sinon, l'écart d'inventaire de la bascule atterrit n'importe où.",
+ code:"TC-ENTR",nomEx:"Entrepôt central",ex:"TC-ENTR Entrepôt central. Les 2 vannes manquantes de l'inventaire y sont imputées (1 000 €, fictif)."},
+perimetre:{o:14,v:'f',nom:"Périmètre analytique",sap:"Controlling area",dans:"dans le mandant",
+ def:"Le cadre du contrôle de gestion : il regroupe les centres de coûts et de profit d'une ou plusieurs sociétés.",
+ vv:"Le périmètre sur lequel le contrôle de gestion pilote.",
+ card:"Un périmètre couvre une ou plusieurs sociétés ; une société n'appartient qu'à un périmètre.",
+ cond:["Peu concernées.","Analyse des coûts et des résultats entre sociétés.","Les écritures de CO se font dans un périmètre.","Une nouvelle société rejoint un périmètre existant ou en ouvre un."],
+ qui:"Le contrôle de gestion, avec la direction financière.",ecc:"Même niveau.",s4:"Même niveau. Les règles de devise et de rattachement à vérifier pour la version cible.",impact:'faible',av:1,
+ dp:"Sujet de la finance. Le DP logistique doit juste savoir qu'il existe : il explique pourquoi deux sociétés peuvent partager les mêmes centres de profit.",
+ code:"TNCO",nomEx:"TN01 et TN02",ex:"TNCO couvre TN01 et TN02."}};
+const DEPTH={mandant:0,societe:1,perimetre:1,division:2,valorisation:2,orgAchats:2,orgCommerciale:2,centreProfit:2,centreCouts:2,magasin:3,canal:3,secteur:3,pointExpedition:3,entrepot:3};
+const L=[
+['mandant','societe','1 → n',"Un mandant contient plusieurs sociétés.",'lf'],
+['societe','division','1 → n',"Une division appartient à une seule société. Une société a plusieurs divisions.",'lf'],
+['division','valorisation','1 → 1',"Valorisation par division : un domaine par division. (Valorisation par société : un domaine pour toute la société.)",'f'],
+['division','magasin','1 → n',"Un magasin appartient à une division. Son code n'est unique que dans sa division.",'l'],
+['orgAchats','societe','0 ou 1',"Sans société, l'organisation d'achats peut acheter pour plusieurs sociétés.",'l'],
+['orgAchats','division','n ↔ n',"Une organisation achète pour plusieurs divisions ; une division peut avoir plusieurs organisations.",'l'],
+['orgCommerciale','societe','1 exactement',"Une organisation commerciale a une seule société.",'l'],
+['orgCommerciale','canal+secteur','n ↔ n',"Organisation + canal + secteur = domaine commercial.",'l'],
+['orgCommerciale','division','n ↔ n',"Une division peut livrer pour plusieurs couples organisation commerciale / canal.",'l'],
+['pointExpedition','division','n ↔ n',"Une division a plusieurs quais ; un quai peut servir plusieurs divisions.",'l'],
+['entrepot','magasin','1 → n',"Un numéro d'entrepôt gère plusieurs couples division / magasin ; un couple dépend au plus d'un numéro.",'l'],
+['centreCouts','societe','n → 1',"Un centre de coûts appartient à une société.",'f'],
+['perimetre','societe','1 → n',"Un périmètre analytique couvre une ou plusieurs sociétés.",'f'],
+['centreProfit','division','par article',"La fiche article porte un centre de profit pour chaque division.",'f']];
+const CHANGER=[
+["Ajouter un niveau","facile","Nouvelle division, nouveau magasin, nouveau canal : du paramétrage, puis les fiches à étendre et les droits à donner. Quelques semaines.","Le paramétrage est rapide. Le vrai travail est d'étendre les fiches article et partenaires, et de tester. Le chiffrer."],
+["Renommer","facile pour le libellé, impossible pour le code","Le libellé se change en quelques minutes. Le code reste : il est dans tous les documents.","Choisir les codes avec soin dès le départ. Un code qui porte un nom de ville ou d'activité vieillit mal."],
+["Fusionner ou découper","projet","Fusionner deux divisions, découper une société : il faut déplacer le stock, solder ou recréer les documents ouverts, traiter l'historique, refaire le reporting et les interfaces. Des outils et services spécialisés existent pour ces transformations.","C'est un projet à part, avec budget, tests et bascule. Ne jamais le glisser « en plus » dans un lot de conversion."],
+["Changer le niveau de valorisation","très difficile","Passer de la société à la division (ou l'inverse) touche le prix de tous les articles et toutes les écritures de stock.","Le traiter comme une décision de cadrage, avec la direction financière. Pas en cours de route."]];
+const ROLLOUT={impose:["Les règles de codage et de nommage des niveaux","La liste type des magasins et leurs usages","Les organisations communes (achats centraux, canaux, secteurs)","La hiérarchie des centres de profit"],
+ ajoute:["Sa division, ses magasins, son point d'expédition","Son numéro d'entrepôt, s'il a un entrepôt géré","Sa société, si c'est une nouvelle entité juridique","Ses centres de coûts"],
+ dp:"Le site n'invente pas sa structure : il remplit le modèle. Toute demande de niveau hors modèle passe par la design authority du core model. Elle coûte au site, mais aussi aux sites suivants."};
+
+/* ---------- données de base ---------- */
+const VUES=[
+{id:'base',nom:"Données de base",nc:"Mandant",niveau:"Mandant : la même pour tout le groupe.",qui:"L'équipe de gestion des données, avec le data owner.",champs:"désignation ; unité de base ; unités alternatives (carton, palette) ; groupe de marchandises ; poids et volume ; secteur d'activité.",casse:"Une unité fausse ici fausse toutes les quantités, dans tous les flux. Des poids vides bloquent les contrôles de capacité de l'entrepôt.",dp:"La vue la plus partagée, donc la plus surveillée. Une correction ici après le démarrage touche tous les sites.",flux:null},
+{id:'achats',nom:"Achats",nc:"Division",niveau:"Division.",qui:"L'acheteur ou l'approvisionneur.",champs:"groupe d'acheteurs ; unité de commande ; délai de réception ; tolérances de livraison (plus ou moins) ; achat soumis à fiche info-achat.",casse:"Sans vue achats dans la division, la commande refuse l'article. Une tolérance trop serrée bloque l'entrée de marchandises au moindre écart.",dp:"Faire vérifier, avant chaque campagne de tests, que les articles du scénario ont leur vue achats dans la bonne division.",flux:["Voir l'étape Commande au fournisseur","../schemas/flux-p2p.html?etape=2"]},
+{id:'ventes',nom:"Ventes",nc:"Organisation commerciale et canal",niveau:"Organisation commerciale et canal, plus quelques données par division.",qui:"L'administration des ventes.",champs:"division de livraison ; groupe de chargement ; groupe de catégories de poste ; quantité minimale de commande ; données de taxe.",casse:"Sans division de livraison ou groupe de chargement, SAP ne trouve pas de point d'expédition : la livraison ne se crée pas.",dp:"Chaque canal de vente demande sa vue ventes. Compter les couples article / canal à migrer : c'est souvent plus que prévu.",flux:["Voir l'étape Livraison sortante","../schemas/flux-o2c.html?etape=3"]},
+{id:'planification',nom:"Planification",nc:"Division",niveau:"Division, et zone MRP si un magasin est planifié à part.",qui:"Le planificateur ou l'approvisionneur.",champs:"type de planification ; type d'approvisionnement (achat ou fabrication) ; taille de lot ; délai ; stock de sécurité ; centre de profit.",casse:"Un mauvais type d'approvisionnement fait acheter ce qu'on fabrique, ou l'inverse. Un délai faux décale toutes les propositions de commande.",dp:"Les paramètres de planification se règlent mieux après quelques semaines de vie. Prévoir une revue en hypercare, avec le planificateur.",flux:["Voir l'étape Calcul des besoins","../schemas/flux-ptp.html?etape=2"]},
+{id:'stockage',nom:"Stockage",nc:"Division et magasin",niveau:"Division et magasin.",qui:"La logistique du site.",champs:"magasin proposé ; conditions de stockage ; durée de conservation ; gestion par **Lot**.",casse:"Une gestion par lot activée après la reprise du stock rend la traçabilité impossible sur ce stock.",dp:"La décision « lot ou pas lot » se prend en Explore. En Realize, elle coûte une reprise des fiches, du stock et des tests.",flux:null},
+{id:'entrepot',nom:"Entrepôt",nc:"Numéro d'entrepôt",niveau:"Numéro d'entrepôt.",qui:"Le responsable de l'entrepôt, avec le key user EWM.",champs:"indicateur de rangement (quelle règle choisit l'emplacement) ; indicateur de prélèvement ; unité de manutention (palette de 124) ; poids et volume utilisés pour les capacités.",casse:"Sans indicateur de rangement, EWM reçoit la marchandise mais ne propose aucun emplacement : la palette reste au quai.",dp:"C'est la vue la plus souvent oubliée, parce qu'elle se remplit à part (dans EWM). La mettre dans l'indicateur de complétude des fiches.",flux:["Voir l'étape Rangement","../schemas/flux-reception.html?etape=5"]},
+{id:'qualite',nom:"Qualité",nc:"Division",niveau:"Division.",qui:"La qualité.",champs:"types de contrôle actifs (à la réception, par exemple) ; certificat exigé.",casse:"Contrôle non activé : le stock passe en libre sans contrôle. Contrôle activé sans paramétrage complet : le stock reste bloqué.",dp:"Faire tester au moins un cas de refus. Un article réglementé mal réglé ici, c'est un risque d'audit, pas seulement un stock bloqué.",flux:["Voir l'étape Contrôle qualité","../schemas/flux-p2p.html?etape=4"]},
+{id:'comptabilite',nom:"Comptabilité",nc:"Domaine de valorisation",niveau:"Domaine de valorisation (en général la division).",qui:"Le contrôle de gestion et la comptabilité.",champs:"classe de valorisation (elle donne le compte de stock) ; prix standard ou prix moyen ; prix ; données de calcul du coût.",casse:"Sans classe de valorisation, l'entrée de marchandises est refusée. Un prix faux fausse la valeur du stock et la marge.",dp:"Faire signer les prix de reprise par le contrôle de gestion : ils font la valeur du stock d'ouverture.",flux:["Voir l'étape Réception de la marchandise","../schemas/flux-p2p.html?etape=3"]}];
+const OBJ={
+article:{nom:"Fiche article",sap:"Material master (« produit » dans les applications Fiori)",court:"VC-500 · Vanne de carburant",
+ quoi:"La carte d'identité d'un article. Une seule fiche par article, découpée en vues. Chaque vue sert un métier et se remplit à un niveau d'organisation : la désignation vaut pour tout le groupe, le délai d'achat pour une division, la règle de rangement pour un entrepôt.",
+ possede:"Un **Data owner** central pour les données de base, puis chaque métier pour sa vue : achats, ventes, planification, entrepôt, qualité, comptabilité. Souvent une équipe de gestion des données centralise la création.",
+ niveau:"Du mandant (données de base) au numéro d'entrepôt (données d'entrepôt), selon la vue.",
+ erreurs:["Une vue manque dans une division : la commande, la livraison ou l'entrée de marchandises est refusée.","Unité de mesure fausse ou unité alternative absente (la palette de 124) : toutes les quantités sont fausses.","Poids et volume vides : l'entrepôt ne calcule pas les capacités, le transport ne calcule pas le chargement.","Classe de valorisation absente : l'entrée de marchandises ne trouve pas de compte de stock.","Gestion par lot décidée après la reprise du stock : traçabilité impossible sur le stock repris."],
+ ecc:"Fiche article en vues, numéro d'article de 18 caractères au plus. Le Material Ledger est optionnel. Avec LE-WM, deux vues « gestion des emplacements » dans la fiche.",
+ s4:"Même fiche, mêmes grandes vues. Le numéro peut aller jusqu'à 40 caractères, mais la fonction est désactivée par défaut et touche les interfaces (note SAP 2267140, sources secondaires : à vérifier). Quelques champs de planification disparaissent (note SAP 2267246, à vérifier pour la version cible). La vue comptabilité s'appuie sur le **Material Ledger**, obligatoire. Les applications **Fiori** parlent de « produit ». Avec EWM, les données d'entrepôt du produit se gèrent côté EWM (voir l'objet « Données d'entrepôt »).",
+ impact:'moyen',
+ dp:"Suivre la complétude par vue, pas par fiche : une fiche « créée » sans sa vue entrepôt bloque le flux autant qu'une fiche absente. Demander tôt la décision sur le numéro long : elle touche les interfaces et les partenaires externes. Exiger un data owner nommé côté métier.",
+ exemple:"La fiche VC-500 « Vanne de carburant » (fictive). Unité de base : la pièce. Unité de manutention : la palette de 124. Étendue à TN10 (stock), TN20 (kits) et au numéro d'entrepôt EWM TN10."},
+bp:{nom:"Business Partner",sap:"Business Partner (BP)",q:"La fiche unique d'un partenaire : fournisseur, client, ou les deux.",
+ quoi:"La fiche unique d'un partenaire : fournisseur, client, ou les deux. Une partie générale (nom, adresse, banque), puis des rôles, chacun avec ses données.",
+ possede:"La comptabilité fournisseurs et l'administration des ventes, souvent avec une équipe de gestion des données. Les achats pour les données d'achat.",
+ niveau:"Mandant pour les données générales ; société pour les données comptables ; organisation d'achats ou domaine commercial pour les données d'achat et de vente.",
+ parties:[["Données générales","Mandant","Nom, adresse, numéro de TVA, coordonnées bancaires."],["Rôle fournisseur","Société et organisation d'achats","Compte collectif, conditions de paiement, devise, Incoterms, vérification de facture sur l'entrée de marchandises."],["Rôle client","Société et domaine commercial","Compte collectif, conditions de paiement, conditions d'expédition, schéma de prix."]],
+ erreurs:["Doublons : le même fournisseur deux fois, payé deux fois ou suivi à moitié.","Coordonnées bancaires fausses : le paiement part au mauvais endroit.","Compte collectif absent : la facture ne se comptabilise pas.","Rôle manquant dans une société ou une organisation d'achats : la commande ou la facture est refusée.","Partenaire à la fois client et fournisseur, mais créé deux fois sans lien."],
+ ecc:"Deux fiches séparées : fournisseur et client, chacune avec ses écrans.",
+ s4:"Le **Business Partner** est obligatoire : il remplace les fiches fournisseur et client. En brownfield, la conversion des fiches (**CVI**) est un préalable à la conversion du système (note SAP 2265093). Garder les mêmes numéros est recommandé, pas obligatoire. En greenfield, les Business Partners se chargent directement.",
+ impact:'fort',de:'moyen',precision:"fort en brownfield",
+ dp:"En brownfield, c'est souvent le chemin critique : lancer le nettoyage des fournisseurs et des clients des mois avant la conversion. Indicateur : nombre de fiches en erreur de conversion, chaque semaine. Faire retester les coordonnées bancaires converties avant le premier paiement.",
+ exemple:"Le fournisseur de vannes (fictif) est un Business Partner avec le rôle fournisseur dans TN01 et TA01. Dans l'ECC de Ternova, il existait deux fois : une fiche fournisseur et une fiche client (pour les retours facturés). La conversion les réunit en un seul partenaire, avec deux rôles.",
+ lien:["Voir la carte Business Partner","../schemas/ecc-changements.html"]},
+nomenclature:{nom:"Nomenclature",sap:"Bill of materials (BOM)",q:"La liste des composants d'un produit, avec leurs quantités.",
+ quoi:"La liste des composants d'un produit, avec leurs quantités. Elle dit au calcul des besoins quoi acheter ou fabriquer, et à la production quoi consommer.",
+ possede:"Le bureau des méthodes ou l'ingénierie.",niveau:"Article et division, pour un usage donné (production, vente…).",
+ parties:[["En-tête","Article et division","Article fabriqué, usage, quantité de base, dates de validité."],["Postes","—","Composant, quantité, unité, type de poste."],["Version de fabrication","Division","Relie une nomenclature et une gamme (la suite des opérations) pour fabriquer l'article."]],
+ erreurs:["Composant sans vue planification dans la division : le calcul des besoins ne le commande pas.","Quantité de base fausse (pour 1 ou pour 100) : consommations multipliées par cent.","Dates de validité mal reprises : l'ancienne version reste active.","Version de fabrication absente : l'ordre de fabrication ne trouve pas sa nomenclature."],
+ ecc:"La nomenclature se choisit par une méthode de sélection (quantité, date, version de fabrication).",
+ s4:"La nomenclature se choisit toujours par la version de fabrication, qui devient obligatoire. SAP fournit un programme pour créer les versions manquantes pendant la migration. Source : blog SAP citant la note 2268088, à vérifier.",
+ impact:'moyen',de:'faible',precision:"selon la part de fabrication",
+ dp:"Pour un site qui fabrique ou assemble, faire compter en cadrage les articles sans version de fabrication : c'est une tâche de données à part, avant la première migration à blanc.",
+ exemple:"Le kit vanne KV-500 (fictif), assemblé dans TN20 : 1 vanne VC-500, 2 joints, 1 notice. En S/4HANA, Ternova crée une version de fabrication par kit. Sans elle, l'ordre d'assemblage ne trouve pas les composants.",
+ lien:["Voir le flux Plan-to-Produce","../schemas/flux-ptp.html"]},
+entrepot:{nom:"Données d'entrepôt",sap:"Warehouse master data (storage types, storage bins, warehouse product)",q:"La description de l'entrepôt et de la façon d'y traiter chaque article.",
+ quoi:"La description de l'entrepôt et de la façon d'y traiter chaque article. Le plan des lieux (types de magasin, sections, emplacements (**Emplacement**), zones d'activité, portes), plus les données d'entrepôt de chaque produit.",
+ possede:"Le responsable de l'entrepôt, avec le key user EWM. Le relevé des emplacements est une tâche de terrain.",niveau:"Numéro d'entrepôt.",
+ parties:[["Type de magasin","Numéro d'entrepôt","Une partie de l'entrepôt avec ses règles : rayonnage palettes, petites pièces, zone de quai."],["Section","Type de magasin","Un sous-ensemble du type (pièces à forte rotation, par exemple)."],["Emplacement","Type de magasin","L'adresse précise (allée, colonne, niveau), avec sa capacité."],["Zone d'activité","Numéro d'entrepôt","Un groupe d'emplacements pour organiser le travail (prélèvement, inventaire)."],["Données d'entrepôt du produit","Article et numéro d'entrepôt","Indicateurs de rangement et de prélèvement, unité de manutention (correspond à la vue 6 de la fiche article)."]],
+ erreurs:["Les emplacements de SAP ne correspondent pas aux étiquettes posées sur les racks.","Produit non étendu à l'entrepôt : réception impossible dans EWM.","Capacités et poids vides : EWM propose un emplacement trop petit, ou aucun.","Unité palette absente : la palette est traitée pièce par pièce."],
+ ecc:"Avec **LE-WM**, types de magasin et emplacements existent déjà, dans le modèle de LE-WM, et deux vues de la fiche article portent les règles de rangement.",
+ s4:"Avec **Stock Room Management**, le modèle reste celui de LE-WM. Avec **EWM**, les données d'entrepôt suivent le modèle d'EWM : plus riche (zones d'activité, portes, Handling Units), et à reprendre. Des outils SAP de reprise depuis LE-WM existent (emplacements, produits, stock), selon une source SAP Press : périmètre et version à vérifier.",
+ impact:'fort',de:'faible',precision:"selon l'entrepôt",
+ dp:"Le relevé des emplacements prend des semaines sur le terrain. Lui donner un responsable et une date, comme un livrable. Exiger un contrôle physique (étiquette contre SAP) sur un échantillon avant la bascule.",
+ exemple:"L'entrepôt EWM TN10 de Ternova (fictif) : un type « rayonnage palettes » de 600 emplacements, un type « petites pièces », une zone de quai. Les 10 palettes de 124 vannes vont en rayonnage palettes.",
+ lien:["Voir le choix de l'entrepôt","../schemas/ecc-entrepot.html"]},
+infoAchat:{nom:"Fiche info-achat et accords",sap:"Purchasing info record, contracts, scheduling agreements",q:"Ce qui a été négocié avec un fournisseur pour un article.",
+ quoi:"Ce qui a été négocié avec un fournisseur pour un article. La fiche info-achat porte le prix, le délai et les tolérances du couple fournisseur / article. Les accords engagent sur la durée : le contrat-cadre (une quantité ou une valeur sur une période) et le programme de livraison (des livraisons planifiées).",
+ possede:"Les acheteurs.",niveau:"Couple fournisseur / article, par organisation d'achats, et parfois par division.",
+ parties:[["Fiche info-achat","Organisation d'achats (et division)","Prix, délai, unité de commande, tolérances."],["Contrat-cadre","Organisation d'achats","Quantité ou valeur engagée, période, prix."],["Programme de livraison","Organisation d'achats et division","Livraisons planifiées sur une période."]],
+ erreurs:["Prix périmé : la date de validité est dépassée, la commande sort sans prix ou au mauvais prix.","Fiche créée dans une autre organisation d'achats : elle n'est pas trouvée.","Contrat expiré le jour de la bascule : il faut le recréer en urgence.","Unité de commande différente de celle de la fiche article, sans conversion."],
+ ecc:"Fiche info-achat, contrats et programmes de livraison. Remises de fin d'année fournisseurs par accords de ristourne (règlement ultérieur).",
+ s4:"La fiche info-achat et les accords ne changent pas de principe. Les prix calculés dans les documents sont stockés dans une nouvelle table (PRCD_ELEMENTS remplace KONV, note SAP 2267308) : les rapports et le code spécifique qui lisent les prix sont à reprendre. Les accords de ristourne sont remplacés par les contrats de conditions et le **Settlement Management** (article SAP 2815535 ; application aux achats à vérifier pour la version cible).",
+ impact:'moyen',
+ dp:"Faire reprendre les prix et contrats en vigueur à la date de bascule, pas l'historique. Demander la liste des contrats qui expirent dans les trois mois autour de la bascule. Si l'entreprise négocie des remises de fin d'année avec ses fournisseurs, en faire un sujet de conception à part.",
+ exemple:"Fiche info-achat : fournisseur de vannes et VC-500, organisation TA01, 500 € la pièce, délai de 15 jours, tolérance de 2 %. Contrat-cadre : 5 000 vannes sur douze mois (fictif). Les 1 240 vannes sont une commande sur ce contrat.",
+ lien:["Voir l'étape Commande au fournisseur","../schemas/flux-p2p.html?etape=2"]}};
+const SCN={titre:"Le test qui échoue",intro:"Recette de Ternova (fictive), réception des 1 240 vannes avec EWM. Le paramétrage est bon. Le test échoue quand même. Suivez la vanne.",
+ etapes:[["achats","ok","La commande de 1 240 vannes se crée : vue achats remplie dans TN10, prix trouvé dans la fiche info-achat."],["base","ok","La livraison entrante arrive : 10 palettes de 124, l'unité palette existe."],["comptabilite","ok","L'entrée de marchandises passe : la classe de valorisation donne le compte de stock, 620 000 €."],["qualite","ok","Le contrôle libère le stock."],["entrepot","ko","Le rangement bloque : la vue entrepôt n'a pas d'indicateur de rangement. EWM ne propose aucun emplacement. Les 10 palettes restent au quai."]],
+ conclusion:"L'anomalie est ouverte contre l'équipe EWM, qui cherche dans le paramétrage pendant deux jours. La cause est une donnée : un champ vide dans la fiche de la vanne. Corrigée en une minute.",
+ dp:"Dans chaque revue d'anomalies, poser la question : donnée, paramétrage ou programme ? Et faire passer un contrôle de complétude des fiches avant chaque campagne de tests. Deux jours perdus par anomalie, multipliés par cinquante anomalies, c'est le planning de la recette."};
+
+/* ======================= OUTILS (comme ecc.js) ======================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,(m,t)=>`<button type="button" class="gl-mot" data-gl-terme="${t}">${t}</button>`);
+const plain=s=>String(s).replace(/\*\*/g,'');
+const prem=s=>s.split('. ')[0].replace(/\.$/,'')+'.';
+const LOS='<svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="2" y="2" width="6" height="6" transform="rotate(45 5 5)" fill="var(--jalon)"/></svg>';
+const rub=(cls,t,h)=>`<div class="rub ${cls}"><h3>${esc(t)}</h3><p>${h}</p></div>`;
+const rubL=(cls,t,items,ol)=>`<div class="rub ${cls}"><h3>${esc(t)}</h3><${ol?'ol':'ul'}>${items.map(i=>`<li>${i}</li>`).join('')}</${ol?'ol':'ul'}></div>`;
+const fil=(t,lbl)=>`<div class="fr"><div class="frl">${LOS}${esc(lbl||'Exemple fil rouge')}</div><p>${md(t)}</p></div>`;
+const lien=l=>l?` <a class="ln" href="${esc(l[1])}"${l[1][0]==='#'?` data-aller="${l[1].slice(1)}"`:''}>${esc(l[0])} →</a>`:'';
+const NIV={faible:1,moyen:2,fort:3},NOMI={faible:'Faible',moyen:'Moyen',fort:'Fort'};
+const ipLbl=x=>x.de?`${NOMI[x.de]} à ${NOMI[x.impact].toLowerCase()}`:NOMI[x.impact];
+const ip=(x,prec)=>`<span class="ip ${x.impact}${x.de?' plage':''}"><span class="bars" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=NIV[x.impact]?'f':''}"></i>`).join('')}</span>Impact : ${esc(ipLbl(x))}${prec&&x.precision?' · '+esc(x.precision):''}</span>`;
+const AV='<span class="tag av">à vérifier</span>';
+const famTag=k=>{const f=FAM.find(x=>x.id===k);return `<span class="tag f-${k}"><span class="dot${k==='param'?' p':''}" aria-hidden="true"></span>${esc(f.nom)}</span>`;};
+const S={ecran:1,tel:false,vue:'logistique',tern:false,ouverts:new Set(),sc:0,acc:'a'};
+
+/* ======================= POPUP COMMUNE (copie d'ecc.js) ======================= */
+const dlg=document.createElement('dialog');dlg.className='pop';dlg.setAttribute('aria-labelledby','pop-t');document.body.appendChild(dlg);
+let P=null;
+function popRender(){
+  const r=P.rendu(P.liste[P.i],P.i,P.liste);
+  dlg.className='pop'+(P.sm?' sm':'');
+  dlg.innerHTML=`<div class="pop-h"><div class="eb">${esc(r.eb)}</div><h2 id="pop-t">${esc(r.titre)}</h2><div class="tags">${r.tags||''}</div><button type="button" class="pop-x" aria-label="Fermer">×</button></div>
+  <div class="pop-b">${r.corps}</div>
+  ${P.liste.length>1?`<div class="pop-f"><button type="button" class="b" data-pop="-1"${P.i===0?' disabled':''}>← ${esc(P.i>0?P.nom(P.liste[P.i-1]):'Précédent')}</button><button type="button" class="b" data-pop="1"${P.i===P.liste.length-1?' disabled':''}>${esc(P.i<P.liste.length-1?P.nom(P.liste[P.i+1]):'Suivant')} →</button><span class="cnt">${P.i+1} sur ${P.liste.length}</span></div>`:''}`;
+}
+function ouvrir(liste,i,origine,rendu,nom,sm){P={liste,i,origine,rendu,nom,sm};popRender();if(!dlg.open)dlg.showModal();dlg.querySelector('.pop-x').focus();}
+dlg.addEventListener('click',e=>{
+  if(e.target===dlg||e.target.closest('.pop-x')){dlg.close();return;}
+  const a=e.target.closest('[data-aller]');if(a){e.preventDefault();dlg.close();aller(+a.dataset.aller);return;}
+  const b=e.target.closest('[data-pop]');
+  if(b&&!b.disabled){P.i=Math.max(0,Math.min(P.liste.length-1,P.i+ +b.dataset.pop));popRender();
+    const n=dlg.querySelector(`[data-pop="${b.dataset.pop}"]`);(n&&!n.disabled?n:dlg.querySelector('.pop-x')).focus();}
+});
+dlg.addEventListener('close',()=>{if(P&&P.origine&&document.contains(P.origine))P.origine.focus();});
+
+// les termes en gras ouvrent le glossaire sur le site ; ici, un message
+const toast=$('#toast');let tt;
+document.addEventListener('click',e=>{const g=e.target.closest('.gl-mot');if(!g)return;
+  (dlg.open?dlg:document.body).appendChild(toast);toast.hidden=false;
+  toast.textContent=`Sur le site : ouvre le glossaire sur « ${g.dataset.glTerme} »${dlg.open?' (définition dans la popup)':''}.`;
+  clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,2600);});
+
+/* ======================= ÉCRAN 1 : LES TROIS FAMILLES ======================= */
+function ecran1(){
+  const etg=(f,i)=>{const ex=f.exemples[f.ex];return `<li><button type="button" class="etg f-${f.id}" data-fam="${i}" aria-label="Étage ${i+1} sur 3 : ${esc(f.nom)}, ${esc(f.nomCourt.toLowerCase())}. ${esc(plain(f.reprise.split('. ')[0]))}. Ouvrir le détail.">
+    <span class="etg-n" aria-hidden="true">${i+1}</span>
+    <span class="etg-c"><span class="eb2">Étage ${i+1} · ${esc(f.nomCourt)}</span><b>${esc(f.nom)}</b><span class="etg-q">${esc(plain(f.quoi.split('. ')[0]))}.</span>
+      <span class="kv"><span class="k">Reprise</span><span>${esc(plain(f.id==='trans'?f.reprise.split('. ').slice(0,2).join('. ')+'.':f.reprise.split('. ').slice(0,2).join('. ').replace(/\.?$/,'.')))}</span><span class="k">Rythme</span><span>${esc(f.frequence.split('. ')[0])}.</span></span></span>
+    <span class="etg-v"><b>${esc(ex)}</b>${esc(prem(f.vanne))}</span>
+    <span class="ouv" aria-hidden="true">Détail →</span></button></li>`;};
+  const pa=FAM[3];
+  const ch=(k)=>{const c=CH[k],f=FAM.find(x=>x.id===c[2]);return `<li><button type="button" class="chp f-${c[2]}" data-ch="${k}" aria-label="${esc(c[0])} : ${esc(c[1])}. Vient de : ${esc(f.nom)}."><span class="cl">${esc(c[0])}</span><span class="cv">${esc(c[1])}</span><span class="cf"><span class="dot${c[2]==='param'?' p':''}" aria-hidden="true"></span>${esc(f.nomCourt)}</span></button></li>`;};
+  const nb=k=>Object.values(CH).filter(c=>c[2]===k).length;
+  return `<div class="eb">Sur quoi tournent les flux</div><h1>Les trois familles de données</h1>
+  <p class="lead">${md("Les flux du portail montrent la vanne qui bouge. Ils tournent sur trois familles de données qui ne se ressemblent pas. La charpente de l'entreprise, les fiches durables, les documents du quotidien. Elles n'ont ni le même propriétaire, ni le même rythme, ni la même façon d'arriver dans S/4HANA. Les confondre, c'est mal chiffrer la migration et mal lire un test qui échoue.")}</p>
+  ${fil("Ternova (fictif), distributeur de pièces, et la vanne de carburant. Codes et chiffres fictifs.")}
+  <div class="fam">
+    <div><div class="colh"><span>↑ Se lit de bas en haut : chaque étage repose sur celui du dessous.</span><span class="fr"><span class="frl">${LOS}La vanne, d'un étage à l'autre</span></span></div>
+      <ol class="pile">${FAM.slice(0,3).map(etg).join('')}</ol></div>
+    <div><div class="colh"><span>À part : ce n'est pas une donnée</span></div>
+      <button type="button" class="param f-param" data-fam="3" aria-label="À part : ${esc(pa.nom)}, les règles. Il vit dans le transport, pas dans la migration. Ouvrir le détail.">
+        <span class="eb2">À part · ${esc(pa.nomCourt)}</span><b>${esc(pa.nom)}</b>
+        <span class="etg-q">${esc(pa.quoi.split('. ')[0])}.</span>
+        <span class="kv"><span class="k">Reprise</span><span>${esc(plain(pa.reprise.split('. ').slice(0,2).join('. ')))}.</span><span class="k">Rythme</span><span>${esc(pa.frequence.split('. ')[0])}.</span></span>
+        <span class="ouv" aria-hidden="true">Détail →</span></button></div>
+  </div>
+  <div class="sous"><button type="button" class="b" data-ordre="1">Dans quel ordre ?</button><span>Les familles se créent et se reprennent de bas en haut.</span></div>
+
+  <section class="ana" aria-labelledby="ana-t"><h2 class="h" id="ana-t">${esc(ANA.titre)}</h2>
+    <p class="lead">${esc(ANA.intro)}</p>
+    <div class="leg2" aria-label="Légende">${FAM.map(f=>`<span class="f-${f.id}"><span class="dot${f.id==='param'?' p':''}" aria-hidden="true"></span>${esc(f.nomCourt)} · ${nb(f.id)} champ${nb(f.id)>1?'s':''}</span>`).join('')}</div>
+    <div class="pod"><div class="pod-h"><span class="fr"><span class="frl">${LOS}Exemple fil rouge</span></span><b>${esc(ANA.document)}</b><span class="tag">fictif</span></div>
+      <div class="pod-g">${POD.map(([t,ks])=>`<h3>${esc(t)}</h3><ul class="champs">${ks.map(ch).join('')}</ul>`).join('')}</div></div>
+    <p class="concl">${esc(ANA.conclusion)}</p>
+  </section>
+  <nav class="plus" aria-labelledby="plus1"><h2 id="plus1">Pour aller plus loin</h2><div class="pop-l"><a class="b" href="#" data-aller="2">La structure organisationnelle</a><a class="b" href="#" data-aller="3">Les données de base logistiques</a><a class="b" href="../schemas/flux-p2p.html">Procure-to-Pay (P2P)</a></div></nav>`;
+}
+const famRendu=(f,i)=>({eb:f.id==='param'?'À part · Les règles':`Étage ${i+1} sur 3 · ${f.nomCourt}`,titre:f.nom,
+  tags:famTag(f.id)+`<span class="tag"><i>Rythme</i>${esc(f.frequence.split('. ')[0])}</span>`,
+  corps:`<p class="img">${esc(f.image)}</p>`+rub('','Ce que c\'est',md(f.quoi))+rub('','Qui s\'en charge',md(f.qui))+`<div class="duo">${rub('','Migration ou paramétrage',md(f.reprise))+rub('','Rythme',md(f.frequence))}</div>`+rub('casse','Le risque',md(f.risque))+rubL('','Exemples chez Ternova (fictif)',f.exemples.map(esc))+fil(f.vanne)+rub('dp','Pour le DP',md(f.dp)+lien(f.lien))});
+const champRendu=(k,i)=>{const c=CH[k];return {eb:`Champ ${i+1} sur 10 · Commande d'achat`,titre:c[0],tags:famTag(c[2])+`<span class="tag"><i>Valeur</i>${esc(c[1])}</span>`,
+  corps:rub('','D\'où il vient',esc(c[3]))+rub('casse','S\'il est faux',esc(c[4]))};};
+const ordreRendu=()=>({eb:'Les trois familles',titre:ORDRE.titre,tags:'',corps:`<p style="margin:0">${esc(ORDRE.texte)}</p>`+rubL('','Les étapes',ORDRE.etapes.map(esc),1)});
+
+/* ======================= ÉCRAN 2 : STRUCTURE ORGANISATIONNELLE ======================= */
+const dansVue=id=>NV[id].v.includes(S.vue==='finance'?'f':'l');
+const niveauxVue=()=>Object.keys(NV).filter(dansVue).sort((a,b)=>NV[a].o-NV[b].o);
+const liensVue=()=>L.map((l,i)=>[l,i]).filter(([l])=>l[4].includes(S.vue==='finance'?'f':'l'));
+const nomId=id=>id==='canal+secteur'?'Canal et secteur':NV[id].nom;
+function nb(id,cls=''){const n=NV[id],t=S.tern;
+  return `<button type="button" class="nb${cls}" data-nv="${id}" aria-label="${esc(n.nom+', '+n.dans+(t?', '+n.code+' '+n.nomEx:'')+'. Ouvrir le détail.')}"><b>${esc(n.nom)}</b><span class="sap">${esc(n.sap)}</span>${t?`<span class="cd">${esc(n.code)}</span>${n.vanne?'<span class="ls" aria-hidden="true"></span>':''}`:''}<span class="vv">${esc(t?n.nomEx:n.vv)}</span></button>`;}
+const leaf=id=>nb(id,' leaf');
+function lk(i){const l=L[i];return `<button type="button" class="lkb" data-lk="${i}" aria-label="Lien ${esc(nomId(l[0]))} et ${esc(nomId(l[1]))} : ${esc(l[2])}. ${esc(l[3])}"><span>${esc(l[2])}</span></button>`;}
+const up=(i,id)=>`<div class="upc">${lk(i)}${leaf(id)}</div>`;
+function dessin(){const fin=S.vue==='finance',t=S.tern;
+  return `<div class="org-d" role="group" aria-label="Schéma emboîté, vue ${fin?'finance':'logistique'}">
+  <div class="bx nv0"><div class="bxh">${nb('mandant')}${fin?`${lk(12)}<div style="flex:0 1 300px">${leaf('perimetre')}</div>`:''}</div>
+   <div class="bx nv1"><div class="bxh">${nb('societe')}${lk(0)}</div>
+    <div class="sg">
+     <div class="l">${leaf(fin?'centreCouts':'orgAchats')}</div>
+     <div class="cn cl">${fin?lk(11):lk(4)+lk(5)}</div>
+     <div class="m"><div class="bx nv2 div"><div class="bxh">${nb('division')}${lk(1)}</div>${fin?'':`<div class="mags">${lk(3)}${leaf('magasin')}<div class="ghost" aria-hidden="true">${t?'0002 Quarantaine':'Autre magasin'}</div></div>`}</div><div class="ghost gd" aria-hidden="true">${t?'TN20 Atelier kits':'Autres divisions'}</div></div>
+     <div class="cn cr">${fin?lk(13):lk(6)+lk(8)}</div>
+     <div class="r">${fin?leaf('centreProfit'):`<div class="bx nv2"><div class="bxh">${nb('orgCommerciale')}</div><div class="cs">${lk(7)}${leaf('canal')}${leaf('secteur')}</div></div>`}</div>
+     <div class="bt">${fin?up(2,'valorisation'):up(9,'pointExpedition')+up(10,'entrepot')}</div>
+    </div></div></div></div>`;}
+function liste(){
+  return `<ol class="olist" aria-label="Niveaux, vue ${S.vue}">${niveauxVue().map(id=>{const n=NV[id],o=S.ouverts.has(id),d=DEPTH[id];
+    const rel=liensVue().filter(([l])=>l[0]===id||l[1]===id||(l[1]==='canal+secteur'&&(id==='canal'||id==='secteur'))).map(([l])=>{const autre=l[0]===id?l[1]:l[0];return `${nomId(autre)} (${l[2]})`;});
+    return `<li><button type="button" class="orow" style="--d:${d}" data-ol="${id}" aria-expanded="${o}" aria-controls="op-${id}"><span class="nm"><b>${esc(n.nom)}</b><span class="sap">${esc(n.sap)}</span>${S.tern?`<span class="cd">${esc(n.code)}</span>`:''}<span class="dans">${esc(n.dans.charAt(0).toUpperCase()+n.dans.slice(1))}</span></span><span class="ch" aria-hidden="true">›</span></button>
+    ${o?`<div class="opan" id="op-${id}" style="--d:${d}"><p>${esc(S.tern?n.ex:n.vv)}</p><p class="rel"><b>Relié à</b>${esc(rel.join(' · '))}</p><div><button type="button" class="b" data-nv="${id}">Ouvrir la fiche du niveau</button></div></div>`:''}</li>`;}).join('')}</ol>`;}
+function ecran2(){
+  const s4=['valorisation','magasin','orgCommerciale','entrepot','centreProfit','centreCouts','division'];
+  return `<div class="eb">La charpente sur laquelle tout repose</div><h1>La structure organisationnelle</h1>
+  <p class="lead">Société, division, magasin, entrepôt : ces mots reviennent dans chaque atelier. Ils désignent la charpente de l'entreprise dans SAP. Chaque fiche et chaque document s'y rattache. Elle se décide en Explore et coûte très cher à changer après le démarrage. Elle conditionne les droits des utilisateurs, le reporting, les écritures et les roll-out. Cliquez sur un niveau pour voir ce qu'il représente et ce qu'il change pour le programme.</p>
+  <div class="otb"><span class="seg" role="group" aria-label="Vue"><button type="button" data-vue="logistique" aria-pressed="${S.vue==='logistique'}">Vue logistique</button><button type="button" data-vue="finance" aria-pressed="${S.vue==='finance'}">Vue finance</button></span>
+    <button type="button" class="b tog" data-tern="1" aria-pressed="${S.tern}">Exemple Ternova</button>
+    <span class="aide">${niveauxVue().length} niveaux dans cette vue. Mandant, société et division restent à la même place.</span></div>
+  ${S.tern?fil("La vanne est stockée dans la division TN10, magasin Pièces. Codes fictifs.","Exemple fil rouge · Ternova (fictif)"):''}
+  <p class="sr" aria-live="polite" id="ann2"></p>
+  ${dessin()}${liste()}
+
+  <h2 class="h">Les liens, en mots</h2>
+  <ul class="liens">${liensVue().map(([l,i])=>`<li><span class="q">${esc(nomId(l[0]))} – ${esc(nomId(l[1]))}</span><span class="c">${esc(l[2])}</span><span class="x">${esc(l[3])}</span></li>`).join('')}</ul>
+
+  <h2 class="h">Ce qui se change, ce qui ne se change pas</h2>
+  <div class="chg">${CHANGER.map(c=>`<details><summary>${esc(c[0])} <span class="tag">${esc(c[1])}</span></summary><div class="in"><p>${esc(c[2])}</p>${rub('dp','Pour le DP',esc(c[3]))}</div></details>`).join('')}</div>
+
+  <h2 class="h">Ce qui change en S/4HANA</h2>
+  <p class="mq-trou"><b>Texte à fournir</b> · Introduction du bloc (critère de US-072 : « la structure reste la même dans ses grandes lignes »). Le dossier ne l'écrit pas ; il donne le changement niveau par niveau, repris ci-dessous.</p>
+  <ul class="s4l" style="margin-top:10px">${s4.map(id=>{const n=NV[id];return `<li><button type="button" class="s4r" data-nv="${id}"><span class="t"><b>${esc(n.nom)}</b>${ip(n)}${n.av?AV:''}</span><span class="x">${esc(plain(n.s4))}${n.avTexte?`<br><b>À vérifier :</b> ${esc(n.avTexte)}`:''}</span></button></li>`;}).join('')}</ul>
+
+  <h2 class="h">Dans un roll-out</h2>
+  <div class="ro"><div><h3>Le core model impose</h3><ul>${ROLLOUT.impose.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>Le site ajoute</h3><ul>${ROLLOUT.ajoute.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+  <div class="blk">${rub('dp','Pour le DP',esc(ROLLOUT.dp))}
+  <p class="mq-trou"><b>Texte à fournir</b> · Exemple fil rouge Nordval (fictif) demandé par US-072 : nouvelle division, deux magasins « pièces » et « quarantaine », un numéro d'entrepôt EWM ; société et organisation d'achats réutilisées. Absent du dossier. Il prendra la forme du repère ambre « Exemple fil rouge », comme plus haut.</p></div>
+
+  <nav class="plus" aria-labelledby="plus2"><h2 id="plus2">Pour aller plus loin</h2><div class="pop-l"><a class="b" href="#" data-aller="1">Les trois familles de données</a><a class="b" href="#" data-aller="3">Les données de base logistiques</a><a class="b" href="../frises/rollout.html">Scénario roll-out</a></div></nav>`;
+}
+const nvRendu=(id,i,liste)=>{const n=NV[id],cond=['Autorisations','Reporting','Écritures','Roll-out'];
+  return {eb:`Niveau ${i+1} sur ${liste.length}${liste.length===14?'':' · Vue '+S.vue}`,titre:n.nom,
+  tags:`<span class="tag"><i>SAP</i>${esc(n.sap)}</span>${ip(n)}${S.tern?`<span class="tag"><i>Ternova</i>${esc(n.code)}</span>`:''}`,
+  corps:rub('','Ce que c\'est',md(n.def))+rub('','Dans la vraie vie',esc(n.vv))+rub('','Liens avec les autres niveaux',esc(n.card))
+   +rubL('','Ce qu\'il conditionne',n.cond.map((c,j)=>`<b>${cond[j]} :</b> ${esc(c)}`))+rub('','Qui décide',md(n.qui))
+   +`<div class="duo">${rub('ecc','En ECC',md(n.ecc))}${rub('s4','En S/4HANA',md(n.s4)+(n.precision?`<br>${ip(n,1)}`:''))}</div>`
+   +fil(n.ex,'Exemple fil rouge · Ternova (fictif)')+rub('dp','Pour le DP',md(n.dp)+lien(n.lien))};};
+const lkRendu=([l])=>({eb:'Lien entre deux niveaux',titre:`${nomId(l[0])} – ${nomId(l[1])}`,tags:`<span class="tag"><i>Cardinalité</i>${esc(l[2])}</span>`,corps:rub('','En mots',esc(l[3]))});
+
+/* ======================= ÉCRAN 3 : DONNÉES DE BASE ======================= */
+const statutVue=id=>{for(let k=0;k<S.sc;k++){if(SCN.etapes[k][0]===id)return [SCN.etapes[k][1],k===S.sc-1];}return null;};
+function ecran3(){
+  const tile=(v,i)=>{const st=statutVue(v.id);
+    return `<li><button type="button" class="vue${st?' '+st[0]:''}${st&&st[1]?' cur':''}" data-vue3="${i}" aria-label="Vue ${i+1} : ${esc(v.nom)}, se remplit par : ${esc(v.nc)}${st?'. Test : '+(st[0]==='ok'?'OK':'bloqué'):''}. Ouvrir le détail."><span class="vn">Vue ${i+1}</span><b>${esc(v.nom)}</b><span class="nv">${esc(v.nc)}</span>${st?`<span class="stw ${st[0]}">${st[0]==='ok'?'OK':'Bloqué'}</span>`:''}</button></li>`;};
+  const obj=(id,cls)=>{const o=OBJ[id];return `<button type="button" class="obj ${cls}" data-obj="${id}"><b>${esc(o.nom)}</b><span class="sap">${esc(o.sap.split(' (')[0])}</span><span class="q">${esc(o.q)}</span>${ip(o)}</button>`;};
+  const A=OBJ.article;
+  const vis=SCN.etapes.slice(0,S.sc);
+  return `<div class="eb">La fiche de la vanne, et tout ce qui l'entoure</div><h1>Les données de base logistiques</h1>
+  <p class="lead">Les flux montrent la vanne qui bouge. Ici, on ouvre sa fiche. Une seule fiche, remplie par six ou sept métiers, chacun à son niveau d'organisation. Autour d'elle : le fournisseur, le prix négocié, la nomenclature du kit, la place dans l'entrepôt. La plupart des anomalies d'un démarrage logistique viennent d'une de ces données, fausse ou absente. Cliquez sur une vue ou un objet.</p>
+  ${fil("La vanne de carburant chez Ternova (fictif). Codes et chiffres fictifs.")}
+  <div class="mdg">
+    <section class="fiche" aria-labelledby="fi-t">
+      <button type="button" class="fiche-h" data-obj="article"><span class="eb">Fiche article · au centre</span><b id="fi-t">${esc(A.court)}</b><span class="sap">${esc(A.sap)}</span><span class="ouv">Ce qu'est la fiche →</span></button>
+      <div class="vh"><b>Huit vues</b><span>Chacune se remplit à un niveau d'organisation.</span><span>Liste des vues en S/4HANA :</span>${AV}</div>
+      <ol class="vues" aria-label="Les huit vues de la fiche article">${VUES.map(tile).join('')}</ol>
+    </section>
+    <p class="o-tit">Autour de la fiche</p>
+    ${obj('bp','o-bp')}${obj('infoAchat','o-ia')}${obj('nomenclature','o-nom')}${obj('entrepot','o-ent')}
+  </div>
+
+  <section class="scn" aria-labelledby="scn-t">
+    <div class="fr"><div class="frl">${LOS}Exemple fil rouge · Ternova (fictif)</div></div>
+    <h2 id="scn-t">${esc(SCN.titre)}</h2><p class="lead">${esc(SCN.intro)}</p>
+    <div class="ctl">${S.sc<5?`<button type="button" class="b" data-sc="+">${S.sc===0?'Dérouler le test':`Étape suivante (${S.sc+1} sur 5)`} →</button>`:''}${S.sc>0?`<button type="button" class="b" data-sc="0">Recommencer</button>`:''}<span class="aide" style="font-size:var(--t-13);color:var(--muted)">Les vues s'allument dans la fiche au fil du test.</span></div>
+    <ol aria-live="polite">${vis.map(([v,st,t],k)=>`<li><span class="stw ${st}">${st==='ok'?'OK':'Bloqué'}</span><span><span class="vl">Étape ${k+1} · vue ${esc(VUES.find(x=>x.id===v).nom.toLowerCase())}</span>${esc(t)}</span></li>`).join('')}</ol>
+    ${S.sc===5?`<div class="fin"><p>${esc(SCN.conclusion)}</p>${rub('dp','Pour le DP',esc(SCN.dp))}</div>`:''}
+  </section>
+
+  <h2 class="h">Ce qui change en S/4HANA</h2>
+  <ul class="s4l">
+    <li><button type="button" class="s4r" data-obj="bp"><span class="t"><b>Business Partner</b>${ip(OBJ.bp)}<span class="prea">préalable</span>${AV}</span><span class="x">Le Business Partner est obligatoire : il remplace les fiches fournisseur et client. En brownfield, la conversion des fiches (CVI) est un préalable à la conversion du système (note SAP 2265093).</span></button></li>
+    <li><button type="button" class="s4r" data-obj="article"><span class="t"><b>Numéro d'article</b>${AV}</span><span class="x">Le numéro peut aller jusqu'à 40 caractères, mais la fonction est désactivée par défaut et touche les interfaces (note SAP 2267140, sources secondaires : à vérifier).</span></button></li>
+    <li><button type="button" class="s4r" data-obj="article"><span class="t"><b>Applications Fiori</b></span><span class="x">Les applications Fiori parlent de « produit ».</span></button></li>
+  </ul>
+  <p class="pas" style="font-size:var(--t-14);color:var(--muted)">Pour chaque objet, le bloc « En ECC / En S/4HANA » de sa fiche donne le détail. <a class="ln" href="../schemas/ecc-changements.html" style="color:var(--accent);font-weight:600">Voir la carte Business Partner →</a></p>
+
+  <nav class="plus" aria-labelledby="plus3"><h2 id="plus3">Pour aller plus loin</h2><div class="pop-l"><a class="b" href="#" data-aller="1">Les trois familles de données</a><a class="b" href="#" data-aller="2">La structure organisationnelle</a><a class="b" href="../schemas/flux-reception.html">Réception et rangement</a></div></nav>`;
+}
+const LISTE3=VUES.map(v=>({k:'vue',v})).concat(['article','bp','nomenclature','entrepot','infoAchat'].map(id=>({k:'obj',id})));
+const base3Rendu=(x,i)=>{
+  if(x.k==='vue'){const v=x.v,n=VUES.indexOf(v)+1;
+    return {eb:`Vue ${n} sur 8 · Fiche article`,titre:v.nom,tags:`<span class="tag"><i>Niveau</i>${esc(v.nc)}</span>`,
+     corps:`<p class="nivl"><b>Se remplit par</b>${esc(v.niveau)}</p>`+rub('','Ce qu\'elle contient',md(v.champs))+rub('','Qui la remplit',esc(v.qui))+rub('casse','Ce qui casse si elle est fausse',esc(v.casse))+rub('dp','Pour le DP',esc(v.dp))+(v.flux?`<div class="pop-l"><a class="b" href="${esc(v.flux[1])}">${esc(v.flux[0])} →</a></div>`:'')};}
+  const o=OBJ[x.id];
+  return {eb:x.id==='article'?'La fiche au centre':'Autour de la fiche',titre:o.nom,tags:`<span class="tag"><i>SAP</i>${esc(o.sap)}</span>${ip(o)}`,
+   corps:rub('','Ce que c\'est',md(o.quoi))+rub('','Qui la possède',md(o.possede))+rub('','Niveau d\'organisation',esc(o.niveau))
+    +(o.parties?rubL('','Ses parties',o.parties.map(p=>`<b>${esc(p[0])}</b> · ${esc(p[1])} · ${esc(p[2])}`)):'')
+    +rubL('casse','Les erreurs qui bloquent',o.erreurs.map(esc))
+    +`<div class="duo">${rub('ecc','En ECC',md(o.ecc))}${rub('s4','En S/4HANA',md(o.s4)+(o.precision?`<br>${ip(o,1)}`:''))}</div>`
+    +fil(o.exemple,'Exemple fil rouge · Ternova (fictif)')+rub('dp','Pour le DP',md(o.dp)+lien(o.lien))};};
+const nom3=x=>x.k==='vue'?'Vue '+x.v.nom.toLowerCase():OBJ[x.id].nom;
+
+/* ======================= ÉCRAN 4 : ACCUEIL A / B ======================= */
+const DOCS={
+ synth:['deck','Formation SAP · Synthèse',"Le deck complet : modules, processus, gouvernance, tests, bascule, run, roll-out."],
+ mig:['deck','Migration ECC vers S/4HANA',"Ce qui change entre ECC et S/4HANA, et les chemins pour y aller."],
+ roles:['schema',"Les rôles d'un programme SAP","Qui fait quoi côté client et côté intégrateur, rôle par rôle, avec l'exemple de la vanne."],
+ fiche:['doc','Fiche de révision',"L'essentiel sur une page, à relire avant un entretien."],
+ s0:['schema',"ECC et S/4HANA en un coup d'œil","Six différences et le passage de l'un à l'autre."],
+ s2:['schema',"L'entrepôt : quelle cible pour LE-WM","Quatre options, trois questions, les échéances."],
+ s3:['schema','Disparaît, remplacé, obligatoire',"La liste à suivre en comité, avec l'effort."],
+ p2p:['schema','Procure-to-Pay (P2P)',"De la demande d'achat au paiement du fournisseur, étape par étape, avec les écritures comptables.",1],
+ ptp:['schema','Plan-to-Produce',"De la prévision de la demande au produit fini en stock, avec le coût de l'ordre de fabrication."],
+ o2c:['schema','Order-to-Cash (O2C)',"De la commande du client à l'encaissement, avec la marge et les écritures comptables.",1],
+ r2r:['schema','Record-to-Report (R2R)',"De l'écriture comptable au bilan : la clôture du mois, qui reçoit tous les autres flux."],
+ dfam:['schema','Les trois familles de données',"Sur quoi tournent les flux",0,'pl'],
+ dorg:['schema','La structure organisationnelle',"La charpente sur laquelle tout repose",0,'ne'],
+ dbase:['schema','Les données de base logistiques',"La fiche de la vanne, et tout ce qui l'entoure",0,'fi']};
+const TYPES={deck:'Deck',doc:'Doc',schema:'Schéma'};
+const vign=t=>t==='pl'?`<span class="dthumb" aria-hidden="true"><span class="pl"><span class="f-trans"></span><span class="pp"></span><span class="f-base"></span><span class="f-org"></span></span></span>`
+  :t==='ne'?`<span class="dthumb" aria-hidden="true"><span class="ne"><i><b></b><b></b></i></span></span>`
+  :`<span class="dthumb" aria-hidden="true"><span class="fi">${'<i></i>'.repeat(5)}<i class="ko"></i><i></i><i></i></span></span>`;
+const thumb=(k)=>{const d=DOCS[k];return d[4]?vign(d[4]):`<span class="thumb"><img src="../apercus/${k}.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>`;};
+const carte=(k,n)=>{const [t,ti,de,s4]=DOCS[k];return `<li><a class="card k-${t}" href="#">${n?`<span class="step tel">${n}</span>`:''}${thumb(k)}<span class="cb"><span class="kl">${n?`<span class="step">${n}</span>`:''}<span class="kind">${TYPES[t]}</span></span><b>${esc(ti)}</b><span class="d">${esc(de)}</span>${s4?'<span class="bas">ECC → S/4HANA</span>':''}</span></a></li>`;};
+const titre=(txt,ct,extra='')=>`<h2 class="st"><span>${txt}</span>${ct?`<span class="ct">${ct}</span>`:''}${extra}</h2>`;
+function ecran4(){const a=S.acc==='a';
+  const parcours=a?['synth','mig','roles','fiche']:['synth','mig','roles','dfam','fiche'];
+  const donnees=a?['dfam','dorg','dbase']:['dorg','dbase'];
+  return `<div class="inner acc-ctl"><span>Variante</span><span class="seg" role="group" aria-label="Variante d'accueil"><button type="button" data-acc="a" aria-pressed="${a}">A · nouvelle section (recommandée)</button><button type="button" data-acc="b" aria-pressed="${!a}">B · page d'entrée dans le parcours</button></span>
+    <span>${a?"Les trois pages ensemble, juste avant les flux qu'elles expliquent.":"La page d'entrée devient l'étape 4 du parcours ; les deux schémas forment la section."}</span></div>
+  <section class="hero"><div class="inner"><div class="ey">Pour les directeurs de programme et chefs de projet</div><h1>Piloter un programme SAP®, jalon par jalon.</h1>
+    <p>Les supports pour comprendre et piloter un programme SAP, dans l'ordre où les lire. Le glossaire reste ouvert sur toutes les pages : tapez « / » pour chercher un terme.</p>
+    <div class="stats">19 supports · 4 scénarios · 345 termes · FR / EN</div></div></section>
+  <div class="inner">
+   <section class="sec">${titre('Parcours conseillé',`${parcours.length} étapes`,a?'':'<span class="mq-var">changé dans B</span>')}<p class="sub">Du plus général au plus opérationnel.</p><ol class="g4 parcours${a?'':' g5'}">${parcours.map((k,i)=>carte(k,i+1)).join('')}</ol></section>
+   <section class="sec">${titre('De ECC à S/4HANA','3 schémas','<span class="new">Nouveau</span>')}<p class="sub">Ce qui change quand on passe d'ECC à S/4HANA, vu du domaine logistique.</p><ul class="g4 parcours">${['s0','s2','s3'].map(k=>carte(k)).join('')}</ul><p class="pas">Étape par étape : ouvrez <a href="#">Procure-to-Pay (P2P)</a> ou <a href="#">Order-to-Cash (O2C)</a> et choisissez la vue « ECC → S/4HANA ».</p></section>
+   <section class="sec" id="donnees">${titre("Les données de l'entreprise",`${donnees.length} schémas`,'<span class="mq-var">nouvelle section</span>')}<p class="sub">${a?"Ce sur quoi tournent les flux : la charpente de l'entreprise, les fiches durables et les documents du quotidien. À lire avant les flux.":"La charpente de l'entreprise et les fiches durables, vues de près."}</p><ul class="g4 parcours">${donnees.map(k=>carte(k)).join('')}</ul></section>
+   <section class="sec">${titre('Principaux flux logistiques','4 flux')}<p class="sub">Les quatre grands flux d'un ERP SAP, étape par étape : qui agit, quel document naît, quelle écriture comptable suit.</p><ul class="g4 parcours">${['p2p','ptp','o2c','r2r'].map(k=>carte(k)).join('')}</ul></section>
+   <p class="reste">Suite de l'accueil inchangée : Zoom sur l'entrepôt, Les scénarios de mise en œuvre, Certification SAP Activate, Supports annexes.</p>
+  </div>`;}
+
+/* ======================= NAVIGATION ======================= */
+const ARI={1:"Les trois familles de données",2:"La structure organisationnelle",3:"Les données de base logistiques"};
+function rendre(focus){
+  const m=$('#m');m.className=S.ecran===4?'acc':'';
+  $('#ari').innerHTML=S.ecran===4?'<b>Accueil</b>':`<span aria-hidden="true">/</span><a href="#" data-aller="4">Données</a><span aria-hidden="true">/</span><b>${esc(ARI[S.ecran])}</b>`;
+  m.innerHTML=({1:ecran1,2:ecran2,3:ecran3,4:ecran4})[S.ecran]();
+  document.querySelectorAll('#ecrans button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ecran===S.ecran));
+  if(focus){const f=m.querySelector(focus);if(f)f.focus();}
+}
+function aller(n){S.ecran=n;rendre();window.scrollTo(0,0);}
+document.getElementById('ecrans').addEventListener('click',e=>{const b=e.target.closest('[data-ecran]');if(b)aller(+b.dataset.ecran);});
+document.getElementById('largeur').addEventListener('click',e=>{const b=e.target.closest('[data-tel]');if(!b)return;S.tel=b.dataset.tel==='1';document.body.classList.toggle('tel',S.tel);
+  document.querySelectorAll('#largeur button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('.gl-mot'))return;
+  const t=e.target.closest('[data-aller],[data-fam],[data-ch],[data-ordre],[data-vue],[data-tern],[data-nv],[data-lk],[data-ol],[data-vue3],[data-obj],[data-sc],[data-acc]');
+  if(!t)return;const d=t.dataset;
+  if(d.aller){e.preventDefault();aller(+d.aller);return;}
+  if(d.fam)return ouvrir(FAM,+d.fam,t,famRendu,x=>x.nom);
+  if(d.ch){const ks=POD.flatMap(p=>p[1]);return ouvrir(ks,ks.indexOf(d.ch),t,champRendu,k=>CH[k][0],1);}
+  if(d.ordre)return ouvrir([0],0,t,ordreRendu,()=>'',1);
+  if(d.vue){S.vue=d.vue;rendre(`[data-vue="${d.vue}"]`);$('#ann2').textContent=`Vue ${d.vue} : ${niveauxVue().length} niveaux.`;return;}
+  if(d.tern){S.tern=!S.tern;rendre('[data-tern]');return;}
+  if(d.nv){let l=niveauxVue();if(!l.includes(d.nv))l=Object.keys(NV).sort((a,b)=>NV[a].o-NV[b].o);return ouvrir(l,l.indexOf(d.nv),t,nvRendu,x=>NV[x].nom);}
+  if(d.lk){const l=liensVue(),i=l.findIndex(([,k])=>k===+d.lk);return ouvrir(l,i,t,lkRendu,([x])=>x[2],1);}
+  if(d.ol){S.ouverts.has(d.ol)?S.ouverts.delete(d.ol):S.ouverts.add(d.ol);rendre(`[data-ol="${d.ol}"]`);return;}
+  if(d.vue3)return ouvrir(LISTE3,+d.vue3,t,base3Rendu,nom3);
+  if(d.obj)return ouvrir(LISTE3,LISTE3.findIndex(x=>x.id===d.obj),t,base3Rendu,nom3);
+  if(d.sc){S.sc=d.sc==='+'?Math.min(5,S.sc+1):0;rendre(S.sc<5?'[data-sc="+"]':'[data-sc="0"]');return;}
+  if(d.acc){S.acc=d.acc;rendre(`[data-acc="${d.acc}"]`);return;}
+});
+rendre();
+</script>
+</body>
+</html>

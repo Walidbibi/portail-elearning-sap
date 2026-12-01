@@ -2130,6 +2130,296 @@ Journal
 
 - Q1 · Libellés anglais que la maquette ne donne pas. Proposition : pastilles « P2P detail » / « O2C detail » ; compteur « 2 close-ups » ; introduction « Two flows seen from inside the warehouse. "Receiving and putaway" details the "Goods receipt" step of P2P. "Picking and shipping" details the "Outbound delivery" and "Picking and issue" steps of O2C. » Relecture par Walid avant publication ?
 
+## Lot 7 · Données
+
+Choix de Walid du 01/12/2026 : lancer le lot « Données », avec les sujets 10, 1 et 2 de l'inventaire de l'expert SAP ([`contenus/manques-portail.md`](contenus/manques-portail.md), sections 1, 2, 6 et 7). Les sujets 8 (gouvernance) et 3 (migration), rangés dans ce lot par l'expert, n'en font pas partie pour l'instant.
+
+Le portail explique les flux, pas les données sur lesquelles ils tournent. Ce lot pose une page d'entrée et deux schémas, comme le recommande l'expert (section 7, question 2) :
+- page d'entrée « Les trois familles de données » (sujet 10) ;
+- schéma « La structure organisationnelle » (sujet 1) ;
+- schéma « Les données de base logistiques » : la fiche article et ses vues (sujet 2).
+
+### Note du PO sur le besoin servi
+
+Aucun besoin de `besoins.md` ne couvre ce sujet. B-007 parle des flux, pas des données ; B-005 parle des repères de planning. Le PO propose un nouveau besoin, B-011, à inscrire dans `besoins.md` par la session principale après accord de Walid (le PO ne modifie que le champ « Couvert par »). Texte proposé :
+
+```
+### B-011 · Comprendre les données sur lesquelles tournent les flux
+- Source : Walid (choix du lot « Données » le 01/12/2026, sur l'inventaire de l'expert SAP)
+- Importance : vital (proposé, à confirmer par Walid)
+- Couvert par : US-070 à US-078
+
+Situation : atelier de conception, comité d'architecture, cadrage de la migration, préparation d'un roll-out. Les consultants parlent de société, de division, de magasin, de fiche article, de données de base et de paramétrage.
+Ce qui bloque : le portail montre la vanne qui bouge dans les flux, pas sa fiche ni la charpente de l'entreprise. Aucun de ces mots n'est défini dans le glossaire. Je ne sais pas ce qui se migre, ce qui se paramètre, ce qui coûte cher à changer, ni pourquoi un test échoue « alors que le paramétrage est bon ».
+Ce que je voudrais pouvoir faire : distinguer les familles de données, voir comment s'emboîte la structure organisationnelle, comprendre la fiche article et ses vues, et savoir ce que chacune change pour mon pilotage. En français et en anglais.
+
+Suivi
+- 2026-12-01 · po · besoin proposé dans `backlog.md` (lot 7), à inscrire après accord de Walid
+```
+
+Les stories citent « B-011 » jusqu'à l'inscription. Les stories anglaises servent aussi B-001.
+
+### Sources et règles communes au lot
+
+Sources :
+- Contenu : dossiers de l'expert SAP `contenus/donnees-*.md`, en cours d'écriture (un par sujet, FR et EN, avec les définitions du glossaire). Les noms exacts sont à reporter dans chaque story quand les dossiers sont livrés. Les textes sont repris sans réécriture ; toute retouche de fond passe par l'expert SAP.
+- Inventaire : [`contenus/manques-portail.md`](contenus/manques-portail.md), sections 2 (sujets 1, 2, 10) et 6 (termes).
+- Maquette : à faire par l'agent `ux-ui`. Proposition : une maquette commune au lot, `maquettes/donnees.html` (page d'entrée, deux schémas, bureau et téléphone, et la place sur l'accueil).
+
+Règles :
+- Les deux langues sont exigées (Walid). Les pages anglaises reprennent la mise en page validée en français, sans maquette propre (règle Q7 du lot 5).
+- Couleurs, tailles et rayons uniquement depuis `shared/theme.css`. Aucune couleur nouvelle sans accord de Walid.
+- Ambre : repère « Exemple fil rouge » seulement. Entreprises et chiffres de l'exemple marqués « fictif » (Nordval, Ternova ; vanne de carburant).
+- Aucune information propre à un client : structure, sites et fiches sont ceux des entreprises fictives.
+- Les faits « à vérifier » du dossier restent affichés comme tels (rattachement du numéro d'entrepôt EWM aux divisions et magasins ; numéro d'article à 40 caractères ; liste des vues de la fiche article en S/4HANA).
+- Les termes en gras du dossier ouvrent le glossaire et existent dans `glossaire.json` (pages anglaises : `glossaire.en.json`). Les pages se développent donc après US-070.
+- Vérifié en clair et en sombre, à 375 px et à 1440 px : aucun défilement horizontal de la page. Cibles d'au moins 40 px. Contraste AA, ratios notés au journal pour tout élément nouveau.
+- Clavier : chaque élément cliquable s'ouvre avec Entrée ou Espace ; Échap ferme une popup et rend le focus à l'élément cliqué.
+- Tout texte d'interface nouveau est dans `fr.json` (et `en.json` dans les stories anglaises). `node outils/verifier.mjs` passe sans erreur.
+- Chaque page nouvelle a son aperçu `apercus/<clé>.jpg` et ses captures de référence (`outils/captures/`).
+- Noms proposés, à confirmer par la session principale : `schemas/donnees-familles.html`, `schemas/donnees-organisation.html`, `schemas/donnees-base.html`, anglais en `-en.html`.
+
+Ordre de développement proposé : US-070 (glossaire), US-071 (page d'entrée), US-072 (structure organisationnelle), US-073 puis US-074 (données de base), US-075 (accueil) ; puis l'anglais : US-076, US-077, US-078. Publication proposée : français et anglais ensemble.
+
+### Bloc A · Socle
+
+### US-070 · Glossaire : quatorze termes des données, FR et EN
+- Statut : Publiée le 01/12/2026 (accord de Walid ; maquette maquettes/donnees.html validée le 01/12/2026, accueil variante A)
+- Priorité : haute (proposée)
+- Taille : S
+- Maquette nécessaire : non (données)
+- Dépend de : dossiers de l'expert SAP `contenus/donnees-*.md` (définitions)
+- Sert : B-011, B-001
+
+En tant que chef de projet débutant en SAP, je veux trouver dans le glossaire les mots de la charpente et des fiches (société, division, magasin, fiche article…) afin de suivre un atelier de conception sans buter sur le vocabulaire.
+
+Critères d'acceptation
+- [ ] `glossaire.json` reçoit les quatorze termes de la section 6 de l'inventaire liés au lot, textes repris des dossiers de l'expert SAP. Sujet 1, catégorie `data` : Structure organisationnelle, Société, Division, Magasin, Numéro d'entrepôt, Organisation d'achat, Organisation commerciale, Point d'expédition. Sujet 2, catégorie `data` : Fiche article, Fiche info-achat, Gamme. Sujet 10 : Données organisationnelles (`data`), Données transactionnelles (`data`), Paramétrage (`tech`).
+- [ ] Chaque terme a un nom complet, une définition et un « Pour le DP ». Le nom anglais SAP figure dans le nom complet quand le dossier le donne (par exemple Division : « Plant »).
+- [ ] `glossaire.en.json` reçoit les quatorze termes anglais de l'inventaire (Organizational structure, Company code, Plant, Storage location, Warehouse number, Purchasing organization, Sales organization, Shipping point, Material master, Purchasing info record, Routing, Organizational data, Transactional data, Configuration (Customizing)), reliés par `termeFr`, avec `nomFr`.
+- [ ] Les termes existants liés au lot ne changent pas, sauf correction écrite par l'expert SAP : Données de base, Données ouvertes, Business Partner, CVI, Nomenclature, Core model.
+- [ ] Champ `documents` : les clés des nouvelles pages n'existent pas encore. En attendant US-075, les termes citent une clé déjà déclarée quand elle existe (par exemple `p2p` pour Fiche info-achat, `ptp` pour Gamme), sinon une liste vide. US-075 pose les clés des nouvelles pages.
+- [ ] Chaque nouveau terme est trouvé par sa recherche, en français et en anglais (« division » trouve Division ; « plant » trouve Plant).
+- [ ] Liens automatiques (`SAP_GL_LIER`) : Société, Division, Magasin, Gamme et Paramétrage sont aussi des mots courants. Les liens qu'ils créent dans les flux, les frises et les pages ECC / S/4HANA, FR et EN, sont relus ; un lien faux est évité selon la décision de Walid (question Q3 du lot).
+- [ ] Le glossaire compte 345 termes ; le compteur de l'accueil l'affiche. `CLAUDE.md` donne le bon nombre.
+- [ ] `node outils/verifier.mjs` passe sans erreur (anglais aligné sur le français).
+
+Journal
+- 2026-12-01 · po · story créée depuis la section 6 de [contenus/manques-portail.md](contenus/manques-portail.md) (sujets 1, 2 et 10). Sans maquette ; passe en « Validée » sur accord de Walid (règle Q7 du lot 5).
+
+### Bloc B · Français
+
+### US-071 · Page « Les trois familles de données »
+- Statut : Publiée le 01/12/2026 (accord de Walid ; maquette maquettes/donnees.html validée le 01/12/2026, accueil variante A)
+- Priorité : haute (proposée)
+- Taille : M
+- Maquette nécessaire : oui · Maquette : [maquettes/donnees.html](maquettes/donnees.html), écran 1
+- Dépend de : US-070 ; dossier de l'expert SAP du sujet 10
+- Sert : B-011
+
+En tant que chef de projet débutant en SAP, je veux voir sur une page courte ce qui distingue les données organisationnelles, les données de base, les données transactionnelles et le paramétrage afin de savoir ce qui se migre, ce qui se paramètre et qui en répond.
+
+Critères d'acceptation
+- [ ] Une page française existe dans `schemas/`, avec l'en-tête commun, un fil d'Ariane qui ramène à la section d'accueil du lot (US-075), le sélecteur FR / EN et le glossaire. Contenu en JSON dans la page, repris du dossier du sujet 10.
+- [ ] Trois étages, de bas en haut : organisationnelle (la charpente), de base (les fiches durables), transactionnelle (les documents du quotidien). Le paramétrage est montré à part, hors des étages.
+- [ ] Chaque étage dit, en mots : ce qu'il contient, s'il se migre ou se paramètre, à quel rythme il change, et un exemple avec la vanne.
+- [ ] L'étage transactionnel dit que seules les **Données ouvertes** se reprennent, et que l'historique reste dans l'ancien système ou se convertit (brownfield).
+- [ ] Le bloc « Paramétrage » dit qu'il vit dans le transport, pas dans la migration.
+- [ ] Clic, Entrée ou Espace sur un étage ou sur le paramétrage : un détail s'ouvre (popup ou panneau, selon la maquette), avec les rubriques du dossier, dont « Pour le DP ».
+- [ ] L'exemple fil rouge relie les trois étages : la division de Ternova (organisationnelle) porte la fiche de la vanne (de base), qui apparaît dans la commande d'achat de 1 240 vannes (transactionnelle). Repère ambre « Exemple fil rouge », Ternova et chiffres marqués « fictif ».
+- [ ] L'étage organisationnel renvoie au schéma de la structure organisationnelle (US-072), l'étage de base au schéma des données de base (US-073). Un lien vers une page pas encore livrée n'est pas affiché. L'étage transactionnel renvoie aux flux existants (par exemple P2P), en attendant une page migration.
+- [ ] Sur téléphone, les étages s'empilent dans le même ordre de lecture que sur bureau, sans défilement horizontal.
+- [ ] Les termes en gras ouvrent le glossaire.
+
+Journal
+- 2026-12-01 · po · story créée depuis le sujet 10 de [contenus/manques-portail.md](contenus/manques-portail.md) (forme suggérée : schéma court à trois étages)
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/donnees.html](maquettes/donnees.html), écran 1. Pile de trois étages lue de bas en haut (ordre du clavier : charpente d'abord), paramétrage à part en pointillés, trait ambre continu du fil rouge (TN10, fiche de la vanne, commande de 1 240 vannes), anatomie de la commande en en-tête et poste. Couleurs des familles : `--c1`, `--c5`, `--c2`, `--c0` (question Q-B). Sur téléphone, détail en popup plutôt qu'en blocs à déplier. Suite : validation de Walid.
+
+### US-072 · Schéma « La structure organisationnelle »
+- Statut : Publiée le 01/12/2026 (accord de Walid ; maquette maquettes/donnees.html validée le 01/12/2026, accueil variante A)
+- Priorité : haute (proposée)
+- Taille : L
+- Maquette nécessaire : oui · Maquette : [maquettes/donnees.html](maquettes/donnees.html), écran 2
+- Dépend de : US-070 ; dossier de l'expert SAP du sujet 1
+- Sert : B-011
+
+En tant que chef de projet qui entend « société », « division » ou « numéro d'entrepôt » dans chaque atelier, je veux voir comment ces niveaux s'emboîtent et ce que chacun représente dans la vraie vie afin de comprendre ce qui coûte cher à changer et de préparer un roll-out.
+
+Critères d'acceptation
+- [ ] Une page française existe dans `schemas/`, avec l'en-tête commun, le fil d'Ariane, le sélecteur FR / EN et le glossaire. Contenu en JSON dans la page, repris du dossier du sujet 1.
+- [ ] Les niveaux du dossier sont montrés emboîtés, chacun dans une boîte : au moins société, division, magasin, numéro d'entrepôt, organisation d'achat, organisation commerciale, point d'expédition. Chaque boîte porte son nom français et une phrase sur ce qu'il représente.
+- [ ] Les liens qui ne sont pas un simple emboîtement sont visibles et dits en mots : une division appartient à une seule société ; un numéro d'entrepôt peut servir plusieurs divisions et magasins ; une organisation d'achat peut acheter pour plusieurs divisions.
+- [ ] Deux vues commutables, « Logistique » et « Finance », qui montrent la même charpente. La vue active est annoncée aux lecteurs d'écran (`aria-pressed`). Contenu de chaque vue : celui du dossier.
+- [ ] Clic, Entrée ou Espace sur un niveau : popup avec, dans cet ordre, « Ce que c'est », « Exemple », « Qui décide », « Pour le DP ». Précédent / Suivant parcourent les niveaux.
+- [ ] Un bloc dit ce qui se décide une fois pour toutes et ce qui se change encore : ajouter un niveau est facile, fusionner ou découper est un projet.
+- [ ] Un bloc « Ce qui change en S/4HANA » : la structure reste la même dans ses grandes lignes ; avec EWM, le rattachement du numéro d'entrepôt aux couples division / magasin est affiché « à vérifier » tant que le dossier le marque ainsi.
+- [ ] Un bloc « Dans un roll-out » : ce que le core model impose, ce que le site ajoute. Exemple fil rouge Nordval (fictif) : nouvelle division, deux magasins (« pièces » et « quarantaine »), un numéro d'entrepôt EWM ; société et organisation d'achat réutilisées. Repère ambre « Exemple fil rouge ».
+- [ ] Sur téléphone, l'emboîtement devient une liste à déplier, dans le même ordre ; chaque ligne a 40 px de haut au moins.
+- [ ] Chaque boîte a un nom accessible qui dit son niveau et son parent (par exemple « Magasin, dans la division »).
+- [ ] Bloc « Pour aller plus loin » vers la page d'entrée (US-071), le schéma des données de base (US-073) et la frise roll-out. Un lien vers une page pas encore livrée n'est pas affiché.
+
+Journal
+- 2026-12-01 · po · story créée depuis le sujet 1 de [contenus/manques-portail.md](contenus/manques-portail.md) (forme suggérée : schéma interactif emboîté, deux vues, liste à déplier sur téléphone)
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/donnees.html](maquettes/donnees.html), écran 2. Dessin emboîté (mandant, société, division au même endroit dans les deux vues), pastilles de cardinalité cliquables et liste « Les liens, en mots », bouton « Exemple Ternova », liste à déplier sur téléphone avec « Relié à ». Deux textes demandés par la story manquent au dossier (introduction de « Ce qui change en S/4HANA », exemple Nordval du roll-out) : signalés dans la maquette, question Q-D. Ordre des rubriques de la popup : celui du dossier, question Q-C. Suite : validation de Walid.
+
+### US-073 · Schéma « Les données de base logistiques » : la fiche article et ses vues
+- Statut : Publiée le 01/12/2026 (accord de Walid ; maquette maquettes/donnees.html validée le 01/12/2026, accueil variante A)
+- Priorité : haute (proposée)
+- Taille : L
+- Maquette nécessaire : oui · Maquette : [maquettes/donnees.html](maquettes/donnees.html), écran 3
+- Dépend de : US-070 ; dossier de l'expert SAP du sujet 2
+- Sert : B-011
+
+En tant que chef de projet qui suit les tests et la reprise de données, je veux voir la fiche de la vanne et ses vues, qui la remplit et ce qui casse si elle est fausse, afin de comprendre pourquoi un test échoue alors que « le paramétrage est bon ».
+
+Critères d'acceptation
+- [ ] Une page française existe dans `schemas/`, avec l'en-tête commun, le fil d'Ariane, le sélecteur FR / EN et le glossaire. Contenu en JSON dans la page, repris du dossier du sujet 2.
+- [ ] La fiche de la vanne est au centre, ses vues autour, chacune cliquable. Vues : celles du dossier, au moins achats, ventes, MRP, entrepôt, qualité, comptabilité.
+- [ ] Chaque vue affiche le niveau d'organisation où elle se remplit (société, division, magasin ou entrepôt), avec les mots du schéma de la structure organisationnelle (US-072).
+- [ ] Clic, Entrée ou Espace sur une vue : popup avec, dans cet ordre, « Ce qu'elle contient », « Qui la remplit », « Ce qui casse si elle est fausse », « Pour le DP ». Précédent / Suivant parcourent les vues.
+- [ ] Chaque vue que le dossier relie à un flux a un bouton qui ouvre l'étape de ce flux (`?etape=N`) : par exemple vue achats vers P2P étape 2, vue entrepôt vers Réception et rangement étape 5. Les étapes visées sont celles du dossier, vérifiées sur les pages.
+- [ ] La liste des vues en S/4HANA est affichée « à vérifier » tant que le dossier la marque ainsi.
+- [ ] Exemple fil rouge Ternova (fictif) : vue achats remplie, vue entrepôt sans stratégie de rangement ; les 1 240 vannes sont reçues, mais EWM ne propose aucun emplacement ; le test échoue sans que le paramétrage soit en cause. Repère ambre « Exemple fil rouge ».
+- [ ] Sur téléphone, les vues deviennent une liste sous la fiche, dans le même ordre ; chaque ligne a 40 px de haut au moins.
+- [ ] Chaque vue a un nom accessible complet (nom de la vue et niveau d'organisation).
+
+Journal
+- 2026-12-01 · po · story créée depuis le sujet 2 de [contenus/manques-portail.md](contenus/manques-portail.md), points 1, 4, 6 (forme suggérée : « la fiche et ses vues ») ; points 2, 3 et 5 dans US-074
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/donnees.html](maquettes/donnees.html), écran 3. Fiche de la vanne au centre, ses 8 vues dedans avec leur niveau d'organisation, liste des vues S/4HANA « à vérifier ». « Le test qui échoue » allume les vues étape par étape (OK, puis Bloqué sur la vue entrepôt). Étapes des flux vérifiées sur les pages : P2P 2, 3, 4 ; O2C 3 ; Plan-to-Produce 2 ; Réception et rangement 5. Couleur par métier écartée (trop de métiers pour la palette). Suite : validation de Walid.
+
+### US-074 · Données de base : Business Partner, nomenclature, achats et ce qui change en S/4HANA
+- Statut : Publiée le 01/12/2026 (accord de Walid ; maquette maquettes/donnees.html validée le 01/12/2026, accueil variante A)
+- Priorité : moyenne (proposée)
+- Taille : M
+- Maquette nécessaire : oui · Maquette : [maquettes/donnees.html](maquettes/donnees.html), écran 3
+- Dépend de : US-073
+- Sert : B-011
+
+En tant que chef de projet qui cadre une reprise de données, je veux voir les autres données de base de la logistique et ce que S/4HANA y change afin d'estimer la charge de reprise sans oublier une famille de fiches.
+
+Critères d'acceptation
+- [ ] Sur la page de US-073, un bloc montre les autres données de base du dossier, chacune avec une phrase et un détail cliquable : au moins **Business Partner**, **Nomenclature**, **Gamme**, **Fiche info-achat**, conditions de prix, accords-cadres. Place et forme selon la maquette.
+- [ ] Les données propres à l'entrepôt sont dites : emplacements, données EWM de l'article (stratégies de rangement et de prélèvement, unités de manutention), qui n'existent pas dans un LE-WM simple.
+- [ ] Business Partner : une fiche unique pour client et fournisseur, ses rôles, et la conversion **CVI** en brownfield ; lien vers la carte Business Partner de la page « Disparaît, remplacé, obligatoire » (pas de texte recopié).
+- [ ] Bloc « Ce qui change en S/4HANA » : Business Partner obligatoire ; numéro d'article jusqu'à 40 caractères, affiché « à vérifier » (désactivé par défaut selon des sources secondaires) ; applications Fiori de gestion des fiches.
+- [ ] Les liens vers d'autres pages (Plan-to-Produce pour la nomenclature et la gamme, P2P pour la fiche info-achat) ouvrent l'étape visée par le dossier.
+- [ ] Sur téléphone, le bloc s'empile sous la liste des vues, sans défilement horizontal.
+
+Journal
+- 2026-12-01 · po · story créée depuis le sujet 2 de [contenus/manques-portail.md](contenus/manques-portail.md), points 2, 3, 4 et 5 ; découpée de US-073 pour tenir en une session
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/donnees.html](maquettes/donnees.html), écran 3. Quatre objets autour de la fiche (Business Partner, fiche info-achat et accords, nomenclature, données d'entrepôt), reliés par un trait ; conditions de prix, contrat-cadre et programme de livraison dans les parties de la fiche info-achat. Bloc « Ce qui change en S/4HANA » en trois lignes (Business Partner, numéro à 40 caractères « à vérifier », Fiori), textes du dossier. Sur téléphone, les objets s'empilent sous les vues. Suite : validation de Walid.
+
+### US-075 · Accueil : place des pages « Données »
+- Statut : Publiée le 01/12/2026 (accord de Walid ; maquette maquettes/donnees.html validée le 01/12/2026, accueil variante A)
+- Priorité : moyenne (proposée)
+- Taille : M
+- Maquette nécessaire : oui · Maquette : [maquettes/donnees.html](maquettes/donnees.html), écran 4 (variantes A / B)
+- Dépend de : US-071, US-072, US-073
+- Sert : B-011, B-001
+
+En tant que chef de projet qui arrive sur l'accueil, je veux trouver la page d'entrée et les deux schémas des données au même endroit, à côté des flux qu'ils expliquent, afin de les lire dans le bon ordre.
+
+Question ouverte pour l'ux-ui et Walid (Q2 du lot) : nouvelle section ou section existante. Les critères ci-dessous valent pour l'option retenue.
+
+Critères d'acceptation
+- [ ] La place choisie par Walid sur la maquette est appliquée, en français et en anglais (titre, sous-titre et compteur de la section si elle est nouvelle).
+- [ ] `documents.json` déclare les trois pages (type `schema`), titres et descriptions FR et EN, et les range dans la section retenue, dans l'ordre : trois familles, structure organisationnelle, données de base.
+- [ ] Si la section est nouvelle : son bloc dans `index.html`, ses libellés dans `fr.json` et `en.json`, son ancre dans `ANCRES` de `shared/entete.js`, avec le même `scroll-margin-top` que les autres sections ; compteur calculé.
+- [ ] Les fils d'Ariane des trois pages ramènent à cette section.
+- [ ] Les chiffres du bandeau d'accueil comptent les trois nouveaux supports.
+- [ ] Les quatorze termes de US-070 citent la clé de la page qui les emploie.
+- [ ] Aperçus `apercus/<clé>.jpg` des trois pages.
+- [ ] Sur téléphone, la section suit le format compact de l'accueil (US-034). À 375 px, aucun défilement horizontal, FR et EN.
+- [ ] Pastille « Nouveau » : selon Q8 du lot 4, pas encore tranchée.
+- [ ] Captures de référence de l'accueil refaites, FR et EN.
+- [ ] `CLAUDE.md` à jour : ligne `index.html` et liste des sections de `accueil` dans « Structure actuelle », les trois pages et leur format de contenu.
+
+Journal
+- 2026-12-01 · po · story créée ; place sur l'accueil laissée ouverte (Q2 du lot, ux-ui et Walid)
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/donnees.html](maquettes/donnees.html), écran 4. Variante A recommandée : section « Les données de l'entreprise » (3 schémas) entre « De ECC à S/4HANA » et « Principaux flux logistiques ». Variante B : page d'entrée en étape 4 du parcours (5 étapes, cartes plus étroites), deux schémas dans la section. Vignettes dessinées en attendant les aperçus. Chiffres du bandeau : 19 supports, 345 termes. Suite : choix de Walid (Q2).
+
+### Bloc C · Anglais
+
+Règles communes au bloc : textes anglais repris des dossiers de l'expert SAP, en anglais américain (Q6 du lot 2). « For the program director » comme ailleurs sur le portail. Noms des entreprises fictives inchangés. Page anglaise à part (`-en.html`), avec `data-langue-fixe` et un lien `rel=alternate` vers la page française, comme les pages ECC / S/4HANA. Pas de maquette propre : mise en page des stories françaises.
+
+### US-076 · Page « The three kinds of data » en anglais
+- Statut : Publiée le 01/12/2026 (accord de Walid ; maquette maquettes/donnees.html validée le 01/12/2026, accueil variante A)
+- Priorité : moyenne (proposée)
+- Taille : S
+- Maquette nécessaire : non (traduction ; mise en page de US-071)
+- Dépend de : US-071, US-070
+- Sert : B-011, B-001
+
+En tant que visiteur anglophone, je veux la page d'entrée des données en anglais afin de distinguer les familles de données dans ma langue.
+
+Critères d'acceptation
+- [ ] Une page anglaise existe, construite comme la page française, textes repris du dossier du sujet 10, selon les règles du bloc.
+- [ ] Les textes d'interface nouveaux sont dans `en.json`.
+- [ ] Les termes en gras ouvrent le glossaire anglais ; chacun existe dans `glossaire.en.json`.
+- [ ] `documents.json` : version anglaise déclarée (`versionEn`), carte d'accueil en anglais sans l'étiquette « In French ». Aperçu `apercus/<clé>.en.jpg`.
+- [ ] Vérifié à 375 px et à 1440 px, clair et sombre : aucun débordement. Captures de référence anglaises ajoutées.
+
+Journal
+- 2026-12-01 · po · story créée ; sans maquette propre, passe en « Validée » sur accord de Walid (règle Q7 du lot 5)
+
+### US-077 · Schéma « Organizational structure » en anglais
+- Statut : Publiée le 01/12/2026 (accord de Walid ; maquette maquettes/donnees.html validée le 01/12/2026, accueil variante A)
+- Priorité : moyenne (proposée)
+- Taille : M
+- Maquette nécessaire : non (traduction ; mise en page de US-072)
+- Dépend de : US-072, US-070
+- Sert : B-011, B-001
+
+En tant que visiteur anglophone, je veux le schéma de la structure organisationnelle en anglais, avec les noms SAP des niveaux (Company code, Plant, Storage location…), afin de le relier au vocabulaire des ateliers internationaux.
+
+Critères d'acceptation
+- [ ] Une page anglaise existe, construite comme la page française, textes repris du dossier du sujet 1, selon les règles du bloc.
+- [ ] Les niveaux portent les noms anglais de l'inventaire : Company code, Plant, Storage location, Warehouse number, Purchasing organization, Sales organization, Shipping point.
+- [ ] Vues « Logistics » / « Finance », rubriques de la popup et blocs (ce qui se change, S/4HANA, roll-out) traduits ; textes d'interface dans `en.json`.
+- [ ] Les mentions « à vérifier » du français ont leur équivalent anglais.
+- [ ] `documents.json` : version anglaise déclarée, carte d'accueil en anglais. Aperçu anglais.
+- [ ] Vérifié à 375 px et à 1440 px, clair et sombre : aucun débordement. Captures de référence anglaises ajoutées.
+
+Journal
+- 2026-12-01 · po · story créée ; sans maquette propre, passe en « Validée » sur accord de Walid (règle Q7 du lot 5)
+
+### US-078 · Schéma « Logistics master data » en anglais
+- Statut : Publiée le 01/12/2026 (accord de Walid ; maquette maquettes/donnees.html validée le 01/12/2026, accueil variante A)
+- Priorité : moyenne (proposée)
+- Taille : M
+- Maquette nécessaire : non (traduction ; mise en page de US-073 et US-074)
+- Dépend de : US-073, US-074, US-070
+- Sert : B-011, B-001
+
+En tant que visiteur anglophone, je veux la fiche article, ses vues et les autres données de base en anglais afin de suivre une revue de données avec une équipe internationale.
+
+Critères d'acceptation
+- [ ] Une page anglaise existe, construite comme la page française, textes repris du dossier du sujet 2, selon les règles du bloc.
+- [ ] Les boutons vers les flux ouvrent les pages anglaises des flux, à la même étape (`?etape=N`).
+- [ ] Le lien vers la carte Business Partner ouvre la page anglaise « Disappears, replaced, mandatory » (nom exact de la page anglaise).
+- [ ] Les mentions « à vérifier » du français ont leur équivalent anglais ; textes d'interface dans `en.json`.
+- [ ] `documents.json` : version anglaise déclarée, carte d'accueil en anglais. Aperçu anglais.
+- [ ] Vérifié à 375 px et à 1440 px, clair et sombre : aucun débordement. Captures de référence anglaises ajoutées.
+
+Journal
+- 2026-12-01 · po · story créée ; sans maquette propre, passe en « Validée » sur accord de Walid (règle Q7 du lot 5)
+
+### Questions du lot 7 (à trancher par Walid)
+
+- Q1 · Besoin B-011 (texte proposé dans la note du lot). L'inscrire dans `besoins.md`, et avec quelle importance ? Option recommandée : oui, « vital » (l'expert classe les trois sujets « indispensables »).
+- Q2 · Place sur l'accueil (avec l'ux-ui). Option A, recommandée : nouvelle section « Les données de l'entreprise », placée juste avant « Principaux flux logistiques » (les flux tournent sur ces données). Option B : page d'entrée dans le parcours conseillé, et les deux schémas dans une nouvelle section. Option C : dans « De ECC à S/4HANA » ; déconseillée, le sujet ne porte pas d'abord sur le passage à S/4HANA.
+- Q3 · Liens automatiques du glossaire. Société, Division, Magasin, Gamme, Paramétrage (et en anglais Plant, Routing, Configuration) sont aussi des mots courants : « gamme de produits », « une division du groupe ». Option recommandée : ne pas les lier automatiquement ; ils restent cliquables là où le dossier les met en gras. Autre option : les lier partout, et relire chaque lien créé.
+- Q4 · Publication. Option recommandée : français et anglais ensemble, après US-078, puisque les deux langues sont exigées. Autre option : le français d'abord, après US-075.
+- Q5 · Sujet 8 (gouvernance des données) : l'expert propose d'en faire un onglet de la page des données de base. Option recommandée : hors de ce lot ; la rubrique « Qui la remplit » de US-073 suffit pour l'instant.
+- Q6 · Statuts. Les stories d'écran sont en « Prête pour maquette » (le « À maquetter » demandé). US-070, US-076 à US-078 n'ont pas de maquette propre : peuvent-elles passer en « Validée » sur votre accord, comme les traductions des lots 5 et 6 ?
+
+Questions de la maquette ([maquettes/donnees.html](maquettes/donnees.html), ux-ui, 01/12/2026) :
+- Q-A · Place sur l'accueil (même question que Q2). Recommandé : variante A, nouvelle section avant les flux.
+- Q-B · Couleurs des familles : charpente `--c1` (bleu), fiches `--c5` (vert), documents `--c2` (sarcelle), règles `--c0` (gris, pointillés). `--c3` écarté (proche de l'ambre en sombre), `--c4` réservé à l'alerte.
+- Q-C · Ordre des rubriques de la popup d'un niveau (US-072) : celui du dossier (exemple Ternova juste avant « Pour le DP », comme les pages ECC), ou celui de la story (exemple en 2e position). La maquette suit le dossier.
+- Q-D · Textes manquants au dossier pour US-072 : introduction du bloc « Ce qui change en S/4HANA » et exemple Nordval du bloc « Dans un roll-out ». Les demander à l'expert SAP, ou retirer ces deux critères.
+- Q-E · Pastille « Nouveau » sur la section : non (Walid, 01/12/2026).
+
 ## Journal du backlog
 
 - 2026-11-24 · po · 18 stories créées (US-001 à US-018) depuis la demande de Walid « version anglaise du portail ». Lot 1 (US-001 à US-008) sans maquette ; lot 2 avec maquette pour US-009, US-010, US-012, US-013. Statut « À affiner » en attente des questions Q1 à Q8 et de l'inscription du besoin B-001 dans `besoins.md`. Suite : Walid répond aux questions et fixe les priorités ; le lot 1 peut démarrer par US-001 dès l'accord de Walid (pas de maquette).
@@ -2228,3 +2518,12 @@ Journal
 - 2026-11-30 · po · US-068 « Flux logistiques : le détail d'une étape en popup » écrite pour B-007 (demande de Walid du 30/11/2026, maquette [maquettes/flux-detail-popup.html](maquettes/flux-detail-popup.html), variante A). Numéro repris de zéro : l'US-059 d'une session précédente n'existe plus, ce numéro sert au lot 6. Développée sur la version à jour du dépôt ; l'accord « Oui, publie » donné sur la première version, non envoyée, est à redemander. Restent ouverts : captures de référence, contraste, glossaire épinglé à 1440 px, frises au clavier. Suite : Walid décide de publier, avec ou sans ces quatre contrôles.
 - 2026-12-01 · po · US-069 « Accueil : section « Zoom sur l'entrepôt » » écrite pour B-007 (demande de Walid du 30/11/2026, maquette [maquettes/accueil-sections.html](maquettes/accueil-sections.html), variante A choisie par Walid le 01/12/2026). Statut « Validée » inscrit par le po sur ce choix. Inb et outb quittent `flux` pour une section `zoom` ; revient sur le compteur « 4 flux · 2 zooms » de US-064. Q1 ouverte : libellés anglais (pastilles, compteur, introduction). B-007 : « Couvert par » complété. Suite : session principale, développement.
 - 2026-12-01 · session principale · US-069 publiée sur main avec l'accord de Walid, avec la fin des contrôles de US-068. Restent : relecture des libellés anglais (Q1) et surtitre des pages de zoom (« Principaux flux logistiques · Zoom entrepôt »).
+- 2026-12-01 · expert SAP · inventaire des sujets manquants livré : [contenus/manques-portail.md](contenus/manques-portail.md). 23 sujets classés (10 indispensables, 7 utiles, 6 accessoires), faits datés lus le 01/12/2026 (section 5), 30 termes à ajouter au glossaire (section 6), ordre en trois lots et 4 questions pour Walid (section 7). Site non touché. Suite : Walid choisit les sujets ; l'expert SAP écrit ensuite un dossier par sujet (FR et EN).
+- 2026-12-01 · po · Lot 7 « Données » écrit sur le choix de Walid du 01/12/2026 (sujets 10, 1 et 2 de [contenus/manques-portail.md](contenus/manques-portail.md)) : 9 stories (US-070 à US-078). Socle : US-070 glossaire, 14 termes FR et EN (S, « À affiner », sans maquette). Français, en « Prête pour maquette » : US-071 page « Les trois familles de données » (M), US-072 schéma de la structure organisationnelle (L), US-073 fiche article et ses vues (L), US-074 autres données de base et ce qui change en S/4HANA (M), US-075 place sur l'accueil (M, ouverte : Q2). Anglais, « À affiner », sans maquette propre : US-076 (S), US-077 (M), US-078 (M). Aucun besoin existant ne convient : B-011 proposé dans la note du lot, à inscrire dans `besoins.md` après accord de Walid (Q1). Contenu attendu des dossiers `contenus/donnees-*.md` de l'expert SAP, en cours. Questions Q1 à Q6 du lot 7 pour Walid. Suite : ux-ui fait la maquette commune (`maquettes/donnees.html` proposé), Walid la valide et tranche les questions.
+- 2026-12-01 · ux-ui · maquette commune du lot 7 prête : [maquettes/donnees.html](maquettes/donnees.html), quatre écrans (familles, structure, données de base, accueil A / B), grand écran et téléphone 375 px, textes des trois dossiers `contenus/donnees-*.md` sans réécriture. Popup et styles repris d'`ecc.js` / `ecc.css`. US-071 à US-075 en « Maquette prête ». Questions Q-A à Q-E ajoutées sous celles du lot. Suite : validation de Walid.
+- 2026-12-01 · session principale · Lot 7 : Walid choisit la variante A de l'accueil (nouvelle section « Les données de l'entreprise », entre « De ECC à S/4HANA » et les flux), Q2 / Q-A tranchées. Autres questions du lot et validation de la maquette en attente.
+- 2026-12-01 · session principale · B-011 inscrit dans besoins.md, importance « vital » (Walid). Les stories citent désormais B-011.
+- 2026-12-01 · session principale · Lot 7 : Walid valide la maquette (maquettes/donnees.html) et les recommandations : couleurs des familles (--c1 charpente, --c5 fiches, --c2 documents, --c0 pointillé paramétrage) ; ordre des rubriques du dossier (Ternova avant « Pour le DP ») ; deux textes manquants demandés à l'expert SAP ; Société, Division, Magasin, Gamme, Paramétrage hors liens automatiques ; publication FR et EN ensemble après US-078 ; gouvernance des données hors lot ; US-070, US-076 à US-078 validées avec la maquette. Pas de pastille « Nouveau » sur la section (Q-E). US-070 à US-078 passent en « Validée ».
+- 2026-12-01 · expert-sap · contenus/donnees-organisation.md complété : champ s4Intro (introduction de « Ce qui change en S/4HANA ») et rollout.exemple (Nordval, site de Porto, codes fictifs), FR et EN. Q-D tranchée.
+- 2026-12-01 · session principale · Lot 7 développé (US-070 à US-078) : 27 termes ajoutés au glossaire, FR et EN (et non 14 : les pages mettent en gras tous les termes définis par l'expert), 358 termes ; trois pages schemas/donnees-*.html et leurs versions -en.html (shared/donnees.js, donnees.css) ; section d'accueil « Les données de l'entreprise » entre « De ECC à S/4HANA » et les flux, sans pastille « Nouveau » ; aperçus faits. verifier.mjs sans erreur ; pages testées au navigateur (popups, vues, test qui échoue, liens), 375 px sans défilement horizontal. En attente de l'accord de Walid pour publier.
+- 2026-12-01 · session principale · Lot 7 (US-070 à US-078) publié sur main avec l'accord de Walid.

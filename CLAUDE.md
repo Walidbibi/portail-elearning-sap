@@ -28,14 +28,14 @@ Ce fichier donne à Claude Code tout le contexte du projet. Le lire en entier av
 ## Structure actuelle
 
 ```
-index.html                 accueil : parcours conseillé, De ECC à S/4HANA, principaux flux logistiques, zoom sur l'entrepôt, scénarios de mise en œuvre, certification SAP Activate, supports annexes
+index.html                 accueil : parcours conseillé, De ECC à S/4HANA, les données de l'entreprise, principaux flux logistiques, zoom sur l'entrepôt, scénarios de mise en œuvre, certification SAP Activate, supports annexes
 shared/theme.css           toutes les couleurs (clair, sombre), polices, tailles et rayons
 shared/polices/            IBM Plex Sans et Mono (woff2) et leur licence
 shared/entete.js           en-tête commun : logotype, fil d'Ariane, sélecteur FR / EN (data-entete sur chaque page)
 shared/marque/             logotype, monogramme, favicon (SVG et PNG), image de partage partage.png (refaite depuis outils/partage.html)
 documents.json             manifeste : la liste des documents et l'ordre des sections de l'accueil
 shared/documents.js        chargeur du manifeste (SAP_DOCUMENTS) et SAP_HREF
-glossaire.json             les 331 termes du glossaire, un terme par ligne
+glossaire.json             les 358 termes du glossaire, un terme par ligne
 shared/glossaire.js        composant glossaire, inclus sur toutes les pages
 shared/libelles.js         chargeur des textes d'interface (SAP_T, attributs data-t), inclus avant glossaire.js
 shared/libelles/fr.json    textes d'interface (accueil, glossaire, lecteur, frises) ; en.json pour l'anglais
@@ -54,6 +54,7 @@ schemas/                   schémas interactifs (rôles d'un programme SAP), une
 schemas/flux-<nom>.html     principaux flux logistiques (p2p, ptp, o2c, r2r), FR et -en.html ; contenu en JSON dans la page, affichage dans shared/flux.js et flux.css ; P2P et O2C ont la vue « ECC → S/4HANA » (champ s4 de chaque étape, ?vue=s4 l'ouvre)
 schemas/flux-reception.html, flux-expedition.html   zooms de l'entrepôt (lot 6, B-007) : réception et rangement, préparation et expédition, FR et -en.html, même gabarit que les flux ; contenu repris de contenus/entrepot-ewm.md
 schemas/ecc-<nom>.html      De ECC à S/4HANA : ecc-s4hana (schéma 0), ecc-entrepot (schéma 2), ecc-changements (schéma 3), FR ; contenu en JSON dans la page (id ecc-data), affichage et popup commune dans shared/ecc.js et ecc.css
+schemas/donnees-<nom>.html  les données de l'entreprise (lot 7) : donnees-familles, donnees-organisation, donnees-base, FR et -en.html ; contenu en JSON dans la page (id donnees-data), affichage dans shared/donnees.js et donnees.css (popup du même gabarit qu'ecc.js) ; textes repris de contenus/donnees-*.md
 contenus/ecc-vs-s4hana.md  dossier de l'expert SAP, source des textes des quatre schémas ECC / S/4HANA (toute retouche de fond passe par l'expert)
 lecteur.html               lecteur PDF page par page (PDF.js), lecteur.html?doc=documents/<fichier>.pdf
 apercus/<clé>.jpg          aperçu de chaque carte (1re page du PDF via `qlmanage -t`, réduit à 720 px de haut ; frises et schéma des rôles : Chrome headless 1080 × 673 sur `?lang=fr`, avec `--blink-settings=preferredColorScheme=1` pour forcer le thème clair, réduit à 720 de large), à refaire si le support change
@@ -76,7 +77,7 @@ Le site ne demande aucune compilation, mais il doit être servi par un serveur, 
 
 - `documents` : une entrée par support, sous une clé courte (`synth`, `mig`…). Champs : `type` (`deck`, `doc`, `frise`, `schema`, `act`, `prat`, libellés dans `shared/libelles/fr.json` sous `types`), `titre`, `description`, `fichier` (chemin depuis la racine du site), `langue` (`fr`, `en` ou `fr en`), `versionEn` (clé de la version anglaise), `en` (titre et description en anglais).
 - `vueS4` (facultatif) : `true` pour un flux qui a la vue « ECC → S/4HANA » ; sa carte d'accueil porte l'étiquette.
-- `accueil` : l'ordre des cartes dans les sept sections de l'accueil (`parcours`, `ecc`, `flux`, `zoom`, `frises`, `certification`, `autres`), par clé. Le champ `zoom` d'un document (`p2p` ou `o2c`) dit de quel flux il est le détail (étiquette « Détail de P2P »). Une nouvelle section demande aussi son bloc dans `index.html`, ses libellés et son ancre dans `ANCRES` de `shared/entete.js`.
+- `accueil` : l'ordre des cartes dans les huit sections de l'accueil (`parcours`, `ecc`, `donnees`, `flux`, `zoom`, `frises`, `certification`, `autres`), par clé. Le champ `zoom` d'un document (`p2p` ou `o2c`) dit de quel flux il est le détail (étiquette « Détail de P2P »). Une nouvelle section demande aussi son bloc dans `index.html`, ses libellés et son ancre dans `ANCRES` de `shared/entete.js`.
 
 Ajouter un document :
 
@@ -102,7 +103,7 @@ Le lecteur n'ouvre que les PDF listés dans le manifeste et rangés sous `docume
 - Si `glossaire.json` ne se charge pas, le panneau affiche un message d'erreur au lieu de la liste.
 - Les clés de documents renvoient à `documents.json`. Un lien local (sans `http`) est résolu par rapport à la racine du site.
 - La recherche ignore les accents et ne porte que sur le nom du terme (et le nom français affiché en anglais) : le texte cherché doit commencer le terme ou l'un de ses mots (« ERP » trouve ERP, pas Enterprise). Décision de Walid du 30/11/2026.
-- Liens automatiques (`SAP_GL_LIER` dans `glossaire.js`) : dans les flux (tous les textes du détail), les popups des frises et des pages ECC / S/4HANA, la première apparition d'un terme du glossaire dans chaque bloc devient un lien. Sigles en casse exacte ; autres termes aussi avec une initiale en minuscule ; mots trop courants exclus (liste `EXCLUS`). Les popups des frises sont marquées `data-gl-popup` : la définition s'y affiche comme dans les autres popups.
+- Liens automatiques (`SAP_GL_LIER` dans `glossaire.js`) : dans les flux (tous les textes du détail), les popups des frises et des pages ECC / S/4HANA, la première apparition d'un terme du glossaire dans chaque bloc devient un lien. Sigles en casse exacte ; autres termes aussi avec une initiale en minuscule ; mots trop courants exclus (liste `EXCLUS`, où Walid a fait mettre le 01/12/2026 Société, Division, Magasin, Gamme, Paramétrage et leurs équivalents anglais). Les popups des frises sont marquées `data-gl-popup` : la définition s'y affiche comme dans les autres popups.
 - Dans le contenu des schémas, `**terme**` devient un bouton qui ouvre le glossaire sur ce terme (`data-gl-terme`). Dans une popup, la définition s'affiche dans la popup, avec un bouton « Ouvrir dans le glossaire ». `verifier.mjs` refuse un terme absent du glossaire (pages anglaises : contre `glossaire.en.json`).
 
 ### De ECC à S/4HANA (lot 5, B-007)
