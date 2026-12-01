@@ -37,6 +37,12 @@
       "brown",
       "blue"
     ],
+    "demarrer": [
+      "mig8",
+      "dov",
+      "basc",
+      "hyp"
+    ],
     "autres": [
       "simu"
     ]
@@ -449,6 +455,82 @@
       "en": {
         "titre": "Picking and shipping",
         "description": "From the requested delivery to the truck leaving."
+      }
+    },
+    "mig8": {
+      "type": "schema",
+      "titre": "La migration des données",
+      "description": "Un cycle en six étapes, répété jusqu'à la bascule : qui agit, les cinq cycles, les signaux d'alerte.",
+      "fichier": "schemas/demarrer-migration.html",
+      "langue": "fr",
+      "versionEn": "mig8EN"
+    },
+    "mig8EN": {
+      "type": "schema",
+      "titre": "La migration des données (EN)",
+      "description": "Version anglaise du schéma.",
+      "fichier": "schemas/demarrer-migration-en.html",
+      "langue": "en",
+      "en": {
+        "titre": "Data migration",
+        "description": "A six-step cycle, repeated until cutover: who acts, the five cycles, the warning signs."
+      }
+    },
+    "dov": {
+      "type": "schema",
+      "titre": "Les données ouvertes de la logistique",
+      "description": "Ce qui est en cours à la bascule : réduire avant le gel, reprendre pendant la bascule, réconcilier tout de suite.",
+      "fichier": "schemas/demarrer-donnees-ouvertes.html",
+      "langue": "fr",
+      "versionEn": "dovEN"
+    },
+    "dovEN": {
+      "type": "schema",
+      "titre": "Les données ouvertes de la logistique (EN)",
+      "description": "Version anglaise du schéma.",
+      "fichier": "schemas/demarrer-donnees-ouvertes-en.html",
+      "langue": "en",
+      "en": {
+        "titre": "Logistics open items",
+        "description": "What is in progress at cutover: reduce before the freeze, load during cutover, reconcile at once."
+      }
+    },
+    "basc": {
+      "type": "schema",
+      "titre": "Le cutover logistique et l'hypercare",
+      "description": "Du gel au point de non-retour, puis les premières semaines : la bascule d'un entrepôt, heure par heure.",
+      "fichier": "schemas/demarrer-bascule.html",
+      "langue": "fr",
+      "versionEn": "bascEN"
+    },
+    "bascEN": {
+      "type": "schema",
+      "titre": "Le cutover logistique et l'hypercare (EN)",
+      "description": "Version anglaise du schéma.",
+      "fichier": "schemas/demarrer-bascule-en.html",
+      "langue": "en",
+      "en": {
+        "titre": "Logistics cutover and hypercare",
+        "description": "From the freeze to the point of no return, then the first weeks: a warehouse cutover, hour by hour."
+      }
+    },
+    "hyp": {
+      "type": "schema",
+      "titre": "Le tableau de bord d'hypercare",
+      "description": "Six indicateurs regardés chaque matin, chacun avec son seuil d'alerte, et quand sortir de l'hypercare.",
+      "fichier": "schemas/demarrer-hypercare.html",
+      "langue": "fr",
+      "versionEn": "hypEN"
+    },
+    "hypEN": {
+      "type": "schema",
+      "titre": "Le tableau de bord d'hypercare (EN)",
+      "description": "Version anglaise du schéma.",
+      "fichier": "schemas/demarrer-hypercare-en.html",
+      "langue": "en",
+      "en": {
+        "titre": "The hypercare dashboard",
+        "description": "Six indicators read every morning, each with its alert threshold, and when to exit hypercare."
       }
     }
   }

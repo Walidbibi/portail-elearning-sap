@@ -22,7 +22,7 @@
 <style>html,body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title data-t="accueil.titreOnglet"></title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="shared/theme.css?v=202612011419">
+<link rel="stylesheet" href="shared/theme.css?v=202612011649">
 <style>
 /* Accueil de Jalon : bandeau d'entrée, grilles à 4 colonnes, lignes ; téléphone compact (US-032 à US-034). Couleurs : shared/theme.css. */
 *{box-sizing:border-box}
@@ -87,7 +87,7 @@ h2 .ct{font-family:var(--mono);font-size:var(--t-12);font-weight:500;color:var(-
 .rows .t b{display:block;font-size:var(--t-15);line-height:1.3}
 .rows .t span.d{display:block;color:var(--muted);font-size:var(--t-13);line-height:1.4}
 .rows .go{color:var(--muted);font-size:18px}
-#path,#passage,#donnees,#flux,#entrepot,#certification,#frises,#other{scroll-margin-top:90px}
+#path,#passage,#donnees,#flux,#entrepot,#certification,#frises,#demarrer,#other{scroll-margin-top:90px}
 ul.parcours{list-style:none}
 /* section « De ECC à S/4HANA » : pastille « Nouveau », renvoi vers la vue ECC → S/4HANA des flux */
 .new{font-family:var(--mono);font-size:var(--t-12);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:var(--r-pastille);padding:0 8px;line-height:20px}
@@ -184,6 +184,11 @@ ul.parcours{list-style:none}
     <p class="sub" data-t="accueil.frisesSousTitre"></p>
     <div class="g4 frises" id="frises"></div>
   </section>
+  <section class="sec" aria-labelledby="t-demarrer">
+    <h2 id="t-demarrer"><span data-t="accueil.demarrerTitre"></span><span class="ct" id="ct-demarrer"></span></h2>
+    <p class="sub" data-t="accueil.demarrerSousTitre"></p>
+    <ul class="g4 parcours" id="demarrer"></ul>
+  </section>
   <div class="sec"><div class="g2">
     <section aria-labelledby="t-certif">
       <h2 id="t-certif" data-t="accueil.certificationTitre"></h2>
@@ -203,10 +208,10 @@ ul.parcours{list-style:none}
 </div></main>
 
 
-<script src="shared/libelles.js?v=202612011419"></script>
-<script src="shared/documents.js?v=202612011419"></script>
-<script src="shared/entete.js?v=202612011419"></script>
-<script src="shared/glossaire.js?v=202612011419"></script>
+<script src="shared/libelles.js?v=202612011649"></script>
+<script src="shared/documents.js?v=202612011649"></script>
+<script src="shared/entete.js?v=202612011649"></script>
+<script src="shared/glossaire.js?v=202612011649"></script>
 <script>
 Promise.all([SAP_LIBELLES,SAP_DOCUMENTS]).then(async([T,M])=>{
 const en=window.SAP_LANGUE==='en';
@@ -236,6 +241,9 @@ document.getElementById('ecc-flux').innerHTML=esc(T('accueil.eccFlux',{p2p:'\u00
 const donnees=M.section('donnees');
 document.getElementById('donnees').innerHTML=donnees.map(carte).join('');
 document.getElementById('ct-donnees').textContent=T('accueil.compteSchemas',{n:donnees.length});
+const demarrer=M.section('demarrer');
+document.getElementById('demarrer').innerHTML=demarrer.map(carte).join('');
+document.getElementById('ct-demarrer').textContent=T('accueil.compteSchemas',{n:demarrer.length});
 // principaux flux logistiques : les quatre flux de bout en bout
 const flux=M.section('flux');
 document.getElementById('flux').innerHTML=flux.map(carte).join('');
@@ -266,7 +274,7 @@ document.getElementById('certification').innerHTML=M.section('certification').ma
 document.getElementById('other').innerHTML=M.section('autres').map(ligne).join('');
 // chiffres du bandeau, calculés : supports affichés hors frises, frises, termes du glossaire
 const G=await lire('glossaire.json');const termes=G&&G.termes?G.termes.length:0;
-const supports=['parcours','ecc','donnees','flux','zoom','certification','autres'].reduce((n,s)=>n+M.section(s).length,0);
+const supports=['parcours','ecc','donnees','flux','zoom','demarrer','certification','autres'].reduce((n,s)=>n+M.section(s).length,0);
 document.getElementById('stats').textContent=T('accueil.stats',{supports,frises:frises.length,termes});
 document.getElementById('intro-courte').textContent=T('accueil.introCourte',{n:termes});
 });

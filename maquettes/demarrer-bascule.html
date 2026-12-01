@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maquette · Sous-lot 8a « Données ouvertes et bascule » (US-080 à US-086)</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<link rel="stylesheet" href="../shared/ecc.css">
+<link rel="stylesheet" href="../shared/donnees.css">
+<style>
+/* Maquette statique du sous-lot 8a. Reprend ecc.css (popup commune, boutons, pastilles, fil rouge) et donnees.css (lot 7).
+   Couleurs, tailles et rayons : uniquement les variables de shared/theme.css.
+   Acteurs de la migration : informatique et intégrateur --c1, métier --c5. Segments de la bascule : avant --c1, week-end --c2, hypercare --c5.
+   --c4 : dépassement seulement (durée au-dessus de la fenêtre, seuil dépassé, signal d'alerte). Ambre : repère « Exemple fil rouge » seulement. */
+html,body{margin:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+ul,ol{padding-left:18px}
+
+/* ---------- habillage de la maquette (repris du lot 7) ---------- */
+.mq{max-width:1100px;margin:0 auto;padding:16px 16px 8px}
+.mq-banner{border:1px dashed var(--muted);background:var(--soft);border-radius:var(--r-14);padding:14px 16px}
+.mq-tag{font:500 var(--t-12) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mq-banner h1{font-size:var(--t-20);line-height:1.25;margin:4px 0 8px}
+.mq-banner p,.mq-banner li{font-size:var(--t-14);margin:0 0 6px;max-width:96ch}
+.mq-banner ul{margin:0 0 8px}
+.mq-banner h2{font:500 var(--t-12) var(--mono);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mq-d summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:var(--t-14);font-weight:600}
+.mq-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px;font-size:var(--t-13);color:var(--muted)}
+.mq-ctl .seg button{min-width:0}
+.mq-ctl .seg button[aria-pressed="true"],.vt .seg button[aria-pressed="true"],.acc-ctl .seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.mq-ar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:var(--t-13);margin:4px 0 8px}
+.mq-ar dt{font-family:var(--mono);color:var(--muted)}
+.mq-ar dd{margin:0;overflow-wrap:anywhere}
+.mq-banner code,.mq-ar code{font-family:var(--mono);font-size:var(--t-12)}
+.mq-var{display:inline-flex;font:500 var(--t-12) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--muted);border-radius:var(--r-pastille);padding:0 8px;line-height:20px;white-space:normal}
+.mq-trou{border:1px dashed var(--risk);background:var(--t4);border-radius:var(--r-10);padding:8px 12px;margin:0;font-size:var(--t-13)}
+.mq-trou b{font-family:var(--mono);font-size:var(--t-12);text-transform:uppercase;letter-spacing:.05em}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:calc(100vw - 32px);background:var(--ink);color:var(--surface);border-radius:var(--r-10);padding:8px 14px;font-size:var(--t-14);box-shadow:var(--shadow);z-index:5}
+dialog #toast{position:sticky;bottom:8px;left:auto;transform:none;margin:0 20px 10px;display:block}
+
+/* ---------- cadre : grand écran ou téléphone 375 px ---------- */
+.stage{background:var(--bg)}
+body.tel .stage{width:375px;max-width:100%;margin:12px auto 32px;border:1px solid var(--line);border-radius:var(--r-14);box-shadow:var(--page-shadow);overflow-x:auto}
+body.tel .stage h1{font-size:var(--t-24)}
+body.tel dialog.pop{width:375px;max-width:100vw;margin:auto auto 0;border-radius:var(--r-14) var(--r-14) 0 0;max-height:92vh}
+body.tel .duo{grid-template-columns:1fr}
+body.tel .pop-f .cnt{order:-1;width:100%;margin:0}
+body.tel .pop-f .b{flex:1;justify-content:center}
+body.tel .rk-r{grid-template-columns:1fr;gap:2px}
+
+/* ---------- en-tête commun (simplifié) ---------- */
+.ent{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--surface);font-size:var(--t-14)}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:var(--t-17)}
+.logo i{width:11px;height:11px;background:var(--jalon);transform:rotate(45deg);display:inline-block}
+.ari{display:flex;gap:6px;flex-wrap:wrap;align-items:center;color:var(--muted);min-width:0}
+.ari a{color:var(--accent);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
+.ari b{color:var(--ink);font-weight:500}
+.lg{margin-left:auto;font:500 var(--t-12) var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:var(--r-6);padding:0 8px;line-height:28px}
+
+/* ---------- commun ---------- */
+.sst{font-size:var(--t-17);color:var(--accent);font-weight:600;margin:0 0 8px}
+h2.h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.vt{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:14px 0 4px;font-size:var(--t-13);color:var(--muted)}
+.rk-r{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding:8px 0;font-size:var(--t-14)}
+.rk-r>div:first-child{color:var(--risk);font-weight:500}
+.rk-l{display:block;font:500 var(--t-12) var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.rk-r>div:last-child .rk-l{color:var(--c5)}
+.qst{margin:0;font-size:var(--t-17);font-weight:600;line-height:1.4}
+.fictif{font-style:normal}
+.mlien{display:block;margin-top:6px}
+@media (max-width:560px){.rk-r{grid-template-columns:1fr;gap:2px}}
+
+/* ================= 1. LA MIGRATION DES DONNÉES ================= */
+.a-it{--ac:var(--c1);--at:var(--t1)}
+.a-met{--ac:var(--c5);--at:var(--t5)}
+.ach{display:inline-flex;align-items:center;gap:6px;font:500 var(--t-12) var(--mono);border:1px solid var(--ac);background:var(--at);color:var(--ink);border-radius:var(--r-pastille);padding:0 8px;line-height:20px;white-space:normal;max-width:100%}
+.ach::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--ac)}
+.cy{position:relative;margin-top:8px;padding-bottom:48px}
+.cy-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.cy-l>li{display:flex;position:relative;min-width:0}
+.cy-l>li+li::before{content:"";position:absolute;left:-13px;top:30px;width:8px;height:8px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:rotate(45deg)}
+.cyc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--ac);border-radius:var(--r-10);padding:10px 12px}
+.cyc:hover{border-color:var(--ac)}
+.cyc:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.cyc .n{width:30px;height:30px;border-radius:50%;border:2px solid var(--ac);background:var(--at);display:grid;place-items:center;font:700 var(--t-13) var(--mono);flex:none}
+.cyc b{font-size:var(--t-17);line-height:1.2}
+.cyc .s{font-size:var(--t-13);color:var(--muted);line-height:1.35}
+.cyc .ouv{margin-top:auto}
+.cy-ret{position:absolute;left:calc((100% - 70px) / 12);right:calc((100% - 70px) / 12);bottom:12px;height:30px;border:2px solid var(--muted);border-top:0;border-radius:0 0 var(--r-10) var(--r-10)}
+.cy-ret::before{content:"";position:absolute;left:-8px;top:-9px;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:9px solid var(--muted)}
+.cy-ret span{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);background:var(--bg);padding:0 10px;font:500 var(--t-12) var(--mono);color:var(--muted);white-space:nowrap;line-height:20px}
+.cy-rt{display:none;margin:10px 0 0;font-size:var(--t-14);color:var(--muted)}
+@container (max-width:900px){
+  .cy{padding-bottom:0}
+  .cy-l{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cy-l>li:nth-child(4)::before{display:none}
+  .cy-ret{display:none}.cy-rt{display:block}
+}
+@container (max-width:560px){
+  .cy-l{grid-template-columns:minmax(0,1fr);gap:8px}
+  .cy-l>li::before{display:none}
+  .cyc{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 10px;border-top-width:1px;border-left:4px solid var(--ac);min-height:48px}
+  .cyc b{flex:1 1 140px}
+  .cyc .s{flex-basis:100%}
+  .cyc .ouv{display:none}
+}
+/* les cycles successifs */
+.mb-g{display:grid;grid-template-columns:150px repeat(5,minmax(0,1fr));column-gap:0;margin-top:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-10);padding:10px 12px 6px}
+.mb-g .rl{font:500 var(--t-12) var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:8px 12px 8px 0;align-self:center;line-height:1.35}
+.mb-g .rl .fen-k{display:inline-block;width:22px;border-top:2px dashed var(--ink);vertical-align:middle;margin-right:4px}
+.mb-j{position:relative;display:flex;justify-content:center;padding:6px 4px}
+.mb-j::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid var(--line)}
+.mb-j.first::before{left:50%}.mb-j.last::before{right:50%}
+.mbb{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;min-height:40px;max-width:100%;padding:4px 10px;background:var(--surface);border:2px solid var(--ink);border-radius:var(--r-10)}
+.mbb.fin{background:var(--gate);color:var(--gate-ink);border-color:var(--gate)}
+.mbb:hover{box-shadow:0 0 0 2px var(--ink)}
+.mbb:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.mbb b{font:700 var(--t-13) var(--mono)}
+.mbb span{font-size:var(--t-12);line-height:1.3}
+.mb-c{position:relative;height:124px;border-bottom:1px solid var(--line)}
+.mb-c .bar{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:34%;max-width:44px;border-radius:3px 3px 0 0;background:var(--c1)}
+.mb-c.du{height:140px}
+.mb-c.du .bar{background:var(--c2)}
+.mb-c .bar.ko{background:var(--c4)}
+.mb-c .val{position:absolute;left:2px;right:2px;text-align:center;font:600 var(--t-13) var(--mono);line-height:1.25}
+.mb-c .val.ko{color:var(--c4)}
+.mb-c .val.nd{color:var(--muted);font-weight:500}
+.mb-c .fen{position:absolute;left:0;right:0;bottom:80px;border-top:2px dashed var(--ink);opacity:.75}
+.mb-t{font-size:var(--t-13);line-height:1.4;padding:8px 6px 4px}
+.mb-list{display:none;list-style:none;margin:8px 0 0;padding:0;gap:8px}
+.mbl{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;width:100%;min-height:48px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:var(--r-10);padding:10px 12px}
+.mbl:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.mbl .eb{color:var(--muted)}
+.mbl b{font-size:var(--t-15)}
+.mbl .q{font-size:var(--t-13);color:var(--muted)}
+.mbl .chips{display:flex;flex-wrap:wrap;gap:6px}
+.vchip{font:600 var(--t-12) var(--mono);border:1px solid var(--line);border-radius:var(--r-pastille);padding:0 8px;line-height:22px;white-space:normal}
+.vchip.ko{border-color:var(--c4);background:var(--t4)}
+.mbl .x{font-size:var(--t-14)}
+@container (max-width:760px){.mb-g{display:none}.mb-list{display:grid}}
+/* signaux d'alerte */
+.al{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.al li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 10px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c4);border-radius:var(--r-10);padding:10px 12px}
+.al-i{width:24px;height:24px;border-radius:50%;border:2px solid var(--c4);color:var(--c4);display:grid;place-items:center;font:700 var(--t-13) var(--mono)}
+.al-l{display:block;font:500 var(--t-12) var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--c4)}
+.al b{display:block;font-size:var(--t-15);line-height:1.35}
+.al p{margin:4px 0 0;font-size:var(--t-14)}
+.al p i{font:500 var(--t-12) var(--mono);font-style:normal;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-right:6px}
+@container (max-width:760px){.al{grid-template-columns:minmax(0,1fr)}}
+/* outils */
+.ol5{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ol5>li{display:flex;min-width:0}
+.olb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:40px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-10);padding:10px 12px}
+.olb:hover{border-color:var(--ink)}
+.olb:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.olb b{font-size:var(--t-15);line-height:1.25}
+.olb>span{font-size:var(--t-13);color:var(--muted);line-height:1.35}
+@container (max-width:900px){.ol5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:560px){.ol5{grid-template-columns:minmax(0,1fr)}}
+
+/* ================= 2. LES DONNÉES OUVERTES ================= */
+.regle{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-14);padding:14px 16px;margin-top:16px}
+.regle h2{margin:0 0 4px;font-size:var(--t-20)}
+.regle>p{margin:0 0 12px;max-width:76ch}
+.rg3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rg3 li{position:relative;display:flex;gap:10px;align-items:center;border-radius:var(--r-10);padding:10px 12px;background:var(--soft);font-weight:600;line-height:1.3}
+.rg3 li+li::before{content:"→";position:absolute;left:-14px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700}
+.rg3 .n{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:700 var(--t-13) var(--mono);flex:none}
+@container (max-width:640px){.rg3{grid-template-columns:minmax(0,1fr)}.rg3 li+li::before{content:"↓";left:22px;top:-16px;transform:none}}
+.otb2{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 4px}
+.otb2 .aide{font-size:var(--t-13);color:var(--muted)}
+.qn{display:inline-flex;align-items:center;font:600 var(--t-12) var(--mono);border-radius:var(--r-pastille);padding:0 8px;line-height:20px;white-space:nowrap;color:var(--ink)}
+.qn.avant{border:1px dashed var(--c1);background:var(--surface)}
+.qn.bascule{border:1px solid var(--c2);background:var(--t2)}
+.ovl{list-style:none;margin:8px 0 0;padding:0;border:1px solid var(--line);border-radius:var(--r-10);background:var(--surface);overflow:hidden}
+.ovl>li{display:flex;align-items:stretch}
+.ovl>li+li{border-top:1px solid var(--line)}
+.ck{display:flex;align-items:center;justify-content:center;min-width:48px;border-right:1px solid var(--line);cursor:pointer}
+.ck input{width:22px;height:22px;margin:0;accent-color:var(--ink);cursor:pointer}
+.ovb{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,42%) auto;gap:4px 12px;align-items:center;min-height:56px;padding:8px 12px}
+.ovb:hover{background:var(--soft)}
+.ovb:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.ovb .n{font:600 var(--t-13) var(--mono);color:var(--muted)}
+.ovb .t{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.ovb .t b{font-size:var(--t-15);line-height:1.3}
+.ovb .k{font-size:var(--t-13);line-height:1.4}
+.ovb .k i{display:block;font:500 var(--t-12) var(--mono);font-style:normal;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+@container (max-width:760px){.ovb{grid-template-columns:22px minmax(0,1fr)}.ovb .k{grid-column:2}.ovb .ouv{display:none}}
+.sc4{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sc4>li{display:flex;min-width:0}
+.scb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c0);border-radius:var(--r-10);padding:10px 12px}
+.scb:hover{border-color:var(--ink)}
+.scb:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.scb b{font-size:var(--t-17)}
+.scb .x{font-size:var(--t-14);line-height:1.45}
+.scb .ouv{margin-top:auto}
+@container (max-width:900px){.sc4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:560px){.sc4{grid-template-columns:minmax(0,1fr)}}
+
+/* ================= 3. LA BASCULE ================= */
+.s-avant{--sc:var(--c1);--st:var(--t1)}
+.s-weekend{--sc:var(--c2);--st:var(--t2)}
+.s-hypercare{--sc:var(--c5);--st:var(--t5)}
+.tlb{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-10);padding:10px 12px 8px}
+.tlb-r{display:flex;align-items:stretch}
+.sg3{position:relative;min-width:0}
+.sg-h{height:46px;border-top:4px solid var(--sc);padding:4px 2px 0;display:flex;flex-direction:column;line-height:1.25;overflow:hidden}
+.sg-h b{font-size:var(--t-14);white-space:nowrap}
+.sg-h span{font:500 var(--t-12) var(--mono);color:var(--muted)}
+.sg-d,.sg-l,.sg-z{position:relative}
+.sg-d{height:48px}
+.sg-l{height:156px}
+.sg-z{height:92px}
+.sg-a{position:relative;height:40px;border-top:2px solid var(--muted)}
+.brk{flex:0 0 22px;position:relative}
+.brk::before{content:"";position:absolute;left:50%;top:46px;bottom:40px;border-left:1px dashed var(--line)}
+.brk span{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font:700 var(--t-15) var(--mono);color:var(--muted);background:var(--surface);line-height:1;padding:2px 0}
+.sg-l .bar{position:absolute;height:8px;border-radius:4px;background:var(--sc);min-width:6px}
+.stp{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;width:max-content;height:40px;display:inline-flex;align-items:center;padding:0 8px;font:600 var(--t-13) var(--sans);background:var(--st);border:1px solid var(--sc);border-radius:var(--r-6);color:var(--ink);white-space:nowrap;z-index:2}
+.stp:hover{box-shadow:inset 0 0 0 1px var(--sc)}
+.stp:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.gelz{position:absolute;top:0;bottom:0;background:var(--soft);border-left:1px dashed var(--c0);border-right:1px dashed var(--c0);z-index:0}
+.dc{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;top:4px;height:40px;display:inline-flex;flex-direction:row-reverse;align-items:center;gap:8px;padding:0 4px 0 8px;font:700 var(--t-13) var(--sans);white-space:nowrap;border-radius:var(--r-6);color:var(--ink);z-index:3}
+.dc .ls{width:14px;height:14px;background:var(--gate);transform:rotate(45deg);flex:none}
+.dc:hover .t{text-decoration:underline}
+.dc:focus-visible{outline:3px solid var(--focus);outline-offset:0}
+.dc .t small{font:500 var(--t-12) var(--mono);color:var(--muted);margin-left:6px}
+.dl{position:absolute;top:84px;height:258px;border-left:2px dashed var(--gate);opacity:.55;pointer-events:none;z-index:1}
+.gol{position:absolute;top:94px;height:156px;border-left:2px solid var(--ink);pointer-events:none;z-index:1}
+.gotx{position:absolute;top:118px;font:600 var(--t-12) var(--mono);white-space:nowrap;padding:2px 8px 2px 6px;background:var(--surface);border:1px solid var(--ink);border-radius:var(--r-6);z-index:2}
+.zb{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;height:40px;display:flex;align-items:center;padding:0 8px;font:600 var(--t-13) var(--sans);border-radius:var(--r-6);color:var(--ink);overflow:hidden;z-index:2}
+.zb span{background:var(--surface);border-radius:var(--r-6);padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.zb.gel{top:4px;background:var(--t0);border:1px solid var(--c0)}
+.zb.gel span{background:transparent}
+.zb.ret{top:48px;background:repeating-linear-gradient(135deg,var(--st) 0 6px,var(--surface) 6px 12px);border:1px dashed var(--sc)}
+.zb:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.zb:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tk{position:absolute;top:0;transform:translateX(-50%);font:500 var(--t-12) var(--mono);color:var(--muted);padding-top:6px;white-space:nowrap;text-align:center;line-height:1.2}
+.tk::before{content:"";position:absolute;left:50%;top:-2px;height:6px;border-left:1px solid var(--muted)}
+.tk.l{transform:none;text-align:left}.tk.l::before{left:0}
+.tk.r{transform:translateX(-100%);text-align:right}.tk.r::before{left:auto;right:0}
+.tl-n{margin:6px 0 0;font-size:var(--t-13);color:var(--ink);font-weight:600}
+.tleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;font-size:var(--t-13);color:var(--muted)}
+.tleg span{display:inline-flex;align-items:center;gap:6px}
+.tleg i{display:inline-block;flex:none}
+.lg-b{width:24px;height:8px;border-radius:4px;background:var(--c2)}
+.lg-d{width:11px;height:11px;transform:rotate(45deg);background:var(--gate)}
+.lg-g{width:24px;height:12px;background:var(--t0);border:1px solid var(--c0)}
+.lg-r{width:24px;height:12px;background:repeating-linear-gradient(135deg,var(--t2) 0 4px,var(--surface) 4px 8px);border:1px dashed var(--c2)}
+.lg-c{width:3px;height:14px;background:var(--ink)}
+@container (max-width:1000px){.tk.opt{display:none}}
+.bnds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.bnd{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px dashed var(--line);border-left:4px solid var(--sc);border-radius:var(--r-10);padding:10px 14px;font-size:var(--t-14);min-height:40px}
+.bnd:hover{border-color:var(--sc)}
+.bnd:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.bnd b{font-size:var(--t-15)}
+.bnd .x{color:var(--muted)}
+.bnd .d{font-weight:600}
+.tll3{display:none}
+.tll3 h3{margin:16px 0 4px;font-size:var(--t-15);border-top:4px solid var(--sc);padding-top:6px}
+.tll3 h3 span{display:block;font:500 var(--t-12) var(--mono);color:var(--muted)}
+.tll3 ol{list-style:none;margin:0 0 0 8px;padding:0;border-left:2px solid var(--sc)}
+.tlr{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;gap:2px;width:100%;min-height:48px;padding:6px 10px 6px 18px}
+.tlr::before{content:"";position:absolute;left:-6px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--sc);border:2px solid var(--bg)}
+.tlr:hover b{text-decoration:underline}
+.tlr:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.tlr .q{font:500 var(--t-12) var(--mono);color:var(--muted)}
+.tlr b{font-size:var(--t-15);font-weight:600}
+.tlr.dec b{font-weight:700}
+.tlr.dec::before{border-radius:0;transform:rotate(45deg);background:var(--gate);width:11px;height:11px}
+.tlr.zn b{font-weight:500}
+.tlr.zn::before{border-radius:2px;background:var(--t0);border:1px solid var(--c0)}
+.tlr.zn.ret::before{background:repeating-linear-gradient(135deg,var(--t2) 0 3px,var(--surface) 3px 6px);border:1px dashed var(--c2)}
+@container (max-width:760px){.tlb,.tleg,.tl-n,.bnds{display:none}.tll3{display:block}}
+.enc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;margin-top:12px;background:var(--surface);border:1px dashed var(--line);border-radius:var(--r-10);padding:10px 14px;font-size:var(--t-14);min-height:40px;width:100%}
+.enc:hover{border-color:var(--ink)}
+.enc:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.enc b{font-weight:600}.enc span{color:var(--muted)}
+#retour:focus{outline:3px solid var(--focus);outline-offset:6px;border-radius:var(--r-6)}
+.ro h3.ap{color:var(--muted)}
+.ro>div.av3{border-left:4px solid var(--c2)}
+
+/* ================= 4. HYPERCARE ================= */
+.hcg{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hcg>li{display:flex;min-width:0}
+.hct{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;width:100%;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c0);border-radius:var(--r-10);padding:12px 14px}
+.hct.au{border-color:var(--c4);border-top-color:var(--c4);background:var(--t4)}
+.hct:hover{box-shadow:0 0 0 1px var(--ink)}
+.hct:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.hct .nm{font-size:var(--t-15);font-weight:600;line-height:1.3}
+.hct .vl{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+.hct .vl strong{font:700 var(--t-32) var(--mono);line-height:1.1}
+.hct .vl small{font:500 var(--t-12) var(--mono);color:var(--muted)}
+.hct .tr{font:600 var(--t-13) var(--mono)}
+.hct .se{font-size:var(--t-13);line-height:1.4}
+.hct .se i{display:block;font:500 var(--t-12) var(--mono);font-style:normal;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sts{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:auto;font:600 var(--t-12) var(--mono);border-radius:var(--r-pastille);padding:0 9px;line-height:22px;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.sts.au{border:2px solid var(--c4)}
+.sts.au::before{content:"!";font-weight:700;color:var(--c4)}
+.sts.nd{border-style:dashed;color:var(--muted)}
+@container (max-width:900px){.hcg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:560px){.hcg{grid-template-columns:minmax(0,1fr)}.hct .vl strong{font-size:var(--t-24)}}
+.ryt{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.ryt span{font-size:var(--t-14);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-6);padding:6px 10px}
+.ryt b{font:500 var(--t-12) var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-right:6px}
+.sortie{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-14);padding:14px 16px;display:grid;gap:12px}
+.sortie .rub ul{margin:0}
+
+/* ================= 5. ACCUEIL (repris d'index.html et de la maquette du lot 7) ================= */
+main.acc{max-width:none;padding:0}
+.inner{max-width:1080px;margin:0 auto;padding-left:16px;padding-right:16px}
+.acc-ctl{padding-top:14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:var(--t-13);color:var(--muted)}
+.hero{background:var(--marque);color:var(--marque-texte);border-bottom:1px solid var(--marque-trait);margin-top:14px}
+.hero .inner{padding-top:30px;padding-bottom:26px}
+.hero .ey{font-family:var(--mono);font-size:var(--t-12);letter-spacing:.08em;text-transform:uppercase;color:var(--jalon-clair)}
+.hero h1{font-size:var(--t-32);line-height:1.15;margin:8px 0 10px;max-width:22ch}
+.hero p{color:var(--marque-doux);max-width:60ch;margin:0 0 14px}
+.hero .stats{font-family:var(--mono);font-size:var(--t-12);letter-spacing:.06em;text-transform:uppercase;color:var(--marque-doux)}
+.sec{container-type:inline-size}
+h2.st{font-size:var(--t-24);line-height:1.25;margin:30px 0 2px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2.st .ct{font-family:var(--mono);font-size:var(--t-12);font-weight:500;color:var(--muted);letter-spacing:.06em}
+.sub{color:var(--muted);margin:0 0 14px;font-size:var(--t-14);max-width:80ch}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.g4.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.g4>li{display:flex;min-width:0}
+@container (max-width:820px){.g4,.g4.g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-10);overflow:hidden;min-width:0;width:100%}
+.card:hover{border-color:var(--k-doc)}
+.card:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.thumb{display:block;aspect-ratio:16/10;background:var(--mat);padding:10px 10px 0;overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:4px 4px 0 0;box-shadow:var(--shadow);filter:var(--filtre-apercu)}
+.cb{display:block;padding:12px 14px 14px;min-width:0}
+.kl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kind{font-family:var(--mono);font-size:var(--t-12);letter-spacing:.06em;text-transform:uppercase;color:var(--k-doc)}
+.k-frise .kind{color:var(--k-frise)}
+.card b{display:block;font-size:var(--t-15);line-height:1.35;margin:4px 0 2px}
+.card .d{display:block;color:var(--muted);font-size:var(--t-14);line-height:1.45}
+.reste{margin:22px 0 0;font-size:var(--t-13);color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
+.reste.fin{margin-bottom:30px}
+.dthumb{display:grid;place-items:center;aspect-ratio:16/10;background:var(--mat);border-bottom:1px solid var(--line);padding:12px}
+.v-cy{position:relative;display:flex;justify-content:space-between;width:80%;padding-bottom:16px}
+.v-cy i{display:block;width:13%;aspect-ratio:1;border-radius:4px;border-top:4px solid var(--c1);background:var(--surface)}
+.v-cy i.m{border-top-color:var(--c5)}
+.v-cy::after{content:"";position:absolute;left:6%;right:6%;bottom:2px;height:10px;border:2px solid var(--muted);border-top:0;border-radius:0 0 6px 6px}
+.v-li{display:grid;gap:5px;width:76%}
+.v-li i{display:flex;justify-content:flex-end;height:12px;border-radius:3px;background:var(--surface);border:1px solid var(--line)}
+.v-li i::after{content:"";width:28%;border-radius:3px;background:var(--t2);border-left:1px solid var(--c2)}
+.v-li i.a::after{background:var(--surface);border:1px dashed var(--c1)}
+.v-tl{display:flex;gap:5px;width:84%;align-items:flex-end}
+.v-tl i{display:block;height:34px;border-top:4px solid var(--c1);background:var(--surface);border-radius:3px;flex:24}
+.v-tl i.w{flex:58;border-top-color:var(--c2);position:relative}
+.v-tl i.w::after{content:"";position:absolute;left:62%;top:6px;width:9px;height:9px;background:var(--gate);transform:rotate(45deg)}
+.v-tl i.h{flex:18;border-top-color:var(--c5)}
+.v-hc{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:70%}
+.v-hc i{display:block;height:20px;border-radius:3px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--c0)}
+.v-hc i.k{border-top-color:var(--c4);background:var(--t4)}
+@container (max-width:560px){
+  .g4.parcours,.g4.g5{display:block;border:1px solid var(--line);border-radius:var(--r-10);background:var(--surface);overflow:hidden}
+  .g4.parcours>li+li{border-top:1px solid var(--line)}
+  .parcours .card{flex-direction:row;align-items:center;gap:10px;border:0;border-radius:0;min-height:56px;padding:8px 12px}
+  .parcours .thumb,.parcours .dthumb{width:72px;min-height:0;aspect-ratio:16/10;flex:none;padding:4px;border:0;border-radius:4px}
+  .parcours .cb{padding:0}
+  .parcours .d{display:none}
+  .parcours .card b{font-size:var(--t-14);margin:0}
+  .v-cy{padding-bottom:6px}.v-cy::after{height:4px;border-width:1px}.v-cy i{border-top-width:2px}
+  .v-li{gap:2px}.v-li i{height:5px}.v-tl i{height:14px;border-top-width:2px}.v-tl i.w::after{display:none}.v-hc{gap:2px}.v-hc i{height:7px}
+}
+body.tel .hero h1{font-size:26px}
+body.tel h2.st{font-size:var(--t-20)}
+@media (max-width:560px){h2.st{font-size:var(--t-20)}}
+@media print{.mq,.ent,.otb2 .seg,.otb2 .b{display:none}}
+</style>
+</head>
+<body>
+
+<div class="mq">
+  <div class="mq-banner">
+    <div class="mq-tag">Maquette US-080 à US-086 · sous-lot 8a « Données ouvertes et bascule »</div>
+    <h1>Migration, données ouvertes, bascule, hypercare, et leur place sur l'accueil</h1>
+    <p>Ce qui change : quatre pages nouvelles dans <code>schemas/</code>, toutes sur la popup commune des pages « Données » (lot 7), et une section d'accueil. Les textes viennent des dossiers <code>contenus/demarrer-migration.md</code> et <code>demarrer-cutover.md</code>, sans réécriture. Chiffres et horaires : fictifs, comme dans les dossiers. Les cadres rouges en pointillés signalent ce que les dossiers ne disent pas.</p>
+    <div class="mq-ctl">
+      <span>Écran</span>
+      <span class="seg" role="group" aria-label="Écran de la maquette" id="ecrans">
+        <button type="button" data-ecran="1" aria-pressed="true">1 · Migration</button>
+        <button type="button" data-ecran="2" aria-pressed="false">2 · Données ouvertes</button>
+        <button type="button" data-ecran="3" aria-pressed="false">3 · Bascule A / B</button>
+        <button type="button" data-ecran="4" aria-pressed="false">4 · Hypercare</button>
+        <button type="button" data-ecran="5" aria-pressed="false">5 · Accueil A / C</button>
+      </span>
+      <span>Largeur</span>
+      <span class="seg" role="group" aria-label="Largeur d'affichage" id="largeur">
+        <button type="button" data-tel="0" aria-pressed="true">Grand écran</button>
+        <button type="button" data-tel="1" aria-pressed="false">Téléphone 375 px</button>
+      </span>
+      <span>Thème</span>
+      <span class="seg" role="group" aria-label="Thème" id="theme">
+        <button type="button" data-th="auto" aria-pressed="true">Système</button>
+        <button type="button" data-th="light" aria-pressed="false">Clair</button>
+        <button type="button" data-th="dark" aria-pressed="false">Sombre</button>
+      </span>
+    </div>
+    <details class="mq-d">
+      <summary>Choix faits, recommandations, écarts avec les stories, questions pour Walid</summary>
+      <h2>Choix faits</h2>
+      <ul>
+        <li>Quatre pages, une seule popup : celle des pages « Données » (rubriques, Précédent / Suivant, compteur, Échap, focus rendu, panneau du bas sur téléphone). Les risques s'y affichent comme dans les frises : le risque, puis la parade.</li>
+        <li><b>Migration</b> (écran 1) : la forme de l'expert, combinée au dessin des flux. Les six étapes sont des cartes numérotées en ligne, comme les étapes d'un flux, et une flèche de retour « cycle suivant » ramène de la signature à l'extraction. Pas d'anneau. Les migrations à blanc sont sur la même page, juste dessous : ce sont les répétitions de ce cycle.</li>
+        <li>Chaque étape porte la couleur de qui agit : bleu (<code>--c1</code>) pour l'informatique et l'intégrateur, vert (<code>--c5</code>) pour le métier. Toujours avec le mot. Le DP voit d'un coup d'œil les trois étapes que l'intégrateur ne peut pas faire.</li>
+        <li><b>Bascule</b> (écran 3) : une seule ligne de temps en trois segments, chacun à son échelle (jours, heures, semaines), séparés par une coupure « // ». Le week-end prend 58 % de la largeur. Décisions en losanges, gel en gris, retour arrière possible en hachures. Une ligne sous l'axe dit qu'il n'est pas proportionnel. Sur téléphone : liste verticale groupée par segment (dossier), pas de glissement horizontal.</li>
+        <li><b>Hypercare</b> (écran 4) : six tuiles. Un seuil dépassé se voit trois fois : bord rouge (<code>--c4</code>), point « ! », mot « Au-delà du seuil ». La tendance est une flèche et un mot, sans couleur : une baisse n'est pas toujours une bonne nouvelle.</li>
+        <li><code>--c4</code> ne sert qu'aux dépassements : durée au-dessus de la fenêtre, seuil dépassé, signaux d'alerte. Le premier camion est marqué en encre, pas en rouge comme le go-live des frises. Ambre : repère « Exemple fil rouge » seulement.</li>
+      </ul>
+      <h2>Recommandations</h2>
+      <ul>
+        <li><b>Forme de la migration : ni le gabarit des flux, ni l'anneau.</b> <code>flux.js</code> est construit pour un document et une écriture par étape, et un tableau du bas qui cumule d'étape en étape. Ici, les chiffres changent d'un cycle à l'autre, pas d'une étape à l'autre : c'est la ligne des cycles qui les porte (rejets, durée). L'anneau, lui, devient illisible sous 900 px et se change de toute façon en liste sur téléphone. La ligne de cartes avec une flèche de retour dit « boucle » aussi bien, et garde le dessin des flux que le lecteur connaît.</li>
+        <li><b>Axe de la bascule : variante A, trois segments sur une seule ligne</b> (solution 1 de l'expert, option recommandée de Q4). Les trois décisions du DP (go / no-go, point de non-retour, sortie d'hypercare) restent sur la même ligne. La variante B (week-end seul, deux bandeaux) range le go / no-go et la sortie dans des bandeaux : on ne les voit plus. Les deux sont à l'écran 3.</li>
+        <li><b>Bascule hors de <code>frise.js</code>.</b> Les champs de l'expert (quand, preuve, décisions avec critères, gel, retour arrière, segments) ne sont pas ceux des frises (phases, activités, apport de l'IA). Une ligne de temps à segments, branchée sur la popup commune, coûte moins cher que de tordre le gabarit des frises, et garde « une seule popup pour tout le portail ». US-080 deviendrait « composant de ligne de temps à segments ». Les quatre frises ne bougent pas.</li>
+        <li><b>Accueil : variante A</b>, une section « Démarrer sans casse » juste après « Les scénarios de mise en œuvre ». Ces pages détaillent la fin des frises (Deploy). La section reçoit ensuite la recette, les interfaces et les autorisations (8b). Variante C à l'écran 5. Variante B (bascule dans les scénarios) écartée : la section des scénarios compte « 4 scénarios » dans le bandeau d'accueil, et la bascule n'en est pas un.</li>
+      </ul>
+      <h2>Écarté</h2>
+      <ul>
+        <li>Une page unique pour la migration et les données ouvertes (expert) : trop longue, et la liste des données ouvertes sert seule, au runbook. Une page unique pour la bascule et l'hypercare (expert) : le tableau de bord se consulte chaque matin pendant quatre semaines, il mérite sa page (US-085), et la recette (US-090) réutilisera ses tuiles.</li>
+        <li>Une courbe par indicateur d'hypercare : le dossier ne donne qu'une valeur et un sens. Une courbe inventée serait un faux chiffre.</li>
+        <li>Des cases à cocher mémorisées : rien n'est mémorisé sans compte (B-004).</li>
+      </ul>
+      <h2>Écarts entre les stories et les dossiers (la maquette suit les dossiers)</h2>
+      <ul>
+        <li>US-081 et US-083 : exemple Calvane (3 200 fiches, 18 % puis 2 %). Le dossier prend Nordval, site de Porto (22 %, 4 %, 0,5 %) et garde Calvane pour la carte « Greenfield ». Le tableau du bas « en fiches » (extraites, nettoyées, chargées…) n'est pas dans le dossier.</li>
+        <li>US-082 : stock de 1 238 vannes repris le samedi. Le dossier (Nordval) : 360 pièces comptées le vendredi soir. Le lien de chaque scénario mène à la frise, pas à une étape précise.</li>
+        <li>US-084 : « de J-15 à J+30 ». Le dossier va de J-28 à J+28 (répétition générale à J-28). Vannes : 1 240, pas 1 238. Titre proposé : « Le cutover logistique et l'hypercare » (dossier).</li>
+        <li>US-085 : cinq indicateurs. Le dossier en donne six (ajout des tâches d'entrepôt en attente).</li>
+        <li>US-083 placée sur la page migration, pas sur la page des données ouvertes.</li>
+        <li>Liens vers les pages du sous-lot 8b (tests, interfaces, autorisations) : masqués jusqu'à leur livraison, signalés dans les popups.</li>
+      </ul>
+      <h2>Questions pour Walid</h2>
+      <ul>
+        <li>Q-A · Migration : six cartes en ligne avec une flèche de retour, puis la ligne des cinq cycles avec ses deux graphiques, sans le gabarit des flux. D'accord ?</li>
+        <li>Q-B · Quatre pages (migration avec les migrations à blanc ; données ouvertes ; bascule ; hypercare), ou deux pages comme l'expert ?</li>
+        <li>Q-C · Axe de la bascule (Q4) : A, trois segments (recommandée), ou B, week-end seul et deux bandeaux ?</li>
+        <li>Q-D · Bascule construite hors de <code>frise.js</code>, carte « Schéma » sur l'accueil, US-080 réécrite en conséquence ?</li>
+        <li>Q-E · Accueil (Q3) : A, section « Démarrer sans casse » après les scénarios (recommandée), ou C, migration et données ouvertes dans « Les données de l'entreprise » ?</li>
+        <li>Q-F · Liste des données ouvertes (Q5) : A, liste simple imprimable (recommandée), ou B, cases à cocher non mémorisées ? Écran 2.</li>
+        <li>Q-G · Écarts ci-dessus : on suit les dossiers, et le po met les critères à jour ?</li>
+        <li>Q-H · Deux tuiles d'hypercare n'ont pas de statut lisible dans le dossier (« Interfaces en erreur », « OTD ») : demander à l'expert si elles dépassent leur seuil en semaine 1.</li>
+      </ul>
+      <h2>Développement</h2>
+      <dl class="mq-ar">
+        <dt>pages</dt><dd><code>schemas/demarrer-migration.html</code> (cycle, cycles, signaux, outils), <code>demarrer-ouvertes.html</code> (données ouvertes, scénarios), <code>demarrer-cutover.html</code> (ligne de temps, retour arrière), <code>demarrer-hypercare.html</code> (tuiles, sortie) ; contenu en JSON dans la page, champs de la section 0 des dossiers</dd>
+        <dt>script</dt><dd>rendus de plus dans <code>shared/donnees.js</code> (ou un voisin qui reprend sa popup) ; la ligne de temps à segments et les tuiles sont deux composants réutilisables (tuiles : recette, US-090)</dd>
+        <dt>accueil A</dt><dd>clé <code>demarrer</code> dans <code>accueil</code> de <code>documents.json</code>, après <code>frises</code> ; <code>ANCRES</code> : <code>demarrer:'demarrer'</code> ; libellés <code>accueil.demarrerTitre</code>, <code>demarrerSousTitre</code></dd>
+        <dt>fil d'Ariane</dt><dd>Jalon / Démarrer sans casse / titre de la page</dd>
+        <dt>stats</dt><dd>27 supports (23 + 4) ; 366 termes (358 + 8 termes à créer, section 3 des deux dossiers)</dd>
+      </dl>
+    </details>
+  </div>
+</div>
+
+<div class="stage" id="stage">
+  <header class="ent" aria-label="En-tête de Jalon (simplifié)">
+    <span class="logo"><i aria-hidden="true"></i>Jalon</span>
+    <nav class="ari" id="ari" aria-label="Fil d'Ariane"></nav>
+    <span class="lg">FR | EN</span>
+  </header>
+  <main id="m"></main>
+</div>
+<p id="toast" role="status" hidden></p>
+
+<script>
+/* ======================= CONTENU : contenus/demarrer-migration.md (expert SAP, 01/12/2026) ======================= */
+const MIG={titre:"La migration des données",sousTitre:"Un cycle, répété jusqu'à la bascule",
+ intro:"Migrer, ce n'est pas charger une fois. C'est un cycle en six étapes, répété trois ou quatre fois, jusqu'à ce que les rejets et la durée tiennent dans la fenêtre de bascule. Le métier y joue un rôle que l'intégrateur ne peut pas tenir : nettoyer et signer. Cliquez sur une étape, un cycle ou une donnée ouverte.",
+ exemple:"Le site de Porto de Nordval (fictif), déployé en vague 2 sur le core model. Codes et chiffres fictifs."};
+const CYCLE={titre:"Le cycle de migration",intro:"Chaque migration à blanc refait les six étapes. Seule la dernière, pendant la bascule, compte pour de vrai.",retour:"cycle suivant",
+etapes:[
+{id:'extraction',n:1,ac:'it',t:"Extraction",s:"Sortir les données de l'ancien système",
+ quoi:"On extrait les données de l'ancien logiciel du site, dans des fichiers ou des tables intermédiaires. Le périmètre est fixé à l'avance : quelles fiches, quels documents en cours, à quelle date.",
+ qui:"L'équipe informatique de l'ancien système, souvent avec un prestataire qui le connaît. L'intégrateur fournit le format attendu.",
+ livrable:"Les fichiers d'extraction, avec un comptage par objet (nombre de fiches extraites).",
+ indicateur:"Nombre de fiches extraites, par objet, comparé à l'ancien système.",
+ r:[["Personne ne sait plus extraire l'ancien système : le prestataire est parti, la documentation manque.","Identifier la personne dès le cadrage. Lui faire faire une extraction d'essai en Prepare."],["Le périmètre glisse : on extrait « tout, au cas où ».","Faire valider des règles de sélection écrites (fiches actives depuis deux ans, par exemple) par le data owner."]],
+ ex:"Porto extrait 12 000 articles, 640 fournisseurs et clients, 2 400 emplacements et les documents en cours. L'ancien logiciel est maintenu par un prestataire local : il signe un engagement de quatre extractions.",
+ dp:"L'extraction dépend souvent d'un acteur hors contrat avec l'intégrateur. Le contractualiser tôt, avec un nombre d'extractions et des dates."},
+{id:'nettoyage',n:2,ac:'met',t:"Nettoyage",s:"Corriger à la source, pas pendant le chargement",
+ quoi:"On corrige les données fausses, incomplètes ou en double. On supprime ce qui ne sert plus. On complète ce que S/4HANA exige et que l'ancien système n'avait pas.",
+ qui:"Le métier, sous la responsabilité du **Data owner** de chaque objet. L'intégrateur fournit les rapports d'erreurs ; il ne décide pas à la place du métier.",
+ livrable:"Des listes d'erreurs traitées, objet par objet, et des règles de nettoyage écrites.",
+ indicateur:"Nombre d'erreurs ouvertes par objet, chaque semaine. Il doit baisser d'un cycle à l'autre.",
+ r:[["Le métier n'a pas de temps : le nettoyage arrive après ses tâches courantes.","Chiffrer la charge en jours, la planifier, nommer les personnes. Suivre le reste à faire en comité."],["On « nettoie » dans les règles de chargement : la donnée reste fausse dans l'ancien système et revient au cycle suivant.","Corriger à la source. Les règles de transformation ne servent qu'aux conversions de format."]],
+ ex:"L'évaluation du site a trouvé 18 % d'articles sans unité d'emballage. Le data owner de Porto fait compléter les fiches dans l'ancien logiciel, par lots de 500, en six semaines.",
+ dp:"C'est l'étape la plus sous-estimée, et la seule que l'intégrateur ne peut pas faire. Exiger un data owner nommé, un plan de nettoyage chiffré et un indicateur hebdomadaire."},
+{id:'mapping',n:3,ac:'it',t:"Mapping",s:"Faire correspondre l'ancien et le nouveau",
+ quoi:"On écrit les règles qui transforment chaque donnée de l'ancien système en donnée S/4HANA : quel champ va où, quelle valeur devient quelle valeur. Les codes du site (unités, groupes d'articles, conditions de paiement) deviennent ceux du core model.",
+ qui:"Les consultants de l'intégrateur, avec les key users du site. Le data owner valide les tables de correspondance.",
+ livrable:"Le document de **Mapping** par objet et les tables de correspondance des valeurs, versionnés.",
+ indicateur:"Nombre de valeurs sans correspondance. Il doit être nul avant le chargement.",
+ r:[["Une valeur de l'ancien système n'a pas d'équivalent dans le core model.","La remonter à la design authority du core model. Ne pas créer de valeur locale sans décision."],["Les règles changent entre deux cycles sans trace.","Versionner les règles. Chaque changement de règle passe dans le journal du cycle suivant."]],
+ ex:"Dans l'ancien logiciel, la vanne se compte en boîtes de 10. Le core model la compte à la pièce. La règle de **Mapping** convertit : 36 boîtes deviennent 360 pièces.",
+ dp:"Le mapping est un livrable, pas un détail technique. Demander qui le valide côté métier et où est sa dernière version."},
+{id:'chargement',n:4,ac:'it',t:"Chargement",s:"Dans l'ordre, et en mesurant la durée",
+ quoi:"On charge les données dans S/4HANA, dans un ordre fixe : d'abord les données de base (Business Partners, articles, emplacements), puis ce qui en dépend, puis les **Données ouvertes**. Chaque fiche refusée part dans un rapport de rejets.",
+ qui:"L'équipe de migration de l'intégrateur, avec l'outil retenu (souvent le **Migration Cockpit**).",
+ livrable:"Le journal de chargement : fiches chargées, fiches rejetées et motif, durée par objet.",
+ indicateur:"Taux de rejet par objet. Durée totale, comparée à la fenêtre de bascule.",
+ r:[["Le chargement ne tient pas dans la fenêtre de bascule.","Mesurer la durée dès le deuxième cycle, avec les volumes réels. Paralléliser, ou charger les données de base avant le gel."],["Un objet est chargé avant celui dont il dépend : rejets en cascade.","Écrire l'ordre de chargement dans le runbook et le respecter à chaque cycle."]],
+ ex:"Au troisième cycle, tout le chargement prend 5 h 40, pour une fenêtre de 8 heures. Le taux de rejet tombe à 0,5 %.",
+ dp:"Deux chiffres à demander après chaque cycle : le taux de rejet et la durée. Le premier dit si les données sont prêtes, le second si la bascule tient."},
+{id:'reconciliation',n:5,ac:'met',t:"Réconciliation",s:"Prouver que rien ne s'est perdu",
+ quoi:"On compare l'ancien système et S/4HANA : nombre de fiches, quantités en stock, valeurs, montants ouverts. Chaque écart est expliqué : rejet connu, règle de mapping, ou erreur.",
+ qui:"Le métier et la finance, avec des rapports préparés par l'équipe de migration. Pas l'intégrateur seul.",
+ livrable:"Le dossier de **Réconciliation** : comptages et montants, avant et après, écarts expliqués.",
+ indicateur:"Écarts non expliqués, en nombre et en valeur. Objectif : zéro.",
+ r:[["L'intégrateur réconcilie lui-même et déclare « conforme ».","Faire réconcilier par le métier et la finance, avec leurs propres rapports de l'ancien système."],["On compare des totaux qui se compensent : 50 pièces en trop ici, 50 en moins là.","Réconcilier par article et par emplacement, pas seulement en total."]],
+ ex:"Le stock de Porto vaut la même chose dans les deux systèmes, au centime près. La quantité de vannes aussi : 360 pièces. Mais 12 articles sur 12 000 ont un écart de quantité, qui se compense en valeur : sans contrôle article par article, il passait inaperçu.",
+ dp:"Ne jamais accepter une réconciliation faite par celui qui a chargé. Demander qui l'a faite, à quel niveau de détail, et combien d'écarts restent non expliqués."},
+{id:'signature',n:6,ac:'met',t:"Signature",s:"Le métier accepte ses données",
+ quoi:"Le data owner de chaque objet signe : les données chargées sont justes, ou les écarts restants sont acceptés. Pour la bascule, cette signature conditionne l'ouverture du système.",
+ qui:"Les data owners, puis le directeur du site pour l'ensemble.",
+ livrable:"Un procès-verbal de signature par objet, avec les réserves.",
+ indicateur:"Objets signés sur objets chargés.",
+ r:[["La signature devient une formalité : on signe sans regarder.","Faire signer sur un échantillon contrôlé par le signataire lui-même (vingt fiches tirées au hasard, par exemple)."],["Personne n'a le pouvoir de signer.","Nommer les signataires dans la gouvernance du programme, dès Prepare."]],
+ ex:"Pour la reprise finale, le directeur du site de Porto signe le dimanche à 14 h, avant l'ouverture. La réserve sur les 12 articles est levée après correction.",
+ dp:"La signature transfère la responsabilité des données au métier. Sans elle, le moindre écart après le démarrage devient un litige avec l'intégrateur."}]};
+const ACT={it:"IT et intégrateur",met:"Métier"};
+const CYCLES={titre:"Les cycles successifs",
+ intro:"Chaque cycle a un objectif différent. Le premier sert à découvrir les problèmes, le dernier à prouver que la bascule tient. Il n'existe pas de nombre officiel de cycles : trois migrations à blanc et une répétition générale sont un repère courant, qui dépend du volume et de la qualité de départ.",
+ fenetre:8,legendeRejets:"Taux de rejet (%)",legendeDuree:"Durée de chargement (heures), comparée à la fenêtre de 8 heures",
+ items:[
+ {id:'mb1',t:"Migration à blanc 1",court:"MB1",quand:"Début de la phase d'adaptation, environ cinq mois avant le démarrage.",objectif:"Découvrir. Tester les extractions, les règles de mapping et l'outil. Mesurer la qualité réelle des données.",perimetre:"Les données de base seulement : Business Partners, articles, emplacements.",sortie:"Chaque objet passe de bout en bout. La liste des erreurs est connue et attribuée.",resultat:{rejets:22,duree:null,texte:"22 % de rejets. Durée non mesurée : chargement par morceaux."},ex:"Les rejets viennent surtout des unités d'emballage manquantes et d'emplacements en double. Le data owner lance le nettoyage.",dp:"Un taux élevé au premier cycle est normal. Ce qui inquiète, c'est un premier cycle tardif : il laisse trop peu de temps pour nettoyer."},
+ {id:'mb2',t:"Migration à blanc 2",court:"MB2",quand:"Environ trois mois avant le démarrage.",objectif:"Corriger. Vérifier que le nettoyage a porté. Ajouter les données ouvertes, sur un extrait.",perimetre:"Toutes les données de base, plus un extrait des données ouvertes (stock, commandes en cours).",sortie:"Rejets sous 5 %. Première réconciliation faite par le métier.",resultat:{rejets:4,duree:9.5,texte:"4 % de rejets. Chargement en 9 h 30 : au-dessus de la fenêtre."},ex:"Les données de base passent bien. Le chargement dépasse la fenêtre : l'équipe décide de charger les données de base la semaine d'avant, et de ne garder dans la fenêtre que les données ouvertes et les contrôles.",dp:"Demander la durée dès ce cycle. Si elle dépasse la fenêtre, c'est maintenant qu'on change la stratégie de chargement, pas pendant la répétition."},
+ {id:'mb3',t:"Migration à blanc 3",court:"MB3",quand:"Environ six semaines avant le démarrage.",objectif:"Prouver. Volumes réels, ordre réel, durée réelle, réconciliation complète.",perimetre:"Tout, avec une extraction fraîche, dans un système de test proche de la production.",sortie:"Rejets sous 1 %. Durée dans la fenêtre. Réconciliation signée.",resultat:{rejets:0.5,duree:5.67,texte:"0,5 % de rejets. Chargement en 5 h 40, pour une fenêtre de 8 heures."},ex:"Les 0,5 % restants sont connus : des articles bloqués à supprimer, que le data owner accepte de ne pas reprendre.",dp:"C'est le cycle qui alimente le go / no-go. Exiger les trois preuves : rejets, durée, réconciliation signée."},
+ {id:'repetition',t:"Répétition générale",court:"Répétition",quand:"Trois semaines avant le démarrage.",objectif:"Répéter la bascule entière, chronométrée, avec les vraies équipes. La migration n'en est qu'une partie.",perimetre:"Le **Runbook** complet : arrêt, inventaire, extraction, chargement, réconciliation, contrôles.",sortie:"La bascule entière tient dans la fenêtre, avec une marge.",resultat:{rejets:0.3,duree:9.17,texte:"Bascule complète en 9 h 10, pour 8 heures prévues. Chargement seul dans les temps.",complete:1},ex:"Le chargement tient. Ce sont les contrôles et la réconciliation qui débordent. Deux tâches sont mises en parallèle ; la marge revient à 40 minutes.",dp:"Une **Dress rehearsal** qui déborde est utile : elle déborde trois semaines avant, pas le jour J. Demander quelles tâches ont été modifiées après la répétition, et si elles ont été rejouées."},
+ {id:'finale',t:"Reprise finale",court:"Bascule",quand:"Le week-end du démarrage.",objectif:"Charger pour de vrai, réconcilier, signer, ouvrir.",perimetre:"Les données ouvertes, extraites après le dernier mouvement dans l'ancien système. Les données de base sont déjà chargées.",sortie:"Réconciliation signée par le métier et la finance. Décision d'ouverture.",resultat:{rejets:0.1,duree:5.1,texte:"Écart de 12 articles sur 12 000, corrigé avant l'ouverture."},ex:"L'ancien logiciel s'arrête le vendredi à 18 h, après l'inventaire. Chargement, réconciliation, signature le dimanche à 14 h. Ouverture à 16 h.",dp:"Le jour J ne doit rien apprendre de nouveau. S'il découvre un problème que les cycles n'ont jamais vu, c'est que le dernier cycle n'était pas représentatif."}],
+ conclusion:"De 22 % à 0,5 % en trois cycles : c'est le nettoyage du métier qui fait baisser la courbe, pas l'outil. Un taux qui stagne d'un cycle à l'autre est le premier signal d'alerte."};
+const OUTILS={titre:"Les outils, en un mot",items:[
+ {id:'cockpit',nom:"**Migration Cockpit**",quoi:"L'outil de chargement de SAP, livré avec S/4HANA. Application Fiori « Migrate Your Data ». Deux approches : tables intermédiaires (remplies par fichiers modèles ou par un outil d'extraction) et transfert direct depuis un système SAP. Des objets de migration standard existent pour les données ouvertes (stock, commandes d'achat ouvertes…).",quand:"Greenfield, roll-out.",statut:"L'ancienne transaction (LTMC) est remplacée par l'application Fiori. La version exacte de l'arrêt diffère selon les sources : à vérifier pour la version cible.",av:1},
+ {id:'tiers',nom:"Outils tiers de nettoyage et de chargement",quoi:"Logiciels de partenaires qui extraient, nettoient, transforment et chargent, avec des rapports de qualité. Exemple au glossaire : **Syniti ADMM**.",quand:"Gros volumes, plusieurs sources, qualité faible au départ.",statut:"Licence en plus ; à arbitrer au cadrage."},
+ {id:'selectif',nom:"**SAP LT**",quoi:"Outil de transfert d'un périmètre choisi d'un système SAP vers un autre.",quand:"Bluefield, séparation ou fusion de sociétés.",statut:"Souvent avec un partenaire spécialisé."},
+ {id:'conversion',nom:"Outils de conversion",quoi:"Les outils qui convertissent un ECC en S/4HANA (préparation, contrôles, conversion technique).",quand:"Brownfield.",statut:"Voir la frise brownfield."},
+ {id:'entrepot',nom:"Outils de reprise de l'entrepôt",quoi:"Programmes SAP qui reprennent emplacements, données d'entrepôt des articles et stock de LE-WM vers EWM.",quand:"Passage de LE-WM à EWM.",statut:"Existent ; périmètre et version à vérifier pour EWM embarqué.",av:1}]};
+const ALERTES={titre:"Les signaux d'alerte",items:[
+ ["Le taux de rejet ne baisse pas d'un cycle à l'autre.","Qui nettoie, combien de jours par semaine, et où en est le reste à faire ?"],
+ ["La première migration à blanc arrive moins de quatre mois avant le démarrage.","Combien de cycles reste-t-il, et lequel mesurera la durée ?"],
+ ["La réconciliation est faite par l'intégrateur seul.","Qui, côté métier et finance, a refait les comptages ?"],
+ ["On « corrige dans les règles de chargement ».","La donnée est-elle corrigée dans l'ancien système, ou reviendra-t-elle au cycle suivant ?"],
+ ["Personne ne connaît la durée de chargement.","Quelle durée au dernier cycle, pour quelle fenêtre ?"],
+ ["Les données ouvertes ne sont pas listées dans le runbook.","Pour chaque type, qui le réduit avant le gel, qui le reprend, qui le contrôle ?"]]};
+const OUV={titre:"Les données ouvertes de la logistique",
+ intro1:"Les **Données ouvertes** sont ce qui est en cours au moment de la bascule.",
+ intro2:"Elles changent chaque jour : on ne peut les reprendre qu'après le dernier mouvement dans l'ancien système.",
+ regle:["Réduire avant le gel","Reprendre pendant la bascule","Réconcilier tout de suite"],
+ items:[
+ {id:'stock',t:"Stock par article, emplacement et lot",quand:'bascule',quoi:"Les quantités en stock, par article, par magasin, par emplacement et, si l'article est géré par **Lot**, par lot. Avec leur statut : libre, en contrôle, bloqué.",comment:"Inventaire physique juste avant la reprise, puis chargement des quantités comptées, avec leur valeur.",controle:"Quantité et valeur par article et par emplacement, avant et après. Signée par la logistique et la finance.",ex:"Porto compte tout son stock le vendredi soir. La vanne : 360 pièces, rangées dans 3 emplacements de PT01.",dp:"La valeur du stock repris devient le stock d'ouverture de la comptabilité. Faire signer les prix par le contrôle de gestion avant le dernier cycle."},
+ {id:'commandesAchat',t:"Commandes d'achat ouvertes",quand:'bascule',quoi:"Les commandes passées aux fournisseurs et pas encore livrées, en tout ou en partie.",comment:"Reprise de la seule quantité restant à livrer. Les commandes très anciennes sont soldées avant, pas reprises.",controle:"Nombre de commandes et quantités restantes, par fournisseur.",ex:"310 commandes ouvertes à Porto. 40 ont plus de six mois : les acheteurs les soldent avant le gel.",dp:"Chaque commande reprise sans raison est une livraison qu'on attendra pour rien. Demander combien de commandes anciennes ont été soldées."},
+ {id:'grir',t:"Réceptions non facturées",quand:'bascule',quoi:"La marchandise reçue dont la facture du fournisseur n'est pas encore arrivée. Dans SAP, elle se suit sur le **Compte GR/IR**.",comment:"Pas de règle unique. Soit les factures restantes arrivent dans l'ancien système jusqu'à son extinction, soit le solde est repris dans S/4HANA. Décision de la finance.",controle:"Solde des réceptions non facturées, avant et après, par fournisseur.",ex:"Nordval choisit de terminer ces factures dans l'ancien logiciel pendant deux mois. Les fournisseurs sont prévenus de l'adresse de facturation.",dp:"Faire trancher la règle par la finance en conception, pas pendant la répétition. Sinon, les premières factures du lundi sont bloquées."},
+ {id:'livraisonsEntrantes',t:"Livraisons entrantes en cours",quand:'avant',quoi:"Les avis d'arrivée des fournisseurs (**ASN**) et les camions annoncés, pas encore reçus.",comment:"De préférence, les recevoir toutes avant le gel. Les fournisseurs sont prévenus de ne pas livrer pendant la bascule.",controle:"Zéro livraison entrante ouverte au moment du gel.",ex:"Porto demande aux fournisseurs de ne rien livrer du vendredi midi au lundi matin.",dp:"Le calendrier des fournisseurs n'est pas celui du programme. Faire envoyer le courrier aux fournisseurs un mois avant."},
+ {id:'commandesClients',t:"Commandes clients ouvertes",quand:'bascule',quoi:"Les commandes des clients pas encore livrées.",comment:"Reprise de la quantité restant à livrer, avec la date promise et le prix.",controle:"Nombre de commandes, quantités et montants, par client.",ex:"540 commandes ouvertes, reprises avec leur date promise. Un contrôle par échantillon vérifie les prix.",dp:"Une commande perdue se voit chez le client, pas chez vous. Faire contrôler les 20 plus gros clients un par un."},
+ {id:'livraisonsSortantes',t:"Livraisons sortantes en cours",quand:'avant',quoi:"Les livraisons en préparation dans l'entrepôt, pas encore expédiées.",comment:"Les expédier avant le gel, ou les annuler et les recréer dans S/4HANA à partir de la commande.",controle:"Zéro livraison à moitié préparée au moment du gel.",ex:"Le dernier camion part le vendredi à 14 h. Les livraisons non parties sont annulées et seront recréées le dimanche.",dp:"Une livraison à moitié préparée est la reprise la plus risquée : la marchandise n'est ni en stock, ni partie. L'interdire au gel."},
+ {id:'ordresFab',t:"Ordres de fabrication en cours",quand:'avant',quoi:"Les ordres lancés en atelier, pas encore terminés.",comment:"Les terminer avant le gel. Sinon, reprendre l'ordre avec ce qui reste à faire et les composants déjà consommés : complexe, à éviter.",controle:"Liste des ordres ouverts au gel, avec un responsable par ordre.",ex:"Porto ne fabrique pas. Chez Ternova, l'atelier kits TN20 termine ses ordres d'assemblage avant tout changement de système.",dp:"Pour un site qui fabrique, demander combien d'ordres seront encore ouverts au gel, et pourquoi."},
+ {id:'contrats',t:"Contrats et programmes de livraison en vigueur",quand:'avant',quoi:"Les accords d'achat en cours avec leurs prix et quantités restantes.",comment:"Reprise des accords en vigueur à la date de bascule, avec ce qui reste à commander. Les accords qui expirent dans les trois mois sont renégociés ou prolongés avant.",controle:"Quantité ou valeur restante par accord.",ex:"Le contrat de vannes du site court jusqu'en juin : il est repris avec ses 2 000 pièces restantes.",dp:"Demander la liste des accords qui expirent autour de la bascule. Un contrat expiré le lundi bloque les commandes du lundi."},
+ {id:'stocksSpeciaux',t:"Stock chez des tiers ou appartenant à des tiers",quand:'bascule',quoi:"Le stock du site chez un sous-traitant, le stock en consignation d'un fournisseur, le stock d'un client gardé sur place.",comment:"Inventaire contradictoire avec le tiers, puis reprise dans le bon statut.",controle:"Quantités confirmées par écrit par le tiers.",ex:"Un fournisseur garde 200 joints en consignation à Porto. Ils sont repris comme stock du fournisseur, pas de Nordval.",dp:"Ces stocks sont souvent oubliés parce qu'ils ne sont pas « à nous ». Les faire lister au cadrage."}]};
+const QUAND={avant:"Avant le gel",bascule:"Pendant la bascule"};
+const SCN={titre:"Selon le scénario",intro:"Ce qu'on reprend dépend du scénario de mise en œuvre.",items:[
+ {id:'greenfield',scenario:"Greenfield",entreprise:"Calvane",reprise:"Données de base et données ouvertes. Pas d'historique : il reste consultable dans l'ancien système ou dans une archive.",outil:"Le Migration Cockpit, ou un outil tiers de nettoyage et de chargement.",piege:"Croire qu'on « repart propre » sans nettoyer : les erreurs de l'ancien système passent dans le nouveau.",ex:"Calvane reprend 3 200 fiches article. Premier cycle : 18 % de rejets. Troisième cycle : 2 %.",dp:"Faire trancher tôt l'accès à l'historique : rapports, audit, garanties clients.",lien:[["Voir la frise greenfield","../frises/greenfield.html"]]},
+ {id:'brownfield',scenario:"Brownfield",entreprise:"Ternova",reprise:"Rien n'est chargé : tout le système est converti, historique compris. Le travail de données se fait avant, dans l'ancien système : nettoyage, conversion des clients et fournisseurs en Business Partners, archivage.",outil:"Les outils de conversion de SAP. Le Migration Cockpit ne sert pas ici.",piege:"Croire qu'il n'y a « pas de migration de données » : la préparation des données est souvent le chemin critique.",ex:"Ternova a 45 000 clients et fournisseurs à convertir. 3 200 sont en erreur à la première synchronisation.",dp:"Suivre les fiches en erreur de conversion chaque semaine, et la durée de chaque conversion à blanc.",lien:[["Voir la frise brownfield","../frises/brownfield.html"]]},
+ {id:'bluefield',scenario:"Bluefield",entreprise:"Alvéa",reprise:"Une sélection : certaines sociétés, certaines années, certains processus. Le reste est laissé ou reconçu.",outil:"Des outils de transformation sélective (SAP ou partenaires).",piege:"Une sélection mal définie : les documents qui relient deux périmètres sont coupés en deux.",ex:"Alvéa reprend trois années d'historique pour deux sociétés, et aucune pour la troisième.",dp:"Exiger des règles de sélection écrites et testées sur un cycle complet.",lien:[["Voir la frise bluefield","../frises/bluefield.html"]]},
+ {id:'rollout',scenario:"Roll-out",entreprise:"Nordval",reprise:"Les données du site, dans un système qui tourne déjà pour d'autres sites. Les fiches communes existent : on les étend au site. Les fiches propres au site sont créées.",outil:"Le Migration Cockpit, avec les règles du core model.",piege:"Écraser une fiche commune avec une donnée locale : l'erreur touche tous les sites.",ex:"9 000 des 12 000 articles de Porto existent dans le core model : on les étend à NV20. Les 3 000 autres sont créés.",dp:"Demander qui contrôle les modifications de fiches communes pendant la migration du site.",lien:[["Voir la frise roll-out","../frises/rollout.html"]]}]};
+
+/* ======================= CONTENU : contenus/demarrer-cutover.md (expert SAP, 01/12/2026) ======================= */
+const BAS={titre:"Le cutover logistique et l'hypercare",sousTitre:"Du gel au point de non-retour, puis les premières semaines",
+ intro:"Une bascule logistique se joue en un week-end, mais se prépare en un mois et se termine en quatre semaines. Si l'entrepôt ne peut pas expédier le lundi, le client le voit le lundi. Suivez la bascule de l'entrepôt central de Ternova, heure par heure. Cliquez sur une étape ou sur une décision.",
+ exemple:"Ternova (fictif) passe son entrepôt central TN10 de LE-WM à EWM embarqué. Horaires et chiffres fictifs."};
+// d / f : bornes du segment dans son unité ; w : part de la largeur ; positions converties en % par pos()
+const SEG=[
+ {id:'avant',libelle:"Avant · J-28 à J-1",unite:"en jours",d:-28,f:0,w:24,grad:[["J-28",-28,'l'],["J-21",-21],["J-14",-14],["J-7",-7],["J-1",-1,'r']]},
+ {id:'weekend',libelle:"Le week-end de bascule",unite:"en heures, du vendredi 12 h au lundi 8 h",d:12,f:80,w:58,grad:[["ven. 12 h",12,'l'],["ven. 18 h",18,'opt'],["sam. 0 h",24],["sam. 12 h",36],["dim. 0 h",48],["dim. 12 h",60],["lun. 0 h",72],["lun. 8 h",80,'r']]},
+ {id:'hypercare',libelle:"Hypercare · J+1 à J+28",unite:"en semaines",d:0,f:28,w:18,grad:[["S1",3.5],["S2",10.5],["S3",17.5],["S4",24.5]]}];
+const ETB=[
+{id:'repetition',seg:'avant',a:-28,b:-25,lane:0,court:"Répétition",t:"Répétition générale",quand:"J-28, un week-end complet",
+ quoi:"On joue toute la bascule, chronométrée, avec les vraies équipes : arrêt, inventaire sur une partie de l'entrepôt, reprise du stock dans un système de test, contrôles, tests de démarrage. On mesure chaque tâche du **Runbook**.",
+ qui:"Le responsable de la bascule, l'équipe EWM de l'intégrateur, le responsable de l'entrepôt et ses chefs d'équipe, la finance pour la réconciliation.",
+ pre:"Le runbook complet, avec un responsable et une durée par tâche. Un système de test chargé comme la production.",
+ preuve:"Le runbook annoté avec les durées réelles. La liste des écarts et des corrections.",
+ r:[["La répétition se fait « sur le papier », sans l'entrepôt réel.","La faire dans l'entrepôt, avec les terminaux et les imprimantes de production, un samedi."],["Les corrections ne sont pas rejouées.","Rejouer les tâches modifiées lors d'une mini-répétition à J-10."]],
+ ex:"L'inventaire prend 14 heures au lieu de 10. Ternova ajoute deux équipes de comptage et découpe l'entrepôt en six zones. Les 35 terminaux se connectent ; deux imprimantes ne trouvent pas leur file d'impression.",
+ dp:"Une **Dress rehearsal** qui déborde est une bonne nouvelle : elle déborde un mois avant. Demander quelles tâches ont changé ensuite, et si elles ont été rejouées.",
+ lien:[["Voir les cycles de migration","#1"]]},
+{id:'tampon',seg:'avant',a:-21,b:-1,lane:1,court:"Tampon",t:"Stock tampon et prévenir les partenaires",quand:"De J-21 à J-2",
+ quoi:"On avance des expéditions pour que les clients aient du stock pendant l'arrêt. On prévient les fournisseurs (pas de livraison du vendredi midi au lundi matin) et les transporteurs (pas d'enlèvement le samedi). On prévient les clients de la date d'arrêt.",
+ qui:"L'administration des ventes et les achats, avec le responsable de l'entrepôt. Le DP valide le niveau de stock tampon avec le directeur commercial.",
+ pre:"La date de bascule confirmée. La liste des clients et fournisseurs les plus exposés.",
+ preuve:"Les courriers envoyés. Les expéditions avancées réalisées.",
+ r:[["Un gros client n'est pas prévenu et commande en urgence le samedi.","Lister les vingt plus gros clients et les appeler un par un."],["Un fournisseur livre quand même le samedi : le camion reste à la porte.","Confirmation écrite de chaque fournisseur. Un gardien prévenu, une zone d'attente prévue."]],
+ ex:"Ternova expédie deux jours de commandes en avance la semaine précédente. 42 fournisseurs prévenus, 40 confirmations écrites, deux relances par téléphone.",
+ dp:"Le stock tampon a un coût (stock, transport) et une limite (place chez le client). C'est une décision commerciale, pas technique : la faire prendre par le directeur commercial."},
+{id:'avance',seg:'avant',a:-10,b:-1,lane:2,ancre:'d',court:"Préchargement",t:"Ce qui se charge avant le gel",quand:"De J-10 à J-2",
+ quoi:"On charge dans EWM tout ce qui ne bouge pas pendant la semaine : les emplacements, les données d'entrepôt des articles, les utilisateurs et leurs rôles. On installe les terminaux et les imprimantes. On imprime à l'avance les étiquettes qui ne dépendent pas du stock.",
+ qui:"L'équipe EWM de l'intégrateur, le key user entrepôt, l'équipe des habilitations, l'informatique locale.",
+ pre:"Le paramétrage d'EWM transporté en production. Les données de base contrôlées au dernier cycle de migration.",
+ preuve:"Comptage des emplacements et des articles chargés. Chaque magasinier a ouvert une session sur un terminal avec son rôle réel.",
+ r:[["Un emplacement est modifié dans l'ancien système après son chargement dans EWM.","Geler la création et la modification d'emplacements à J-10."],["Les rôles sont attribués le vendredi soir : personne ne les a essayés.","Attribuer les rôles à J-10 et faire ouvrir une session à chaque utilisateur."]],
+ ex:"Ternova garde les codes d'emplacement de LE-WM : pas de réétiquetage des racks. Les 600 emplacements et les données d'entrepôt des 4 800 articles sont chargés à J-7. Les 45 magasiniers permanents ont testé leur connexion à J-3.",
+ dp:"Tout ce qui sort de la fenêtre de coupure réduit le risque du week-end. Demander la liste de ce qui est chargé avant le gel, et ce qui le protège des modifications.",
+ cache:"Voir les autorisations"},
+{id:'soldes',seg:'avant',a:-5,b:0,lane:0,ancre:'d',court:"Soldes",t:"Réduire les données ouvertes",quand:"De J-5 à J-1",
+ quoi:"On termine ou on annule tout ce qui est en cours dans l'entrepôt : ordres de transfert de LE-WM, livraisons entrantes, livraisons sortantes en préparation. Objectif : arriver au gel avec un entrepôt « au repos ».",
+ qui:"Les chefs d'équipe de l'entrepôt, suivis chaque jour par le responsable de la bascule.",
+ pre:"La liste des **Données ouvertes** du runbook, avec un responsable par type.",
+ preuve:"Un rapport quotidien : nombre d'ordres de transfert ouverts, de livraisons entrantes et sortantes ouvertes.",
+ r:[["Il reste des ordres de transfert ouverts au gel : marchandise « en route » entre deux emplacements.","Interdire les nouveaux ordres non urgents à J-2. Faire solder le reste par une équipe dédiée."]],
+ ex:"À J-5 : 380 ordres de transfert ouverts. À J-1 : 12. Le vendredi à 14 h : zéro.",
+ dp:"C'est la tâche la plus banale et la plus souvent négligée. Demander le compteur chaque matin, à partir de J-5.",
+ lien:[["Voir les données ouvertes","#2"]]},
+{id:'gel',seg:'weekend',a:12,b:14,lane:0,court:"Gel",t:"Le gel",quand:"Vendredi, de 12 h à 14 h",
+ quoi:"12 h : dernière réception fournisseur. 14 h : départ du dernier camion. Ensuite, plus aucun mouvement de stock dans TN10. Les ventes continuent de prendre des commandes ; les livraisons sont créées mais bloquées jusqu'au redémarrage.",
+ qui:"Le responsable de l'entrepôt annonce le gel. Le responsable de la bascule le confirme à la cellule de bascule.",
+ pre:"Zéro ordre de transfert ouvert. Les livraisons en préparation sont parties ou annulées.",
+ preuve:"Le contrôle qu'aucun mouvement n'est passé après 14 h dans TN10.",
+ r:[["Un mouvement passe après le gel (une sortie urgente) : le stock compté n'est plus le stock réel.","Bloquer techniquement les mouvements dans TN10. Prévoir une procédure d'urgence écrite, avec un seul décideur."]],
+ ex:"Dernier camion parti à 13 h 50. Une demande urgente d'un client arrive à 15 h : refusée, la pièce part d'un autre site.",
+ dp:"Le gel est un engagement envers les clients. Fixer qui peut accorder une exception, et le dire avant."},
+{id:'inventaire',seg:'weekend',a:15,b:25,lane:1,court:"Inventaire",t:"Inventaire complet",quand:"Vendredi 15 h à samedi 1 h",
+ quoi:"On compte tout le stock, emplacement par emplacement. Les écarts sont recomptés, puis comptabilisés dans l'ancien mode de gestion, avant la reprise. On reprend ainsi un stock juste, pas les erreurs du passé.",
+ qui:"Six équipes de comptage, les chefs d'équipe, le contrôle de gestion pour valider les écarts.",
+ pre:"Les zones de comptage découpées. Les listes de comptage imprimées ou sur terminal.",
+ preuve:"Le compte rendu d'**Inventaire physique** : écarts en nombre et en valeur, validés par le contrôle de gestion.",
+ r:[["L'inventaire déborde et retarde toute la suite.","Prévoir des équipes en réserve. Avoir mesuré la durée à la répétition."],["On reprend le stock théorique « pour gagner du temps ».","Ne jamais sauter l'inventaire. Un stock faux au démarrage se paie pendant des mois."]],
+ ex:"4 800 références comptées en 10 heures. 31 écarts, 2 400 € au total. La vanne : 1 240 comptées, aucun écart.",
+ dp:"Le résultat de l'inventaire est la base de toute la réconciliation. Demander qui valide les écarts et jusqu'à quel montant."},
+{id:'reprise',seg:'weekend',a:30,b:36,lane:0,court:"Reprise",t:"Reprise du stock dans EWM",quand:"Samedi, de 6 h à 12 h",
+ quoi:"On rattache les magasins 0001 et 0002 au numéro d'entrepôt EWM TN10. On reprend le stock compté, emplacement par emplacement, palette par palette. On imprime les étiquettes des **Handling Unit**s.",
+ qui:"L'équipe EWM de l'intégrateur, avec des outils de reprise de SAP. Le key user entrepôt suit en direct.",
+ pre:"Inventaire validé. Emplacements et données d'entrepôt des articles déjà chargés.",
+ preuve:"Le journal de reprise : emplacements et quantités chargés, rejets.",
+ r:[["La reprise rejette des emplacements : un article sans données d'entrepôt.","Contrôle de complétude des articles en stock à J-2. Une personne de l'équipe données présente le samedi."]],
+ ex:"1 850 palettes reprises en 5 h 30. Les 10 palettes de 124 vannes ont chacune leur Handling Unit et leur étiquette.",
+ dp:"Demander la durée mesurée à la répétition et la marge restante avant la décision du dimanche.",
+ lien:[["Voir l'étape Rangement","../schemas/flux-reception.html?etape=5"],["Voir les données ouvertes","#2"]]},
+{id:'reconciliation',seg:'weekend',a:36,b:40,lane:1,court:"Réconciliation",t:"Réconciliation et signature",quand:"Samedi, de 12 h à 16 h",
+ quoi:"On compare le stock compté et le stock repris dans EWM, par article et par emplacement. La finance vérifie que la valeur du stock de TN10 n'a pas bougé. Le responsable de l'entrepôt et la finance signent.",
+ qui:"Le responsable de l'entrepôt, le contrôle de gestion, avec les rapports préparés par l'équipe EWM.",
+ pre:"Reprise terminée. Rapports de comparaison testés à la répétition.",
+ preuve:"Le procès-verbal de **Réconciliation** signé.",
+ r:[["On compare des totaux qui se compensent.","Réconcilier par article et par emplacement."]],
+ ex:"Quantités identiques sur les 4 800 références. Valeur du stock inchangée. Pour la vanne : 1 240 pièces, 620 000 €, avant et après.",
+ dp:"La signature conditionne la suite. Pas de signature, pas de tests de démarrage."},
+{id:'smoke',seg:'weekend',a:40,b:56,lane:0,court:"Tests",t:"Tests de démarrage",quand:"Samedi 16 h à dimanche 8 h",
+ quoi:"On joue en production un cas réel de chaque flux, avec de vrais articles : une réception, un rangement, un prélèvement, une expédition (annulée ensuite), une impression d'étiquette, un inventaire d'emplacement. On vérifie les interfaces avec le transporteur et l'automate.",
+ qui:"Les key users de l'entrepôt, avec leurs rôles réels. L'équipe EWM en appui.",
+ pre:"Réconciliation signée. Liste des tests de démarrage écrite et répétée.",
+ preuve:"La liste des tests, chacun « passé » ou « en anomalie », avec sa **Sévérité**.",
+ r:[["Les tests se font avec un compte à droits complets : ils passent, puis échouent le lundi.","Tester avec les rôles réels des magasiniers."],["Une anomalie est trouvée tard le samedi, sans personne pour la corriger.","Prévoir une équipe de correction de garde jusqu'au point de non-retour."]],
+ ex:"24 tests, 22 passés. Deux anomalies : une imprimante du quai mal paramétrée (corrigée en 1 heure), une étiquette de transporteur mal formatée (contournement manuel accepté).",
+ dp:"Les tests de démarrage nourrissent la décision du dimanche. Demander la liste des anomalies ouvertes et leur sévérité avant de décider.",
+ cache:"Voir les tests"},
+{id:'redemarrage',seg:'weekend',a:62,b:80,lane:1,court:"Redémarrage",t:"Redémarrage progressif",quand:"Dimanche 14 h à lundi 8 h",
+ quoi:"Dimanche 14 h : on débloque les livraisons créées pendant le gel ; EWM crée les vagues de préparation. Dimanche après-midi : une équipe réduite prépare les commandes du lundi. Lundi 6 h : premier camion. Lundi 8 h : première réception fournisseur.",
+ qui:"Le responsable de l'entrepôt et ses chefs d'équipe ; l'équipe EWM sur place.",
+ pre:"Point de non-retour franchi. Communication aux équipes faite.",
+ preuve:"Premier camion parti, première réception rangée.",
+ r:[["Toutes les commandes en attente arrivent d'un coup : l'entrepôt est saturé le lundi.","Libérer les livraisons par priorité, en plusieurs vagues, à partir du dimanche."]],
+ ex:"260 livraisons en attente. Les 60 plus urgentes sont préparées le dimanche. Premier camion parti lundi à 6 h 10.",
+ dp:"Ne pas mesurer le succès au premier camion, mais au taux de livraison à l'heure de la première semaine.",
+ lien:[["Voir le flux Préparation et expédition","../schemas/flux-expedition.html"]]},
+{id:'hypercare1',seg:'hypercare',a:0,b:7,lane:0,court:"Semaine 1",t:"Hypercare, semaine 1",quand:"De J+1 à J+7",
+ quoi:"Les experts restent sur place. Point deux fois par jour, à 8 h et à 17 h, sur le tableau de bord. Chaque ticket est trié : donnée, paramétrage, programme, autorisation, formation.",
+ qui:"La cellule d'**Hypercare** : responsable de l'entrepôt, key users, équipe EWM de l'intégrateur, équipe des habilitations.",
+ pre:"Le tableau de bord défini, avec ses seuils. Les rôles de chacun écrits.",
+ preuve:"Le compte rendu de chaque point, avec les tickets ouverts et leur responsable.",
+ r:[["Les experts de l'intégrateur partent à la fin de la semaine 1.","Écrire au contrat leur présence jusqu'à la sortie d'hypercare, avec les critères."]],
+ ex:"Semaine 1 : 85 tickets, dont 40 % de questions d'utilisation et 15 % d'autorisations. OTD à 91 % (objectif 97 %).",
+ dp:"La première semaine montre où sont les vrais problèmes. Demander la répartition des tickets par cause, pas seulement leur nombre.",
+ lien:[["Voir le tableau de bord d'hypercare","#4"]]},
+{id:'hypercare2',seg:'hypercare',a:7,b:27,lane:1,court:"Semaines 2 à 4",t:"Hypercare, semaines 2 à 4",quand:"De J+8 à J+27",
+ quoi:"Un point par jour, puis trois par semaine. Les inventaires tournants vérifient le stock. Les tickets de fond sont traités. Les équipes du support (TMA / AMS) suivent l'équipe projet pour prendre la main.",
+ qui:"La cellule d'hypercare, avec l'équipe de support qui reprendra.",
+ pre:"Les tickets de la semaine 1 triés.",
+ preuve:"La courbe des tickets ouverts, semaine après semaine.",
+ r:[["Le support découvre le système le jour où il le reprend.","Organiser un **Shadowing** de deux semaines avant la sortie."]],
+ ex:"Semaine 4 : 9 tickets, aucun bloquant. OTD à 97 %. Un écart de 2 vannes apparaît à l'inventaire tournant : expliqué, une erreur de saisie au prélèvement.",
+ dp:"Ne pas laisser la date de sortie décider à la place des critères.",
+ lien:[["Voir le tableau de bord d'hypercare","#4"]]}];
+const DEC=[
+{id:'gonogo',dec:1,seg:'avant',p:-2.5,court:"Go / no-go",cq:"J-3",t:"Go / no-go",quand:"J-3, mercredi",question:"Est-on prêt à arrêter l'entrepôt vendredi ?",
+ criteres:["Répétition générale dans la fenêtre, corrections rejouées","Zéro anomalie bloquante ouverte en recette","Données de base chargées et contrôlées","Rôles attribués et connexions testées par les utilisateurs","Partenaires prévenus, stock tampon en place","Équipes de la bascule et de l'hypercare confirmées, nommément"],
+ decideur:"Le comité de pilotage, sur proposition du DP.",
+ ex:"15 critères verts, 1 orange : deux key users en congé la première semaine. Go avec réserve : un consultant d'un autre site vient en renfort.",
+ dp:"Un **Go / no-go** sans critère écrit à l'avance est une discussion, pas une décision. Faire valider les critères un mois avant."},
+{id:'pnr',dec:2,seg:'weekend',p:58,court:"Point de non-retour",cq:"dim. 10 h",t:"Point de non-retour",quand:"Dimanche, 10 h",question:"Ouvre-t-on l'entrepôt dans EWM, ou revient-on à LE-WM ?",
+ criteres:["Réconciliation signée","Tests de démarrage passés, aucune anomalie bloquante","Terminaux, imprimantes et interfaces en état de marche","Équipe du lundi présente et formée"],
+ decideur:"Le DP, avec le responsable de l'entrepôt et le directeur logistique, en appel à 10 h.",
+ ex:"Tous les critères sont verts, une anomalie mineure a un contournement. Décision : on continue. Après 10 h, on corrige en avançant ; on ne revient plus en arrière.",
+ dp:"Le **Point de non-retour** se décide sur des critères écrits, à l'heure prévue. Le repousser « pour voir » mange la marge du redémarrage."},
+{id:'sortie',dec:3,seg:'hypercare',p:28,court:"Sortie",cq:"J+28",t:"Sortie d'hypercare",quand:"J+28",question:"Le support peut-il reprendre seul ?",
+ criteres:["Moins de 10 tickets par semaine, deux semaines de suite","Aucun ticket bloquant ouvert","OTD revenu au niveau d'avant la bascule","Écarts d'inventaire tournant dans la norme habituelle","Support formé, documentation remise, tickets restants transférés"],
+ decideur:"Le comité de pilotage, avec l'accord écrit du responsable du support.",
+ ex:"Tous les critères sont tenus en semaine 4. Trois tickets mineurs passent au support. Sortie prononcée à J+28.",
+ dp:"La **Sortie d’hypercare** ne veut pas dire « zéro problème ». Elle veut dire que le support accepte les problèmes restants. Faire signer ce transfert."}];
+const GEL={a:14,b:62,libelle:"Gel des mouvements de stock dans TN10",
+ texte:"Du vendredi 14 h au dimanche 14 h, aucun mouvement de stock dans l'entrepôt. Le reste de S/4HANA reste ouvert : les ventes prennent des commandes, la finance comptabilise.",
+ dp:"La durée du gel est la **Fenêtre de coupure** vue du métier. Chaque heure gagnée à la répétition se rend aux clients."};
+const RETOUR={titre:"Le plan de retour arrière",libelle:"Retour arrière possible",a:14,b:58,
+ avant:["Jusqu'au dimanche 10 h, on peut revenir à LE-WM : le stock n'a pas bougé depuis le gel, et l'inventaire est fait.","On défait le rattachement des magasins à EWM, on rouvre LE-WM avec le stock compté.","Durée du retour, mesurée à la répétition : 6 heures. L'entrepôt rouvre le lundi à l'heure prévue, dans l'ancien mode."],
+ apres:["Après 10 h, les premières livraisons sont libérées dans EWM : revenir coûterait plus cher que corriger.","Toute anomalie se corrige en avançant, avec l'équipe de correction de garde."],
+ conditions:["Une anomalie bloquante sans contournement sur la réception ou l'expédition","Une réconciliation impossible à signer","Les terminaux ou le réseau sans fil hors service"],
+ decideur:"Le DP, au point de non-retour. Personne d'autre ne déclenche le retour arrière.",
+ dp:"Un **Retour arrière** jamais répété ne fonctionne pas. Le faire jouer pendant la répétition générale, et en connaître la durée."};
+const ENC={libelle:"En continu : la cellule de bascule",
+ texte:"Du vendredi midi au lundi soir, une **War room** réunit le responsable de la bascule, le responsable de l'entrepôt, l'équipe EWM et un représentant de la finance. Elle suit le runbook tâche par tâche, avec un point toutes les quatre heures et un compte rendu au DP. Une seule personne parle aux équipes de l'entrepôt : le responsable de l'entrepôt.",
+ dp:"Fixer à l'avance qui décide quoi, et comment on joint chacun la nuit. Une bascule se perd plus souvent par un appel sans réponse que par un problème technique."};
+const HC={titre:"Le tableau de bord d'hypercare",
+ intro:"Six indicateurs, regardés chaque matin. Valeurs fictives de la semaine 1 chez Ternova. Un indicateur sans seuil ne déclenche rien : chacun a son **Seuil d'alerte**.",
+ items:[
+ {id:'bloquees',nom:"Livraisons non transmises à l'entrepôt",valeur:"14",tendance:'baisse',statut:'au',mesure:"Les livraisons créées par les ventes qui ne sont pas arrivées dans EWM, ou qui y sont bloquées.",seuil:"Plus de 10 livraisons, ou une seule de plus de 4 heures.",qui:"Le key user ventes et le key user entrepôt, ensemble.",ex:"Lundi : 14 livraisons bloquées par un contrôle de crédit mal réglé sur trois clients.",dp:"C'est le premier indicateur qui voit un client en retard. Le regarder avant le point de 8 h."},
+ {id:'taches',nom:"Tâches d'entrepôt en attente depuis plus de 4 heures",valeur:"38",tendance:'baisse',statut:'au',mesure:"Les tâches de rangement ou de prélèvement créées et pas confirmées.",seuil:"Plus de 20 tâches de plus de 4 heures.",qui:"Le chef d'équipe de l'entrepôt.",ex:"38 tâches lundi soir : des magasiniers qui confirment sur papier, faute d'habitude du terminal.",dp:"Une file qui grossit signale un problème de formation ou de terminal, rarement de système. Envoyer un key user sur le terrain."},
+ {id:'interfaces',nom:"Messages d'interface en erreur",valeur:"22",tendance:'stable',statut:null,mesure:"Les messages non traités avec le transporteur, l'automate, les fournisseurs et les clients.",seuil:"Un seul message en erreur de plus de 2 heures sur un flux client ou transporteur.",qui:"L'équipe d'intégration, avec le responsable fonctionnel du flux.",ex:"22 messages : les avis d'expédition vers deux clients EDI, rejetés parce que le numéro de Handling Unit a changé de format avec EWM.",dp:"Un message en erreur est une livraison qui n'existe pas pour le partenaire. Exiger un responsable par flux, nommé.",cache:"Voir les interfaces"},
+ {id:'ecarts',nom:"Écarts aux inventaires tournants",valeur:"0,4 %",tendance:'stable',statut:'sous',mesure:"La part des emplacements comptés où le stock réel diffère du stock EWM.",seuil:"Plus de 1 % des emplacements comptés, ou tout écart sur un article critique.",qui:"Le responsable de l'entrepôt et le contrôle de gestion.",ex:"0,4 % en semaine 1, au niveau d'avant la bascule.",dp:"Des écarts qui montent révèlent des gestes mal appris. Les faire analyser par cause, pas seulement corriger."},
+ {id:'otd',nom:"Taux de livraison à l'heure (OTD)",valeur:"91 %",tendance:'hausse',statut:null,mesure:"La part des commandes livrées à la date promise (**OTD**).",seuil:"Sous 95 %, deux jours de suite.",qui:"Le directeur logistique.",ex:"91 % en semaine 1, 97 % en semaine 4, contre 97 % avant la bascule.",dp:"C'est l'indicateur que voit le client et que regarde le sponsor. Le présenter chaque semaine, avec sa cause principale."},
+ {id:'tickets',nom:"Tickets ouverts, par sévérité",valeur:"31",tendance:'baisse',statut:'sous',mesure:"Le nombre de tickets ouverts, par sévérité et par cause (donnée, paramétrage, programme, autorisation, formation).",seuil:"Un ticket bloquant ouvert plus de 4 heures.",qui:"Le responsable de la cellule d'hypercare.",ex:"31 tickets ouverts vendredi soir de la semaine 1, aucun bloquant.",dp:"Regarder la courbe des ouvertures et des clôtures, pas le nombre seul. Si elles ne se croisent pas en semaine 2, l'hypercare sera longue."}]};
+const TEND={baisse:["↘","en baisse"],hausse:["↗","en hausse"],stable:["→","stable"]};
+const STAT={au:"Au-delà du seuil",sous:"Sous le seuil"};
+
+/* ======================= OUTILS (comme ecc.js et la maquette du lot 7) ======================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,(m,t)=>`<button type="button" class="gl-mot" data-gl-terme="${t}">${t}</button>`);
+const plain=s=>String(s).replace(/\*\*/g,'');
+const LOS='<svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="2" y="2" width="6" height="6" transform="rotate(45 5 5)" fill="var(--jalon)"/></svg>';
+const rub=(cls,t,h)=>`<div class="rub ${cls}"><h3>${esc(t)}</h3><p>${h}</p></div>`;
+const rubL=(cls,t,items,ol)=>`<div class="rub ${cls}"><h3>${esc(t)}</h3><${ol?'ol':'ul'}>${items.map(i=>`<li>${i}</li>`).join('')}</${ol?'ol':'ul'}></div>`;
+const fil=(t,lbl)=>`<div class="fr"><div class="frl">${LOS}${esc(lbl||'Exemple fil rouge')}</div><p>${md(t)}</p></div>`;
+const risques=r=>`<div class="rub"><h3>Risques et parades</h3>${r.map(([a,b])=>`<div class="rk-r"><div><span class="rk-l">Risque</span>${esc(a)}</div><div><span class="rk-l">Parade</span>${esc(b)}</div></div>`).join('')}</div>`;
+const liens=(l,cache)=>(l||[]).map(x=>`<a class="ln mlien" href="${esc(x[1])}"${x[1][0]==='#'?` data-aller="${x[1].slice(1)}"`:''}>${esc(x[0])} →</a>`).join('')
+  +(cache?`<span class="mq-var mlien" style="margin-top:8px">Lien masqué jusqu'au sous-lot 8b : « ${esc(cache)} »</span>`:'');
+const AV='<span class="tag av">à vérifier</span>';
+const FICTIF='<span class="tag">fictif</span>';
+const pct=v=>String(v).replace('.',',')+' %';
+const hm=x=>{const h=Math.floor(x),m=Math.round((x-h)*60);return `${h} h ${String(m).padStart(2,'0')}`;};
+const S={ecran:1,tel:false,f:'tout',q5:'a',axe:'a',acc:'a'};
+
+/* ======================= POPUP COMMUNE (copie d'ecc.js) ======================= */
+const dlg=document.createElement('dialog');dlg.className='pop';dlg.setAttribute('aria-labelledby','pop-t');document.body.appendChild(dlg);
+let P=null;
+function popRender(){
+  const r=P.rendu(P.liste[P.i],P.i,P.liste);
+  dlg.className='pop'+(P.sm?' sm':'');
+  dlg.innerHTML=`<div class="pop-h"><div class="eb">${esc(r.eb)}</div><h2 id="pop-t">${esc(r.titre)}</h2><div class="tags">${r.tags||''}</div><button type="button" class="pop-x" aria-label="Fermer">×</button></div>
+  <div class="pop-b">${r.corps}</div>
+  ${P.liste.length>1?`<div class="pop-f"><button type="button" class="b" data-pop="-1"${P.i===0?' disabled':''}>← ${esc(P.i>0?P.nom(P.liste[P.i-1]):'Précédent')}</button><button type="button" class="b" data-pop="1"${P.i===P.liste.length-1?' disabled':''}>${esc(P.i<P.liste.length-1?P.nom(P.liste[P.i+1]):'Suivant')} →</button><span class="cnt">${P.i+1} sur ${P.liste.length}</span></div>`:''}`;
+}
+function ouvrir(liste,i,origine,rendu,nom,sm){P={liste,i,origine,rendu,nom,sm};popRender();if(!dlg.open)dlg.showModal();dlg.querySelector('.pop-x').focus();}
+dlg.addEventListener('click',e=>{
+  if(e.target===dlg||e.target.closest('.pop-x')){dlg.close();return;}
+  const a=e.target.closest('[data-aller]');if(a){e.preventDefault();dlg.close();aller(+a.dataset.aller);return;}
+  const b=e.target.closest('[data-pop]');
+  if(b&&!b.disabled){P.i=Math.max(0,Math.min(P.liste.length-1,P.i+ +b.dataset.pop));popRender();
+    const n=dlg.querySelector(`[data-pop="${b.dataset.pop}"]`);(n&&!n.disabled?n:dlg.querySelector('.pop-x')).focus();}
+});
+dlg.addEventListener('close',()=>{if(P&&P.origine&&document.contains(P.origine))P.origine.focus();});
+const toast=$('#toast');let tt;
+function dire(t){(dlg.open?dlg:document.body).appendChild(toast);toast.hidden=false;toast.textContent=t;clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,2800);}
+document.addEventListener('click',e=>{const g=e.target.closest('.gl-mot');if(!g)return;
+  dire(`Sur le site : ouvre le glossaire sur « ${g.dataset.glTerme} »${dlg.open?' (définition dans la popup)':''}.`);});
+
+/* ======================= ÉCRAN 1 : LA MIGRATION DES DONNÉES ======================= */
+const achip=k=>`<span class="ach a-${k}">${esc(ACT[k])}</span>`;
+function ecran1(){
+  const E=CYCLE.etapes,C=CYCLES.items;
+  const carte=(e,i)=>`<li><button type="button" class="cyc a-${e.ac}" data-mig="${i}" aria-label="Étape ${e.n} sur 6 : ${esc(e.t)}. ${esc(e.s)}. Agit : ${esc(ACT[e.ac])}. Ouvrir le détail."><span class="n" aria-hidden="true">${e.n}</span><b>${esc(e.t)}</b><span class="s">${esc(e.s)}</span>${achip(e.ac)}<span class="ouv" aria-hidden="true">Détail →</span></button></li>`;
+  const jal=(c,i)=>`<div class="mb-j${i===0?' first':''}${i===4?' last':''}"><button type="button" class="mbb${i===4?' fin':''}" data-mig="${6+i}" aria-label="${esc(c.t)} : ${esc(c.quand)} ${esc(c.resultat.texte)} Ouvrir le détail."><b>${esc(c.court)}</b><span>${esc(c.t)}</span></button></div>`;
+  const rej=c=>{const v=c.resultat.rejets,h=Math.max(2,v/22*96);return `<div class="mb-c" aria-hidden="true"><span class="bar" style="height:${h}px"></span><span class="val" style="bottom:${h+4}px">${pct(v)}</span></div>`;};
+  const dur=c=>{const v=c.resultat.duree;if(v==null)return `<div class="mb-c du" aria-hidden="true"><span class="fen"></span><span class="val nd" style="bottom:4px">non mesurée</span></div>`;
+    const h=v/10*100,ko=v>CYCLES.fenetre;return `<div class="mb-c du" aria-hidden="true"><span class="fen"></span><span class="bar${ko?' ko':''}" style="height:${h}px"></span><span class="val${ko?' ko':''}" style="bottom:${h+4}px">${hm(v)}${ko?'<br>au-dessus':''}</span></div>`;};
+  const lst=(c,i)=>{const r=c.resultat,ko=r.duree!=null&&r.duree>CYCLES.fenetre;return `<li><button type="button" class="mbl" data-mig="${6+i}"><span class="eb">${esc(c.court)} · ${esc(c.t)}</span><span class="q">${esc(c.quand)}</span><span class="chips"><span class="vchip">Rejets ${pct(r.rejets)}</span><span class="vchip${ko?' ko':''}">Durée ${r.duree==null?'non mesurée':hm(r.duree)+(ko?' · au-dessus de la fenêtre':'')}</span></span><span class="x">${esc(r.texte)}</span></button></li>`;};
+  return `<div class="eb">Démarrer sans casse</div><h1>${esc(MIG.titre)}</h1><p class="sst">${esc(MIG.sousTitre)}</p>
+  <p class="lead">${md(MIG.intro)}</p>
+  ${fil(MIG.exemple)}
+  <section aria-labelledby="cy-t"><h2 class="h" id="cy-t">${esc(CYCLE.titre)}</h2>
+    <p class="lead">${esc(CYCLE.intro)}</p>
+    <div class="leg2" aria-label="Qui agit">${achip('it')}${achip('met')}<span style="color:var(--muted)">La couleur dit qui agit ; le mot aussi.</span></div>
+    <div class="cy"><ol class="cy-l">${E.map(carte).join('')}</ol><div class="cy-ret" aria-hidden="true"><span>↺ ${esc(CYCLE.retour)}</span></div>
+    <p class="cy-rt">↺ Après la signature : ${esc(CYCLE.retour)}, retour à l'extraction.</p></div>
+  </section>
+
+  <section aria-labelledby="mb-t" id="mb"><h2 class="h" id="mb-t">${esc(CYCLES.titre)} <span class="tag">Nombre de cycles : dépend du projet</span>${FICTIF}</h2>
+    <p class="lead">${esc(CYCLES.intro)}</p>
+    <div class="mb-g" role="group" aria-label="Les cinq cycles, de la migration à blanc 1 à la reprise finale. Chiffres fictifs, détaillés sous chaque cycle.">
+      <div class="rl">Cycle</div>${C.map(jal).join('')}
+      <div class="rl">${esc(CYCLES.legendeRejets)}</div>${C.map(rej).join('')}
+      <div class="rl">Durée de chargement (heures)<br><span class="fen-k"></span>fenêtre de 8 h</div>${C.map(dur).join('')}
+      <div class="rl">Résultat</div>${C.map(c=>`<div class="mb-t">${esc(c.resultat.texte)}</div>`).join('')}
+    </div>
+    <ol class="mb-list">${C.map(lst).join('')}</ol>
+    <p class="concl">${esc(CYCLES.conclusion)}</p>
+  </section>
+
+  <section aria-labelledby="al-t"><h2 class="h" id="al-t">${esc(ALERTES.titre)}</h2>
+    <ul class="al">${ALERTES.items.map(([s,q])=>`<li><span class="al-i" aria-hidden="true">!</span><div><span class="al-l">Signal d'alerte</span><b>${esc(s)}</b><p><i>À demander</i>${esc(q)}</p></div></li>`).join('')}</ul>
+  </section>
+
+  <section aria-labelledby="ol-t"><h2 class="h" id="ol-t">${esc(OUTILS.titre)}</h2>
+    <ul class="ol5">${OUTILS.items.map((o,i)=>`<li><button type="button" class="olb" data-outil="${i}"><b>${esc(plain(o.nom))}</b><span>${esc(o.quand)}</span>${o.av?AV:''}</button></li>`).join('')}</ul>
+  </section>
+
+  <nav class="plus" aria-labelledby="plus1"><h2 id="plus1">Pour aller plus loin</h2><div class="pop-l"><a class="b" href="#" data-aller="2">Les données ouvertes de la logistique</a><a class="b" href="#" data-aller="3">Le cutover logistique et l'hypercare</a><a class="b" href="../schemas/donnees-familles.html">Les trois familles de données</a></div></nav>`;
+}
+const MIGL=CYCLE.etapes.map(e=>({k:'e',e})).concat(CYCLES.items.map(c=>({k:'c',c})));
+const migRendu=(x,i)=>{
+  if(x.k==='e'){const e=x.e;return {eb:`Étape ${e.n} sur 6 · ${CYCLE.titre}`,titre:e.t,tags:achip(e.ac),
+    corps:`<p class="img">${esc(e.s)}</p>`+rub('','Ce qui se passe',md(e.quoi))+`<div class="duo">${rub('','Qui agit',md(e.qui))+rub('','Ce qu\'elle produit',md(e.livrable))}</div>`
+     +rub('','L\'indicateur à suivre',esc(e.indicateur))+risques(e.r)+fil(e.ex,'Exemple fil rouge · Nordval (fictif)')+rub('dp','Pour le DP',md(e.dp))};}
+  const c=x.c,k=CYCLES.items.indexOf(c)+1,r=c.resultat,ko=r.duree!=null&&r.duree>CYCLES.fenetre;
+  return {eb:`Cycle ${k} sur 5 · ${CYCLES.titre}`,titre:c.t,tags:`<span class="tag"><i>Quand</i>${esc(c.quand.replace(/\.$/,''))}</span>`,
+    corps:`<div class="duo">${rub('','Objectif',esc(c.objectif))+rub('','Périmètre',md(c.perimetre))}</div>`+rub('','Critère de sortie',esc(c.sortie))
+     +`<div class="rub"><h3>Résultat ${FICTIF}</h3><p>${esc(r.texte)}</p><p style="margin-top:6px"><span class="vchip">Rejets ${pct(r.rejets)}</span> <span class="vchip${ko?' ko':''}">Durée ${r.duree==null?'non mesurée':hm(r.duree)+(r.complete?' (bascule complète)':'')+(ko?' · au-dessus de la fenêtre':'')}</span></p></div>`
+     +fil(c.ex,'Exemple fil rouge · Nordval (fictif)')+rub('dp','Pour le DP',md(c.dp))};
+};
+const migNom=x=>x.k==='e'?x.e.t:x.c.t;
+const outilRendu=o=>({eb:OUTILS.titre,titre:plain(o.nom),tags:o.av?AV:'',corps:rub('','Ce que c\'est',md(o.quoi))+rub('','Quand',esc(o.quand))+rub('','Statut',esc(o.statut))});
+
+/* ======================= ÉCRAN 2 : LES DONNÉES OUVERTES ======================= */
+const qn=q=>`<span class="qn ${q}">${QUAND[q]}</span>`;
+function ecran2(){
+  const vis=OUV.items.map((o,i)=>[o,i]).filter(([o])=>S.f==='tout'||o.quand===S.f);
+  const nb=q=>OUV.items.filter(o=>o.quand===q).length;
+  const ligne=([o,i])=>`<li>${S.q5==='b'?`<label class="ck"><input type="checkbox" aria-label="Fait : ${esc(o.t)}"></label>`:''}<button type="button" class="ovb" data-ouv="${i}" aria-label="${i+1}. ${esc(o.t)}, ${QUAND[o.quand].toLowerCase()}. Contrôle : ${esc(o.controle)} Ouvrir le détail."><span class="n" aria-hidden="true">${i+1}</span><span class="t"><b>${esc(o.t)}</b>${qn(o.quand)}</span><span class="k"><i>Contrôle</i>${esc(o.controle)}</span><span class="ouv" aria-hidden="true">Détail →</span></button></li>`;
+  return `<div class="eb">Démarrer sans casse</div><h1>${esc(OUV.titre)}</h1>
+  <p class="lead">${md(OUV.intro1)} Cliquez sur une ligne pour voir comment on la reprend et qui la contrôle.</p>
+  ${fil(MIG.exemple)}
+  <section class="regle" aria-labelledby="rg-t"><h2 id="rg-t">Pourquoi pendant la bascule, et pas avant</h2>
+    <p>${esc(OUV.intro2)} D'où la règle :</p>
+    <ol class="rg3">${OUV.regle.map((r,i)=>`<li><span class="n" aria-hidden="true">${i+1}</span>${esc(r)}</li>`).join('')}</ol>
+  </section>
+
+  <section aria-labelledby="ov-t"><h2 class="h" id="ov-t">La liste, pour le runbook</h2>
+    <div class="vt"><span>Q5 · Forme de la liste</span><span class="seg" role="group" aria-label="Variante de la liste"><button type="button" data-q5="a" aria-pressed="${S.q5==='a'}">A · liste imprimable (recommandée)</button><button type="button" data-q5="b" aria-pressed="${S.q5==='b'}">B · cases non mémorisées</button></span></div>
+    <div class="otb2"><span class="seg" role="group" aria-label="Filtrer par moment">
+      <button type="button" data-f="tout" aria-pressed="${S.f==='tout'}">Toutes (9)</button><button type="button" data-f="avant" aria-pressed="${S.f==='avant'}">Avant le gel (${nb('avant')})</button><button type="button" data-f="bascule" aria-pressed="${S.f==='bascule'}">Pendant la bascule (${nb('bascule')})</button></span>
+      ${S.q5==='a'?'<button type="button" class="b" data-print="1">Imprimer la liste</button>':''}
+      <span class="aide">${S.q5==='a'?'Liste simple, dans l\'ordre du dossier. Elle s\'imprime seule, pour le runbook.':'Cases à cocher pour la réunion. Rien n\'est gardé : elles se vident en quittant la page.'}</span></div>
+    <p class="sr" aria-live="polite" id="ann2">${vis.length} données ouvertes affichées.</p>
+    <ol class="ovl">${vis.map(ligne).join('')}</ol>
+  </section>
+
+  <section aria-labelledby="sc-t"><h2 class="h" id="sc-t">${esc(SCN.titre)}</h2><p class="lead">${esc(SCN.intro)}</p>
+    <ul class="sc4">${SCN.items.map((s,i)=>`<li><button type="button" class="scb" data-scn="${i}"><span class="eb">${esc(s.scenario)}</span><b>${esc(s.entreprise)}</b><span class="tag">fictif</span><span class="x">${esc(s.reprise.split('. ')[0].replace(/\.$/,''))}.</span><span class="ouv" aria-hidden="true">Détail →</span></button></li>`).join('')}</ul>
+  </section>
+
+  <nav class="plus" aria-labelledby="plus2"><h2 id="plus2">Pour aller plus loin</h2><div class="pop-l"><a class="b" href="#" data-aller="1">La migration des données</a><a class="b" href="#" data-aller="3">Le cutover logistique et l'hypercare</a><a class="b" href="../schemas/donnees-familles.html">Les trois familles de données</a></div></nav>`;
+}
+const ouvRendu=(o,i)=>({eb:`Donnée ouverte ${OUV.items.indexOf(o)+1} sur 9`,titre:o.t,tags:qn(o.quand),
+  corps:rub('','Ce que c\'est',md(o.quoi))+rub('','Comment on la reprend',md(o.comment))+rub('','Le contrôle',esc(o.controle))+fil(o.ex,'Exemple fil rouge · Nordval (fictif)')+rub('dp','Pour le DP',md(o.dp))});
+const scnRendu=s=>({eb:`${SCN.titre} · ${s.scenario}`,titre:`${s.scenario} · ${s.entreprise}`,tags:FICTIF,
+  corps:rub('','Ce qu\'on reprend',esc(s.reprise))+rub('','L\'outil',esc(s.outil))+rub('casse','Le piège',esc(s.piege))+fil(s.ex,`Exemple fil rouge · ${s.entreprise} (fictif)`)+rub('dp','Pour le DP',esc(s.dp)+liens(s.lien))});
+
+/* ======================= ÉCRAN 3 : LA BASCULE ======================= */
+const segOf=id=>SEG.find(s=>s.id===id);
+const pos=(s,v)=>(v-s.d)/(s.f-s.d)*100;
+const ORDB=['repetition','tampon','avance','soldes','gonogo','gel','inventaire','reprise','reconciliation','smoke','pnr','redemarrage','hypercare1','hypercare2','sortie'];
+const ITEM=id=>ETB.find(e=>e.id===id)||DEC.find(d=>d.id===id);
+const LB=ORDB.map(ITEM);
+function segment(s,w){
+  const st=ETB.filter(e=>e.seg===s.id),dc=DEC.filter(d=>d.seg===s.id);
+  const bar=e=>{const x=pos(s,e.a),wd=pos(s,e.b)-x,top=e.lane*52;
+    const place=e.ancre==='d'?`right:${(100-x-wd).toFixed(2)}%`:`left:${x.toFixed(2)}%`;
+    return `<span class="bar" style="left:${x.toFixed(2)}%;width:${wd.toFixed(2)}%;top:${top}px" aria-hidden="true"></span><button type="button" class="stp" data-bas="${e.id}" style="${place};min-width:${wd.toFixed(2)}%;top:${top+10}px" aria-label="${esc(e.quand)} : ${esc(e.t)}. Ouvrir le détail.">${esc(e.court)}</button>`;};
+  const dec=d=>{const p=pos(s,d.p);return `<span class="dl" style="left:${p.toFixed(2)}%" aria-hidden="true"></span><button type="button" class="dc" data-bas="${d.id}" style="right:calc(${(100-p).toFixed(2)}% - 11px)" aria-label="Décision, ${esc(d.quand)} : ${esc(d.t)}. ${esc(d.question)} Ouvrir le détail."><span class="ls" aria-hidden="true"></span><span class="t">${esc(d.court)}<small>${esc(d.cq)}</small></span></button>`;};
+  let lanes=st.map(bar).join(''),zones='',deco='';
+  if(s.id==='weekend'){
+    const g1=pos(s,GEL.a),g2=pos(s,GEL.b),r2=pos(s,RETOUR.b),c=pos(s,78);
+    lanes=`<span class="gelz" style="left:${g1.toFixed(2)}%;width:${(g2-g1).toFixed(2)}%" aria-hidden="true"></span>`+lanes
+      +`<span class="gotx" style="right:${(100-c).toFixed(2)}%" aria-hidden="true">Premier camion · lun. 6 h</span>`;
+    deco=`<span class="gol" style="left:${c.toFixed(2)}%" aria-hidden="true"></span>`;
+    zones=`<button type="button" class="zb gel" data-gel="1" style="left:${g1.toFixed(2)}%;width:${(g2-g1).toFixed(2)}%" aria-label="${esc(GEL.libelle)}, du vendredi 14 h au dimanche 14 h. Ouvrir le détail."><span>${esc(GEL.libelle)} · ven. 14 h → dim. 14 h</span></button>
+      <button type="button" class="zb ret" data-ret="1" style="left:${g1.toFixed(2)}%;width:${(r2-g1).toFixed(2)}%" aria-label="${esc(RETOUR.libelle)} jusqu'au dimanche 10 h. Aller au plan de retour arrière."><span>${esc(RETOUR.libelle)} · jusqu'au dim. 10 h</span></button>`;}
+  const ticks=s.grad.map(([l,v,c])=>{const p=pos(s,v);const lab=s.id==='weekend'?l.replace(' ','<br>'):esc(l);return `<span class="tk${c==='l'?' l':c==='r'?' r':c==='opt'?' opt':''}" style="left:${p.toFixed(2)}%">${lab}</span>`;}).join('');
+  return `<div class="sg3 s-${s.id}" style="flex:${w} 1 0" role="group" aria-label="${esc(s.libelle)}, ${esc(s.unite)}">
+    <div class="sg-h"><b>${esc(s.libelle)}</b><span>${esc(s.unite)}</span></div>
+    <div class="sg-d">${dc.map(dec).join('')}</div>
+    <div class="sg-l">${lanes}</div>
+    <div class="sg-z">${zones}</div>
+    <div class="sg-a">${ticks}</div>${deco}</div>`;
+}
+function listeTel(){
+  const it=x=>{const d=!!x.dec;return `<li><button type="button" class="tlr${d?' dec':''}" data-bas="${x.id}"><span class="q">${esc(x.quand)}</span><b>${d?'Décision · ':''}${esc(x.t)}</b></button></li>`
+    +(x.id==='gel'?`<li><button type="button" class="tlr zn" data-gel="1"><span class="q">Vendredi 14 h à dimanche 14 h</span><b>${esc(GEL.libelle)}</b></button></li><li><button type="button" class="tlr zn ret" data-ret="1"><span class="q">Vendredi 14 h à dimanche 10 h</span><b>${esc(RETOUR.libelle)}</b></button></li>`:'');};
+  return `<div class="tll3">${SEG.map(s=>`<div class="s-${s.id}"><h3>${esc(s.libelle)}<span>${esc(s.unite)}</span></h3><ol>${LB.filter(x=>x.seg===s.id).map(it).join('')}</ol></div>`).join('')}</div>`;
+}
+function ecran3(){
+  const A=S.axe==='a';
+  const sep='<div class="brk" aria-hidden="true"><span>//</span></div>';
+  const tl=A?`<div class="tlb"><div class="tlb-r">${segment(SEG[0],SEG[0].w)}${sep}${segment(SEG[1],SEG[1].w)}${sep}${segment(SEG[2],SEG[2].w)}</div></div>
+     <p class="tl-n">Axe non proportionnel : chaque segment a sa propre échelle (jours, heures, semaines).</p>`
+   :`<div class="bnds"><button type="button" class="bnd s-avant" data-bas="repetition"><b>← Avant · J-28 à J-1</b><span class="x">Répétition générale, stock tampon, préchargement, soldes.</span><span class="d">Décision : Go / no-go, J-3</span></button>
+      <button type="button" class="bnd s-hypercare" data-bas="hypercare1"><b>Hypercare · J+1 à J+28 →</b><span class="x">Semaine 1, semaines 2 à 4.</span><span class="d">Décision : Sortie d'hypercare, J+28</span></button></div>
+     <div class="tlb"><div class="tlb-r">${segment(SEG[1],100)}</div></div>
+     <p class="tl-n">Le week-end seul, à l'échelle des heures. Avant et après : dans les deux bandeaux.</p>`;
+  return `<div class="eb">Démarrer sans casse</div><h1>${esc(BAS.titre)}</h1><p class="sst">${esc(BAS.sousTitre)}</p>
+  <p class="lead">${esc(BAS.intro)}</p>
+  ${fil(BAS.exemple)}
+  <div class="vt"><span>Q4 · Axe</span><span class="seg" role="group" aria-label="Variante de l'axe"><button type="button" data-axe="a" aria-pressed="${A}">A · trois segments (recommandée)</button><button type="button" data-axe="b" aria-pressed="${!A}">B · week-end seul et deux bandeaux</button></span>
+    <button type="button" class="b" data-suivre="1">Suivre l'exemple pas à pas</button></div>
+  ${tl}
+  <div class="tleg"><span><i class="lg-b"></i>Étape</span><span><i class="lg-d"></i>Décision du DP</span><span><i class="lg-g"></i>Gel</span><span><i class="lg-r"></i>Retour arrière possible</span><span><i class="lg-c"></i>Premier camion</span></div>
+  ${listeTel()}
+  <button type="button" class="enc" data-enc="1"><b>${esc(ENC.libelle)}</b><span>Du vendredi midi au lundi soir. Cliquez pour le détail.</span></button>
+
+  <section id="retour" tabindex="-1" aria-labelledby="rt-t"><h2 class="h" id="rt-t">${esc(RETOUR.titre)}</h2>
+    <div class="ro"><div class="av3"><h3>Avant le point de non-retour · dim. 10 h</h3><ul>${RETOUR.avant.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3 class="ap">Après</h3><ul>${RETOUR.apres.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+    <div class="blk">${rubL('casse','Ce qui déclenche le retour arrière',RETOUR.conditions.map(esc))}${rub('','Qui décide',esc(RETOUR.decideur))}${rub('dp','Pour le DP',md(RETOUR.dp))}</div>
+  </section>
+
+  <nav class="plus" aria-labelledby="plus3"><h2 id="plus3">Pour aller plus loin</h2><div class="pop-l"><a class="b" href="#" data-aller="4">Le tableau de bord d'hypercare</a><a class="b" href="#" data-aller="2">Les données ouvertes de la logistique</a><a class="b" href="#" data-aller="1">La migration des données</a></div></nav>`;
+}
+const basRendu=(x,i)=>{const s=segOf(x.seg);
+  if(x.dec)return {eb:`Décision ${x.dec} sur 3 · ${s.libelle}`,titre:x.t,tags:`<span class="prea">Décision</span><span class="tag"><i>Quand</i>${esc(x.quand)}</span>`,
+    corps:`<p class="qst">${esc(x.question)}</p>`+rubL('','Les critères, écrits à l\'avance',x.criteres.map(esc))+rub('','Qui décide',esc(x.decideur))+fil(x.ex,'Exemple fil rouge · Ternova (fictif)')+rub('dp','Pour le DP',md(x.dp))};
+  const k=ETB.indexOf(x)+1;
+  return {eb:`Étape ${k} sur 12 · ${s.libelle}`,titre:x.t,tags:`<span class="tag"><i>Quand</i>${esc(x.quand)}</span>`,
+    corps:rub('','Ce qui se passe',md(x.quoi))+`<div class="duo">${rub('','Qui',md(x.qui))+rub('','Prérequis',md(x.pre))}</div>`+rub('','Ce qui prouve que c\'est fait',md(x.preuve))
+     +risques(x.r)+fil(x.ex,'Exemple fil rouge · Ternova (fictif)')+rub('dp','Pour le DP',md(x.dp)+liens(x.lien,x.cache))};};
+const gelRendu=()=>({eb:'Le week-end de bascule · zone',titre:GEL.libelle,tags:`<span class="tag"><i>Quand</i>ven. 14 h → dim. 14 h</span>`,corps:`<p style="margin:0">${md(GEL.texte)}</p>`+rub('dp','Pour le DP',md(GEL.dp))});
+const encRendu=()=>({eb:'En continu',titre:ENC.libelle,tags:'',corps:`<p style="margin:0">${md(ENC.texte)}</p>`+rub('dp','Pour le DP',md(ENC.dp))});
+
+/* ======================= ÉCRAN 4 : HYPERCARE ======================= */
+function ecran4(){
+  const D3=DEC[2],H2=ETB.find(e=>e.id==='hypercare2'),H1=ETB.find(e=>e.id==='hypercare1');
+  const tuile=(h,i)=>{const [fl,mt]=TEND[h.tendance];
+    return `<li><button type="button" class="hct${h.statut==='au'?' au':''}" data-hc="${i}" aria-label="${esc(h.nom)} : ${esc(h.valeur)} en semaine 1, ${mt}. Seuil : ${esc(h.seuil)} ${h.statut?STAT[h.statut]+'.':''} Ouvrir le détail.">
+      <span class="nm">${esc(h.nom)}</span>
+      <span class="vl"><strong>${esc(h.valeur)}</strong><small>semaine 1 · fictif</small></span>
+      <span class="tr"><span aria-hidden="true">${fl}</span> ${mt}</span>
+      <span class="se"><i>Seuil d'alerte</i>${esc(h.seuil)}</span>
+      ${h.statut?`<span class="sts ${h.statut}">${STAT[h.statut]}</span>`:'<span class="sts nd">Statut : à préciser par l\'expert</span>'}</button></li>`;};
+  return `<div class="eb">Démarrer sans casse</div><h1>${esc(HC.titre)}</h1>
+  <p class="lead">${md(HC.intro)} Cliquez sur un indicateur.</p>
+  ${fil(BAS.exemple)}
+  <div class="ryt"><span><b>Semaine 1</b>Point deux fois par jour, à 8 h et à 17 h, sur le tableau de bord.</span><span><b>Semaines 2 à 4</b>Un point par jour, puis trois par semaine.</span></div>
+  <ul class="hcg">${HC.items.map(tuile).join('')}</ul>
+  <p class="pas" style="font-size:var(--t-13);color:var(--muted);margin-top:10px">Seuils : exemples fictifs, ils dépendent du projet. Un seuil dépassé est marqué en rouge, par « ! » et par les mots « Au-delà du seuil ».</p>
+
+  <section aria-labelledby="so-t"><h2 class="h" id="so-t">Sortir de l'hypercare <span class="tag"><i>Quand</i>${esc(D3.quand)}</span></h2>
+    <div class="sortie"><p class="qst">${esc(D3.question)}</p>
+      ${rubL('','Les critères, écrits à l\'avance',D3.criteres.map(esc))}
+      <div class="duo">${rub('','Qui décide',esc(D3.decideur))}${rub('','Le passage au support',esc(H2.quoi.split('. ').slice(-1)[0]))}</div>
+      ${risques(H2.r)}
+      ${fil(D3.ex,'Exemple fil rouge · Ternova (fictif)')}
+      ${rub('dp','Pour le DP',md(D3.dp))}</div>
+  </section>
+
+  <nav class="plus" aria-labelledby="plus4"><h2 id="plus4">Pour aller plus loin</h2><div class="pop-l"><a class="b" href="#" data-aller="3">Le cutover logistique et l'hypercare</a><a class="b" href="#" data-aller="2">Les données ouvertes de la logistique</a></div></nav>`;
+}
+const hcRendu=(h,i)=>{const [fl,mt]=TEND[h.tendance];
+  return {eb:`Indicateur ${i+1} sur 6 · ${HC.titre}`,titre:h.nom,
+  tags:`<span class="tag"><i>Semaine 1</i>${esc(h.valeur)}</span><span class="tag"><i>Tendance</i>${fl} ${mt}</span>${h.statut?`<span class="sts ${h.statut}" style="margin:0">${STAT[h.statut]}</span>`:''}${FICTIF}`,
+  corps:rub('','Ce qu\'il mesure',md(h.mesure))+rub(h.statut==='au'?'casse':'','Seuil d\'alerte (exemple fictif)',esc(h.seuil))+rub('','Qui agit',esc(h.qui))+fil(h.ex,'Exemple fil rouge · Ternova (fictif)')+rub('dp','Pour le DP',md(h.dp)+liens(null,h.cache))};};
+
+/* ======================= ÉCRAN 5 : ACCUEIL A / C ======================= */
+const DOCS={
+ dfam:['schema','Les trois familles de données',"La charpente, les fiches, les documents, et à part le paramétrage : ce qui se migre et qui en répond."],
+ dorg:['schema','La structure organisationnelle',"Société, division, magasin, entrepôt : la charpente de l'entreprise dans SAP, niveau par niveau."],
+ dbase:['schema','Les données de base logistiques',"La fiche de la vanne et ses huit vues, ce qui l'entoure, et un test qui échoue."],
+ rollout:['frise','Roll-out',"Déployer un core model site par site : Diagnose, Adjust, Deploy."],
+ green:['frise','Greenfield',"Nouvelle implémentation à partir du standard."],
+ brown:['frise','Brownfield',"Conversion du système ECC existant."],
+ blue:['frise','Bluefield',"Transition sélective : garder une partie, reconcevoir le reste."],
+ dmig:['schema','La migration des données',"Un cycle, répété jusqu'à la bascule : six étapes, cinq cycles, les signaux d'alerte.",'cy'],
+ douv:['schema','Les données ouvertes de la logistique',"Ce qui est en cours à la bascule : réduire avant le gel, reprendre pendant la bascule, réconcilier tout de suite.",'li'],
+ dcut:['schema',"Le cutover logistique et l'hypercare","Du gel au point de non-retour, puis les premières semaines.",'tl'],
+ dhyp:['schema',"Le tableau de bord d'hypercare","Six indicateurs regardés chaque matin, chacun avec son seuil d'alerte.",'hc']};
+const TYPES={schema:'Schéma',frise:'Frise'};
+const vign=t=>`<span class="dthumb" aria-hidden="true">${t==='cy'?'<span class="v-cy"><i></i><i class="m"></i><i></i><i></i><i class="m"></i><i class="m"></i></span>'
+  :t==='li'?'<span class="v-li"><i></i><i></i><i></i><i class="a"></i><i></i></span>'
+  :t==='tl'?'<span class="v-tl"><i></i><i class="w"></i><i class="h"></i></span>'
+  :'<span class="v-hc"><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i></i></span>'}</span>`;
+const thumb=k=>DOCS[k][3]?vign(DOCS[k][3]):`<span class="thumb"><img src="../apercus/${k}.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>`;
+const carte=k=>{const [t,ti,de]=DOCS[k];return `<li><a class="card k-${t}" href="#">${thumb(k)}<span class="cb"><span class="kl"><span class="kind">${TYPES[t]}</span></span><b>${esc(ti)}</b><span class="d">${esc(de)}</span></span></a></li>`;};
+const titre=(txt,ct,extra='')=>`<h2 class="st"><span>${txt}</span>${ct?`<span class="ct">${ct}</span>`:''}${extra}</h2>`;
+function ecran5(){const A=S.acc==='a';
+  const donnees=A?['dfam','dorg','dbase']:['dfam','dorg','dbase','dmig','douv'];
+  const demarrer=A?['dmig','douv','dcut','dhyp']:['dcut','dhyp'];
+  return `<div class="inner acc-ctl"><span>Q3 · Variante</span><span class="seg" role="group" aria-label="Variante d'accueil"><button type="button" data-acc="a" aria-pressed="${A}">A · section « Démarrer sans casse » (recommandée)</button><button type="button" data-acc="c" aria-pressed="${!A}">C · la migration reste dans « Données »</button></span>
+    <span>${A?"Les quatre pages ensemble, dans l'ordre où elles arrivent sur un programme, après les scénarios dont elles détaillent la fin.":"La migration et les données ouvertes rejoignent « Les données de l'entreprise » ; la bascule et l'hypercare forment la nouvelle section."}</span></div>
+  <section class="hero"><div class="inner"><div class="ey">Pour les directeurs de programme et chefs de projet</div><h1>Piloter un programme SAP®, jalon par jalon.</h1>
+    <p>Les supports pour comprendre et piloter un programme SAP, dans l'ordre où les lire. Le glossaire reste ouvert sur toutes les pages : tapez « / » pour chercher un terme.</p>
+    <div class="stats">27 supports · 4 scénarios · 366 termes · FR / EN</div></div></section>
+  <div class="inner">
+   <p class="reste">Au-dessus, inchangé : Parcours conseillé, De ECC à S/4HANA.</p>
+   <section class="sec">${titre("Les données de l'entreprise",`${donnees.length} schémas`,A?'':'<span class="mq-var">changé dans C</span>')}<p class="sub">Ce sur quoi tournent les flux : la charpente de l'entreprise, les fiches durables et les documents du quotidien. À lire avant les flux.${A?'':' Puis comment on les reprend dans S/4HANA.'}</p><ul class="g4 parcours${A?'':' g5'}">${donnees.map(carte).join('')}</ul></section>
+   <p class="reste">Inchangé : Principaux flux logistiques, Zoom sur l'entrepôt.</p>
+   <section class="sec">${titre('Les scénarios de mise en œuvre','4 scénarios')}<p class="sub">Les quatre façons de mener un projet SAP, chacune sur une chronologie, avec un exemple fil rouge, l'apport de l'IA et les risques d'échec.</p><ul class="g4 parcours">${['rollout','green','brown','blue'].map(carte).join('')}</ul></section>
+   <section class="sec" id="demarrer">${titre('Démarrer sans casse',`${demarrer.length} schémas`,'<span class="mq-var">nouvelle section</span>')}<p class="sub">${A?"Ce qui fait échouer un démarrage, et comment le voir venir : la migration des données, la bascule et les premières semaines. Dans l'ordre où ils arrivent.":"La bascule et les premières semaines, heure par heure puis jour par jour."}</p><ul class="g4 parcours">${demarrer.map(carte).join('')}</ul>
+     <p class="pas" style="font-size:var(--t-13);color:var(--muted);margin-top:10px"><span class="mq-var">sous-lot 8b</span> La recette, les interfaces et les autorisations rejoindront cette section.</p></section>
+   <p class="reste fin">Suite de l'accueil inchangée : Certification SAP Activate, Supports annexes.</p>
+  </div>`;}
+
+/* ======================= NAVIGATION ======================= */
+const ARI={1:MIG.titre,2:OUV.titre,3:BAS.titre,4:HC.titre};
+function rendre(focus){
+  const m=$('#m');m.className=S.ecran===5?'acc':'';
+  $('#ari').innerHTML=S.ecran===5?'<b>Accueil</b>':`<span aria-hidden="true">/</span><a href="#" data-aller="5">Démarrer sans casse</a><span aria-hidden="true">/</span><b>${esc(ARI[S.ecran])}</b>`;
+  m.innerHTML=({1:ecran1,2:ecran2,3:ecran3,4:ecran4,5:ecran5})[S.ecran]();
+  document.querySelectorAll('#ecrans button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ecran===S.ecran));
+  if(focus){const f=m.querySelector(focus);if(f)f.focus();}
+}
+function aller(n){S.ecran=n;rendre();window.scrollTo(0,0);}
+document.getElementById('ecrans').addEventListener('click',e=>{const b=e.target.closest('[data-ecran]');if(b)aller(+b.dataset.ecran);});
+document.getElementById('largeur').addEventListener('click',e=>{const b=e.target.closest('[data-tel]');if(!b)return;S.tel=b.dataset.tel==='1';document.body.classList.toggle('tel',S.tel);
+  document.querySelectorAll('#largeur button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+document.getElementById('theme').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;
+  if(b.dataset.th==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=b.dataset.th;
+  document.querySelectorAll('#theme button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('.gl-mot'))return;
+  if(e.target.closest('.card')){e.preventDefault();dire('Maquette : la carte ouvre la page.');return;}
+  const t=e.target.closest('[data-aller],[data-mig],[data-outil],[data-ouv],[data-scn],[data-f],[data-q5],[data-print],[data-axe],[data-suivre],[data-bas],[data-gel],[data-ret],[data-enc],[data-hc],[data-acc]');
+  if(!t)return;const d=t.dataset;
+  if(d.aller){e.preventDefault();aller(+d.aller);return;}
+  if(d.mig)return ouvrir(MIGL,+d.mig,t,migRendu,migNom);
+  if(d.outil)return ouvrir(OUTILS.items,+d.outil,t,outilRendu,o=>plain(o.nom),1);
+  if(d.ouv){const l=OUV.items.filter(o=>S.f==='tout'||o.quand===S.f);return ouvrir(l,l.indexOf(OUV.items[+d.ouv]),t,ouvRendu,o=>o.t);}
+  if(d.scn)return ouvrir(SCN.items,+d.scn,t,scnRendu,s=>s.scenario);
+  if(d.f){S.f=d.f;rendre(`[data-f="${d.f}"]`);return;}
+  if(d.q5){S.q5=d.q5;rendre(`[data-q5="${d.q5}"]`);return;}
+  if(d.print){dire("Sur le site : ouvre l'impression. Seule la liste s'imprime (style d'impression).");return;}
+  if(d.axe){S.axe=d.axe;rendre(`[data-axe="${d.axe}"]`);return;}
+  if(d.suivre)return ouvrir(LB,0,t,basRendu,x=>x.t);
+  if(d.bas)return ouvrir(LB,ORDB.indexOf(d.bas),t,basRendu,x=>x.t);
+  if(d.gel)return ouvrir([0],0,t,gelRendu,()=>'',1);
+  if(d.ret){const r=$('#retour');r.scrollIntoView({behavior:'smooth',block:'start'});r.focus({preventScroll:true});return;}
+  if(d.enc)return ouvrir([0],0,t,encRendu,()=>'',1);
+  if(d.hc)return ouvrir(HC.items,+d.hc,t,hcRendu,h=>h.nom);
+  if(d.acc){S.acc=d.acc;rendre(`[data-acc="${d.acc}"]`);return;}
+});
+rendre();
+</script>
+</body>
+</html>

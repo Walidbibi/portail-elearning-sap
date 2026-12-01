@@ -2420,6 +2420,673 @@ Questions de la maquette ([maquettes/donnees.html](maquettes/donnees.html), ux-u
 - Q-D · Textes manquants au dossier pour US-072 : introduction du bloc « Ce qui change en S/4HANA » et exemple Nordval du bloc « Dans un roll-out ». Les demander à l'expert SAP, ou retirer ces deux critères.
 - Q-E · Pastille « Nouveau » sur la section : non (Walid, 01/12/2026).
 
+## Lot 8 · Démarrer sans casse
+
+Lancé par Walid le 01/12/2026, après la publication du lot 7. Le lot reprend cinq sujets « indispensables » de l'inventaire de l'expert SAP ([`contenus/manques-portail.md`](contenus/manques-portail.md), sections 2, 6 et 7) :
+- sujet 3, la migration des données (prévu au lot 7, pas fait ; annoncé à Walid dans ce lot) ;
+- sujet 4, le cutover et l'hypercare côté logistique ;
+- sujet 6, les tests : recette logistique et recette qui dérape ;
+- sujet 5, les interfaces et l'intégration ;
+- sujet 9, les autorisations et les rôles.
+
+Ce sont les causes classiques d'un démarrage raté. Le portail les nomme (glossaire, une popup par étape dans les frises) sans les expliquer pour un domaine logistique.
+
+### Note du PO sur les besoins servis
+
+- Migration des données : B-011 (Walid, vital : « ce qui se migre ») et B-005 (repères : combien de migrations à blanc).
+- Cutover et hypercare : B-005 (fenêtre de coupure, durée d'hypercare) et B-003 (ce qu'il faut demander au comité go / no-go).
+- Tests : B-006 (lire un tableau de bord de recette, réagir à une dérive) et B-005 (part de l'effort, seuils).
+- Interfaces et autorisations : aucun besoin de `besoins.md` ne les couvre. Le PO propose un nouveau besoin, B-012, à inscrire par la session principale après accord de Walid (le PO ne modifie que le champ « Couvert par »). Texte proposé :
+
+```
+### B-012 · Voir venir ce qui fait échouer un démarrage
+- Source : Walid (lancement du lot « Démarrer sans casse » le 01/12/2026, sur l'inventaire de l'expert SAP)
+- Importance : vital (proposé, à confirmer par Walid)
+- Couvert par : US-089, US-093 à US-097, US-099, US-100
+
+Situation : Realize, préparation de la bascule, comité go / no-go. L'intégrateur dit « les interfaces sont prêtes » et « les rôles seront attribués la semaine du démarrage ».
+Ce qui bloque : je ne sais pas combien d'interfaces compte mon domaine, qui les surveille, ni pourquoi un partenaire externe peut bloquer ma date. Je ne sais pas pourquoi un magasinier peut ne pas pouvoir confirmer une réception le lundi matin, ni ce qu'est un conflit de séparation des tâches.
+Ce que je voudrais pouvoir faire : voir les échanges de mon domaine et ce qui casse le plus souvent ; comprendre la chaîne utilisateur, rôle, droits ; savoir quand ces chantiers doivent être finis et quoi vérifier. En français et en anglais.
+
+Suivi
+- 2026-12-01 · po · besoin proposé dans `backlog.md` (lot 8), à inscrire après accord de Walid
+```
+
+Les stories citent « B-012 » jusqu'à l'inscription. Les stories anglaises servent aussi B-001.
+
+B-012 est inscrit dans `besoins.md` le 01/12/2026, importance « vital » (Walid, Q1).
+
+### Sources et règles communes au lot
+
+Sources :
+- Contenu : dossiers de l'expert SAP (un par sujet, FR et EN, avec les définitions du glossaire et les faits datés), livrés le 01/12/2026 : [`contenus/demarrer-migration.md`](contenus/demarrer-migration.md) (sujet 3), [`contenus/demarrer-cutover.md`](contenus/demarrer-cutover.md) (sujet 4), `contenus/demarrer-tests.md` (sujet 6), `contenus/demarrer-interfaces.md` (sujet 5), `contenus/demarrer-autorisations.md` (sujet 9). Quand une story et un dossier diffèrent, le dossier fait foi (décision de Walid, Q-G, 01/12/2026). Les textes sont repris sans réécriture ; toute retouche de fond passe par l'expert SAP. Le PO n'y touche pas.
+- Inventaire : [`contenus/manques-portail.md`](contenus/manques-portail.md), sections 2 (sujets 3, 4, 5, 6, 9), 5 (faits datés) et 6 (termes).
+- Forme validée au lot 7 : [`maquettes/donnees.html`](maquettes/donnees.html) et `shared/donnees.js` (page en JSON, popup commune avec rubriques, Précédent / Suivant, blocs « Ce qui change en S/4HANA » et « Pour aller plus loin », repère « à vérifier », liste sur téléphone).
+- Maquettes : à faire par l'agent `ux-ui`. Proposition : une maquette par sous-lot, `maquettes/demarrer-bascule.html` (sous-lot 8a) et `maquettes/demarrer-recette.html` (sous-lot 8b), bureau et téléphone, avec la place sur l'accueil.
+
+Forme proposée par sujet (réutiliser un gabarit existant chaque fois que possible) :
+
+| Sujet | Forme | Gabarit réutilisé | Stories |
+|---|---|---|---|
+| 3 · Migration | Flux en six étapes (extraction à signature), tableau du bas en fiches ; page « données ouvertes et migrations à blanc » | `flux.js` (comme les zooms : `ui.unitBoard`, étapes sans écriture) ; `donnees.js` (popup et blocs) | US-081 à US-083 |
+| 4 · Cutover et hypercare | Frise de J-15 à J+30, zoom sur le week-end ; page « tableau de bord d'hypercare » (cinq indicateurs cliquables) | `frise.js` (axe en jours et en heures, US-080) ; popup de `donnees.js` | US-080, US-084, US-085 |
+| 6 · Tests | Page « tableau de bord de recette » (quatre graphiques fictifs cliquables), options face à une dérive, scénarios de bout en bout reliés aux flux | rendu des indicateurs de US-085 ; popup de `donnees.js` | US-090 à US-092 |
+| 5 · Interfaces | Carte des échanges (S/4HANA au centre, partenaires fictifs autour, flèches cliquables, filtre par famille) ; blocs technologies, supervision, S/4HANA | mise en page « au centre, autour » de la page des données de base ; popup de `donnees.js` | US-093, US-094 |
+| 9 · Autorisations | Schéma « de l'utilisateur à l'écran » en trois colonnes, conflit de séparation des tâches signalé ; calendrier du chantier | popup de `donnees.js` ; ligne de temps simple (comme celle du schéma 2 de `ecc.js`) | US-095, US-096 |
+
+Le choix technique final (étendre `donnees.js` ou créer un fichier voisin qui reprend sa popup) revient à la session principale. Une seule popup pour tout le portail reste l'objectif.
+
+Forme retenue pour le sous-lot 8a (maquette [`maquettes/demarrer-bascule.html`](maquettes/demarrer-bascule.html) validée par Walid le 01/12/2026, toutes recommandations) : le tableau ci-dessus est remplacé, pour les sujets 3 et 4, par quatre pages dans `schemas/`, sans le gabarit des flux ni celui des frises.
+- Migration (Q-A) : six cartes en ligne, flèche de retour « cycle suivant », puis la ligne des cinq cycles et ses deux graphiques.
+- Quatre pages (Q-B) : migration (avec les migrations à blanc), données ouvertes, bascule, hypercare.
+- Bascule (Q-C, Q-D, Q4) : une seule ligne de temps en trois segments (jours, heures du week-end, semaines d'hypercare), construite hors de `frise.js`. Les quatre frises ne changent pas.
+- Script : un script commun `shared/demarrer.js`, qui reprend la popup de `donnees.js`. Contenu en JSON dans chaque page.
+- Fichiers retenus par la session principale : `schemas/demarrer-migration.html`, `schemas/demarrer-donnees-ouvertes.html`, `schemas/demarrer-bascule.html`, `schemas/demarrer-hypercare.html`, et leurs `-en.html`. Clés du manifeste : `mig8`, `dov`, `basc`, `hyp` ; en anglais `mig8EN`, `dovEN`, `bascEN`, `hypEN`. Les liens des dossiers qui visent `demarrer-cutover.html`, ou `demarrer-migration.html` pour les données ouvertes, visent ces fichiers.
+
+Règles :
+- Les deux langues sont exigées. Les pages anglaises reprennent la mise en page validée en français, sans maquette propre (règle Q7 du lot 5). Anglais américain (Q6 du lot 2), « For the program director ».
+- Couleurs, tailles et rayons uniquement depuis `shared/theme.css`. Aucune couleur nouvelle sans accord de Walid. `--c4` reste réservé à l'alerte (dérive de recette, conflit de séparation des tâches, seuil dépassé).
+- Ambre : repère « Exemple fil rouge » seulement. Entreprises et chiffres marqués « fictif » : Nordval, site de Porto (migration et données ouvertes, selon le dossier), Calvane (recette), Ternova (bascule, hypercare, interfaces, autorisations), vanne de carburant. Les cartes « Selon le scénario » gardent l'entreprise de chaque scénario.
+- Aucune information propre à un client : partenaires, interfaces, rôles et sites sont fictifs. Aucun nom de système interne (SID) ni d'interface réelle.
+- Repères chiffrés (B-005) : un repère sans source est affiché « dépend du projet », jamais comme une règle. Nombre de migrations à blanc, durée de la fenêtre de coupure, durée d'hypercare, seuils de recette : exemples fictifs, présentés comme tels.
+- Les faits « à vérifier » du dossier restent affichés comme tels : arrêt de la transaction LTMC selon la version ; transfert direct en cloud public depuis la version 2402 ; maintenance de PI/PO 7.5 (fin 2027, étendue fin 2030) et au-delà ; SAP Access Control 12.0 et son successeur annoncé ; fin de SAP Identity Management.
+- Les termes en gras du dossier ouvrent le glossaire et existent dans `glossaire.json` (pages anglaises : `glossaire.en.json`). Les pages d'un sous-lot se développent après la story de glossaire de ce sous-lot.
+- Vérifié en clair et en sombre, à 375 px et à 1440 px : aucun défilement horizontal de la page. Cibles d'au moins 40 px. Contraste AA, ratios notés au journal pour tout élément nouveau.
+- Clavier : chaque élément cliquable s'ouvre avec Entrée ou Espace ; Échap ferme une popup et rend le focus à l'élément cliqué.
+- Tout texte d'interface nouveau est dans `fr.json` (et `en.json` dans les stories anglaises). `node outils/verifier.mjs` passe sans erreur.
+- Chaque page nouvelle a son aperçu `apercus/<clé>.jpg` et ses captures de référence (`outils/captures/`).
+- Noms du sous-lot 8a : voir « Forme retenue » ci-dessus. Noms proposés pour le sous-lot 8b, à confirmer par la session principale : `schemas/recette.html`, `schemas/interfaces.html`, `schemas/autorisations.html` (les dossiers proposent `demarrer-tests.html`, `demarrer-interfaces.html`, `demarrer-autorisations.html`) ; anglais en `-en.html`.
+- Liens vers une page du sous-lot 8b (tests, interfaces, autorisations) : masqués jusqu'à sa livraison.
+- Liens automatiques du glossaire (Q6) : les mots courants (« gel », « rôle », « interface »…) restent hors des liens automatiques (liste `EXCLUS`).
+
+### Découpage en deux sous-lots
+
+Le lot compte 22 stories : trop pour une seule publication. Le PO propose deux sous-lots, publiés chacun en français et en anglais. Retenu par Walid le 01/12/2026 (Q2, Q7).
+
+- **Sous-lot 8a · Données ouvertes et bascule** (US-079 à US-088) : migration, cutover, hypercare. Raison : la migration est le reste dû du lot 7 (B-011, vital, Walid), et les données ouvertes se reprennent pendant la bascule. Les deux sujets racontent le même week-end.
+- **Sous-lot 8b · Recette, interfaces, autorisations** (US-089 à US-100). Raison : trois chantiers qui se jouent en Realize et se vérifient au go / no-go. Ordre interne : recette d'abord (B-006), puis interfaces, puis autorisations.
+
+Ordre de développement, sous-lot 8a (mis à jour le 01/12/2026, après la maquette) : US-079 (glossaire), US-081 (page migration et script commun), US-083 (cycles, signaux, outils), US-082 (données ouvertes), US-080 puis US-084 (bascule), US-085 (hypercare), US-086 (accueil), puis l'anglais : US-087, US-088. Publication du sous-lot en français et en anglais ensemble, après US-088 (Q7).
+Sous-lot 8b : US-089 (glossaire), US-090, US-091, US-092 (recette), US-093, US-094 (interfaces), US-095, US-096 (autorisations), US-097 (accueil), puis l'anglais : US-098, US-099, US-100.
+
+## Sous-lot 8a · Données ouvertes et bascule
+
+### Bloc A · Socle
+
+### US-079 · Glossaire : termes de la migration et de la bascule, FR et EN
+- Statut : Validée
+- Priorité : haute (proposée)
+- Taille : S
+- Maquette nécessaire : non (données)
+- Dépend de : [contenus/demarrer-migration.md](contenus/demarrer-migration.md) et [contenus/demarrer-cutover.md](contenus/demarrer-cutover.md), section 3 de chacun
+- Sert : B-011, B-005, B-001
+
+En tant que chef de projet débutant en SAP, je veux trouver dans le glossaire chaque mot des pages migration, données ouvertes, bascule et hypercare afin de lire ces pages sans buter sur le vocabulaire.
+
+Critères d'acceptation
+- [ ] `glossaire.json` reçoit les 8 termes « À créer » des deux dossiers (section 3), textes repris sans réécriture : Nettoyage des données (`data`), Objet de migration (`data`), Taux de rejet (`data`), Système hérité (`tech`), Gel (`test`), Stock tampon (`proc`), Test de démarrage (`test`), War room (`test`).
+- [ ] Chaque terme a une catégorie, une définition et un « Pour le DP », repris du dossier ; nom complet si le dossier en donne un (sinon vide).
+- [ ] `glossaire.en.json` reçoit les 8 termes en anglais (Data cleansing, Migration object, Reject rate, Legacy system, Freeze, Buffer stock, Smoke test, War room (cutover room)), reliés par `termeFr`, avec `nomFr`.
+- [ ] Les termes que les dossiers utilisent en gras existent déjà et ne changent pas, sauf correction écrite par l'expert SAP : Data owner, Mapping, Migration Cockpit, Données ouvertes, Réconciliation, Runbook, Dress rehearsal, Lot, Compte GR/IR, ASN, Syniti ADMM, SAP LT, EWM embarqué, Terminal RF, Inventaire physique, Handling Unit, Sévérité, Hypercare, Shadowing, Go / no-go, Point de non-retour, Sortie d’hypercare, Fenêtre de coupure, Retour arrière, Seuil d'alerte, OTD.
+- [ ] « Sortie d’hypercare » garde son apostrophe typographique (’) : le gras des pages reprend exactement ce caractère (dossier du sujet 4, section 3).
+- [ ] Champ `documents` : liste vide pour les nouveaux termes ; US-086 pose les clés `mig8`, `dov`, `basc`, `hyp`.
+- [ ] Chaque nouveau terme est trouvé par sa recherche, en français et en anglais (« gel » trouve Gel ; « smoke » trouve Smoke test).
+- [ ] Liens automatiques (`SAP_GL_LIER`) : « Gel » et « Freeze » sont ajoutés à la liste `EXCLUS` (mots courants, décision de Walid, Q6 du lot 8). Ils restent cliquables quand une page les met en gras.
+- [ ] Le compteur de l'accueil affiche le nouveau total (366 si aucun autre terme n'est ajouté entre-temps) ; `CLAUDE.md` donne le bon nombre.
+- [ ] `node outils/verifier.mjs` passe sans erreur (anglais aligné sur le français).
+
+Journal
+- 2026-12-01 · po · story créée depuis les sujets 3 et 4 et la section 6 de [contenus/manques-portail.md](contenus/manques-portail.md). L'inventaire ne liste aucun terme manquant pour ces deux sujets : la liste viendra des dossiers `contenus/demarrer-*.md`.
+- 2026-12-01 · po · critères réécrits sur les dossiers livrés : 8 termes nommés (4 par dossier), 26 termes existants à ne pas toucher, « Gel » et « Freeze » hors des liens automatiques (Q6). Statut « Validée » sur l'accord de Walid du 01/12/2026 (Q8 : validée avec la maquette du sous-lot).
+
+### US-080 · Composant « ligne de temps de la bascule », en trois segments
+- Statut : Validée
+- Priorité : haute (proposée)
+- Taille : M
+- Maquette nécessaire : oui (`maquettes/demarrer-bascule.html`, écran 3, variante A)
+- Dépend de : US-081 (script commun `shared/demarrer.js` et sa popup)
+- Sert : B-005, B-003
+
+En tant que chef de projet qui prépare une bascule, je veux voir sur une seule ligne le mois qui précède, le week-end heure par heure et les semaines d'hypercare afin de situer chaque tâche et chacune de mes trois décisions dans le temps.
+
+Critères d'acceptation
+- [ ] `shared/demarrer.js` dessine une ligne de temps à partir des champs du dossier du sujet 4 (section 0) : `segments[]` (`id`, `libelle`, `unite`, `debut`, `fin`, `graduations[]`), `etapes[]` (`seg`, `debut`, `fin`, `court`), `decisions[]` (`seg`, `position`, `court`), `gel` et `retour` (`seg`, `debut`, `fin`, `libelle`). Chaque position est dans l'unité de son segment.
+- [ ] Trois segments côte à côte, chacun à sa propre échelle, séparés par une coupure visible (« // »). Le segment du week-end prend la plus grande part de la largeur (environ 58 % dans la maquette, au moins la moitié).
+- [ ] Une ligne visible sous l'axe dit qu'il n'est pas proportionnel : « Axe non proportionnel : chaque segment a sa propre échelle (jours, heures, semaines). » (texte dans `fr.json`).
+- [ ] Les étapes sont des barres avec leur libellé court ; les décisions sont des losanges, comme les gates des frises. Le gel est une zone grise, le retour arrière possible une zone hachurée, chacune avec son libellé et ses heures.
+- [ ] Un repère « Premier camion · lun. 6 h » est marqué en couleur d'encre, pas en `--c4`. L'ambre n'est pas utilisé.
+- [ ] Une légende nomme les cinq marques : étape, décision du DP, gel, retour arrière possible, premier camion. Chaque marque reste lisible sans la couleur (forme ou motif, et mot).
+- [ ] Clic, Entrée ou Espace sur une étape ou une décision : popup commune ; sur le gel : popup courte ; sur la zone de retour arrière : la page défile jusqu'au bloc du plan de retour arrière, qui reçoit le focus. Chaque élément a un nom accessible qui dit quand et quoi.
+- [ ] Sur téléphone, la ligne devient une liste verticale groupée par segment, avec l'heure en tête de chaque ligne ; une décision est une ligne en gras précédée de « Décision · » ; le gel et le retour arrière y ont leur ligne. Aucun glissement horizontal. Chaque ligne a 40 px de haut au moins.
+- [ ] `shared/frise.js` et les quatre frises ne changent pas : captures de référence identiques, FR et EN.
+- [ ] `CLAUDE.md` décrit le composant et ses champs.
+
+Journal
+- 2026-12-01 · po · story créée : la forme suggérée par l'expert pour le sujet 4 (frise heure par heure, zoom sur le week-end) demande un axe qui n'est pas en mois. Découpée de US-084 pour tenir en une session.
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/demarrer-bascule.html](maquettes/demarrer-bascule.html), écran 3. Recommandation : ne pas étendre `frise.js` ; une ligne de temps à trois segments (jours, heures, semaines), branchée sur la popup commune. Les quatre frises ne bougent pas. Story à réécrire si Walid suit (Q-D de la maquette).
+- 2026-12-01 · po · story réécrite sur la décision de Walid (Q-D, Q-C, Q4) : elle ne touche plus `frise.js` et devient le composant « ligne de temps de la bascule » de `shared/demarrer.js`. Gardée à part de US-084 pour tenir en une session : le composant ici, le contenu de la page dans US-084. Taille portée à M. Statut « Validée » sur la maquette validée par Walid le 01/12/2026.
+
+### Bloc B · Français
+
+### US-081 · Page « La migration des données » : le cycle en six étapes
+- Statut : Validée
+- Priorité : haute (proposée)
+- Taille : L
+- Maquette nécessaire : oui (`maquettes/demarrer-bascule.html`, écran 1)
+- Dépend de : US-079 ; [contenus/demarrer-migration.md](contenus/demarrer-migration.md)
+- Sert : B-011, B-005
+
+En tant que chef de projet qui porte le planning de la migration, je veux suivre une reprise de données étape par étape, avec qui fait quoi, afin de savoir qui doit signer quoi et où la reprise peut déraper.
+
+Critères d'acceptation
+- [ ] `schemas/demarrer-migration.html` existe, avec l'en-tête commun, le fil d'Ariane (Jalon / Démarrer sans casse / La migration des données), le sélecteur FR / EN et le glossaire. Surtitre « Démarrer sans casse ».
+- [ ] Contenu en JSON dans la page, champs de la section 0 du dossier (`entete`, `cycle`, `cycles`, `outils`, `alertes`), textes repris sans réécriture. Affichage dans `shared/demarrer.js` (et sa feuille de style), créé par cette story, qui reprend la popup de `donnees.js` : rubriques, Précédent / Suivant, compteur, Échap, focus rendu, panneau du bas sur téléphone. Les risques s'affichent comme dans les frises : le risque, puis « Parade ».
+- [ ] En-tête : titre, sous-titre, introduction et ligne « Exemple fil rouge » du dossier : site de Porto de Nordval (fictif), repère ambre.
+- [ ] Bloc « Le cycle de migration » : six cartes numérotées en ligne, dans l'ordre du dossier (Extraction, Nettoyage, **Mapping**, Chargement, **Réconciliation**, Signature), et une flèche de retour « cycle suivant » de la signature vers l'extraction. Pas d'anneau, pas le gabarit des flux. Sur téléphone, une liste numérotée et une ligne « Après la signature : cycle suivant, retour à l'extraction ».
+- [ ] Chaque carte porte la couleur de qui agit, toujours avec le mot : `--c1` pour l'informatique et l'intégrateur (Extraction, Mapping, Chargement), `--c5` pour le métier (Nettoyage, Réconciliation, Signature). Une légende le dit.
+- [ ] Clic, Entrée ou Espace sur une carte : popup « Ce qui se passe », « Qui agit », « Ce qu'elle produit », « L'indicateur à suivre », « Risques et parades », exemple Nordval (fictif), « Pour le DP » (champs `quoi`, `qui`, `livrable`, `indicateur`, `r`, `ex`, `dp`). Précédent / Suivant parcourent les six étapes puis les cinq cycles (US-083).
+- [ ] Pas de tableau du bas « en fiches » : le dossier n'en a pas (décision Q-G).
+- [ ] Bloc « Pour aller plus loin » : la page des données ouvertes (US-082), la page de la bascule (US-084) et « Les trois familles de données ». Un lien vers une page pas encore livrée n'est pas affiché.
+- [ ] La page « Les trois familles de données » : l'étage transactionnel renvoie désormais à cette page (il renvoyait à P2P « en attendant une page migration », US-071).
+- [ ] La page est ajoutée aux captures de référence (`outils/captures/`).
+
+Journal
+- 2026-12-01 · po · story créée depuis le sujet 3 de [contenus/manques-portail.md](contenus/manques-portail.md), points 1 et 5 (forme suggérée : flux dans le gabarit, tableau du bas en fiches). Points 2, 3, 4 et 6 dans US-082 et US-083.
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/demarrer-bascule.html](maquettes/demarrer-bascule.html), écran 1. Six cartes en ligne et flèche de retour « cycle suivant », couleur de qui agit (informatique et intégrateur, métier), popup commune ; pas le gabarit des flux. Exemple Nordval (dossier), pas Calvane ; tableau du bas « en fiches » absent du dossier (Q-A, Q-G).
+- 2026-12-01 · po · critères réécrits sur la maquette validée et le dossier (Q-A, Q-B, Q-G) : page `schemas/demarrer-migration.html`, six cartes et flèche de retour, couleur de qui agit, exemple Nordval, plus de tableau « en fiches » ni de gabarit des flux ; la story crée `shared/demarrer.js`. Les outils passent dans US-083. Statut « Validée » sur la maquette validée par Walid le 01/12/2026.
+
+### US-082 · Page « Les données ouvertes de la logistique »
+- Statut : Validée
+- Priorité : haute (proposée)
+- Taille : M
+- Maquette nécessaire : oui (`maquettes/demarrer-bascule.html`, écran 2, variante A)
+- Dépend de : US-079, US-081 (script commun) ; [contenus/demarrer-migration.md](contenus/demarrer-migration.md), blocs `ouvertes` et `scenarios`
+- Sert : B-011, B-005
+
+En tant que chef de projet qui prépare le runbook de bascule, je veux la liste des données ouvertes de la logistique, avec le moment où chacune se traite, afin de n'en oublier aucune et de comprendre pourquoi elles se reprennent au dernier moment.
+
+Critères d'acceptation
+- [ ] `schemas/demarrer-donnees-ouvertes.html` existe, avec l'en-tête commun, le fil d'Ariane (Jalon / Démarrer sans casse / Les données ouvertes de la logistique), le sélecteur FR / EN et le glossaire. Contenu en JSON dans la page, blocs `ouvertes` et `scenarios` du dossier, sans réécriture ; affichage par `shared/demarrer.js`.
+- [ ] Introduction et ligne « Exemple fil rouge » : Nordval, site de Porto (fictif), repère ambre.
+- [ ] Bloc « Pourquoi pendant la bascule, et pas avant » : le texte du dossier et la règle en trois temps, numérotés : réduire avant le gel, reprendre pendant la bascule, réconcilier tout de suite.
+- [ ] Bloc « La liste, pour le runbook » : les 9 **Données ouvertes** du dossier, dans son ordre, numérotées. Chaque ligne montre son titre, son moment (« Avant le gel » ou « Pendant la bascule », en mot) et son contrôle.
+- [ ] Filtre par moment : « Toutes (9) », « Avant le gel (4) », « Pendant la bascule (5) » ; le nombre de lignes affichées est annoncé aux lecteurs d'écran.
+- [ ] Liste simple, sans case à cocher (décision de Walid, Q5, Q-F). Un bouton « Imprimer la liste » ouvre l'impression ; une feuille de style d'impression n'imprime que la liste (titre, moment, contrôle de chaque ligne).
+- [ ] Clic, Entrée ou Espace sur une ligne : popup « Ce que c'est », « Comment on la reprend », « Le contrôle », exemple Nordval (fictif), « Pour le DP » (champs `quoi`, `comment`, `controle`, `ex`, `dp`). Précédent / Suivant parcourent les lignes affichées par le filtre.
+- [ ] Bloc « Selon le scénario » : quatre cartes (Greenfield · Calvane, Brownfield · Ternova, Bluefield · Alvéa, Roll-out · Nordval), marquées « fictif ». Popup « Ce qu'on reprend », « L'outil », « Le piège », exemple, « Pour le DP », et le lien du dossier vers la frise du scénario (pas vers une étape précise, Q-G).
+- [ ] Exemple de la vanne : celui du dossier (360 pièces comptées le vendredi soir à Porto), pas 1 238 (Q-G).
+- [ ] Bloc « Pour aller plus loin » : la migration des données (US-081), la bascule (US-084), « Les trois familles de données ». Un lien vers une page pas encore livrée n'est pas affiché.
+- [ ] Sur téléphone, la liste garde le même ordre ; les cartes de scénario s'empilent ; chaque ligne a 40 px de haut au moins.
+- [ ] La page est ajoutée aux captures de référence.
+
+Journal
+- 2026-12-01 · po · story créée depuis le sujet 3 de [contenus/manques-portail.md](contenus/manques-portail.md), points 2 et 3 (forme suggérée : fiche « Les données ouvertes de la logistique »)
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/demarrer-bascule.html](maquettes/demarrer-bascule.html), écran 2. Bloc « Pourquoi pendant la bascule », liste des 9 données ouvertes avec filtre « avant le gel / pendant la bascule », variantes A (liste imprimable, recommandée) et B (cases non mémorisées) pour Q5, quatre cartes « Selon le scénario ». Exemple Nordval, 360 vannes (dossier), pas 1 238 ; liens vers la frise, pas vers une étape précise (Q-G).
+- 2026-12-01 · po · critères réécrits sur la maquette validée et le dossier : page `schemas/demarrer-donnees-ouvertes.html` (Q-B), 9 données ouvertes, filtre par moment, liste imprimable sans case (Q5, Q-F), quatre cartes de scénario reliées à leur frise, exemple Nordval (Q-G). Les migrations à blanc passent sur la page migration (US-083). Statut « Validée » sur la maquette validée par Walid le 01/12/2026.
+
+### US-083 · Migration : les cycles successifs, les signaux d'alerte et les outils
+- Statut : Validée
+- Priorité : moyenne (proposée)
+- Taille : M
+- Maquette nécessaire : oui (`maquettes/demarrer-bascule.html`, écran 1, sous le cycle)
+- Dépend de : US-081 ; [contenus/demarrer-migration.md](contenus/demarrer-migration.md), blocs `cycles`, `alertes`, `outils`
+- Sert : B-005, B-011
+
+En tant que chef de projet qui défend un planning de migration devant le sponsor, je veux savoir à quoi sert chaque migration à blanc et quels chiffres suivre de l'une à l'autre afin de dire si la reprise converge et si la bascule tiendra dans sa fenêtre.
+
+Critères d'acceptation
+- [ ] Sur la page de US-081, sous le cycle, un bloc « Les cycles successifs » : l'introduction du dossier, puis une ligne de cinq jalons (Migration à blanc 1, 2, 3, Répétition générale, Reprise finale).
+- [ ] Le titre du bloc porte deux étiquettes : « Nombre de cycles : dépend du projet » et « fictif ». Aucun chiffre n'est présenté comme une norme (le dossier ne trouve aucune règle SAP publiée).
+- [ ] Sous les jalons, deux graphiques alignés, valeurs du dossier (`resultat`) : le taux de rejet en barres (22 %, 4 %, 0,5 %, 0,3 %, 0,1 %) ; la durée en barres face à une ligne de la fenêtre de 8 heures (`resultat.duree` : MB1 « non mesurée », 9 h 30, 5 h 40, puis 9 h 10 pour la bascule complète à la répétition, dit en mots, et la reprise finale). Une ligne « Résultat » reprend le texte de chaque cycle.
+- [ ] Une durée au-dessus de la fenêtre est marquée en `--c4` et par les mots « au-dessus de la fenêtre », lisible sans la couleur.
+- [ ] Le groupe a un nom accessible qui annonce des chiffres fictifs détaillés sous chaque cycle ; les valeurs se lisent aussi en texte.
+- [ ] Clic, Entrée ou Espace sur un jalon : popup « Objectif », « Périmètre », « Critère de sortie », « Résultat » (fictif, avec rejets et durée), exemple Nordval (fictif), « Pour le DP » ; le « Quand » en étiquette. Précédent / Suivant continuent depuis les six étapes du cycle (US-081).
+- [ ] La conclusion du dossier suit les graphiques (« De 22 % à 0,5 % en trois cycles… »).
+- [ ] Bloc « Les signaux d'alerte » : les 6 signaux du dossier, chacun avec la question « À demander ». Marque « ! », mot « Signal d'alerte » et couleur `--c4` : lisible sans la couleur.
+- [ ] Bloc « Les outils, en un mot » : les 5 outils du dossier en boutons (nom et « quand »). Popup courte « Ce que c'est », « Quand », « Statut ». Les statuts que le dossier marque à vérifier (arrêt de LTMC, outils de reprise LE-WM vers EWM pour EWM embarqué) portent le repère « à vérifier ».
+- [ ] Sur téléphone, la ligne des cycles devient une liste verticale, chaque cycle avec ses deux valeurs en clair ; aucun défilement horizontal.
+
+Journal
+- 2026-12-01 · po · story créée depuis le sujet 3 de [contenus/manques-portail.md](contenus/manques-portail.md), points 4 et 6 ; découpée de US-082 pour tenir en une session
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/demarrer-bascule.html](maquettes/demarrer-bascule.html), écran 1, sous le cycle (proposé sur la page migration, pas sur celle des données ouvertes : Q-B). Cinq jalons, taux de rejet et durée face à la fenêtre de 8 heures, durée au-dessus de la fenêtre en `--c4` et en mots ; liste sur téléphone ; six signaux d'alerte avec leur question. Valeurs Nordval du dossier (22 %, 4 %, 0,5 %), pas Calvane.
+- 2026-12-01 · po · critères réécrits sur la maquette validée et le dossier : bloc placé sur la page migration (Q-B), cinq cycles et deux graphiques (rejets, durée face à la fenêtre de 8 heures), valeurs Nordval (Q-G), six signaux d'alerte avec leur question ; le bloc « Les outils, en un mot » rejoint cette story. Dépend désormais de US-081, plus de US-082. Statut « Validée » sur la maquette validée par Walid le 01/12/2026.
+
+### US-084 · Page « Le cutover logistique et l'hypercare » : la bascule de J-28 à J+28
+- Statut : Validée
+- Priorité : haute (proposée)
+- Taille : M
+- Maquette nécessaire : oui (`maquettes/demarrer-bascule.html`, écran 3, variante A)
+- Dépend de : US-080, US-079 ; [contenus/demarrer-cutover.md](contenus/demarrer-cutover.md)
+- Sert : B-005, B-003
+
+En tant que chef de projet qui arbitre la fenêtre de coupure et le point de non-retour, je veux suivre le déroulé logistique d'une bascule, étape par étape, avec ses risques et ses parades, afin de savoir ce qui doit être fini avant le gel et ce que je décide pendant le week-end.
+
+Critères d'acceptation
+- [ ] `schemas/demarrer-bascule.html` existe, avec l'en-tête commun, le fil d'Ariane (Jalon / Démarrer sans casse / Le cutover logistique et l'hypercare), le sélecteur FR / EN et le glossaire. Titre, sous-titre, introduction et ligne « Exemple fil rouge » du dossier : Ternova (fictif), entrepôt central TN10, de LE-WM à EWM embarqué, repère ambre.
+- [ ] Contenu en JSON dans la page, champs de la section 0 du dossier (`entete`, `segments`, `etapes`, `decisions`, `gel`, `retour`, `enContinu`), textes repris sans réécriture. La ligne de temps est celle de US-080.
+- [ ] Trois segments du dossier : « Avant · J-28 à J-1 » (jours), « Le week-end de bascule » (heures, ven. 12 h à lun. 8 h), « Hypercare · J+1 à J+28 » (semaines S1 à S4).
+- [ ] Les 12 étapes du dossier : répétition générale, stock tampon, préchargement, soldes des données ouvertes, gel, inventaire complet, reprise du stock dans EWM, réconciliation et signature, tests de démarrage, redémarrage progressif, hypercare semaine 1, semaines 2 à 4. Popup : « Quand » en étiquette, « Ce qui se passe », « Qui », « Prérequis », « Ce qui prouve que c'est fait », « Risques et parades », exemple Ternova (fictif), « Pour le DP ».
+- [ ] Les 3 décisions du dossier, en losanges : **Go / no-go** (J-3), **Point de non-retour** (dim. 10 h), **Sortie d’hypercare** (J+28). Popup : la question, « Les critères, écrits à l'avance », « Qui décide », exemple, « Pour le DP ».
+- [ ] « Suivre l'exemple pas à pas » ouvre la première étape ; Précédent / Suivant parcourent les 12 étapes et les 3 décisions dans l'ordre du temps (15 éléments).
+- [ ] Zone du gel (ven. 14 h à dim. 14 h) : popup courte, texte et « Pour le DP » du dossier. Zone « Retour arrière possible » (ven. 14 h à dim. 10 h) : mène au bloc du plan de retour arrière.
+- [ ] Bloc « Le plan de retour arrière », sous la ligne : deux colonnes « Avant le point de non-retour · dim. 10 h » et « Après » ; « Ce qui déclenche le retour arrière » (3 conditions), « Qui décide », « Pour le DP ».
+- [ ] Bandeau « En continu : la cellule de bascule » : popup avec le texte et le « Pour le DP » du dossier (**War room**).
+- [ ] Liens des popups, repris du dossier avec les noms de fichiers retenus : répétition vers la migration (US-081), soldes vers les données ouvertes (US-082), reprise du stock vers l'étape Rangement de « Réception et rangement » (`flux-reception.html?etape=5`), redémarrage vers « Préparation et expédition ». Les liens vers les autorisations (préchargement) et les tests (tests de démarrage) sont masqués jusqu'au sous-lot 8b.
+- [ ] Chiffres du dossier, tous marqués fictifs : 1 240 vannes (pas 1 238), 4 800 références, 35 terminaux RF. Les durées (gel de 48 h, inventaire, hypercare de 4 semaines) sont des exemples fictifs, « dépend du projet ».
+- [ ] Bloc « Pour aller plus loin » : le tableau de bord d'hypercare (US-085), les données ouvertes (US-082), la migration (US-081). Un lien vers une page pas encore livrée n'est pas affiché.
+- [ ] Cette page est un schéma, pas une frise : type `schema` dans `documents.json`, clé `basc`, posée par US-086.
+- [ ] La page est ajoutée aux captures de référence.
+
+Journal
+- 2026-12-01 · po · story créée depuis le sujet 4 de [contenus/manques-portail.md](contenus/manques-portail.md), points 1, 2, 3 et 5 (forme suggérée : frise heure par heure dans le gabarit existant)
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/demarrer-bascule.html](maquettes/demarrer-bascule.html), écran 3. Variante A recommandée (trois segments, coupure « // », trois décisions en losanges, gel et retour arrière en zones, plan de retour arrière dessous) ; variante B (week-end seul, deux bandeaux). Téléphone : liste verticale par segment. Dossier : J-28 à J+28, 1 240 vannes (Q-C, Q-G).
+- 2026-12-01 · po · story réécrite sur la maquette validée et le dossier : ce n'est plus une frise mais la page `schemas/demarrer-bascule.html`, sur la ligne de temps de US-080 (Q-C, Q-D) ; J-28 à J+28, 12 étapes, 3 décisions, gel, plan de retour arrière, cellule de bascule ; 1 240 vannes (Q-G) ; titre du dossier. Le tableau de bord d'hypercare reste sur sa page (US-085, Q-B). Taille ramenée à M (composant dans US-080). Statut « Validée » sur la maquette validée par Walid le 01/12/2026.
+
+### US-085 · Page « Le tableau de bord d'hypercare »
+- Statut : Validée
+- Priorité : moyenne (proposée)
+- Taille : M
+- Maquette nécessaire : oui (`maquettes/demarrer-bascule.html`, écran 4)
+- Dépend de : US-079, US-081 (script commun) ; [contenus/demarrer-cutover.md](contenus/demarrer-cutover.md), blocs `tableau`, décision `sortie`, étapes `hypercare1` et `hypercare2` ; réponse de l'expert SAP à Q-H (statut de deux tuiles)
+- Sert : B-005, B-003
+
+En tant que chef de projet qui anime les réunions quotidiennes d'hypercare, je veux savoir quels indicateurs suivre chaque jour, à partir de quel seuil m'inquiéter et qui agit, afin de décider vite et de savoir quand sortir de l'hypercare.
+
+Critères d'acceptation
+- [ ] `schemas/demarrer-hypercare.html` existe, avec l'en-tête commun, le fil d'Ariane (Jalon / Démarrer sans casse / Le tableau de bord d'hypercare), le sélecteur FR / EN et le glossaire. Contenu en JSON dans la page, repris du dossier sans réécriture ; ligne « Exemple fil rouge » Ternova (fictif), repère ambre.
+- [ ] Une bande dit le rythme des points, repris des étapes du dossier : semaine 1, deux fois par jour (8 h et 17 h) ; semaines 2 à 4, un par jour, puis trois par semaine.
+- [ ] Six tuiles, les indicateurs du dossier, dans son ordre : livraisons non transmises à l'entrepôt, tâches d'entrepôt en attente depuis plus de 4 heures, messages d'interface en erreur, écarts aux inventaires tournants, taux de livraison à l'heure (**OTD**), tickets ouverts par sévérité.
+- [ ] Chaque tuile montre son nom, sa valeur de la semaine 1 (« semaine 1 · fictif »), sa tendance (flèche et mot : hausse, baisse, stable, sans couleur) et son **Seuil d'alerte**. Pas de courbe : le dossier ne donne pas de valeurs jour par jour.
+- [ ] Un seuil dépassé se voit de trois façons : bord `--c4`, marque « ! », mots « Au-delà du seuil ». Sinon « Sous le seuil ». D'après le dossier : livraisons non transmises et tâches en attente au-delà ; écarts et tickets sous le seuil.
+- [ ] « Messages d'interface en erreur » et « OTD » : statut selon la réponse de l'expert SAP à Q-H, reportée dans le dossier avant le développement. Sans réponse, la tuile n'affiche pas de statut, et la story ne passe pas « À tester ».
+- [ ] Une ligne sous les tuiles : les seuils sont des exemples fictifs, ils dépendent du projet.
+- [ ] Clic, Entrée ou Espace sur une tuile : popup « Ce qu'il mesure », « Seuil d'alerte (exemple fictif) », « Qui agit », exemple Ternova (fictif), « Pour le DP » ; étiquettes semaine 1, tendance, statut, « fictif ». Précédent / Suivant parcourent les six tuiles. Le lien de la tuile des interfaces est masqué jusqu'au sous-lot 8b.
+- [ ] Bloc « Sortir de l'hypercare » (J+28) : la question, « Les critères, écrits à l'avance » (5 critères du dossier), « Qui décide », « Le passage au support » (dernière phrase de l'étape semaines 2 à 4, TMA / AMS), le risque et la parade de l'étape semaines 2 à 4 (**Shadowing**), exemple, « Pour le DP ».
+- [ ] Composant commun des tuiles (Q9) : il est écrit dans `shared/demarrer.js` pour servir aussi au tableau de bord de recette (US-090), même composant, autre JSON.
+- [ ] Bloc « Pour aller plus loin » : la bascule (US-084) et les données ouvertes (US-082). Un lien vers une page pas encore livrée n'est pas affiché.
+- [ ] Sur téléphone, les tuiles s'empilent dans le même ordre ; chaque tuile a 40 px de haut au moins.
+- [ ] La page est ajoutée aux captures de référence.
+
+Journal
+- 2026-12-01 · po · story créée depuis le sujet 4 de [contenus/manques-portail.md](contenus/manques-portail.md), points 4 et 5 (forme suggérée : schéma « tableau de bord d'hypercare », cinq indicateurs cliquables)
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/demarrer-bascule.html](maquettes/demarrer-bascule.html), écran 4. Six tuiles (dossier), seuil dépassé en `--c4`, « ! » et « Au-delà du seuil » ; tendance en flèche et en mot, sans courbe (le dossier ne donne pas de valeurs jour par jour). Statut de « Interfaces en erreur » et « OTD » à préciser par l'expert (Q-H). Bloc « Sortir de l'hypercare » avec le passage au support.
+- 2026-12-01 · po · critères réécrits sur la maquette validée et le dossier : six tuiles (et non cinq, Q-G), tendance en flèche et en mot sans courbe, seuil dépassé marqué trois fois, rythme des points, bloc « Sortir de l'hypercare » ; composant des tuiles porté par cette story et repris par US-090 (Q9). Statut de deux tuiles suspendu à Q-H (posée à l'expert SAP par la session principale). Statut « Validée » sur la maquette validée par Walid le 01/12/2026.
+
+### US-086 · Accueil : place des pages du sous-lot 8a
+- Statut : Validée
+- Priorité : moyenne (proposée)
+- Taille : M
+- Maquette nécessaire : oui (`maquettes/demarrer-bascule.html`, écran 5, variante A)
+- Dépend de : US-081, US-082, US-084, US-085
+- Sert : B-005, B-011, B-001
+
+En tant que chef de projet qui arrive sur l'accueil, je veux trouver la migration, la bascule et l'hypercare au même endroit, dans l'ordre où ils arrivent sur un programme, afin de préparer mon démarrage sans chercher.
+
+Critères d'acceptation
+- [ ] Nouvelle section « Démarrer sans casse » (variante A, Q3, Q-E), juste après « Les scénarios de mise en œuvre » : clé `demarrer` dans `accueil` de `documents.json`, après `frises`. Sous-titre de la maquette : « Ce qui fait échouer un démarrage, et comment le voir venir : la migration des données, la bascule et les premières semaines. Dans l'ordre où ils arrivent. » Compteur calculé (« 4 schémas »). Titre, sous-titre et compteur en français et en anglais.
+- [ ] `documents.json` déclare les quatre pages, type `schema`, titres et descriptions FR et EN de la maquette (écran 5), clés `mig8`, `dov`, `basc`, `hyp`, dans l'ordre : migration, données ouvertes, bascule, hypercare.
+- [ ] Son bloc dans `index.html`, ses libellés dans `fr.json` et `en.json` (`accueil.demarrerTitre`, `accueil.demarrerSousTitre`), son ancre dans `ANCRES` de `shared/entete.js` (`demarrer:'demarrer'`), avec le même `scroll-margin-top` que les autres sections. La section est prévue pour recevoir les pages du sous-lot 8b (US-097).
+- [ ] Pas de pastille « Nouveau » (décision de Walid, Q3 du lot 8, comme au lot 7).
+- [ ] Les fils d'Ariane des quatre pages (Jalon / Démarrer sans casse / titre) ramènent à cette section.
+- [ ] Les chiffres du bandeau d'accueil comptent les nouveaux supports et termes (27 supports et 366 termes dans la maquette, à recompter au développement). « 4 scénarios » ne change pas.
+- [ ] Les termes de US-079 citent la clé de la page qui les emploie.
+- [ ] Chaque carte a son aperçu `apercus/<clé>.jpg`, capturé sur la page livrée comme les autres schémas (les vignettes dessinées de la maquette tiennent la place en attendant).
+- [ ] Sur téléphone, la section suit le format compact de l'accueil (US-034). À 375 px, aucun défilement horizontal, FR et EN.
+- [ ] Captures de référence de l'accueil refaites, FR et EN.
+- [ ] `CLAUDE.md` à jour : ligne `index.html`, liste des sections de `accueil` (neuf sections), les quatre pages, `shared/demarrer.js` et le format de leur contenu.
+
+Journal
+- 2026-12-01 · po · story créée ; place sur l'accueil laissée ouverte (Q3 du lot, ux-ui et Walid)
+- 2026-12-01 · ux-ui · maquette prête : [maquettes/demarrer-bascule.html](maquettes/demarrer-bascule.html), écran 5. Variante A recommandée : section « Démarrer sans casse » (4 schémas) après « Les scénarios de mise en œuvre ». Variante C : migration et données ouvertes dans « Les données de l'entreprise » (5 schémas), bascule et hypercare dans la nouvelle section. B écartée. Vignettes dessinées ; bandeau : 27 supports, 366 termes (Q-E).
+- 2026-12-01 · po · critères réécrits sur la variante A retenue par Walid (Q3, Q-E) : section `demarrer` après les scénarios, quatre cartes « Schéma » (`mig8`, `dov`, `basc`, `hyp`), sans pastille « Nouveau ». Statut « Validée » sur la maquette validée par Walid le 01/12/2026.
+
+### Bloc C · Anglais
+
+Règles communes au bloc : textes anglais repris de la section 2 des dossiers de l'expert SAP, sans réécriture. Pages `-en.html` avec `data-langue-fixe` et un lien `rel=alternate` vers la page française, même JSON de structure, même `shared/demarrer.js`. Pas de maquette propre : mise en page des stories françaises.
+
+### US-087 · Migration et données ouvertes en anglais
+- Statut : Validée
+- Priorité : moyenne (proposée)
+- Taille : M
+- Maquette nécessaire : non (traduction ; mise en page de US-081 à US-083)
+- Dépend de : US-081, US-082, US-083, US-079
+- Sert : B-011, B-001
+
+En tant que visiteur anglophone, je veux la page de migration et la page des données ouvertes en anglais afin de suivre une reprise de données avec une équipe internationale.
+
+Critères d'acceptation
+- [ ] `schemas/demarrer-migration-en.html` (« Data migration ») existe, construite comme le français : cycle, cycles successifs, signaux d'alerte, outils. Textes de la section 2 de [contenus/demarrer-migration.md](contenus/demarrer-migration.md) ; « MM1 » à « MM3 », « Rehearsal », « Cutover » pour les libellés courts des cycles.
+- [ ] `schemas/demarrer-donnees-ouvertes-en.html` (« Logistics open items ») existe, construite comme le français : règle, liste imprimable et son filtre, cartes « By scenario ».
+- [ ] Les liens entre les deux pages, vers la bascule, vers « The three kinds of data » et vers les frises (`?lang=en`) ouvrent les pages anglaises.
+- [ ] Les mentions « à vérifier », « dépend du projet » et « fictif » ont leur équivalent anglais ; textes d'interface (rubriques, filtre, « Imprimer la liste », légende de qui agit, graphiques) dans `en.json`. Anglais américain.
+- [ ] Les termes en gras ouvrent le glossaire anglais ; chacun existe dans `glossaire.en.json` (« **Batch**es » : si le gabarit ne l'accepte pas, « managed by **Batch** », note du dossier).
+- [ ] `documents.json` : `mig8EN` et `dovEN` déclarées (`versionEn`), cartes d'accueil en anglais sans l'étiquette « In French ». Aperçus `apercus/<clé>.en.jpg`.
+- [ ] Vérifié à 375 px et à 1440 px, clair et sombre : aucun débordement. Captures de référence anglaises ajoutées.
+
+Journal
+- 2026-12-01 · po · story créée ; sans maquette propre, peut passer en « Validée » sur accord de Walid (règle Q7 du lot 5)
+- 2026-12-01 · po · critères réécrits : deux pages `-en.html` au lieu d'un flux et d'une page (Q-B), textes de la section 2 du dossier, clés `mig8EN` et `dovEN`. Statut « Validée » sur l'accord de Walid du 01/12/2026 (Q8 : validée avec la maquette du sous-lot).
+
+### US-088 · Bascule et hypercare en anglais
+- Statut : Validée
+- Priorité : moyenne (proposée)
+- Taille : M
+- Maquette nécessaire : non (traduction ; mise en page de US-080, US-084 et US-085)
+- Dépend de : US-084, US-085, US-079
+- Sert : B-005, B-001
+
+En tant que visiteur anglophone, je veux la page de la bascule et le tableau de bord d'hypercare en anglais afin de préparer un cutover avec une équipe internationale.
+
+Critères d'acceptation
+- [ ] `schemas/demarrer-bascule-en.html` (« Logistics cutover and hypercare ») existe, construite comme le français, textes de la section 2 de [contenus/demarrer-cutover.md](contenus/demarrer-cutover.md). Segments et graduations en anglais (« D-28 », « Fri 12 pm », « W1 »).
+- [ ] La ligne « axe non proportionnel », la légende, la liste du téléphone et les noms accessibles de la ligne de temps sont en anglais (`en.json`).
+- [ ] `schemas/demarrer-hypercare-en.html` (« The hypercare dashboard ») existe, construite comme le français ; statuts « Above threshold » / « Below threshold » et tendances en mots anglais.
+- [ ] Les liens entre la bascule, l'hypercare, la migration, les données ouvertes et les zooms de l'entrepôt ouvrent les pages anglaises (`-en.html`). Liens vers le sous-lot 8b masqués, comme en français.
+- [ ] Les mentions « dépend du projet » et « fictif » ont leur équivalent anglais ; textes d'interface dans `en.json`. Anglais américain.
+- [ ] `documents.json` : `bascEN` et `hypEN` déclarées (`versionEn`). Aperçus `apercus/<clé>.en.jpg`.
+- [ ] Vérifié à 375 px et à 1440 px, clair et sombre : aucun débordement. Captures de référence anglaises ajoutées.
+
+Journal
+- 2026-12-01 · po · story créée ; sans maquette propre, peut passer en « Validée » sur accord de Walid (règle Q7 du lot 5)
+- 2026-12-01 · po · critères réécrits : plus de fichier de frise anglais (Q-D) ; deux pages `-en.html`, textes de la section 2 du dossier, clés `bascEN` et `hypEN`. Statut « Validée » sur l'accord de Walid du 01/12/2026 (Q8 : validée avec la maquette du sous-lot).
+
+## Sous-lot 8b · Recette, interfaces, autorisations
+
+### Bloc A · Socle
+
+### US-089 · Glossaire : termes des tests, des interfaces et des autorisations, FR et EN
+- Statut : À affiner
+- Priorité : haute (proposée)
+- Taille : S
+- Maquette nécessaire : non (données)
+- Dépend de : dossiers de l'expert SAP `contenus/demarrer-*.md` des sujets 5, 6 et 9
+- Sert : B-006, B-012, B-001
+
+En tant que chef de projet débutant en SAP, je veux trouver dans le glossaire EDI, SoD, GRC et les autres mots de la recette, des interfaces et des autorisations afin de suivre un comité de recette ou une revue des rôles.
+
+Critères d'acceptation
+- [ ] `glossaire.json` reçoit les trois termes de la section 6 de l'inventaire liés au sous-lot : EDI (`tech`), SoD (séparation des tâches) (`tech`), GRC (`tech`), textes repris des dossiers.
+- [ ] Il reçoit aussi tous les autres termes que les dossiers des sujets 5, 6 et 9 mettent en gras et qui n'y sont pas encore. La liste exacte est notée au journal.
+- [ ] Chaque terme a un nom complet, une catégorie, une définition et un « Pour le DP ».
+- [ ] `glossaire.en.json` reçoit les mêmes termes (EDI (Electronic Data Interchange), SoD (Segregation of duties), GRC (Governance, Risk and Compliance) et les autres), reliés par `termeFr`, avec `nomFr`.
+- [ ] Les termes existants liés au sous-lot ne changent pas, sauf correction écrite par l'expert SAP : niveaux de test (Test unitaire, String test, SIT, UAT, Test de non-régression, Test de performance, Test de sécurité), Sévérité, Critères d'entrée et de sortie, Middleware, PI/PO, Integration Suite, IDoc, RFC, OData, API publiée, Business Roles / Business Catalogs.
+- [ ] Liens automatiques : un nouveau terme qui est aussi un mot courant (par exemple « rôle », « interface ») est ajouté à la liste `EXCLUS` (décision de Walid, Q6 du lot 8).
+- [ ] Chaque nouveau terme est trouvé par sa recherche, en français et en anglais (« sod » trouve SoD ; « edi » trouve EDI).
+- [ ] Le compteur de l'accueil affiche le nouveau total ; `CLAUDE.md` donne le bon nombre.
+- [ ] `node outils/verifier.mjs` passe sans erreur.
+
+Journal
+- 2026-12-01 · po · story créée depuis les sujets 5, 6, 9 et la section 6 de [contenus/manques-portail.md](contenus/manques-portail.md)
+- 2026-12-01 · po · Q6 tranchée (mots courants hors des liens automatiques), critère ajusté. À noter : SIT déjà corrigé dans `glossaire.json` par la session principale sur décision de Walid du 01/12/2026 (le SIT est mené par l'intégrateur, avec les key users ; le métier fait l'UAT, aussi appelé BAT). Cette correction est la référence ; `contenus/demarrer-tests.md` dit déjà la même chose (marche SIT : « Intégrateur, avec les key users » ; UAT menée par le métier, aussi appelée BAT). Statut inchangé.
+
+### Bloc B · Français
+
+### US-090 · Page « Lire un tableau de bord de recette »
+- Statut : Prête pour maquette
+- Priorité : haute (proposée)
+- Taille : L
+- Maquette nécessaire : oui (`maquettes/demarrer-recette.html`)
+- Dépend de : US-089, US-085 (composant des indicateurs) ; dossier de l'expert SAP du sujet 6
+- Sert : B-006, B-005
+
+En tant que chef de projet à qui le responsable des tests montre un tableau d'anomalies, je veux savoir ce que montre chaque graphique et quelle tendance doit m'inquiéter afin de reconnaître une recette qui dérape avant que la date de fin ne tombe.
+
+Critères d'acceptation
+- [ ] Une page française existe dans `schemas/`, avec l'en-tête commun, le fil d'Ariane, le sélecteur FR / EN et le glossaire. Contenu en JSON dans la page, repris du dossier du sujet 6.
+- [ ] Quatre graphiques fictifs, ceux du dossier, au moins : couverture, taux de réussite, anomalies ouvertes par **Sévérité**, courbe d'arrivée contre courbe de clôture. L'âge des anomalies figure dans le graphique ou la popup que le dossier indique.
+- [ ] Clic, Entrée ou Espace sur un graphique : popup « Ce qu'il montre », « Tendance saine », « Tendance inquiétante », « Pour le DP ». Précédent / Suivant parcourent les graphiques.
+- [ ] Chaque graphique a un texte équivalent pour les lecteurs d'écran (valeurs et tendance).
+- [ ] Exemple fil rouge Calvane (fictif), semaine 6 : 140 anomalies ouvertes, 30 nouvelles par semaine, 20 clôturées ; la courbe ne converge pas. Repère ambre « Exemple fil rouge ».
+- [ ] Les seuils sont des exemples fictifs ou « dépend du projet », jamais une norme.
+- [ ] Un bloc court rappelle les niveaux de test et qui les mène, en renvoyant au glossaire (**Test unitaire**, **String test**, **SIT**, **UAT**, **Test de non-régression**, **Test de performance**), sans recopier les définitions. Qui mène : le SIT est mené par l'intégrateur, avec les key users ; l'UAT (aussi appelé BAT) est fait par le métier (Walid, 01/12/2026).
+- [ ] Le composant des indicateurs de US-085 est réutilisé (pas de second composant).
+- [ ] Sur téléphone, les graphiques s'empilent et tiennent dans la largeur, sans défilement horizontal.
+
+Journal
+- 2026-12-01 · po · story créée depuis le sujet 6 de [contenus/manques-portail.md](contenus/manques-portail.md), points 1 et 3 (forme suggérée : schéma « tableau de bord de recette », quatre graphiques cliquables)
+- 2026-12-01 · po · critère des niveaux de test précisé sur la décision de Walid du 01/12/2026 (SIT mené par l'intégrateur avec les key users ; UAT, ou BAT, par le métier). Q9 tranchée : le composant des tuiles vient de US-085 (`shared/demarrer.js`). Statut inchangé.
+
+### US-091 · Recette : quand elle dérape, les options du DP
+- Statut : Prête pour maquette
+- Priorité : haute (proposée)
+- Taille : M
+- Maquette nécessaire : oui (`maquettes/demarrer-recette.html`)
+- Dépend de : US-090
+- Sert : B-006, B-005
+
+En tant que chef de projet devant une recette qui dérape, je veux connaître mes options et leurs conséquences afin de décider en comité au lieu de subir la date.
+
+Critères d'acceptation
+- [ ] Sur la page de US-090, un bloc « Les signaux de dérive » reprend ceux du dossier.
+- [ ] Un bloc « Vos options » montre au moins trois options : décaler, réduire le périmètre, renforcer. Chacune dit sa conséquence selon le dossier ; un clic ouvre le détail.
+- [ ] Un bloc « Ce qui est propre à l'entrepôt » : tests avec terminaux RF, étiquettes, automatismes, volumes réels.
+- [ ] L'exemple Calvane (US-090) relie le signal à une option, si le dossier le fait.
+- [ ] Les blocs restent lisibles sans la couleur ; l'alerte utilise `--c4`.
+- [ ] Sur téléphone, les blocs s'empilent sous les graphiques, sans défilement horizontal.
+
+Journal
+- 2026-12-01 · po · story créée depuis le sujet 6 de [contenus/manques-portail.md](contenus/manques-portail.md), points 4 et 5 ; découpée de US-090 pour tenir en une session
+
+### US-092 · Recette : les scénarios de bout en bout de la logistique
+- Statut : Prête pour maquette
+- Priorité : moyenne (proposée)
+- Taille : M
+- Maquette nécessaire : oui (`maquettes/demarrer-recette.html`)
+- Dépend de : US-090
+- Sert : B-006
+
+En tant que chef de projet qui valide une stratégie de tests, je veux la liste des scénarios de bout en bout d'un domaine logistique, chacun relié au flux du portail, afin de vérifier que la recette joue des flux complets et pas des transactions isolées.
+
+Critères d'acceptation
+- [ ] Sur la page de US-090 (ou une page voisine, selon la maquette), une liste montre les scénarios du dossier (l'inventaire en annonce dix).
+- [ ] Chaque scénario dit ce qu'il couvre, de bout en bout, avec ses écritures quand il en a.
+- [ ] Chaque scénario qui correspond à un flux du portail a un lien qui ouvre ce flux (P2P, Plan-to-Produce, O2C, R2R, Réception et rangement, Préparation et expédition), à l'étape indiquée par le dossier.
+- [ ] Un scénario sans flux sur le portail le dit, sans lien.
+- [ ] Sur téléphone, chaque ligne a 40 px de haut au moins.
+
+Journal
+- 2026-12-01 · po · story créée depuis le sujet 6 de [contenus/manques-portail.md](contenus/manques-portail.md), point 2 (forme suggérée : fiche « Les dix scénarios de bout en bout »)
+
+### US-093 · Carte « Les interfaces de la logistique »
+- Statut : Prête pour maquette
+- Priorité : moyenne (proposée)
+- Taille : L
+- Maquette nécessaire : oui (`maquettes/demarrer-recette.html`)
+- Dépend de : US-089 ; dossier de l'expert SAP du sujet 5
+- Sert : B-012
+
+En tant que chef de projet qui doit compter et surveiller les interfaces de son domaine, je veux voir les échanges de S/4HANA avec l'extérieur, et ce qui casse le plus souvent, afin d'en mesurer la complexité et de savoir qui corrige quand ça casse.
+
+Critères d'acceptation
+- [ ] Une page française existe dans `schemas/`, avec l'en-tête commun, le fil d'Ariane, le sélecteur FR / EN et le glossaire. Contenu en JSON dans la page, repris du dossier du sujet 5.
+- [ ] S/4HANA est au centre, les partenaires fictifs autour, regroupés par famille : fournisseurs et clients (**EDI**), transporteurs, automatismes et terminaux d'entrepôt, MES de production, banques. Aucun partenaire ni format réel d'un client.
+- [ ] Chaque échange (flèche ou ligne) est cliquable : popup « Ce qui passe », « Technologie », « Ce qui change en S/4HANA », « Ce qui casse le plus souvent », « Pour le DP ». Précédent / Suivant parcourent les échanges.
+- [ ] Le sens de chaque échange (entrant, sortant) est dit en mots, pas seulement par la flèche.
+- [ ] Un filtre par famille estompe les autres échanges ; le filtre actif est annoncé (`aria-pressed`).
+- [ ] Exemple fil rouge Ternova (fictif) : l'avis d'expédition du fournisseur de la vanne arrive par EDI ; son format lit le numéro d'article sur 18 caractères ; un passage à 40 caractères oblige le partenaire à adapter son format, dans son propre calendrier. Le numéro à 40 caractères reste « à vérifier » comme au lot 7.
+- [ ] Sur téléphone, la carte devient une liste par famille, dans le même ordre ; chaque ligne a 40 px de haut au moins.
+- [ ] Chaque échange a un nom accessible complet (partenaire, sens, objet).
+
+Journal
+- 2026-12-01 · po · story créée depuis le sujet 5 de [contenus/manques-portail.md](contenus/manques-portail.md), points 1, 2 et 6 (forme suggérée : carte interactive des échanges, filtre par famille)
+
+### US-094 · Interfaces : technologies, supervision et ce qui change en S/4HANA
+- Statut : Prête pour maquette
+- Priorité : moyenne (proposée)
+- Taille : M
+- Maquette nécessaire : oui (`maquettes/demarrer-recette.html`)
+- Dépend de : US-093
+- Sert : B-012
+
+En tant que chef de projet qui entend « IDoc », « middleware » ou « PI/PO » en comité d'architecture, je veux un mot sur chaque technologie et savoir ce que S/4HANA change aux interfaces afin de poser les bonnes questions sur le chantier.
+
+Critères d'acceptation
+- [ ] Sur la page de US-093, un bloc « Les technologies en un mot » : **IDoc**, **RFC**, **OData**, **API publiée**, **Middleware** (**PI/PO**, **Integration Suite**), une phrase chacune, renvoi au glossaire.
+- [ ] Un bloc « Ce qui change en S/4HANA » reprend le dossier, au moins : interfaces qui lisent les anciennes tables ou les fiches clients et fournisseurs (**Business Partner**), numéro d'article plus long (« à vérifier »), EWM embarqué qui supprime l'interface ERP-entrepôt, fin de maintenance de PI/PO.
+- [ ] Les dates de PI/PO 7.5 (fin 2027, étendue fin 2030) sont affichées avec leur statut du dossier ; l'après-2030 reste « à vérifier ».
+- [ ] Un bloc « Supervision » : files en erreur, qui les regarde, à quelle fréquence, en hypercare comme en run. Il renvoie à l'indicateur « files d'interfaces en erreur » du tableau de bord d'hypercare (US-085).
+- [ ] Un bloc « Le piège du partenaire externe » : son calendrier de tests et de bascule n'est pas celui du programme.
+- [ ] Sur téléphone, les blocs s'empilent sous la carte, sans défilement horizontal.
+
+Journal
+- 2026-12-01 · po · story créée depuis le sujet 5 de [contenus/manques-portail.md](contenus/manques-portail.md), points 3, 4, 5 et 6 ; découpée de US-093 pour tenir en une session
+
+### US-095 · Schéma « De l'utilisateur à l'écran » : rôles et séparation des tâches
+- Statut : Prête pour maquette
+- Priorité : moyenne (proposée)
+- Taille : L
+- Maquette nécessaire : oui (`maquettes/demarrer-recette.html`)
+- Dépend de : US-089 ; dossier de l'expert SAP du sujet 9
+- Sert : B-012
+
+En tant que chef de projet qui ne veut pas d'un magasinier bloqué le lundi matin, je veux voir comment un utilisateur reçoit ses droits, et ce qu'est un conflit de séparation des tâches, afin de suivre le chantier des autorisations sans être technicien.
+
+Critères d'acceptation
+- [ ] Une page française existe dans `schemas/`, avec l'en-tête commun, le fil d'Ariane, le sélecteur FR / EN et le glossaire. Contenu en JSON dans la page, repris du dossier du sujet 9.
+- [ ] Trois colonnes reliées : personnes, rôles métier, droits (quelles applications, sur quelles divisions ou quels entrepôts). Au moins trois personnes du dossier : magasinier, acheteur, comptable fournisseurs.
+- [ ] Les droits citent les niveaux de la structure organisationnelle avec les mots du lot 7 (division, numéro d'entrepôt), avec un lien vers le schéma de la structure organisationnelle.
+- [ ] Clic, Entrée ou Espace sur une personne, un rôle ou un droit : popup aux rubriques du dossier, dont « Pour le DP ». Précédent / Suivant parcourent les éléments de la colonne.
+- [ ] Un conflit de séparation des tâches (**SoD**) est montré : un même utilisateur qui crée un fournisseur et paie sa facture. Il est marqué en `--c4` et dit en mots, lisible sans la couleur.
+- [ ] Exemple fil rouge Ternova (fictif) : le rôle « Magasinier réception » donne l'application de réception pour la division et le numéro d'entrepôt du site, pas les autres ; en UAT, le testeur l'utilise avec ce rôle, pas avec un compte à droits complets. Repère ambre.
+- [ ] Sur téléphone, les trois colonnes deviennent une liste par personne (personne, puis ses rôles, puis ses droits) ; chaque ligne a 40 px de haut au moins.
+- [ ] Chaque lien entre colonnes est dit en mots pour les lecteurs d'écran (par exemple « Magasinier réception : rôle Réception, division du site »).
+
+Journal
+- 2026-12-01 · po · story créée depuis le sujet 9 de [contenus/manques-portail.md](contenus/manques-portail.md), points 1 et 2 (forme suggérée : schéma « de l'utilisateur à l'écran », flèche rouge pour le conflit)
+
+### US-096 · Autorisations : calendrier du chantier, S/4HANA et outils
+- Statut : Prête pour maquette
+- Priorité : moyenne (proposée)
+- Taille : M
+- Maquette nécessaire : oui (`maquettes/demarrer-recette.html`)
+- Dépend de : US-095
+- Sert : B-012
+
+En tant que chef de projet qui voit le chantier des rôles chiffré trop bas et lancé trop tard, je veux savoir quand chaque étape doit être faite afin de l'exiger dans le planning.
+
+Critères d'acceptation
+- [ ] Sur la page de US-095, une ligne de temps simple montre le calendrier du dossier : conception en Explore, construction en Realize, tests avec les rôles réels en UAT, attribution avant la bascule. Chaque étape dit le risque si elle glisse.
+- [ ] Un bloc « Ce qui change en S/4HANA » : rôles et catalogues Fiori (**Business Roles / Business Catalogs**) en plus des rôles classiques ; décision « qui garde SAP GUI », avec un lien vers la rangée 3 du schéma « ECC et S/4HANA en un coup d'œil » (pas de texte recopié).
+- [ ] Un bloc « Les outils en un mot » : **GRC** Access Control et son successeur annoncé, gestion des identités. SAP Access Control 12.0 (fin 2027, étendue fin 2030), le successeur « SAP GRC for SAP HANA » et la fin de SAP Identity Management sont affichés « à vérifier » tant que le dossier les marque ainsi.
+- [ ] Un lien renvoie à la frise de bascule (US-084), à l'étape où les rôles sont attribués, si le dossier la nomme.
+- [ ] Sur téléphone, la ligne de temps devient une liste verticale, sans défilement horizontal.
+
+Journal
+- 2026-12-01 · po · story créée depuis le sujet 9 de [contenus/manques-portail.md](contenus/manques-portail.md), points 3, 4 et 5 ; découpée de US-095 pour tenir en une session
+
+### US-097 · Accueil : place des pages du sous-lot 8b
+- Statut : Prête pour maquette
+- Priorité : moyenne (proposée)
+- Taille : S
+- Maquette nécessaire : oui (`maquettes/demarrer-recette.html`, ou reprise de la place validée pour US-086)
+- Dépend de : US-086, US-090, US-093, US-095
+- Sert : B-006, B-012, B-001
+
+En tant que chef de projet qui arrive sur l'accueil, je veux trouver la recette, les interfaces et les autorisations à côté de la bascule afin de voir d'un coup tous les chantiers qui font échouer un démarrage.
+
+Critères d'acceptation
+- [ ] Les trois pages (recette, interfaces, autorisations) sont déclarées dans `documents.json`, titres et descriptions FR et EN, et rangées à la place retenue pour US-086, dans l'ordre : recette, interfaces, autorisations.
+- [ ] Les fils d'Ariane des trois pages ramènent à cette section.
+- [ ] Le compteur de la section et les chiffres du bandeau d'accueil comptent les nouveaux supports.
+- [ ] Les termes de US-089 citent la clé de la page qui les emploie.
+- [ ] Aperçus `apercus/<clé>.jpg` des trois pages.
+- [ ] À 375 px, aucun défilement horizontal, FR et EN. Captures de référence de l'accueil refaites.
+- [ ] `CLAUDE.md` à jour : les nouvelles pages et leur format de contenu.
+
+Journal
+- 2026-12-01 · po · story créée ; dépend de la place choisie pour US-086 (Q3 du lot)
+
+### Bloc C · Anglais
+
+Mêmes règles que le bloc C du sous-lot 8a.
+
+### US-098 · Tableau de bord de recette en anglais
+- Statut : À affiner
+- Priorité : moyenne (proposée)
+- Taille : M
+- Maquette nécessaire : non (traduction ; mise en page de US-090 à US-092)
+- Dépend de : US-090, US-091, US-092, US-089
+- Sert : B-006, B-001
+
+En tant que visiteur anglophone, je veux la page de recette en anglais afin de lire un suivi de tests avec une équipe internationale.
+
+Critères d'acceptation
+- [ ] La page existe en anglais (`-en.html`), construite comme le français, textes du dossier du sujet 6.
+- [ ] Les liens des scénarios ouvrent les flux anglais, à la même étape (`?etape=N`).
+- [ ] Les mentions « fictif » et « dépend du projet » ont leur équivalent anglais ; textes d'interface dans `en.json`.
+- [ ] Les textes équivalents des graphiques pour les lecteurs d'écran sont en anglais.
+- [ ] `documents.json` : version anglaise déclarée, carte d'accueil en anglais. Aperçu anglais.
+- [ ] Vérifié à 375 px et à 1440 px, clair et sombre : aucun débordement. Captures de référence anglaises ajoutées.
+
+Journal
+- 2026-12-01 · po · story créée ; sans maquette propre, peut passer en « Validée » sur accord de Walid (règle Q7 du lot 5)
+
+### US-099 · Carte des interfaces en anglais
+- Statut : À affiner
+- Priorité : moyenne (proposée)
+- Taille : M
+- Maquette nécessaire : non (traduction ; mise en page de US-093 et US-094)
+- Dépend de : US-093, US-094, US-089
+- Sert : B-012, B-001
+
+En tant que visiteur anglophone, je veux la carte des interfaces en anglais afin de préparer une revue d'intégration avec une équipe internationale.
+
+Critères d'acceptation
+- [ ] La page existe en anglais (`-en.html`), construite comme le français, textes du dossier du sujet 5.
+- [ ] Les mentions « à vérifier » (PI/PO après 2030, numéro d'article à 40 caractères) ont leur équivalent anglais ; textes d'interface dans `en.json`.
+- [ ] Les liens vers l'hypercare et le glossaire ouvrent les versions anglaises.
+- [ ] `documents.json` : version anglaise déclarée, carte d'accueil en anglais. Aperçu anglais.
+- [ ] Vérifié à 375 px et à 1440 px, clair et sombre : aucun débordement. Captures de référence anglaises ajoutées.
+
+Journal
+- 2026-12-01 · po · story créée ; sans maquette propre, peut passer en « Validée » sur accord de Walid (règle Q7 du lot 5)
+
+### US-100 · Autorisations en anglais
+- Statut : À affiner
+- Priorité : moyenne (proposée)
+- Taille : M
+- Maquette nécessaire : non (traduction ; mise en page de US-095 et US-096)
+- Dépend de : US-095, US-096, US-089
+- Sert : B-012, B-001
+
+En tant que visiteur anglophone, je veux le schéma « From user to screen » en anglais afin de suivre une revue des rôles avec une équipe internationale.
+
+Critères d'acceptation
+- [ ] La page existe en anglais (`-en.html`), construite comme le français, textes du dossier du sujet 9.
+- [ ] Les liens vers « Organizational structure », « ECC and S/4HANA at a glance » (rangée 3) et la frise de bascule ouvrent les pages anglaises (noms exacts des pages anglaises).
+- [ ] Les mentions « à vérifier » (Access Control, successeur, Identity Management) ont leur équivalent anglais ; textes d'interface dans `en.json`.
+- [ ] `documents.json` : version anglaise déclarée, carte d'accueil en anglais. Aperçu anglais.
+- [ ] Vérifié à 375 px et à 1440 px, clair et sombre : aucun débordement. Captures de référence anglaises ajoutées.
+
+Journal
+- 2026-12-01 · po · story créée ; sans maquette propre, peut passer en « Validée » sur accord de Walid (règle Q7 du lot 5)
+
+### Questions du lot 8 (tranchées par Walid le 01/12/2026)
+
+Réponses de Walid, avec la validation de la maquette du sous-lot 8a ([`maquettes/demarrer-bascule.html`](maquettes/demarrer-bascule.html)), toutes recommandations retenues :
+- Q1 · Oui : B-012 inscrit dans `besoins.md`, importance « vital ».
+- Q2 · Deux sous-lots, 8a puis 8b.
+- Q3 · Variante A : nouvelle section « Démarrer sans casse » après « Les scénarios de mise en œuvre » (clé `demarrer`), sans pastille « Nouveau ».
+- Q4 · Une seule ligne de temps de bascule en trois segments (jours, heures du week-end, semaines d'hypercare), variante A. Elle va de J-28 à J+28 (dossier), pas de J-15 à J+30.
+- Q5 · Liste imprimable des données ouvertes, sans case à cocher.
+- Q6 · « Gel », « rôle », « interface » et les autres mots courants restent hors des liens automatiques.
+- Q7 · Publication par sous-lot, français et anglais ensemble.
+- Q8 · Oui : US-079, US-087, US-088 validées avec la maquette du sous-lot 8a. Pour le sous-lot 8b (US-089, US-098 à US-100), même règle avec la maquette de 8b.
+- Q9 · Composant commun des tuiles hypercare / recette, porté par l'hypercare (US-085) et repris par la recette (US-090).
+- Questions de la maquette : Q-A (migration en six cartes, flèche de retour, ligne des cycles, sans le gabarit des flux), Q-B (quatre pages), Q-C (axe variante A), Q-D (bascule hors de `frise.js`, US-080 réécrite), Q-E (accueil variante A), Q-F (liste imprimable), Q-G (les dossiers font foi là où ils diffèrent des stories) : recommandations retenues. Q-H (statut des tuiles « Interfaces en erreur » et « OTD ») : posée à l'expert SAP par la session principale ; ouverte.
+
+Texte des questions, pour mémoire :
+
+- Q1 · Besoin B-012 (texte proposé dans la note du lot) : l'inscrire dans `besoins.md`, et avec quelle importance ? Option recommandée : oui, « vital » (l'expert classe interfaces et autorisations « indispensables »).
+- Q2 · Découpage. Option recommandée : deux sous-lots publiés l'un après l'autre, 8a (migration, bascule, hypercare) puis 8b (recette, interfaces, autorisations). Autre option : l'ordre de l'expert (bascule, recette, interfaces, autorisations, puis migration) en un seul lot.
+- Q3 · Place sur l'accueil (avec l'ux-ui). Option A, recommandée : une nouvelle section « Démarrer sans casse », après « Scénarios de mise en œuvre » (ces pages détaillent les étapes de bascule et de tests des frises). Option B : répartir (migration dans « Les données de l'entreprise », frise de bascule dans « Scénarios de mise en œuvre », le reste dans une nouvelle section). Option C : nouvelle section, mais la migration reste dans « Les données de l'entreprise ».
+- Q4 · Frise de bascule. Option recommandée : une seule frise de J-15 à J+30, axe non proportionnel (créneaux libellés, zoom sur le week-end), dit en une ligne sous l'axe. Autre option : deux frises, « les deux semaines avant » et « le week-end heure par heure ».
+- Q5 · Liste à cocher des données ouvertes (US-082). Option recommandée : une liste simple, imprimable, sans case interactive (rien n'est mémorisé sans compte, B-004). Autre option : des cases cochables, non mémorisées.
+- Q6 · Liens automatiques du glossaire : les nouveaux termes qui sont aussi des mots courants (« rôle », « interface », « gel »…) restent hors des liens automatiques, comme au lot 7 (Q3). À confirmer.
+- Q7 · Publication. Option recommandée : par sous-lot, français et anglais ensemble (après US-088, puis après US-100). Autre option : tout le lot en une fois.
+- Q8 · Statuts. US-079, US-087, US-088, US-089, US-098 à US-100 n'ont pas de maquette propre : peuvent-elles passer en « Validée » avec la maquette de leur sous-lot, comme au lot 7 ?
+- Q9 · Composant commun des tableaux de bord. Le PO propose que l'hypercare (US-085) et la recette (US-090) partagent un même composant. Si Walid préfère sortir la recette en premier (B-006), US-090 porte le composant et US-085 le réutilise.
+
 ## Journal du backlog
 
 - 2026-11-24 · po · 18 stories créées (US-001 à US-018) depuis la demande de Walid « version anglaise du portail ». Lot 1 (US-001 à US-008) sans maquette ; lot 2 avec maquette pour US-009, US-010, US-012, US-013. Statut « À affiner » en attente des questions Q1 à Q8 et de l'inscription du besoin B-001 dans `besoins.md`. Suite : Walid répond aux questions et fixe les priorités ; le lot 1 peut démarrer par US-001 dès l'accord de Walid (pas de maquette).
@@ -2527,3 +3194,8 @@ Questions de la maquette ([maquettes/donnees.html](maquettes/donnees.html), ux-u
 - 2026-12-01 · expert-sap · contenus/donnees-organisation.md complété : champ s4Intro (introduction de « Ce qui change en S/4HANA ») et rollout.exemple (Nordval, site de Porto, codes fictifs), FR et EN. Q-D tranchée.
 - 2026-12-01 · session principale · Lot 7 développé (US-070 à US-078) : 27 termes ajoutés au glossaire, FR et EN (et non 14 : les pages mettent en gras tous les termes définis par l'expert), 358 termes ; trois pages schemas/donnees-*.html et leurs versions -en.html (shared/donnees.js, donnees.css) ; section d'accueil « Les données de l'entreprise » entre « De ECC à S/4HANA » et les flux, sans pastille « Nouveau » ; aperçus faits. verifier.mjs sans erreur ; pages testées au navigateur (popups, vues, test qui échoue, liens), 375 px sans défilement horizontal. En attente de l'accord de Walid pour publier.
 - 2026-12-01 · session principale · Lot 7 (US-070 à US-078) publié sur main avec l'accord de Walid.
+- 2026-12-01 · po · Lot 8 « Démarrer sans casse » créé : 22 stories (US-079 à US-100), sujets 3, 4, 6, 5 et 9 de [contenus/manques-portail.md](contenus/manques-portail.md), FR et EN. Deux sous-lots proposés : 8a (migration, bascule, hypercare, US-079 à US-088) puis 8b (recette, interfaces, autorisations, US-089 à US-100). Stories d'écran en « Prête pour maquette » (maquettes proposées : `maquettes/demarrer-bascule.html`, `maquettes/demarrer-recette.html`) ; glossaire et anglais en « À affiner ». Nouveau besoin B-012 proposé (interfaces, autorisations), à inscrire par la session principale après accord de Walid. « Couvert par » mis à jour pour B-003, B-005, B-006 et B-011. Contenu attendu des dossiers `contenus/demarrer-*.md` de l'expert SAP. Questions Q1 à Q9 pour Walid. Suite : réponses de Walid, puis maquette du sous-lot 8a par l'ux-ui.
+- 2026-12-01 · ux-ui · maquette du sous-lot 8a prête : [maquettes/demarrer-bascule.html](maquettes/demarrer-bascule.html), cinq écrans (migration et migrations à blanc, données ouvertes, bascule A / B, hypercare, accueil A / C), grand écran et téléphone 375 px, thème clair et sombre, textes des dossiers `contenus/demarrer-migration.md` et `demarrer-cutover.md` sans réécriture. Recommandations : migration en six cartes et flèche de retour, sans le gabarit des flux ; axe de la bascule en trois segments sur une ligne (variante A, Q4) ; bascule construite hors de `frise.js`, sur la popup commune (US-080 à réécrire) ; section d'accueil « Démarrer sans casse » après les scénarios (A, Q3) ; liste imprimable (A, Q5). Écarts stories / dossiers notés dans la maquette (Nordval au lieu de Calvane pour la migration, J-28 à J+28, six indicateurs, 1 240 vannes). US-080 à US-086 en « Maquette prête ». Questions Q-A à Q-H dans la maquette. Suite : validation de Walid.
+- 2026-12-01 · po · Sous-lot 8a : Walid a validé la maquette [maquettes/demarrer-bascule.html](maquettes/demarrer-bascule.html) avec toutes les recommandations et tranché Q1 à Q9 du lot et Q-A à Q-G de la maquette. US-079 à US-088 réécrites sur la maquette et les dossiers `contenus/demarrer-migration.md` et `demarrer-cutover.md` (Nordval pour la migration, 22 % / 4 % / 0,5 %, 360 vannes ; J-28 à J+28, 1 240 vannes, six indicateurs d'hypercare ; pas de tableau « en fiches »), puis passées en « Validée ». Quatre pages `schemas/demarrer-*.html` (et `-en.html`), clés `mig8`, `dov`, `basc`, `hyp`, script commun `shared/demarrer.js` créé par US-081. US-080 devient le composant « ligne de temps de la bascule » (hors de `frise.js`) ; US-084 devient une page, plus une frise ; les outils passent de US-081 à US-083. B-012 inscrit dans `besoins.md` (vital) ; « Couvert par » de B-003 complété (US-080). Sous-lot 8b : SIT et Q6 notés dans US-089 et US-090, statuts inchangés. Ouvert : Q-H (statut de deux tuiles d'hypercare), posée à l'expert SAP ; elle bloque le passage de US-085 en « À tester ». Suite : session principale, US-079, puis US-081.
+- 2026-12-01 · expert-sap · Q-H tranchée dans [contenus/demarrer-cutover.md](contenus/demarrer-cutover.md) : nouveaux champs `statut` (`alerte` / `normal`) et `statutTexte` (FR, EN) sur les six indicateurs d'hypercare. Semaine 1 : alerte pour livraisons bloquées, tâches en attente, interfaces (22 messages en erreur depuis lundi sur un flux client) et OTD (91 %, sous 95 % chaque jour) ; sous le seuil pour écarts de stock et tickets. Décision de Walid reportée dans [contenus/demarrer-tests.md](contenus/demarrer-tests.md) (SIT : intégrateur avec les key users ; UAT, aussi appelée BAT : métier) ; ligne « à signaler à Walid » retirée. Suite : la maquette peut afficher le statut de chaque tuile.
+- 2026-12-01 · session principale · Sous-lot 8a développé (US-079 à US-088), FR et EN : `schemas/demarrer-migration`, `demarrer-donnees-ouvertes`, `demarrer-bascule`, `demarrer-hypercare` (+ `-en`), `shared/demarrer.js` et `demarrer.css`, clés `mig8`, `dov`, `basc`, `hyp` (+ `EN`), section d'accueil `demarrer` après les scénarios, aperçus. Glossaire : 8 termes (366 au total) ; Gel et Freeze ajoutés à `EXCLUS`. Q-H appliquée : 4 tuiles sur 6 en alerte, `statutTexte` en tête de popup. Aperçus d'accueil : captures des pages, comme les autres schémas. Contrôle : popups, Précédent / Suivant, filtre, 375 px sans débordement, `verifier.mjs` sans erreur. Non publié : en attente de l'accord de Walid.

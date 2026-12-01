@@ -53,7 +53,7 @@ Suivi
 ### B-003 · Mes questions de comité, prêtes en trente secondes
 - Source : persona-pm
 - Importance : vital
-- Couvert par : US-040 à US-048
+- Couvert par : US-040 à US-048 ; US-080, US-084, US-085 (bascule et hypercare, lot 8)
 
 Situation : comité de pilotage demain matin. L'intégrateur présente l'avancement d'Explore et dit « fit-to-standard terminé à 90 % ». Je révise le soir, sur téléphone.
 Ce qui bloque : les risques et parades existent, mais dispersés dans les popups des frises, étape par étape, et dans la simulation d'entretien en PDF. Je ne sais pas les retrouver vite. Je ne sais pas quelles questions poser pour vérifier que ce « 90 % » est réel.
@@ -77,7 +77,7 @@ Suivi
 ### B-005 · Des ordres de grandeur pour challenger un planning et un budget
 - Source : persona-pm
 - Importance : important
-- Couvert par :
+- Couvert par : US-079 à US-086, US-088 (migration, bascule, hypercare, lot 8) ; US-090, US-091 (recette, lot 8)
 
 Situation : l'intégrateur me présente un planning de bascule et un chiffrage. Je dois les défendre ou les contester devant le sponsor.
 Ce qui bloque : les exemples fil rouge donnent des chiffres, mais ils sont fictifs, et c'est normal. Je n'ai aucun repère pour dire « c'est court » ou « c'est cher » : combien de migrations à blanc, combien de répétitions de bascule, quelle part de l'effort sur les tests, quelle durée d'hypercare. Je ne sais pas non plus ce qui est une règle reconnue et ce qui dépend du projet.
@@ -89,7 +89,7 @@ Suivi
 ### B-006 · Comprendre une recette qui dérape
 - Source : persona-pm
 - Importance : important
-- Couvert par :
+- Couvert par : US-089 à US-092, US-097, US-098 (recette, lot 8)
 
 Situation : en Realize, le responsable de tests me montre un tableau d'anomalies. Le nombre d'anomalies ouvertes monte, la date de fin de recette ne bouge pas.
 Ce qui bloque : le glossaire définit SIT, UAT, sévérité, critères d'entrée et de sortie. Mais je ne sais pas lire un tableau de bord de recette : quels indicateurs regarder, quelle tendance doit m'inquiéter, quand dire stop.
@@ -151,7 +151,7 @@ Suivi
 ### B-011 · Comprendre les données sur lesquelles tournent les flux
 - Source : Walid (choix du lot « Données » le 01/12/2026, sur l'inventaire de l'expert SAP)
 - Importance : vital (Walid, 01/12/2026)
-- Couvert par : US-070 à US-078
+- Couvert par : US-070 à US-078 ; US-079, US-081 à US-083, US-086, US-087 (migration des données, lot 8)
 
 Situation : atelier de conception, comité d'architecture, cadrage de la migration, préparation d'un roll-out. Les consultants parlent de société, de division, de magasin, de fiche article, de données de base et de paramétrage.
 Ce qui bloque : le portail montre la vanne qui bouge dans les flux, pas sa fiche ni la charpente de l'entreprise. Aucun de ces mots n'est défini dans le glossaire. Je ne sais pas ce qui se migre, ce qui se paramètre, ce qui coûte cher à changer, ni pourquoi un test échoue « alors que le paramétrage est bon ».
@@ -160,3 +160,16 @@ Ce que je voudrais pouvoir faire : distinguer les familles de données, voir com
 Suivi
 - 2026-12-01 · po · besoin proposé dans `backlog.md` (lot 7)
 - 2026-12-01 · session principale · inscrit avec l'accord de Walid, importance « vital »
+
+### B-012 · Voir venir ce qui fait échouer un démarrage
+- Source : Walid (lancement du lot « Démarrer sans casse » le 01/12/2026, sur l'inventaire de l'expert SAP)
+- Importance : vital (Walid, 01/12/2026)
+- Couvert par : US-089, US-093 à US-097, US-099, US-100 (interfaces et autorisations, sous-lot 8b)
+
+Situation : Realize, préparation de la bascule, comité go / no-go. L'intégrateur dit « les interfaces sont prêtes » et « les rôles seront attribués la semaine du démarrage ».
+Ce qui bloque : je ne sais pas combien d'interfaces compte mon domaine, qui les surveille, ni pourquoi un partenaire externe peut bloquer ma date. Je ne sais pas pourquoi un magasinier peut ne pas pouvoir confirmer une réception le lundi matin, ni ce qu'est un conflit de séparation des tâches.
+Ce que je voudrais pouvoir faire : voir les échanges de mon domaine et ce qui casse le plus souvent ; comprendre la chaîne utilisateur, rôle, droits ; savoir quand ces chantiers doivent être finis et quoi vérifier. En français et en anglais.
+
+Suivi
+- 2026-12-01 · po · besoin proposé dans `backlog.md` (lot 8)
+- 2026-12-01 · po · inscrit à la demande de la session principale, sur la décision de Walid (Q1 du lot 8), importance « vital »
