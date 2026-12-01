@@ -12,14 +12,8 @@
       "s2",
       "s3"
     ],
-    "flux": [
-      "p2p",
-      "inb",
-      "ptp",
-      "o2c",
-      "outb",
-      "r2r"
-    ],
+    "flux": ["p2p", "ptp", "o2c", "r2r"],
+    "zoom": ["inb", "outb"],
     "certification": [
       "act",
       "act2"
@@ -218,7 +212,7 @@
       "titre": "Réception et rangement",
       "description": "De l'annonce du fournisseur à la vanne sur son étagère.",
       "vueS4": true,
-      "zoom": true,
+      "zoom": "p2p",
       "fichier": "schemas/flux-reception.html",
       "langue": "fr",
       "versionEn": "inbEN"
@@ -268,7 +262,7 @@
       "titre": "Préparation et expédition",
       "description": "De la livraison demandée au camion qui part.",
       "vueS4": true,
-      "zoom": true,
+      "zoom": "o2c",
       "fichier": "schemas/flux-expedition.html",
       "langue": "fr",
       "versionEn": "outbEN"
@@ -366,7 +360,7 @@
       "titre": "Réception et rangement (EN)",
       "description": "Version anglaise du flux Réception et rangement.",
       "vueS4": true,
-      "zoom": true,
+      "zoom": "p2p",
       "fichier": "schemas/flux-reception-en.html",
       "langue": "en",
       "en": {
@@ -379,7 +373,7 @@
       "titre": "Préparation et expédition (EN)",
       "description": "Version anglaise du flux Préparation et expédition.",
       "vueS4": true,
-      "zoom": true,
+      "zoom": "o2c",
       "fichier": "schemas/flux-expedition-en.html",
       "langue": "en",
       "en": {

@@ -28,7 +28,7 @@ Ce fichier donne à Claude Code tout le contexte du projet. Le lire en entier av
 ## Structure actuelle
 
 ```
-index.html                 accueil : parcours conseillé, De ECC à S/4HANA, principaux flux logistiques, scénarios de mise en œuvre, certification SAP Activate, supports annexes
+index.html                 accueil : parcours conseillé, De ECC à S/4HANA, principaux flux logistiques, zoom sur l'entrepôt, scénarios de mise en œuvre, certification SAP Activate, supports annexes
 shared/theme.css           toutes les couleurs (clair, sombre), polices, tailles et rayons
 shared/polices/            IBM Plex Sans et Mono (woff2) et leur licence
 shared/entete.js           en-tête commun : logotype, fil d'Ariane, sélecteur FR / EN (data-entete sur chaque page)
@@ -76,7 +76,7 @@ Le site ne demande aucune compilation, mais il doit être servi par un serveur, 
 
 - `documents` : une entrée par support, sous une clé courte (`synth`, `mig`…). Champs : `type` (`deck`, `doc`, `frise`, `schema`, `act`, `prat`, libellés dans `shared/libelles/fr.json` sous `types`), `titre`, `description`, `fichier` (chemin depuis la racine du site), `langue` (`fr`, `en` ou `fr en`), `versionEn` (clé de la version anglaise), `en` (titre et description en anglais).
 - `vueS4` (facultatif) : `true` pour un flux qui a la vue « ECC → S/4HANA » ; sa carte d'accueil porte l'étiquette.
-- `accueil` : l'ordre des cartes dans les six sections de l'accueil (`parcours`, `ecc`, `flux`, `frises`, `certification`, `autres`), par clé. Une nouvelle section demande aussi son bloc dans `index.html`, ses libellés et son ancre dans `ANCRES` de `shared/entete.js`.
+- `accueil` : l'ordre des cartes dans les sept sections de l'accueil (`parcours`, `ecc`, `flux`, `zoom`, `frises`, `certification`, `autres`), par clé. Le champ `zoom` d'un document (`p2p` ou `o2c`) dit de quel flux il est le détail (étiquette « Détail de P2P »). Une nouvelle section demande aussi son bloc dans `index.html`, ses libellés et son ancre dans `ANCRES` de `shared/entete.js`.
 
 Ajouter un document :
 

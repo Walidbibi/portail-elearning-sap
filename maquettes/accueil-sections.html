@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maquette · Accueil : une section « Zoom sur l'entrepôt » (A / B)</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+/* Maquette statique de l'accueil : zooms d'entrepôt sortis des flux (A), puis sections regroupées par intention (B).
+   Couleurs, tailles et rayons : uniquement les variables de shared/theme.css. Styles des cartes repris d'index.html. */
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.inner{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ---------- habillage de la maquette ---------- */
+.mq{padding-top:16px;padding-bottom:16px}
+.mq-banner{border:1px dashed var(--k-act);background:var(--aibg);border-radius:var(--r-14);padding:14px 16px}
+.mq-tag{font:500 var(--t-12) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--aiink)}
+.mq-banner h1{font-size:var(--t-20);line-height:1.25;margin:4px 0 8px}
+.mq-banner p,.mq-banner li{font-size:var(--t-14);margin:0 0 6px;max-width:92ch}
+.mq-banner ul{margin:0 0 8px;padding-left:18px}
+.mq-banner h2{font:500 var(--t-12) var(--mono);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mq-banner details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:var(--t-14);font-weight:600}
+.mq-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px;font-size:var(--t-13);color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r-6);overflow:hidden;background:var(--surface)}
+.seg button{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;padding:0 14px;display:inline-flex;align-items:center;font-size:var(--t-14);font-weight:600;color:var(--ink)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.seg button:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.mq-ar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:var(--t-13);margin:4px 0 8px}
+.mq-ar dt{font-family:var(--mono);color:var(--muted)}
+.mq-ar dd{margin:0;overflow-wrap:anywhere}
+.mq-ar code,.mq-banner code{font-family:var(--mono);font-size:var(--t-12)}
+.mq-var{font:500 var(--t-12) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--aiink);border:1px dashed var(--k-act);border-radius:var(--r-pastille);padding:0 8px;line-height:20px;margin-left:6px}
+
+/* ---------- en-tête simplifié de Jalon ---------- */
+.ent{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;font-size:var(--t-14);border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:var(--t-17)}
+.logo i{width:12px;height:12px;background:var(--jalon);transform:rotate(45deg);display:inline-block}
+.lg{margin-left:auto;font:500 var(--t-12) var(--mono);color:var(--muted)}
+
+/* ---------- bandeau d'entrée (index.html) ---------- */
+.hero{background:var(--marque);color:var(--marque-texte);border-bottom:1px solid var(--marque-trait);position:relative;overflow:hidden}
+.hero .inner{padding-top:36px;padding-bottom:30px;position:relative}
+.hero .ey{font-family:var(--mono);font-size:var(--t-12);letter-spacing:.08em;text-transform:uppercase;color:var(--jalon-clair)}
+.hero h1{font-size:var(--t-32);line-height:1.15;margin:8px 0 10px;max-width:22ch;text-wrap:balance}
+.hero p{color:var(--marque-doux);max-width:60ch;margin:0 0 18px}
+.hero .court{display:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--r-6);font:inherit;font-weight:600;font-size:var(--t-15);text-decoration:none;cursor:pointer;border:0}
+.btn:focus-visible{outline:3px solid var(--jalon-clair);outline-offset:2px}
+.btn.p{background:var(--marque-texte);color:var(--marque)}
+.hero .stats{font-family:var(--mono);font-size:var(--t-12);letter-spacing:.06em;text-transform:uppercase;color:var(--marque-doux);margin-top:18px}
+.hero .rail{position:absolute;right:16px;bottom:22px;width:160px;height:54px}
+.rail .tr{stroke:var(--marque-trait);fill:none;stroke-width:2}.rail .tr.v{fill:var(--marque)}.rail .jl{fill:var(--jalon-clair)}
+@media (max-width:900px){.hero .rail{display:none}}
+
+/* ---------- sections (index.html) ---------- */
+main{padding-bottom:24px}
+.sec{container-type:inline-size}
+h2.st{font-size:var(--t-24);line-height:1.25;margin:34px 0 2px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;text-wrap:balance}
+h2.st .ct{font-family:var(--mono);font-size:var(--t-12);font-weight:500;color:var(--muted);letter-spacing:.06em}
+.sub{color:var(--muted);margin:0 0 14px;font-size:var(--t-14);max-width:80ch}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.g4>li{display:flex;min-width:0}
+@container (max-width:820px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+@container (max-width:720px){.g2{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-10);overflow:hidden;min-width:0;width:100%;transition:border-color .12s}
+.card:hover{border-color:var(--kc)}
+.card:focus-visible,.rows a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.thumb{display:block;aspect-ratio:16/10;background:var(--mat);padding:10px 10px 0;overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:4px 4px 0 0;box-shadow:var(--shadow);filter:var(--filtre-apercu)}
+.cb{display:block;padding:12px 14px 14px;min-width:0}
+.kl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.step{font-family:var(--mono);font-size:var(--t-12);font-weight:500;color:var(--surface);background:var(--ink);border-radius:var(--r-pastille);min-width:26px;height:22px;display:inline-grid;place-items:center;padding:0 7px;flex:none}
+.step.tel{display:none}
+.kind{font-family:var(--mono);font-size:var(--t-12);letter-spacing:.06em;text-transform:uppercase;color:var(--kc)}
+.card b{display:block;font-size:var(--t-15);line-height:1.35;margin:4px 0 2px}
+.card .d{display:block;color:var(--muted);font-size:var(--t-14);line-height:1.45}
+.k-schema{--kc:var(--k-doc)}.k-deck{--kc:var(--k-deck)}.k-doc{--kc:var(--k-doc)}.k-frise{--kc:var(--k-frise)}.k-act{--kc:var(--k-act)}.k-prat{--kc:var(--k-prat)}
+.fthumb{display:flex;flex-direction:column;justify-content:center;gap:8px;aspect-ratio:16/10;background:var(--mat);padding:14px;border-bottom:1px solid var(--line)}
+.fthumb .ph{display:flex;gap:2px}
+.fthumb .ph i{display:grid;place-items:center;height:20px;border-radius:3px;font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ph-ink);overflow:hidden;white-space:nowrap;min-width:0}
+.card .exemple{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:var(--t-13);color:var(--muted);line-height:1.4}
+.rows{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r-10);background:var(--surface);overflow:hidden}
+.rows li+li{border-top:1px solid var(--line)}
+.rows a{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;text-decoration:none}
+.rows a:hover{background:var(--soft)}
+.rows .kind{width:120px;flex:none}
+.rows .t{flex:1;min-width:0}
+.rows .t b{display:block;font-size:var(--t-15);line-height:1.3}
+.rows .t span.d{display:block;color:var(--muted);font-size:var(--t-13);line-height:1.4}
+.rows .go{color:var(--muted);font-size:18px}
+.new{font-family:var(--mono);font-size:var(--t-12);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:var(--r-pastille);padding:0 8px;line-height:20px}
+.pas{margin:12px 0 0;font-size:var(--t-14)}
+.pas a{color:var(--accent);font-weight:600;display:inline-block;padding:10px 0;margin:-10px 0}
+.bas{align-self:flex-start;display:inline-block;margin-top:6px;font-family:var(--mono);font-size:var(--t-12);color:var(--c1);border:1px solid var(--c1);border-radius:var(--r-pastille);padding:0 8px;line-height:20px}
+[id]{scroll-margin-top:90px}
+
+/* ---------- NOUVEAU : section « Zoom sur l'entrepôt » ---------- */
+/* Deux cartes couchées (aperçu à gauche) : la section se distingue des flux et remplit la largeur sans colonnes vides. */
+.g4.zoomg{grid-template-columns:repeat(2,minmax(0,1fr))}
+@container (max-width:720px){.g4.zoomg{grid-template-columns:1fr}}
+.zoomg .card{flex-direction:row}
+.zoomg .thumb{width:42%;flex:none;aspect-ratio:auto;min-height:150px;border-bottom:0;border-right:1px solid var(--line)}
+.kl .de{font-family:var(--mono);font-size:var(--t-12);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:var(--r-pastille);padding:0 8px;line-height:20px}
+
+/* ---------- NOUVEAU (variante B) : intertitres de groupe ---------- */
+.grp{display:flex;align-items:center;gap:12px;margin:46px 0 -14px;font-family:var(--mono);font-size:var(--t-13);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.grp .n{color:var(--ink)}
+.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+.grp:first-child{margin-top:30px}
+body.b-ordre .grp{display:none}
+
+/* pied de page */
+.foot{margin-top:36px;padding:16px 0 28px;border-top:1px solid var(--line);font-size:var(--t-13);color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.foot p{margin:0;max-width:70ch}
+.foot .marque{font-size:var(--t-12)}
+
+/* ---------- téléphone (index.html), plus la section entrepôt ---------- */
+@media (max-width:560px){
+  .hero .inner{padding-top:22px;padding-bottom:20px}
+  .hero h1{font-size:26px;line-height:1.2;margin:6px 0 8px}
+  .hero p{font-size:var(--t-14);margin-bottom:14px}
+  .hero .long,.hero .stats{display:none}
+  .hero .court{display:block}
+  .hero .btn.p{width:100%;justify-content:center}
+  h2.st{font-size:var(--t-20);margin-top:24px}
+  .sub{font-size:var(--t-13);margin-bottom:10px}
+  .g4.parcours{display:block;border:1px solid var(--line);border-radius:var(--r-10);background:var(--surface);overflow:hidden}
+  .g4.parcours>li+li{border-top:1px solid var(--line)}
+  .parcours .card{flex-direction:row;align-items:center;gap:10px;border:0;border-radius:0;min-height:56px;padding:8px 12px}
+  .parcours .thumb{width:72px;min-height:0;aspect-ratio:16/10;flex:none;padding:4px 4px 0;border:0;border-radius:4px}
+  .parcours .cb{padding:0}
+  .parcours .kl .step,.parcours .d,.parcours .bas{display:none}
+  .parcours .step.tel{display:inline-grid}
+  .parcours .card b{font-size:var(--t-14);margin:0}
+  .g4.frises{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .frises .fthumb{padding:8px;gap:5px}
+  .frises .fthumb .ph i{height:12px;font-size:0}
+  .frises .card b{font-size:var(--t-14)}
+  .frises .card .d{display:none}
+  .rows a{flex-wrap:wrap;gap:0 12px}
+  .rows .kind{width:auto}
+  .rows .t span.d{display:none}
+  .grp{margin:32px 0 -10px;font-size:var(--t-12)}
+  .foot{display:block}.foot p+p{margin-top:8px}
+}
+</style>
+</head>
+<body>
+
+<div class="inner mq">
+  <div class="mq-banner">
+    <div class="mq-tag">Maquette · accueil, sections</div>
+    <h1>Sortir les deux zooms d'entrepôt des flux</h1>
+    <p>Ce qui change : « Principaux flux logistiques » ne garde que les quatre flux de bout en bout (P2P, Plan-to-Produce, O2C, R2R). Réception et rangement, Préparation et expédition passent dans une section à part, « Zoom sur l'entrepôt », juste après. Son introduction dit de quelle étape de P2P et d'O2C chaque zoom est le détail.</p>
+    <div class="mq-ctl">
+      <span>Variante</span>
+      <span class="seg" role="group" aria-label="Variante">
+        <button type="button" data-v="a" aria-pressed="true">A · section ajoutée</button>
+        <button type="button" data-v="b" aria-pressed="false">B · intertitres</button>
+        <button type="button" data-v="b-ordre" aria-pressed="false">B sans intertitres</button>
+      </span>
+    </div>
+    <details>
+      <summary>Choix faits, variantes écartées, ancres</summary>
+      <h2>Choix faits</h2>
+      <ul>
+        <li>Les zooms sont des cartes couchées (aperçu à gauche), deux par ligne. Elles se distinguent des flux et ne laissent pas deux colonnes vides.</li>
+        <li>La pastille « Zoom entrepôt » disparaît : la section le dit déjà. Elle est remplacée par « Détail de P2P » ou « Détail d'O2C ».</li>
+        <li>Le compteur des flux redevient « 4 flux » ; la nouvelle section affiche « 2 zooms ».</li>
+        <li>Variante B : intertitres en petites capitales mono, avec un trait. Ils ne prennent ni couleur ni ambre. Les titres de section restent identiques.</li>
+        <li>Variante B : la certification rejoint les scénarios sous « La méthode ». La simulation d'entretien passe sous « S'entraîner ».</li>
+      </ul>
+      <h2>Écarté</h2>
+      <ul>
+        <li>Placer chaque zoom sous la carte de son flux (colonne 1 sous P2P, colonne 3 sous O2C) : joli en grand écran, illisible en deux colonnes et sur téléphone.</li>
+        <li>Une sous-section dans « Flux », sans titre propre : on retombe dans le mélange actuel.</li>
+      </ul>
+      <h2>Fil d'Ariane et ancres (développement)</h2>
+      <dl class="mq-ar">
+        <dt>accueil</dt><dd>nouvelle clé <code>zoom</code> dans <code>documents.json</code> : <code>["inb","outb"]</code>, retirées de <code>flux</code></dd>
+        <dt>ANCRES</dt><dd><code>zoom:'entrepot'</code> dans <code>shared/entete.js</code>, après <code>flux</code></dd>
+        <dt>libellés</dt><dd><code>entete.zoom</code> : « Entrepôt » / « Warehouse » ; <code>accueil.zoomTitre</code> : « Zoom sur l'entrepôt » / « Warehouse close-up » ; <code>accueil.zoomSousTitre</code> ; <code>accueil.compteZooms</code></dd>
+        <dt>avant</dt><dd>Jalon / Flux / Réception et rangement</dd>
+        <dt>après</dt><dd>Jalon / Entrepôt / Réception et rangement</dd>
+        <dt>nettoyage</dt><dd><code>accueil.zoom</code> et <code>compteFluxZoom</code> deviennent inutiles ; les stats du bandeau comptent la section <code>zoom</code></dd>
+        <dt>B</dt><dd>aucun changement d'ancre ni de fil d'Ariane : les intertitres ne sont pas des sections du manifeste</dd>
+      </dl>
+    </details>
+  </div>
+</div>
+
+<header class="inner ent" aria-label="En-tête de Jalon (simplifié)">
+  <span class="logo"><i aria-hidden="true"></i>Jalon</span>
+  <span class="lg">FR / EN</span>
+</header>
+
+<section class="hero" aria-labelledby="titre">
+  <div class="inner">
+    <svg class="rail" viewBox="0 0 360 120" aria-hidden="true" focusable="false"><path class="tr" d="M0 60H360"/><rect class="tr v" x="52" y="52" width="16" height="16" transform="rotate(45 60 60)"/><rect class="tr v" x="142" y="52" width="16" height="16" transform="rotate(45 150 60)"/><rect class="jl" x="232" y="52" width="16" height="16" transform="rotate(45 240 60)"/><rect class="tr v" x="322" y="52" width="16" height="16" transform="rotate(45 330 60)"/></svg>
+    <div class="ey">Pour les directeurs de programme et chefs de projet</div>
+    <h1 id="titre">Piloter un programme SAP®, jalon par jalon.</h1>
+    <p class="long">Les supports pour comprendre et piloter un programme SAP, dans l'ordre où les lire. Le glossaire reste ouvert sur toutes les pages : tapez « / » pour chercher un terme.</p>
+    <p class="court">Les supports dans l'ordre où les lire. Un glossaire de 308 termes sur chaque page.</p>
+    <a class="btn p" href="#path">Commencer le parcours →</a>
+    <div class="stats">16 supports · 4 scénarios · 308 termes · FR / EN</div>
+  </div>
+</section>
+
+<main><div class="inner" id="page"></div></main>
+
+<script>
+// Contenu réel de documents.json (titres, descriptions), aperçus de apercus/<clé>.jpg
+const D={
+ synth:['deck','Formation SAP · Synthèse',"Le deck complet : modules, processus, gouvernance, tests, bascule, run, roll-out."],
+ mig:['deck','Migration ECC vers S/4HANA',"Ce qui change entre ECC et S/4HANA, et les chemins pour y aller."],
+ roles:['schema',"Les rôles d'un programme SAP","Qui fait quoi côté client et côté intégrateur, rôle par rôle, avec l'exemple de la vanne."],
+ fiche:['doc','Fiche de révision',"L'essentiel sur une page, à relire avant un entretien."],
+ s0:['schema',"ECC et S/4HANA en un coup d'œil","Six différences et le passage de l'un à l'autre."],
+ s2:['schema',"L'entrepôt : quelle cible pour LE-WM","Quatre options, trois questions, les échéances."],
+ s3:['schema','Disparaît, remplacé, obligatoire',"La liste à suivre en comité, avec l'effort."],
+ p2p:['schema','Procure-to-Pay (P2P)',"De la demande d'achat au paiement du fournisseur, étape par étape, avec les écritures comptables.",1],
+ ptp:['schema','Plan-to-Produce',"De la prévision de la demande au produit fini en stock, avec le coût de l'ordre de fabrication."],
+ o2c:['schema','Order-to-Cash (O2C)',"De la commande du client à l'encaissement, avec la marge et les écritures comptables.",1],
+ r2r:['schema','Record-to-Report (R2R)',"De l'écriture comptable au bilan : la clôture du mois, qui reçoit tous les autres flux."],
+ inb:['schema','Réception et rangement',"De l'annonce du fournisseur à la vanne sur son étagère.",1,'Détail de P2P'],
+ outb:['schema','Préparation et expédition',"De la livraison demandée au camion qui part.",1,"Détail d'O2C"],
+ act:['act','ACT100 · Livre de révision',"SAP Activate : les 7 chapitres en un seul document, à imprimer."],
+ act2:['act','ACT200 · Livre de révision',"SAP Activate Agile : le livre de révision complet."],
+ simu:['prat',"Simulation d'entretien","Les questions types et les bonnes réponses, dont les seuils d'alerte."]
+};
+const TYPES={deck:'Deck',doc:'Doc',schema:'Schéma',act:'Certification',prat:'Pratique',frise:'Scénario'};
+// frises : phases, étendues (mois) et couleurs tirées de frises/<nom>.json
+const F={
+ rollout:['Roll-out','Déployer un core model site par site : Diagnose, Adjust, Deploy.',['Cadrage','Diagnose','Adjust','Deploy','Run'],[1,2,4.3,.85,1.85],[0,2,3,4,5],'Nordval (fictif), entrepôt de Porto'],
+ green:['Greenfield',"Nouvelle implémentation à partir du standard.",['Discover','Prepare','Explore','Realize','Deploy','Run'],[1,2,3,7,2.1,1.9],[0,1,2,3,4,5],'Calvane (fictif), fabricant de pompes'],
+ brown:['Brownfield',"Conversion du système ECC existant.",['Discover','Prepare','Explore','Realize','Deploy','Run'],[1,1.5,2.5,5.5,1.6,1.9],[0,1,2,3,4,5],'Ternova (fictif), distributeur de pièces'],
+ blue:['Bluefield',"Transition sélective : garder une partie, reconcevoir le reste.",['Discover','Prepare','Explore','Realize','Deploy','Run'],[1,1.8,2.7,6,1.6,1.9],[0,1,2,3,4,5],'Alvéa (fictif), groupe agroalimentaire']
+};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const kind=t=>`<span class="kind">${TYPES[t]}</span>`;
+const img=k=>`<span class="thumb"><img src="../apercus/${k}.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>`;
+const numero=(k,i)=>{const [t,ti,de]=D[k];return `<li><a class="card k-${t}" href="#"><span class="step tel">${i+1}</span>${img(k)}<span class="cb"><span class="kl"><span class="step">${i+1}</span>${kind(t)}</span><b>${esc(ti)}</b><span class="d">${esc(de)}</span></span></a></li>`;};
+const carte=k=>{const [t,ti,de,s4,detail]=D[k];return `<li><a class="card k-${t}" href="#">${img(k)}<span class="cb"><span class="kl">${kind(t)}${detail?`<span class="de">${esc(detail)}</span>`:''}</span><b>${esc(ti)}</b><span class="d">${esc(de)}</span>${s4?'<span class="bas">ECC → S/4HANA</span>':''}</span></a></li>`;};
+const ligne=k=>{const [t,ti,de]=D[k];return `<li><a class="k-${t}" href="#">${kind(t)}<span class="t"><b>${esc(ti)}</b><span class="d">${esc(de)}</span></span><span class="go" aria-hidden="true">→</span></a></li>`;};
+const frise=k=>{const [ti,de,ph,et,co,ex]=F[k];const tot=et.reduce((a,b)=>a+b,0);
+  return `<a class="card k-frise" href="#"><span class="fthumb" aria-hidden="true"><span class="ph">${ph.map((n,j)=>`<i style="flex:${Math.max(et[j],.6)};background:var(--c${co[j]})">${et[j]/tot>=.3?n:''}</i>`).join('')}</span></span><span class="cb"><span class="kl">${kind('frise')}</span><b>${ti}</b><span class="d">${esc(de)}</span><span class="exemple">Exemple : ${esc(ex)}</span></span></a>`;};
+const titre=(id,txt,ct,extra='')=>`<h2 class="st" id="${id}"><span>${txt}</span>${ct?`<span class="ct">${ct}</span>`:''}${extra}</h2>`;
+
+const S={
+ parcours:()=>`<section class="sec">${titre('t-parcours','Parcours conseillé','4 étapes')}<p class="sub">Du plus général au plus opérationnel.</p><ol class="g4 parcours" id="path">${['synth','mig','roles','fiche'].map(numero).join('')}</ol></section>`,
+ ecc:()=>`<section class="sec">${titre('t-ecc','De ECC à S/4HANA','3 schémas','<span class="new">Nouveau</span>')}<p class="sub">Ce qui change quand on passe d'ECC à S/4HANA, vu du domaine logistique.</p><ul class="g4 parcours" id="passage">${['s0','s2','s3'].map(carte).join('')}</ul><p class="pas">Étape par étape : ouvrez <a href="#">Procure-to-Pay (P2P)</a> ou <a href="#">Order-to-Cash (O2C)</a> et choisissez la vue « ECC → S/4HANA ».</p></section>`,
+ flux:()=>`<section class="sec">${titre('t-flux','Principaux flux logistiques','4 flux')}<p class="sub">Les quatre grands flux d'un ERP SAP, étape par étape : qui agit, quel document naît, quelle écriture comptable suit.</p><ul class="g4 parcours" id="flux">${['p2p','ptp','o2c','r2r'].map(carte).join('')}</ul></section>`,
+ zoom:()=>`<section class="sec">${titre('t-zoom',"Zoom sur l'entrepôt",'2 zooms','<span class="mq-var">Nouveau dans la maquette</span>')}<p class="sub">Deux flux vus de l'intérieur de l'entrepôt. « Réception et rangement » détaille l'étape « Réception de la marchandise » de P2P. « Préparation et expédition » détaille les étapes « Livraison sortante » et « Préparation et sortie » d'O2C.</p><ul class="g4 parcours zoomg" id="entrepot">${['inb','outb'].map(carte).join('')}</ul></section>`,
+ frises:()=>`<section class="sec">${titre('t-frises','Les scénarios de mise en œuvre','4 scénarios')}<p class="sub">Les quatre façons de mener un projet SAP, chacune sur une chronologie, avec un exemple fil rouge, l'apport de l'IA et les risques d'échec.</p><div class="g4 frises" id="frises">${['rollout','green','brown','blue'].map(frise).join('')}</div></section>`,
+ certif:()=>`<section>${titre('t-certif','Certification SAP Activate')}<p class="sub">Les livres de révision des certifications ACT100 et ACT200.</p><ul class="rows" id="certification">${['act','act2'].map(ligne).join('')}</ul></section>`,
+ autres:(sansTitre)=>`<section>${sansTitre?'':titre('t-autres','Supports annexes')}<p class="sub">Pour s'entraîner avant un entretien.</p><ul class="rows" id="other">${ligne('simu')}</ul></section>`
+};
+const grp=(n,txt)=>`<h2 class="grp"><span class="n">${n}</span>${txt}</h2>`;
+const pied=`<footer class="foot"><p>Contenu générique, sans information propre à un client. Nordval, Calvane, Ternova et Alvéa sont des entreprises fictives, comme les chiffres de leurs exemples. Tout s'ouvre dans le portail : les documents dans un lecteur page par page, avec un bouton pour les télécharger.</p><p class="marque">Site indépendant. SAP, SAP S/4HANA, SAP Activate et les autres produits SAP cités sont des marques ou des marques déposées de SAP SE ou de ses sociétés affiliées en Allemagne et dans d'autres pays. Ce site n'est ni affilié à SAP SE, ni parrainé ou approuvé par elle.</p></footer>`;
+
+function rendre(v){
+  const page=document.getElementById('page');
+  if(v==='a'){
+    // A : ordre actuel de l'accueil, la section entrepôt glissée après les flux
+    page.innerHTML=S.parcours()+S.ecc()+S.flux()+S.zoom()+S.frises()+`<div class="sec"><div class="g2">${S.certif()}${S.autres()}</div></div>`+pied;
+  }else{
+    // B : regroupé par intention ; « B sans intertitres » montre le même ordre sans les intertitres
+    page.innerHTML=grp('01','Comprendre')+S.parcours()+S.ecc()
+      +grp('02','Les processus')+S.flux()+S.zoom()
+      +grp('03','La méthode')+S.frises()+`<div class="sec">${S.certif()}</div>`
+      +grp('04',"S'entraîner")+`<div class="sec">${S.autres(v==='b')}</div>`+pied;
+  }
+  document.body.className=v==='b-ordre'?'b-ordre':'';
+}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+  rendre(b.dataset.v);
+}));
+rendre('a');
+</script>
+</body>
+</html>

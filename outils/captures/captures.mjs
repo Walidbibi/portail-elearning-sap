@@ -2,7 +2,7 @@
 // Aucune dépendance : Node 22+ (WebSocket intégré) et Google Chrome.
 //
 // Usage : node outils/captures/captures.mjs [page] [--out <dossier>]
-//   page    : accueil | glossaire | greenfield | brownfield | bluefield | rollout | lecteur | schema | ecc-s4hana | ecc-entrepot | ecc-changements | flux-p2p-s4 | flux-o2c-s4 (toutes si absent)
+//   page    : accueil | glossaire | greenfield | brownfield | bluefield | rollout | lecteur | schema | ecc-s4hana | ecc-entrepot | ecc-changements | flux-p2p | flux-p2p-s4 | flux-o2c-s4 | flux-reception | flux-expedition (toutes si absent)
 //   --out   : dossier de sortie, relatif à outils/captures/ (défaut : reference)
 //   --langue : fr (défaut) ou en ; la langue est forcée par ?lang= dans l'adresse
 
@@ -56,6 +56,9 @@ const PAGES = {
   'flux-reception-s4': { url: `schemas/flux-reception${LANGUE === 'en' ? '-en' : ''}.html?vue=s4`, plein: true, attente: `!!document.querySelector('.ipg')` },
   'flux-expedition': { url: `schemas/flux-expedition${LANGUE === 'en' ? '-en' : ''}.html`, plein: true },
   'flux-expedition-s4': { url: `schemas/flux-expedition${LANGUE === 'en' ? '-en' : ''}.html?vue=s4`, plein: true, attente: `!!document.querySelector('.ipg')` },
+  // détail d'une étape en popup (US-068) : P2P, page seule puis popup ouverte sur l'étape 1
+  'flux-p2p': { url: `schemas/flux-p2p${LANGUE === 'en' ? '-en' : ''}.html`, plein: true },
+  'flux-p2p-popup': { url: `schemas/flux-p2p${LANGUE === 'en' ? '-en' : ''}.html`, plein: false, action: `document.getElementById('start').click()`, groupe: 'flux-p2p' },
 };
 for (const f of FRISES) {
   PAGES[f] = { url: `frises/${f}.html`, plein: true };

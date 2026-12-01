@@ -10,7 +10,7 @@
     "parcoursTitre": "Parcours conseillé",
     "parcoursSousTitre": "Du plus général au plus opérationnel.",
     "fluxTitre": "Principaux flux logistiques",
-    "fluxSousTitre": "Les quatre grands flux d'un ERP SAP, étape par étape : qui agit, quel document naît, quelle écriture comptable suit. Deux zooms détaillent ce qui se passe dans l'entrepôt.",
+    "fluxSousTitre": "Les quatre grands flux d'un ERP SAP, étape par étape : qui agit, quel document naît, quelle écriture comptable suit.",
     "certificationTitre": "Certification SAP Activate",
     "certificationSousTitre": "Les livres de révision des certifications ACT100 et ACT200.",
     "frisesTitre": "Les scénarios de mise en œuvre",
@@ -34,8 +34,11 @@
     "nouveau": "Nouveau",
     "eccFlux": "Étape par étape : ouvrez {p2p} ou {o2c} et choisissez la vue « ECC → S/4HANA ».",
     "eccBascule": "ECC → S/4HANA",
-    "zoom": "Zoom entrepôt",
-    "compteFluxZoom": "{n} flux · {z} zooms"
+    "zoomTitre": "Zoom sur l'entrepôt",
+    "zoomSousTitre": "Deux flux vus de l'intérieur de l'entrepôt. « Réception et rangement » détaille l'étape « Réception de la marchandise » de P2P. « Préparation et expédition » détaille les étapes « Livraison sortante » et « Préparation et sortie » d'O2C.",
+    "compteZooms": "{n} zooms",
+    "detailp2p": "Détail de P2P",
+    "detailo2c": "Détail d'O2C"
   },
   "glossaire": {
     "titre": "Glossaire",
@@ -136,6 +139,7 @@
     "ariane": "Fil d'Ariane",
     "parcours": "Parcours",
     "flux": "Flux",
+    "zoom": "Entrepôt",
     "certification": "Certification",
     "frises": "Scénarios",
     "autres": "Annexes",

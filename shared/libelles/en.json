@@ -10,7 +10,7 @@
     "parcoursTitre": "Recommended path",
     "parcoursSousTitre": "From the big picture to day-to-day delivery.",
     "fluxTitre": "Main logistics flows",
-    "fluxSousTitre": "The four core flows of an SAP ERP, step by step: who acts, which document is created, which accounting entry follows. Two zooms detail what happens in the warehouse.",
+    "fluxSousTitre": "The four core flows of an SAP ERP, step by step: who acts, which document is created, which accounting entry follows.",
     "certificationTitre": "SAP Activate Certification",
     "certificationSousTitre": "Revision books for the ACT100 and ACT200 certifications.",
     "frisesTitre": "Implementation scenarios",
@@ -34,8 +34,11 @@
     "nouveau": "New",
     "eccFlux": "Step by step: open {p2p} or {o2c} and choose the “ECC → S/4HANA” view.",
     "eccBascule": "ECC → S/4HANA",
-    "zoom": "Warehouse zoom",
-    "compteFluxZoom": "{n} flows · {z} zooms"
+    "zoomTitre": "Warehouse close-up",
+    "zoomSousTitre": "Two flows seen from inside the warehouse. “Receiving and putaway” details the “Goods receipt” step of P2P. “Picking and shipping” details the “Outbound delivery” and “Picking and issue” steps of O2C.",
+    "compteZooms": "{n} close-ups",
+    "detailp2p": "P2P in detail",
+    "detailo2c": "O2C in detail"
   },
   "glossaire": {
     "titre": "Glossary",
@@ -136,6 +139,7 @@
     "ariane": "Breadcrumb",
     "parcours": "Path",
     "flux": "Flows",
+    "zoom": "Warehouse",
     "certification": "Certification",
     "frises": "Scenarios",
     "autres": "Resources",

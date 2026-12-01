@@ -2081,13 +2081,54 @@ Critères d'acceptation
 - [x] Popup recentrée quand le glossaire est épinglé ; plein écran sous 720 px.
 - [x] Jeton `--voile` dans `shared/theme.css` (clair et sombre), utilisé par les flux et les frises ; `frise.css` sans `rgba` (dégradé vers `transparent`) ; Tab bouclé dans les popups des frises.
 - [x] Contrôlé : `verifier.mjs` sans erreur ; P2P FR en vue ECC → S/4HANA (popup, bloc S/4, bandeau zoom, liens du glossaire, ← →, Échap, retour du focus) ; Réception FR avec `?etape=3` ; PtP EN à 375 px (aucun défilement horizontal, pastilles de 40 px).
-- [ ] Captures de référence refaites.
-- [ ] Contraste mesuré (voile, popup, mini-parcours ; clair et sombre).
-- [ ] Glossaire épinglé vérifié à 1440 px.
-- [ ] Frises re-testées au clavier (Tab bouclé, Échap, retour du focus).
+- [x] Captures de référence refaites (FR et EN, `outils/captures/` : pages flux-p2p et flux-p2p-popup ajoutées au script, flux de l'entrepôt et vues S/4 refaits).
+- [x] Contraste mesuré sur les six flux : pastille courante, pastilles faites, surtitre, variations et Débit / Crédit de 5,61 à 6,44:1 en clair et de 6,85 à 8,04:1 en sombre ; texte des pastilles à venir 16,37 et 13,76:1 ; Suivant 16,37 et 15,43:1.
+- [x] Glossaire épinglé vérifié à 1440 px : popup de 120 à 940 px, glossaire à partir de 1060 px, aucun chevauchement.
+- [x] Frises re-testées au clavier (greenfield, brownfield FR ; roll-out, bluefield EN) : Tab et Maj+Tab bouclent, Échap ferme, focus rendu.
 
 Journal
 - 2026-11-30 · po · story créée a posteriori depuis la demande de Walid du 30/11/2026 (« il faut trop défiler pour voir le détail d'une étape, on perd le schéma ») et la maquette ux-ui, variante A (« ok pour option A »). Une première version avait reçu « Oui, publie » mais n'a pas pu être envoyée (dépôt en ligne en avance) ; story redéveloppée sur la version à jour. Statut : développée, en attente de l'accord de Walid pour publier. Quatre critères restent ouverts.
+- 2026-11-30 · session principale · quatre contrôles restants faits (captures, contraste, glossaire épinglé, frises au clavier) : tous les critères sont cochés.
+
+## Accueil lisible
+
+### US-069 · Accueil : section « Zoom sur l'entrepôt »
+- Statut : Publiée le 01/12/2026 (accord de Walid ; maquette, variante A, choisie par Walid le 01/12/2026)
+- Priorité : moyenne (proposée ; demande directe de Walid)
+- Taille : M
+- Maquette nécessaire : oui · Maquette : [maquettes/accueil-sections.html](maquettes/accueil-sections.html) (variante A, « section ajoutée »)
+- Dépend de : US-064, US-067
+- Sert : B-007
+
+En tant que chef de projet qui arrive sur l'accueil, je veux trouver les deux zooms de l'entrepôt dans une section à part, qui dit de quelle étape de P2P et d'O2C chacun est le détail, afin de distinguer les flux de bout en bout de leurs détails sans chercher.
+
+Critères d'acceptation
+- [ ] `documents.json` : nouvelle section `accueil.zoom` = `["inb","outb"]` ; `accueil.flux` = `["p2p","ptp","o2c","r2r"]`, sans `inb` ni `outb`.
+- [ ] `index.html` : nouveau bloc « Zoom sur l'entrepôt » / « Warehouse close-up », placé juste après « Principaux flux logistiques », FR et EN.
+- [ ] Introduction de la section, FR : « Deux flux vus de l'intérieur de l'entrepôt. « Réception et rangement » détaille l'étape « Réception de la marchandise » de P2P. « Préparation et expédition » détaille les étapes « Livraison sortante » et « Préparation et sortie » d'O2C. » Les noms d'étapes sont ceux des pages de flux (`flux-p2p.html` étape 3, `flux-o2c.html` étapes 3 et 4).
+- [ ] Introduction anglaise équivalente, avec les noms d'étapes des pages anglaises : « Goods receipt » (P2P), « Outbound delivery » et « Picking and issue » (O2C).
+- [ ] Cartes couchées, aperçu à gauche : deux par ligne sur bureau (à 1440 px), lignes compactes sur téléphone, comme les autres sections (US-034).
+- [ ] Chaque carte garde la pastille « ECC → S/4HANA ». La pastille « Zoom entrepôt » est remplacée par « Détail de P2P » (inb) ou « Détail d'O2C » (outb), en anglais selon Q1 ci-dessous. Gris neutre, sans couleur nouvelle.
+- [ ] Compteur de « Principaux flux logistiques » : « 4 flux » / « 4 flows ». Sous-titre des flux : « Les quatre grands flux d'un ERP SAP, étape par étape : qui agit, quel document naît, quelle écriture comptable suit. » (et son équivalent anglais).
+- [ ] Compteur propre à la nouvelle section, calculé : « 2 zooms » / « 2 close-ups » (anglais selon Q1).
+- [ ] Les chiffres du bandeau d'accueil comptent les documents de la section `zoom` : le nombre de supports affiché est le même qu'avant la story.
+- [ ] `shared/entete.js` : `zoom:'entrepot'` dans `ANCRES`, après `flux` ; `#entrepot` a le même `scroll-margin-top` que les autres sections (titre visible sous l'en-tête après un clic).
+- [ ] Fil d'Ariane des deux zooms, FR et EN : « Jalon / Entrepôt / Réception et rangement » (et Préparation et expédition) ; « Jalon / Warehouse / … ». Le lien « Entrepôt » ramène à `index.html#entrepot`.
+- [ ] Libellés nouveaux dans `shared/libelles/fr.json` et `en.json` (`entete.zoom`, `accueil.zoomTitre`, `accueil.zoomSousTitre`, `accueil.compteZooms`, pastilles « Détail de … »). Libellés devenus inutiles retirés (`accueil.zoom`, `compteFluxZoom`).
+- [ ] `node outils/verifier.mjs` : aucune erreur.
+- [ ] À 375 px : aucun défilement horizontal de la page, FR et EN.
+- [ ] Cibles des cartes et du fil d'Ariane d'au moins 40 px.
+- [ ] Contraste AA des pastilles, du compteur et de l'introduction, thème clair et sombre.
+- [ ] Captures de référence de l'accueil refaites, FR et EN (`outils/captures/`), et captures des deux zooms (fil d'Ariane changé).
+- [ ] `CLAUDE.md`, « Structure actuelle » : la ligne `index.html` cite la section « Zoom sur l'entrepôt » ; le paragraphe du manifeste liste toutes les sections de `accueil` dans l'ordre réel (`parcours`, `ecc`, `flux`, `zoom`, `certification`, `frises`, `autres`), au lieu de « cinq sections ».
+
+Journal
+- 2026-12-01 · po · story créée depuis la demande de Walid du 30/11/2026 (« l'accueil devient un fourre-tout ») et la maquette ux-ui [maquettes/accueil-sections.html](maquettes/accueil-sections.html). « Validée » inscrit par le po sur le choix de Walid du 01/12/2026 (« A, section entrepôt »), transmis par la session principale. Remplace l'emplacement des deux zooms décidé dans US-064 (section `flux`, compteur « 4 flux · 2 zooms »). Q1 ouverte : libellés anglais absents de la maquette.
+- 2026-12-01 · session principale · développée : section `zoom` (inb, outb) dans documents.json, bloc et cartes couchées dans index.html, étiquettes « Détail de P2P / d'O2C » (« P2P in detail / O2C in detail »), ancre `entrepot` et fil d'Ariane « Entrepôt / Warehouse », compteurs (4 flux, 2 zooms, 16 supports), libellés `zoom` et `compteFluxZoom` retirés, CLAUDE.md à jour, captures de l'accueil refaites. Contrôlé : verifier.mjs sans erreur ; accueil FR à 1280 px et EN à 375 px (pas de défilement horizontal) ; fil d'Ariane des deux zooms FR et EN. Libellés anglais (Q1) à relire par Walid.
+
+### Questions de US-069
+
+- Q1 · Libellés anglais que la maquette ne donne pas. Proposition : pastilles « P2P detail » / « O2C detail » ; compteur « 2 close-ups » ; introduction « Two flows seen from inside the warehouse. "Receiving and putaway" details the "Goods receipt" step of P2P. "Picking and shipping" details the "Outbound delivery" and "Picking and issue" steps of O2C. » Relecture par Walid avant publication ?
 
 ## Journal du backlog
 
@@ -2185,3 +2226,5 @@ Journal
 - 2026-11-30 · Walid · recherche du glossaire limitée au nom du terme (« ERP » ne doit pas trouver Enterprise ni ECC). Session principale : le texte cherché doit commencer le terme ou l'un de ses mots ; nom français pris en compte en anglais ; définitions et noms complets exclus. Non publié.
 - 2026-11-30 · Walid · publication accordée (« publie ») : recherche du glossaire sur le nom du terme.
 - 2026-11-30 · po · US-068 « Flux logistiques : le détail d'une étape en popup » écrite pour B-007 (demande de Walid du 30/11/2026, maquette [maquettes/flux-detail-popup.html](maquettes/flux-detail-popup.html), variante A). Numéro repris de zéro : l'US-059 d'une session précédente n'existe plus, ce numéro sert au lot 6. Développée sur la version à jour du dépôt ; l'accord « Oui, publie » donné sur la première version, non envoyée, est à redemander. Restent ouverts : captures de référence, contraste, glossaire épinglé à 1440 px, frises au clavier. Suite : Walid décide de publier, avec ou sans ces quatre contrôles.
+- 2026-12-01 · po · US-069 « Accueil : section « Zoom sur l'entrepôt » » écrite pour B-007 (demande de Walid du 30/11/2026, maquette [maquettes/accueil-sections.html](maquettes/accueil-sections.html), variante A choisie par Walid le 01/12/2026). Statut « Validée » inscrit par le po sur ce choix. Inb et outb quittent `flux` pour une section `zoom` ; revient sur le compteur « 4 flux · 2 zooms » de US-064. Q1 ouverte : libellés anglais (pastilles, compteur, introduction). B-007 : « Couvert par » complété. Suite : session principale, développement.
+- 2026-12-01 · session principale · US-069 publiée sur main avec l'accord de Walid, avec la fin des contrôles de US-068. Restent : relecture des libellés anglais (Q1) et surtitre des pages de zoom (« Principaux flux logistiques · Zoom entrepôt »).
