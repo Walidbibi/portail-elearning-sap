@@ -52,7 +52,8 @@ body.gl-pinned .ov{right:var(--gl-w)}
 .mini li:not(:last-child)::after{content:"";flex:1;min-width:6px;height:2px;background:var(--line);border-radius:1px}
 .mini li.done::after{background:var(--k)}
 .mp{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;min-width:40px;padding:0 10px 0 4px;border:1px solid var(--line);border-radius:var(--r-pastille);background:var(--surface);color:var(--ink);font-size:var(--t-13);font-weight:600;white-space:nowrap}
-.mp b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--k);font:700 var(--t-12) var(--mono)}
+.mp b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--k);font:700 var(--t-12) var(--mono)}
+.mp span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .mp:hover{border-color:var(--k)}
 .mp.done b{background:var(--k);color:var(--surface)}
 .mp[aria-current="step"]{border-color:var(--k);box-shadow:inset 0 0 0 1px var(--k)}
