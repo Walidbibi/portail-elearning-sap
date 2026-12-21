@@ -34,6 +34,12 @@
     "donneesSousTitre": "Ce sur quoi tournent les flux : la charpente de l'entreprise, les fiches durables et les documents du quotidien. À lire avant les flux.",
     "demarrerTitre": "Démarrer sans casse",
     "demarrerSousTitre": "Ce qui fait échouer un démarrage, et comment le voir venir : la migration des données, la bascule et les premières semaines. Dans l'ordre où ils arrivent.",
+    "mesTitre": "Mises en situation",
+    "mesSousTitre": "Ce que vous répondez quand on vous met la pression.",
+    "mesCompte": "{n} cas",
+    "mesDepuis": "{n} cas · de Discover à Run",
+    "mesCommencer": "Pour commencer",
+    "mesExamen": "Les cas servent aussi pour l'examen C_ACT : les lignes « Pour l'examen » le signalent.",
     "compteSchemas": "{n} schémas",
     "nouveau": "Nouveau",
     "eccFlux": "Étape par étape : ouvrez {p2p} ou {o2c} et choisissez la vue « ECC → S/4HANA ».",
@@ -150,7 +156,8 @@
     "signature": "Piloter un programme SAP®",
     "ecc": "De ECC à S/4HANA",
     "donnees": "Données",
-    "demarrer": "Démarrer sans casse"
+    "demarrer": "Démarrer sans casse",
+    "mes": "Mises en situation"
   },
   "categoriesCourtes": {
     "meth": "Méthode",
@@ -484,5 +491,29 @@
       "valeurS1": "Semaine 1",
       "tendance": "Tendance"
     }
+  },
+  "mes": {
+    "phase": "Phase",
+    "toutes": "Toutes",
+    "compte": "{n} cas affichés",
+    "compteUn": "{n} cas affiché",
+    "nbCas": "{n} cas",
+    "aide": "Ouvrez un cas, lisez les questions, prenez une minute, puis ouvrez la réponse modèle. Les cas sont rangés par phase ; leur numéro ne change pas.",
+    "cas": "Cas {n}",
+    "carteAria": "Cas {n}, {ph}, {qui} : {titre}",
+    "ouvrir": "Ouvrir le cas",
+    "eb": "Mise en situation · Cas {n}",
+    "fictif": "(fictif)",
+    "leCas": "Le cas",
+    "invite": "Prenez une minute. Que répondez-vous ?",
+    "voir": "Voir la réponse modèle",
+    "masquer": "Masquer la réponse modèle",
+    "reponse": "La réponse modèle",
+    "decide": "Qui décide",
+    "jamais": "Ce que je ne promets jamais en séance",
+    "retenir": "À retenir",
+    "examen": "Pour l'examen C_ACT",
+    "renvoi": "Cas {n} · {titre}",
+    "legende": "Dans « À retenir » : Règle SAP, écrite par SAP ; Fait daté, vérifié à une date donnée ; Usage, pratique de terrain ; À vérifier, pas encore tranché."
   }
 }

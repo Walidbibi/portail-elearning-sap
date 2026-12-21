@@ -6,6 +6,12 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// Mises en situation (lot 9) : noms et renvois retirés à la demande de Walid le 21/12/2026.
+// Entreprises réelles (règle 1 de CLAUDE.md), anciens noms fictifs remplacés par Ternova et Calvane,
+// renvois au livre ACT100 par chapitre ou par page (le site renvoie au livre entier).
+const INTERDITS_MES = [/\bAirbus\b/i, /\bSafran\b/i, /Méca-Sud/i, /Distrimed/i, /chapitre \d+/i, /\bp\. ?\d+/];
+const PHASES_MES = ['Discover', 'Prepare', 'Explore', 'Realize', 'Deploy', 'Run'];
+
 const RACINE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const GITHUB = !!process.env.GITHUB_ACTIONS;
 const erreurs = [], avertissements = [];
@@ -221,6 +227,53 @@ if (G?.data?.termes) {
     const t = readFileSync(join(RACINE, 'schemas', f), 'utf8'), en = f.endsWith('-en.html');
     for (const m of new Set([...t.matchAll(/\*\*(.+?)\*\*/g)].map(m => m[1])))
       if (!trouve(sansAccent(m), en ? NOMS.en : NOMS.fr)) erreur(`schemas/${f}`, ligneDe(t, `**${m}**`), `le terme « ${m} » n'est pas dans ${en ? 'glossaire.en.json' : 'glossaire.json'} : son lien vers le glossaire ne trouvera rien`);
+  }
+}
+
+// 4 octies. Mises en situation (lot 9) : cas complets, phases connues, numéros 1 à N sans trou, liens vivants, noms retirés
+{
+  const pages = readdirSync(join(RACINE, 'schemas')).filter(f => /^mises-en-situation(-en)?\.html$/.test(f));
+  const parPage = {};
+  for (const page of pages) {
+    const f = `schemas/${page}`, t = readFileSync(join(RACINE, f), 'utf8');
+    const m = t.match(/<script type="application\/json" id="ecc-data">([\s\S]*?)<\/script>/);
+    if (!m) { erreur(f, 1, 'contenu des cas (id="ecc-data") introuvable'); continue; }
+    let D; try { D = JSON.parse(m[1]); } catch (e) { erreur(f, ligneDe(t, 'ecc-data'), `JSON des cas mal formé : ${e.message}`); continue; }
+    for (const re of INTERDITS_MES) { const x = t.match(re); if (x) erreur(f, ligneDe(t, x[0]), `« ${x[0]} » : nom ou renvoi retiré des mises en situation (voir INTERDITS_MES en tête de verifier.mjs)`); }
+    const cas = D.cas || [], nums = cas.map(c => c.n);
+    parPage[page] = cas;
+    if (!cas.length) erreur(f, ligneDe(t, 'ecc-data'), 'aucun cas');
+    for (const c of cas) {
+      const l = ligneDe(t, `"n":${c.n},`), nom = `cas ${c.n ?? '?'}`;
+      for (const champ of ['n', 'titre', 'court', 'ctx', 'qui', 'ph', 'cas', 'q', 'rep', 'decide', 'jamais', 'retenir', 'examen'])
+        if (c[champ] === undefined || c[champ] === '' || (Array.isArray(c[champ]) && !c[champ].length)) erreur(f, l, `${nom} : champ « ${champ} » absent ou vide`);
+      if (c.ph && !PHASES_MES.includes(c.ph)) erreur(f, l, `${nom} : phase « ${c.ph} » inconnue (attendu : ${PHASES_MES.join(', ')})`);
+      for (const r of c.retenir || []) if (!['regle', 'fait', 'usage', 'verif'].includes(r[0])) erreur(f, l, `${nom} : statut « ${r[0]} » inconnu dans « À retenir » (attendu : regle, fait, usage, verif)`);
+      for (const x of c.plus || []) {
+        const [k, q] = x.split('?'), et = new URLSearchParams(q || '').get('etape');
+        if (!docs[k]) { erreur(f, l, `${nom} : « Pour aller plus loin » cite le document « ${k} », absent de documents.json`); continue; }
+        const fj = docs[k].fichier.replace(/\.html$/, '.json');
+        if (et && J[fj] && !(J[fj].data.etapes || {})[et]) erreur(f, l, `${nom} : « ${x} » ouvre l'étape « ${et} », absente de ${fj}`);
+      }
+      if (c.renvoi && !nums.includes(c.renvoi)) erreur(f, l, `${nom} : renvoie au cas ${c.renvoi}, qui n'existe pas`);
+    }
+    for (const k of D.plus || []) if (!docs[k]) erreur(f, ligneDe(t, 'ecc-data'), `« Pour aller plus loin » de la page cite le document « ${k} », absent de documents.json`);
+    for (const n of new Set(nums.filter((n, i) => nums.indexOf(n) !== i))) erreur(f, ligneDe(t, `"n":${n},`), `deux cas portent le numéro ${n}`);
+    for (let n = 1; n <= nums.length; n++) if (!nums.includes(n)) erreur(f, ligneDe(t, 'ecc-data'), `le cas ${n} manque : les numéros doivent aller de 1 à ${nums.length} sans trou`);
+  }
+  const fr = parPage['mises-en-situation.html'], en = parPage['mises-en-situation-en.html'];
+  if (fr && en) {
+    const cle = l => JSON.stringify(l.map(c => [c.n, c.ph]).sort((a, b) => a[0] - b[0]));
+    if (cle(fr) !== cle(en)) erreur('schemas/mises-en-situation-en.html', 1, 'les numéros de cas ou leurs phases diffèrent de la page française');
+  }
+  // liens « ?cas=N » des autres pages et accès directs de l'accueil : le cas doit exister
+  if (fr) {
+    const existe = n => fr.some(c => c.n === n);
+    for (const p of ['index.html', 'documents.json', ...readdirSync(join(RACINE, 'schemas')).filter(x => x.endsWith('.html')).map(x => `schemas/${x}`)]) {
+      const t = readFileSync(join(RACINE, p), 'utf8');
+      for (const m of t.matchAll(/mises-en-situation(?:-en)?\.html\?cas=(\d+)/g)) if (!existe(+m[1])) erreur(p, ligneDe(t, m[0]), `lien vers le cas ${m[1]}, qui n'existe pas`);
+    }
+    for (const n of docs.mes?.acces || []) if (!existe(n)) erreur('documents.json', M ? ligneDe(M.texte, '"acces"') : 1, `l'accès direct de l'accueil vers le cas ${n} ne mène à rien`);
   }
 }
 

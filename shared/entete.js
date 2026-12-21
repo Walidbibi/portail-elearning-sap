@@ -37,7 +37,7 @@ zones.forEach(z=>{
 });
 
 // section de l'accueil qui contient un document (ou dont un document a cette version anglaise)
-const ANCRES={parcours:'path',ecc:'passage',donnees:'donnees',flux:'flux',zoom:'entrepot',certification:'certification',frises:'frises',demarrer:'demarrer',autres:'other'};
+const ANCRES={parcours:'path',ecc:'passage',donnees:'donnees',flux:'flux',zoom:'entrepot',certification:'certification',frises:'frises',demarrer:'demarrer',mes:'mes',autres:'other'};
 function section(M,cle){
   for(const s of Object.keys(ANCRES)){
     const cles=(M.accueil[s]||[]);
@@ -53,7 +53,8 @@ Promise.all([window.SAP_LIBELLES,window.SAP_DOCUMENTS]).then(([T,M])=>{
     if(!cle)return;
     const s=section(M,cle),d=M.doc(cle);
     const lien=s?`<span aria-hidden="true">/</span><a href="${accueil}#${ANCRES[s]}">${esc(T('entete.'+s))}</a>`:'';
-    nav.innerHTML=z.dataset.entete==='lecteur'?lien:lien+(d?`<span aria-hidden="true">/</span><b>${esc(d.titre)}</b>`:'');
+    // une page qui porte le nom de sa section (Mises en situation) ne le répète pas
+    nav.innerHTML=z.dataset.entete==='lecteur'?lien:lien+(d&&!(s&&d.titre===T('entete.'+s))?`<span aria-hidden="true">/</span><b>${esc(d.titre)}</b>`:'');
   });
 });
 })();

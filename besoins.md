@@ -173,3 +173,34 @@ Ce que je voudrais pouvoir faire : voir les échanges de mon domaine et ce qui c
 Suivi
 - 2026-12-01 · po · besoin proposé dans `backlog.md` (lot 8)
 - 2026-12-01 · po · inscrit à la demande de la session principale, sur la décision de Walid (Q1 du lot 8), importance « vital »
+
+### B-013 · M'entraîner à tenir face à un interlocuteur difficile
+- Source : persona-pm (réaction aux 13 jeux de rôle de `contenus/jeux-de-role-act.md`, que Walid envisage d'ajouter)
+- Importance : vital
+- Couvert par : US-101 à US-108 (lot 9, « Mises en situation »)
+
+Situation : comité de pilotage exceptionnel demain. La sponsor veut sauter la recette, la DAF demande des évolutions dans l'ancien système, les achats veulent un prix ferme. Je révise le soir, sur téléphone, dix minutes à la fois. Ou bien un entretien de directeur de programme dans trois semaines, avec une mise en situation.
+Ce qui bloque : le portail m'explique les phases, les flux, la bascule. Il ne me dit pas quoi répondre quand on me met la pression en séance. Je connais la posture d'un chef de projet. Je ne sais pas quelles règles SAP me permettent de dire non sans perdre la salle : « une conversion, c'est un Big Bang », « l'UAT, c'est le métier », « en cloud public on ne touche pas au code ». Ce sont ces phrases qui me manquent.
+Ce que je voudrais pouvoir faire :
+- Lire la situation et les questions, réfléchir, puis seulement ouvrir la réponse modèle et comparer. La réponse ne doit pas être visible d'emblée. Sur téléphone, un bouton « Voir la réponse » suffit.
+- Lire après la réponse un « À retenir » court : la règle SAP à garder en tête, en une ou deux lignes. C'est ce que je relis avant d'entrer en salle.
+- Retrouver un cas par phase (Discover, Prepare, Explore, Realize, Deploy, Run) d'abord, car c'est comme ça que je sais où en est mon projet. Puis voir l'interlocuteur en étiquette (DSI, sponsor, DAF, achats, métier, site, exploitation, DG). Je ne veux pas deux classements, un seul avec des étiquettes.
+- Depuis chaque cas, ouvrir la page du portail qui explique le sujet : la bascule et l'hypercare (cas 7 et 9), les données ouvertes et la migration (cas 10), la recette (cas 2), les frises pour les phases, l'écran ECC vers S/4HANA (cas 1, 12). Et inversement, depuis ces pages, un lien « Mise en situation » vers le cas.
+- Voir, pour chaque cas, une phrase qui dit ce que je dois défendre en comité : la décision qui revient au comité, celle qui revient au métier, celle que je ne dois jamais prendre en séance (l'argent, l'emploi, un chiffre non prouvé). C'est le vrai apprentissage de pilotage.
+- Savoir quels cas j'ai déjà travaillés, sans compte (rejoint B-004).
+
+Ce qui me gêne dans le contenu tel quel :
+- Trop orienté examen par endroits : « chapitre 7 », « livre, p. 50-51 », « pas un terme ACT100 », « Golden Rule 4 ». Hors examen, je ne sais pas à quoi ça renvoie. Je voudrais séparer ce qui sert au terrain de ce qui sert à l'examen (une ligne « Pour l'examen » à part, par exemple).
+- Des noms de clients réels (Airbus, Safran) dans les cas. Contraire à la règle du portail. Et deux entreprises fictives (Méca-Sud, Distrimed) qui ne sont pas celles du portail : je ne fais pas le lien avec les exemples fil rouge.
+- Les réponses modèles sont longues (12 à 15 lignes). Sur téléphone, c'est un bloc. Je voudrais la réponse découpée en deux ou trois temps : ce que je reconnais, ma position, ce que je propose.
+- Les mentions « exemple de terrain, pas un chiffre SAP » sont précieuses : je veux les garder visibles. Je veux savoir ce qui est une règle et ce qui est un usage (rejoint B-005).
+- Termes que je n'ai pas trouvés dans le glossaire : Retrofit, Executive Board, BPO (le glossaire a « Process owner », pas le sigle), Business Data Owner (le glossaire a « Data owner »), Guided Answers, Knowledge Base, Ask an Expert Peer, Custom Fields and Logic, CBC (le glossaire a « Central Business Configuration »), les trois scénarios d'upgrade (Purely Technical, Leverage Innovations, Embed LoB Products). Je n'ai pas trouvé non plus System Conversion, New Implementation ni Selective Data Transition sous ces noms (seulement « SDT »). Peut-être sous greenfield / brownfield : je ne sais pas.
+- Les quatre schémas intégrés (adoption × transition, leviers DVM, qui forme qui, options d'extension) ne sont pas repris. Le premier m'intéresse beaucoup : Big Bang contre vagues, je ne le comprends pas seul.
+
+Les cas qui me parlent le plus : 2 (sponsor et UAT), 9 (Big Bang ou vagues), 8 (nouveau DG, qui décide quoi), 3 (refus du fit-to-standard, en logistique), 5 (correctif perdu, retrofit), 7 (sortie d'hypercare), 6 (prix ferme), 10 (données et historique). Ce sont mes comités. Moins : 4 (outils SAP, trop interne à l'équipe), 12 (cloud public, mon programme est en conversion), 13 (upgrade deux ans après, hors de ma mission). 1 et 11 au milieu : utiles, mais je ne suis pas en Discover, et la conduite du changement n'est pas mon cœur.
+
+Nom de section : « Mises en situation ». « Entraînement » fait scolaire et sonne quiz. « Cas de la vie réelle » promet du vécu, alors que les cas sont construits. Sous-titre possible : « Ce que vous répondez quand on vous met la pression ».
+
+Suivi
+- 2026-12-21 · persona-pm · besoin exprimé
+- 2026-12-21 · persona-pm · lot 9 testé : couvert en grande partie. Pas encore couverts : « À retenir » court (une phrase à garder), le lien retour depuis les frises, le suivi des cas travaillés (B-004). Rapport : `rapports/2026-12-21-lot-9-mises-en-situation.md`

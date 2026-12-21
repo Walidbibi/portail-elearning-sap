@@ -3099,6 +3099,249 @@ Texte des questions, pour mémoire :
 - Q8 · Statuts. US-079, US-087, US-088, US-089, US-098 à US-100 n'ont pas de maquette propre : peuvent-elles passer en « Validée » avec la maquette de leur sous-lot, comme au lot 7 ?
 - Q9 · Composant commun des tableaux de bord. Le PO propose que l'hypercare (US-085) et la recette (US-090) partagent un même composant. Si Walid préfère sortir la recette en premier (B-006), US-090 porte le composant et US-085 le réutilise.
 
+## Lot 9 · Mises en situation
+
+Treize cas de comité difficiles, issus des jeux de rôle C_ACT (`contenus/jeux-de-role-act.md`). Sert le besoin B-013 (persona-pm).
+
+Sources du lot :
+- proposition ux-ui [maquettes/jeux-de-role-proposition.md](maquettes/jeux-de-role-proposition.md) : section d'accueil après « Démarrer sans casse », une page `schemas/mises-en-situation.html`, clé `mes`, type `prat`, 13 cartes, filtre par phase, popup avec « Voir la réponse modèle », `?cas=N`, gabarit du schéma 3 (`ecc.js`, `ecc.css`) ;
+- avis de l'expert SAP [contenus/avis-expert-jeux-de-role.md](contenus/avis-expert-jeux-de-role.md) ;
+- texte réécrit par l'expert SAP dans `contenus/mises-en-situation.md` (en cours le 21/12/2026). Ce dossier fait foi pour le contenu ; les pages le reprennent sans réécriture.
+
+Décisions de Walid du 21/12/2026 : nom de section « Mises en situation » ; Ternova à la place de Méca-Sud ; une filiale de distribution de Calvane à la place de Distrimed (cas 12) ; aucune entreprise réelle (Airbus, Safran retirés).
+
+Hors lot : le suivi des cas déjà travaillés (rejoint B-004, sans compte) ; les quatre schémas du document source (adoption × transition, leviers DVM, qui forme qui, options d'extension) ; les cinq cas manquants proposés par l'expert (données de l'entrepôt, WM vers EWM, EDI d'un grand client, autorisations au go-live, recette à 95 %).
+
+### Bloc A · Socle
+
+### US-101 · Glossaire : termes des mises en situation et correction de « Classic Extensibility », FR et EN
+- Statut : À tester
+- Priorité : haute (proposée)
+- Taille : S
+- Maquette nécessaire : non (données)
+- Dépend de : `contenus/mises-en-situation.md` (expert SAP)
+- Sert : B-013, B-001
+
+En tant que chef de projet débutant en SAP, je veux trouver dans le glossaire les mots des mises en situation (Retrofit, plan de release…) afin de comprendre la réponse modèle sans quitter la popup.
+
+Critères d'acceptation
+- [ ] `glossaire.json` reçoit les six termes de la partie 4 de l'avis de l'expert : Retrofit, Paysage de maintenance, Conversion à arrêt réduit, Plan de release, ERP à deux niveaux, Facturation électronique (réforme française). Textes de l'expert.
+- [ ] Chaque terme a un nom complet, une catégorie, une définition et un « Pour le DP ».
+- [ ] Pour chaque terme signalé absent par persona-pm dans B-013 (BPO, Business Data Owner, Executive Board, Guided Answers, Knowledge Base, Ask an Expert Peer, Custom Fields and Logic, CBC, les trois scénarios d'upgrade, System Conversion, New Implementation, Selective Data Transition), l'expert tranche : terme créé, ou cas réécrit avec le nom déjà présent au glossaire (Process owner, Data owner, Central Business Configuration, SDT, Brownfield, Greenfield…). La liste des choix est notée au journal.
+- [ ] Tous les termes mis en gras dans `contenus/mises-en-situation.md` existent au glossaire.
+- [ ] « Classic Extensibility » est corrigé selon l'expert : « Disponible en on-premise et en cloud privé, pas en cloud public. » La mention « N'existe pas en cloud » disparaît. Même correction dans `glossaire.en.json`.
+- [ ] `glossaire.en.json` reçoit les mêmes termes, reliés par `termeFr`, avec `nomFr` si le nom diffère.
+- [ ] Un nouveau terme qui est aussi un mot courant reste hors des liens automatiques (liste `EXCLUS`), comme au lot 8 (Q6).
+- [ ] Chaque nouveau terme est trouvé par sa recherche, en français et en anglais (« retro » trouve Retrofit).
+- [ ] Le compteur de l'accueil affiche le nouveau total ; `CLAUDE.md` donne le bon nombre.
+- [ ] `node outils/verifier.mjs` passe sans erreur.
+
+Journal
+- 2026-12-21 · po · story créée depuis la partie 4 de l'avis de l'expert et la liste de persona-pm (B-013)
+- 2026-12-21 · Walid · validée (maquette et recommandations Q-A à Q-C)
+- 2026-12-21 · session principale · livrée, non publiée : glossaire : 11 termes FR et EN (Retrofit, Paysage de maintenance, Conversion à arrêt réduit, Plan de release, ERP à deux niveaux, Facturation électronique, Executive Board, Guided Answers, FUE, New Implementation, System Conversion), 377 au total ; Classic Extensibility corrigé, Key User Extensibility et Tricentis complétés, « BPO, Business Process Owner » dans Process owner ; arbitrages de l'expert (dossier, section 4.1) : BPO → Process owner, Business Data Owner → Data owner, Knowledge Base et Custom Fields and Logic sans terme, Ask an Expert Peer → Canaux d’expert SAP, CBC déjà dans Central Business Configuration.
+- 2026-12-21 · persona-pm · testée : prêt avec réserves. Termes en gras présents ; restent sans lien RISE, Cloud ALM, Steering Committee, pluriels ; C_ACT et TN10 non expliqués ; nom complet « In-app » de Classic Extensibility à faire relire. [Rapport](rapports/2026-12-21-lot-9-mises-en-situation.md)
+
+### US-102 · Contrôle des mises en situation dans `verifier.mjs`
+- Statut : À tester
+- Priorité : haute (proposée)
+- Taille : S
+- Maquette nécessaire : non (outillage)
+- Dépend de : US-103 (format du JSON de la page)
+- Sert : B-013
+
+En tant que Walid, je veux que le contrôle automatique refuse un cas incomplet ou un nom interdit afin de publier sans relire les treize cas à la main à chaque retouche.
+
+Critères d'acceptation
+- [ ] `verifier.mjs` lit le JSON des pages `mises-en-situation.html` et `-en.html`.
+- [ ] Il refuse un cas sans numéro, titre, interlocuteur, phase, cas, questions, réponse modèle ou « À retenir ».
+- [ ] Il refuse une phase hors de la liste Discover, Prepare, Explore, Realize, Deploy, Run.
+- [ ] Il refuse deux cas avec le même numéro, et des numéros qui ne vont pas de 1 à 13 sans trou.
+- [ ] Il refuse un lien de « Pour aller plus loin » vers un fichier absent du site.
+- [ ] Il refuse un terme en gras absent du glossaire (glossaire anglais pour la page anglaise), comme pour les autres schémas.
+- [ ] Il refuse les noms et renvois retirés par Walid : Airbus, Safran, Méca-Sud, Distrimed, « chapitre 7 », « p. 50 ». La liste est en tête de `verifier.mjs`, avec une ligne qui dit pourquoi.
+- [ ] La page anglaise a les mêmes numéros de cas et les mêmes phases que la française.
+- [ ] Chaque erreur cite le fichier et le numéro du cas.
+
+Journal
+- 2026-12-21 · po · story créée
+- 2026-12-21 · Walid · validée (maquette et recommandations Q-A à Q-C)
+- 2026-12-21 · session principale · livrée, non publiée : section 4 octies de `verifier.mjs` : champs, phases, numéros 1 à 13, statuts de « À retenir », liens de « Pour aller plus loin », renvois, liens `?cas=N` des autres pages et accès de l'accueil, page anglaise alignée ; liste INTERDITS_MES en tête. Essai à rebours fait (Airbus, phase inconnue, numéro en double, document absent, lien vers un cas absent : tous refusés).
+- 2026-12-21 · persona-pm · non testé (outillage), voir le rapport du lot [rapports/2026-12-21-lot-9-mises-en-situation.md](rapports/2026-12-21-lot-9-mises-en-situation.md)
+
+### Bloc B · Français
+
+### US-103 · Page « Mises en situation » : 13 cartes et filtre par phase
+- Statut : À tester
+- Priorité : haute (proposée)
+- Taille : M
+- Maquette nécessaire : oui
+- Dépend de : `contenus/mises-en-situation.md` (expert SAP), US-101
+- Sert : B-013
+
+En tant que chef de projet qui prépare un comité, je veux voir les treize cas sur une seule page et filtrer par phase afin de trouver en quelques secondes celui qui ressemble à ma situation.
+
+Critères d'acceptation
+- [ ] La page `schemas/mises-en-situation.html` existe, avec l'en-tête commun, le fil d'Ariane, le sélecteur FR / EN et le glossaire.
+- [ ] Le contenu est en JSON dans la page, repris de `contenus/mises-en-situation.md` sans réécriture.
+- [ ] Treize cartes. Chacune montre : numéro, interlocuteur en étiquette IBM Plex Mono (DSI, sponsor, DAF, achats, métier, site, exploitation, DG…), titre court, phase, contexte en une ligne.
+- [ ] Les cartes suivent l'ordre des phases (Discover à Run), puis le numéro.
+- [ ] Un seul filtre, par phase, en pastilles : « Toutes », Discover, Prepare, Explore, Realize, Deploy, Run. Une phase sans cas n'a pas de pastille. Le filtre annonce le nombre de cas affichés aux lecteurs d'écran.
+- [ ] Clic, Entrée ou Espace sur une carte ouvre sa popup (US-104).
+- [ ] Les entreprises sont Ternova et une filiale de distribution de Calvane, marquées « (fictif) ». Aucune entreprise réelle. Les chiffres des cas portent la mention « fictif » (700 euros par jour, +12 %, 98 %, 600 objets…).
+- [ ] Une ligne d'introduction dit que les cas sont construits, pas vécus, et qu'ils servent en comité, en entretien et aussi pour l'examen C_ACT.
+- [ ] Le gabarit du schéma 3 (`shared/ecc.js`, `ecc.css`) est repris : aucun nouveau composant visuel, aucune nouvelle couleur hors `theme.css`.
+- [ ] Sur téléphone (375 px), les pastilles passent à la ligne, les cartes s'empilent, aucun défilement horizontal. Cibles d'au moins 40 px. Contraste AA en clair et en sombre.
+
+Journal
+- 2026-12-21 · po · story créée depuis la proposition ux-ui (section 2) et B-013
+- 2026-12-21 · ux-ui · maquette [maquettes/mises-en-situation.html](maquettes/mises-en-situation.html), écrans 2 et 5 : cartes groupées par phase (phases sans couleur), filtre en pastilles avec compte annoncé, gabarit du schéma 3. Statut « Maquette prête ».
+- 2026-12-21 · Walid · validée (maquette et recommandations Q-A à Q-C)
+- 2026-12-21 · session principale · livrée, non publiée : page `schemas/mises-en-situation.html` (data-schema « mes » dans `shared/ecc.js`, styles dans `ecc.css`), 13 cartes par phase, filtre par phase avec compte annoncé ; JSON tiré de `contenus/mises-en-situation.md` sans réécriture.
+- 2026-12-21 · persona-pm · testée : prêt avec réserves. Manquent une légende des statuts de « À retenir » et une phrase sur l'ordre des numéros ; contexte des cartes trop répétitif (« Ternova · RISE · conversion »). [Rapport](rapports/2026-12-21-lot-9-mises-en-situation.md)
+
+### US-104 · Popup d'un cas : la réponse modèle masquée jusqu'au clic
+- Statut : À tester
+- Priorité : haute (proposée)
+- Taille : M
+- Maquette nécessaire : oui
+- Dépend de : US-103
+- Sert : B-013
+
+En tant que chef de projet qui s'entraîne, je veux lire la situation et les questions, réfléchir, puis seulement ouvrir la réponse modèle afin de comparer ma réponse à la bonne posture.
+
+Critères d'acceptation
+- [ ] La popup affiche, dans l'ordre : le cas (3 à 4 lignes) ; les questions de l'interlocuteur, numérotées, en citation ; l'invite « Prenez une minute. Que répondez-vous ? » ; le bouton « Voir la réponse modèle ».
+- [ ] La réponse n'est pas visible à l'ouverture, ni lue par un lecteur d'écran. Le bouton fait au moins 40 px et porte `aria-expanded`.
+- [ ] Au clic, la réponse s'affiche en deux ou trois temps titrés, selon le dossier (par exemple : ce que je reconnais, ma position, ce que je propose). Le focus va au titre de la réponse.
+- [ ] Sous la réponse : l'encadré « À retenir » (la règle SAP en une ou deux lignes).
+- [ ] Après la réponse modèle : les lignes « Qui décide » et « Ce que je ne promets jamais en séance » du dossier (Q4 du lot 9 : elles remplacent la ligne « En comité »).
+- [ ] Ce qui ne sert qu'à l'examen est à part, dans une ligne « Pour l'examen ». Aucun renvoi au livre ACT100 par page ou par chapitre.
+- [ ] Les mentions « exemple de terrain, pas un chiffre SAP » et « à vérifier » du dossier restent visibles, telles quelles.
+- [ ] Précédent / Suivant parcourent les cas du filtre actif. La réponse se referme à chaque changement de cas.
+- [ ] Échap ferme la popup ; le focus revient à la carte. Sur téléphone, la popup s'ouvre en panneau du bas, comme le schéma 3.
+- [ ] Liens automatiques du glossaire dans tous les textes de la popup (`SAP_GL_LIER`, popup marquée `data-gl-popup`) ; un terme ouvre sa définition dans la popup.
+- [ ] Pas de zone de saisie de réponse (Q2 du lot 9, recommandation ux-ui, à confirmer par Walid).
+
+Journal
+- 2026-12-21 · po · story créée depuis la proposition ux-ui (section 2, popup) et B-013 (réponse découpée, « À retenir », « Pour l'examen », décisions du comité)
+- 2026-12-21 · ux-ui · maquette [maquettes/mises-en-situation.html](maquettes/mises-en-situation.html), écrans 3 et 5 : cas 2 en deux états (réponse masquée, réponse ouverte), trois temps numérotés, « Qui décide », « Ce que je ne promets jamais en séance », statuts de « À retenir » en toutes lettres, « Pour l'examen C_ACT » à part ; panneau du bas sur téléphone. Q-C pour Walid. Statut « Maquette prête ».
+- 2026-12-21 · Walid · validée (maquette et recommandations Q-A à Q-C)
+- 2026-12-21 · session principale · livrée, non publiée : popup : le cas, les questions, l'invite, « Voir la réponse modèle » (`aria-expanded`, réponse `hidden`, focus sur son titre), trois temps, « Qui décide », « Ce que je ne promets jamais en séance », « À retenir » avec statuts, « Pour l'examen C_ACT » ; refermée à chaque changement de cas ; panneau du bas à 375 px.
+- 2026-12-21 · persona-pm · testée : prêt avec réserves. Critère « À retenir en une ou deux lignes » non rempli (4 à 9 lignes) ; « Ma position » des cas 1, 8, 9 et « Ce que je propose » du cas 12 trop longs sur téléphone. « Qui décide » et « jamais en séance » : très bien. [Rapport](rapports/2026-12-21-lot-9-mises-en-situation.md)
+
+### US-105 · Ouvrir un cas par son adresse et renvoyer vers le portail
+- Statut : À tester
+- Priorité : haute (proposée)
+- Taille : S
+- Maquette nécessaire : oui
+- Dépend de : US-104
+- Sert : B-013
+
+En tant que chef de projet, je veux, depuis un cas, ouvrir la page du portail qui explique le sujet afin de passer de la posture à la compréhension.
+
+Critères d'acceptation
+- [ ] `schemas/mises-en-situation.html?cas=7` ouvre la page avec la popup du cas 7. Un numéro absent ouvre la page sans popup, sans erreur.
+- [ ] L'adresse suit le cas ouvert (Précédent / Suivant mettent à jour `?cas=`), pour pouvoir copier le lien d'un cas.
+- [ ] Chaque popup a un bloc « Pour aller plus loin » de 1 à 3 liens vers le portail, pris dans le dossier. Au moins : cas 1 et 12 vers « ECC et S/4HANA en un coup d'œil » ; cas 2 vers la recette (frise ou page du sous-lot 8b si elle est publiée) ; cas 7 vers l'hypercare ; cas 9 vers la bascule ; cas 10 vers la migration et les données ouvertes ; cas 8 vers le schéma des rôles ; les cas de phase vers la frise brownfield (Ternova).
+- [ ] Un lien vers une étape de frise ou de page ouvre la bonne étape quand la page accepte `?etape=`.
+- [ ] Un lien vers le livre ACT100 ouvre le lecteur sur le document `act`, sans numéro de page.
+- [ ] Le cas 9 renvoie au cas 1 (même sujet du chemin de transition), comme le recommande l'expert.
+
+Journal
+- 2026-12-21 · po · story créée
+- 2026-12-21 · ux-ui · maquette [maquettes/mises-en-situation.html](maquettes/mises-en-situation.html), écran 3 : « Pour aller plus loin » du cas 2 (brownfield, bascule ; « Tests » quand le 8b sera publié), adresse `?cas=N` suivie à chaque cas. Statut « Maquette prête ».
+- 2026-12-21 · Walid · validée (maquette et recommandations Q-A à Q-C)
+- 2026-12-21 · session principale · livrée, non publiée : `?cas=N` ouvre le cas, l'adresse suit Précédent / Suivant et se nettoie à la fermeture ; « Pour aller plus loin » visible avant la réponse (Q-C), liens par clé de `documents.json` ; cas 9 → cas 1. `tst` à poser quand le 8b sera publié.
+- 2026-12-21 · persona-pm · testée : prêt avec réserves. Aucun lien ne vise une étape (`?etape=`) : la frise brownfield s'ouvre en haut, je cherche seul la phase. [Rapport](rapports/2026-12-21-lot-9-mises-en-situation.md)
+
+### US-106 · Depuis les pages du portail, un lien « Mise en situation » vers le cas
+- Statut : À tester
+- Priorité : moyenne (proposée)
+- Taille : M
+- Maquette nécessaire : oui
+- Dépend de : US-105
+- Sert : B-013
+
+En tant que chef de projet qui lit la bascule ou l'hypercare, je veux un lien vers le cas de comité qui porte sur ce sujet afin de m'exercer juste après avoir compris.
+
+Critères d'acceptation
+- [ ] Les pages françaises citées dans « Pour aller plus loin » (US-105) portent un lien « Mise en situation » vers le cas correspondant (`?cas=N`) : au moins hypercare (cas 7), bascule (cas 9), migration et données ouvertes (cas 10), ECC et S/4HANA en un coup d'œil (cas 1).
+- [ ] La place du lien est la même sur toutes ces pages (fixée par la maquette).
+- [ ] Le lien est un texte, pas une nouvelle couleur ni un nouveau composant.
+- [ ] Les pages anglaises ne portent le lien qu'après la publication de US-108 (version anglaise des cas).
+- [ ] `verifier.mjs` refuse un lien vers un numéro de cas absent.
+
+Journal
+- 2026-12-21 · po · story créée depuis B-013 (« et inversement, depuis ces pages »)
+- 2026-12-21 · ux-ui · maquette [maquettes/mises-en-situation.html](maquettes/mises-en-situation.html), écran 4 : exemple sur le tableau de bord d'hypercare (cas 7), variante A sous l'introduction, variante B en premier lien de « Pour aller plus loin » (recommandée). Q-B pour Walid. Statut « Maquette prête ».
+- 2026-12-21 · Walid · validée (maquette et recommandations Q-A à Q-C)
+- 2026-12-21 · session principale · livrée, non publiée : lien « Mise en situation » en tête de « Pour aller plus loin » (Q-B, variante B) : hypercare (7), bascule (9, 2), migration (10), données ouvertes (10), ECC et S/4HANA en un coup d'œil (1, 12, 13), entrepôt (3). Non posé : schéma des rôles (page fournie, sans bloc « Pour aller plus loin ») et frise brownfield (pas de bloc non plus).
+- 2026-12-21 · persona-pm · testée : prêt avec réserves. Six pages OK, place identique. Manque le lien retour sur la frise brownfield et le schéma des rôles, là où je lis le plus : à prévoir en story à part. [Rapport](rapports/2026-12-21-lot-9-mises-en-situation.md)
+
+### US-107 · Accueil : section « Mises en situation »
+- Statut : À tester
+- Priorité : haute (proposée)
+- Taille : M
+- Maquette nécessaire : oui
+- Dépend de : US-103, US-105
+- Sert : B-013
+
+En tant que visiteur de l'accueil, je veux une section « Mises en situation » visible après « Démarrer sans casse » afin de savoir que le portail entraîne aussi à tenir un comité.
+
+Critères d'acceptation
+- [ ] `documents.json` déclare la page : clé `mes`, type `prat`, titre, description, `fichier`, `langue` `fr`.
+- [ ] Une nouvelle section, après « Démarrer sans casse » et avant « Certification SAP Activate ». L'accueil passe à dix sections : bloc dans `index.html`, libellés dans `fr.json`, ancre dans `ANCRES` de `shared/entete.js`, clé de section dans `accueil`.
+- [ ] Titre « Mises en situation ». Sous-titre repris de la maquette (proposition ux-ui : « Treize cas de terrain. L'interlocuteur vous pousse dans vos retranchements. Vous répondez, puis vous comparez. » ; persona-pm : « Ce que vous répondez quand on vous met la pression »). Le mot « terrain » ne doit pas laisser croire à des cas vécus.
+- [ ] Une grande carte vers la page, plus trois accès directs à des cas (`?cas=N`). Les trois cas sont fixés par Walid (Q3 du lot 9).
+- [ ] Une ligne dit que les cas servent aussi pour l'examen C_ACT (recommandation de l'expert).
+- [ ] Aperçu `apercus/mes.jpg`, fait comme les autres schémas (Chrome headless 1080 × 673, thème clair, réduit à 720 de large).
+- [ ] Sur téléphone, la section suit la mise en page compacte des autres sections, sans défilement horizontal.
+- [ ] `CLAUDE.md` à jour : structure (page, section, clé), liste des sections de l'accueil.
+
+Journal
+- 2026-12-21 · po · story créée depuis la proposition ux-ui (section 1)
+- 2026-12-21 · ux-ui · maquette [maquettes/mises-en-situation.html](maquettes/mises-en-situation.html), écran 1 : grande carte couchée vers la page et trois accès directs (cas 2, 9, 8) en lignes, ligne sur l'examen C_ACT, sans pastille « Nouveau » ; carte compacte sur téléphone. Sous-titre du dossier proposé (Q-A pour Walid). Statut « Maquette prête ».
+- 2026-12-21 · Walid · validée (maquette et recommandations Q-A à Q-C)
+- 2026-12-21 · session principale · livrée, non publiée : section d'accueil après « Démarrer sans casse » (clé `mes`, type `prat`, sous-titre Q-A), carte vers la page et accès directs 2, 9, 8 (champ `acces`), ligne sur l'examen, aperçu `apercus/mes.jpg` ; ancre `mes` dans `ANCRES` ; le fil d'Ariane ne répète plus le titre d'une page qui porte le nom de sa section ; CLAUDE.md à jour.
+- 2026-12-21 · persona-pm · testée : prêt. Accès directs 2, 9, 8 : les bons. Détails : « Ils servent aussi » sans antécédent, « C_ACT » non expliqué. [Rapport](rapports/2026-12-21-lot-9-mises-en-situation.md)
+
+### Bloc C · Anglais
+
+### US-108 · Mises en situation en anglais
+- Statut : À affiner
+- Priorité : moyenne (proposée)
+- Taille : M
+- Maquette nécessaire : non (traduction ; mise en page de US-103 à US-105, US-107)
+- Dépend de : US-103, US-104, US-105, US-107, US-101 ; traduction de l'expert SAP ; Q1 du lot 9
+- Sert : B-013, B-001
+
+En tant que visiteur anglophone, je veux les treize cas en anglais afin de m'entraîner avant un comité ou un entretien en anglais.
+
+Critères d'acceptation
+- [ ] La page `schemas/mises-en-situation-en.html` existe, construite comme la française (lien `rel=alternate`, `data-langue-fixe`), textes de la traduction de l'expert.
+- [ ] Mêmes numéros de cas et mêmes phases qu'en français ; `?cas=N` ouvre le même cas.
+- [ ] Les liens de « Pour aller plus loin » ouvrent les pages anglaises (et le livre ACT100 anglais).
+- [ ] Les mentions « fictif », « exemple de terrain, pas un chiffre SAP » et « à vérifier » ont leur équivalent anglais.
+- [ ] Textes d'interface (bouton « See the model answer », invite, « Key takeaway », « For the exam », filtre) dans `en.json`.
+- [ ] `documents.json` : `mesEN`, `versionEn` sur `mes`, titre et description `en`. Section d'accueil et ses trois accès en anglais. Aperçu `apercus/mes.en.jpg`.
+- [ ] Liens « Mise en situation » des pages anglaises posés (suite de US-106).
+- [ ] Vérifié à 375 px et à 1440 px, clair et sombre : aucun débordement.
+
+Journal
+- 2026-12-21 · po · story créée ; sans maquette propre, peut passer en « Validée » sur accord de Walid (règle Q7 du lot 5)
+
+### Questions du lot 9 (tranchées par Walid le 2026-12-21)
+
+- Maquette · **Validée par Walid le 2026-12-21** avec les trois recommandations de l'ux-ui : Q-A sous-titre « Ce que vous répondez quand on vous met la pression. » ; Q-B lien « Mise en situation » en premier lien de « Pour aller plus loin » ; Q-C « Pour aller plus loin » visible avant la réponse.
+
+- Q1 · **Tranchée par Walid le 2026-12-21 :** le français d'abord, l'anglais dans un second temps (US-108 suit US-107).
+- Q2 · **Tranchée par Walid le 2026-12-21 :** pas de zone de saisie ; l'invite « Prenez une minute » suffit.
+- Q3 · **Tranchée par Walid le 2026-12-21 :** accès directs aux cas 2 (UAT), 9 (Big Bang ou vagues) et 8 (nouveau DG).
+- Q4 · **Tranchée par Walid le 2026-12-21 :** pas de ligne « En comité ». Les lignes « Qui décide » et « Ce que je ne promets jamais en séance », écrites par l'expert, la remplacent ; le critère de US-104 est ajusté en ce sens.
+- Q5 · **Tranchée par Walid le 2026-12-21 :** pas de repère ambre ; mention « (fictif) » seulement.
+- Q6 · **Tranchée par Walid le 2026-12-21 :** pas de pastille « Nouveau ».
+
 ## Journal du backlog
 
 - 2026-11-24 · po · 18 stories créées (US-001 à US-018) depuis la demande de Walid « version anglaise du portail ». Lot 1 (US-001 à US-008) sans maquette ; lot 2 avec maquette pour US-009, US-010, US-012, US-013. Statut « À affiner » en attente des questions Q1 à Q8 et de l'inscription du besoin B-001 dans `besoins.md`. Suite : Walid répond aux questions et fixe les priorités ; le lot 1 peut démarrer par US-001 dès l'accord de Walid (pas de maquette).
@@ -3211,3 +3454,12 @@ Texte des questions, pour mémoire :
 - 2026-12-01 · po · Sous-lot 8a : Walid a validé la maquette [maquettes/demarrer-bascule.html](maquettes/demarrer-bascule.html) avec toutes les recommandations et tranché Q1 à Q9 du lot et Q-A à Q-G de la maquette. US-079 à US-088 réécrites sur la maquette et les dossiers `contenus/demarrer-migration.md` et `demarrer-cutover.md` (Nordval pour la migration, 22 % / 4 % / 0,5 %, 360 vannes ; J-28 à J+28, 1 240 vannes, six indicateurs d'hypercare ; pas de tableau « en fiches »), puis passées en « Validée ». Quatre pages `schemas/demarrer-*.html` (et `-en.html`), clés `mig8`, `dov`, `basc`, `hyp`, script commun `shared/demarrer.js` créé par US-081. US-080 devient le composant « ligne de temps de la bascule » (hors de `frise.js`) ; US-084 devient une page, plus une frise ; les outils passent de US-081 à US-083. B-012 inscrit dans `besoins.md` (vital) ; « Couvert par » de B-003 complété (US-080). Sous-lot 8b : SIT et Q6 notés dans US-089 et US-090, statuts inchangés. Ouvert : Q-H (statut de deux tuiles d'hypercare), posée à l'expert SAP ; elle bloque le passage de US-085 en « À tester ». Suite : session principale, US-079, puis US-081.
 - 2026-12-01 · expert-sap · Q-H tranchée dans [contenus/demarrer-cutover.md](contenus/demarrer-cutover.md) : nouveaux champs `statut` (`alerte` / `normal`) et `statutTexte` (FR, EN) sur les six indicateurs d'hypercare. Semaine 1 : alerte pour livraisons bloquées, tâches en attente, interfaces (22 messages en erreur depuis lundi sur un flux client) et OTD (91 %, sous 95 % chaque jour) ; sous le seuil pour écarts de stock et tickets. Décision de Walid reportée dans [contenus/demarrer-tests.md](contenus/demarrer-tests.md) (SIT : intégrateur avec les key users ; UAT, aussi appelée BAT : métier) ; ligne « à signaler à Walid » retirée. Suite : la maquette peut afficher le statut de chaque tuile.
 - 2026-12-01 · session principale · Sous-lot 8a développé (US-079 à US-088), FR et EN : `schemas/demarrer-migration`, `demarrer-donnees-ouvertes`, `demarrer-bascule`, `demarrer-hypercare` (+ `-en`), `shared/demarrer.js` et `demarrer.css`, clés `mig8`, `dov`, `basc`, `hyp` (+ `EN`), section d'accueil `demarrer` après les scénarios, aperçus. Glossaire : 8 termes (366 au total) ; Gel et Freeze ajoutés à `EXCLUS`. Q-H appliquée : 4 tuiles sur 6 en alerte, `statutTexte` en tête de popup. Aperçus d'accueil : captures des pages, comme les autres schémas. Contrôle : popups, Précédent / Suivant, filtre, 375 px sans débordement, `verifier.mjs` sans erreur. Non publié : en attente de l'accord de Walid.
+- 2026-12-21 · expert SAP · avis sur les 13 jeux de rôle C_ACT livré : [contenus/avis-expert-jeux-de-role.md](contenus/avis-expert-jeux-de-role.md). Une vingtaine de corrections (dont deux erreurs : niveau 4 de la gouvernance, jeu 8 ; extension in-app incomplète, jeu 12), recommandation de publication (Ternova à la place de Méca-Sud, filiale de Calvane à la place de Distrimed, Airbus, Safran et renvois au livre retirés, section « Cas de la vie réelle »), 5 cas manquants, 6 termes au glossaire et une erreur du glossaire (Classic Extensibility). `contenus/jeux-de-role-act.md` et le site non touchés. Suite : décision de Walid sur les noms, puis réécriture et version anglaise.
+- 2026-12-21 · po · Lot 9 « Mises en situation » écrit pour B-013, sur la proposition ux-ui ([maquettes/jeux-de-role-proposition.md](maquettes/jeux-de-role-proposition.md)), l'avis de l'expert et les décisions de Walid du 21/12/2026 (nom de section, Ternova et filiale de Calvane, aucune entreprise réelle) : 8 stories (US-101 à US-108). Socle, « À affiner », sans maquette : US-101 glossaire, six termes de l'expert, arbitrage des termes signalés par persona-pm, correction de « Classic Extensibility », FR et EN (S) ; US-102 contrôle `verifier.mjs` (S). Français, « Prête pour maquette » : US-103 page et 13 cartes, filtre par phase (M) ; US-104 popup, réponse masquée, « À retenir », « Pour l'examen » (M) ; US-105 `?cas=N` et « Pour aller plus loin » (S) ; US-106 liens « Mise en situation » depuis les pages du portail (M) ; US-107 section d'accueil, clé `mes`, type `prat`, aperçu (M). Anglais, « À affiner » : US-108 (M). Aucune en « Validée ». B-013 : « Couvert par » rempli. Contenu attendu de `contenus/mises-en-situation.md` (expert, en cours). Questions Q1 à Q6 du lot 9 pour Walid (Q1 anglais après le français et Q2 sans zone de saisie : recommandations ux-ui). Suite : maquette HTML de l'ux-ui (US-103 à US-107), puis validation de Walid.
+- 2026-12-21 · expert SAP · dossier publiable [contenus/mises-en-situation.md](contenus/mises-en-situation.md) livré (FR seulement) : 13 cas corrigés selon l'avis, Ternova (cas 1 à 11 et 13, cinq sites fictifs ; cas 3 placé dans le projet EWM de Ternova pour rester cohérent avec la frise brownfield) et une filiale de distribution de Calvane en cloud public (cas 12) ; aucune entreprise réelle ni renvoi au livre. Numéros d'origine gardés (US-102, US-105), tableau d'affichage par phase. Par cas : phase, interlocuteur, titre court et contexte de carte, réponse en trois temps (ce que je reconnais, ma position, ce que je propose), « Qui décide », « Ce que je ne promets jamais en séance » (répond à Q4 du lot 9), « À retenir » avec statut Règle SAP / Fait daté / Usage / À vérifier, « Pour l'examen », 1 à 3 clés de pages liées. Section 2 : liens inverses (US-106). Section 3 : 5 cas manquants listés, non écrits. Section 4 : 11 termes à créer et arbitrage des termes signalés par persona-pm (US-101), corrections de Classic Extensibility, Key User Extensibility, Tricentis. Points « à vérifier » listés en fin de dossier. Site et glossaire non touchés. Suite : maquette ux-ui, puis US-101.
+- 2026-12-21 · ux-ui · maquette du lot 9 prête : [maquettes/mises-en-situation.html](maquettes/mises-en-situation.html). Cinq écrans : accueil (grande carte et accès aux cas 2, 9, 8), page (13 cartes groupées par phase, filtre), popup du cas 2 réponse masquée puis ouverte, lien « Mise en situation » sur la page hypercare (A / B), téléphone 375 px (panneau du bas). Clair et sombre, gabarit du schéma 3 (`ecc.css`), textes du dossier sans réécriture, décisions Q1 à Q6 appliquées. US-103 à US-107 en « Maquette prête ». Questions Q-A (sous-titre), Q-B (place du lien, B recommandée), Q-C (« Pour aller plus loin » visible avant la réponse) en tête de maquette. Site non touché. Suite : validation de Walid.
+- 2026-12-21 · Walid · maquette du lot 9 validée (« Oui, je valide »), avec Q-A à Q-C. US-101 à US-107 en « Validée ».
+- 2026-12-21 · session principale · Lot 9 français livré : US-101 à US-107 en « À tester ». Page `schemas/mises-en-situation.html`, section d'accueil, 11 termes de glossaire (377), liens depuis six pages, contrôle dans `verifier.mjs`. Non publié. Suite : accord de Walid pour publier, persona-pm en mode test, puis US-108 (anglais).
+- 2026-12-21 · persona-pm · lot 9 testé : prêt avec réserves. Aucun bloquant ; cinq points importants (« À retenir » trop long, réponses longues sur téléphone, légende des statuts, liens sans étape, lien retour absent des frises). [rapports/2026-12-21-lot-9-mises-en-situation.md](rapports/2026-12-21-lot-9-mises-en-situation.md)
+- 2026-12-21 · expert SAP · réserves du test traitées dans [contenus/mises-en-situation.md](contenus/mises-en-situation.md) : « Phrase à retenir » par cas (ligne `> Phrase à retenir :`, 6 puces au plus), temps longs coupés en paragraphes, étapes de la frise brownfield dans « Pages liées » (`brown?etape=…`), « (fictif) » complété, C_ACT, TN10, Near-Zero Downtime, Custom Fields / Logic et in-app expliqués, RISE with SAP, SAP Cloud ALM, Comité de pilotage en gras. Glossaire à faire par la session principale : créer C_ACT (4.1), corriger le `nomComplet` « In-app » de Classic, Key User et Managed Extensibility (4.2). Site et glossaire non touchés.
+- 2026-12-21 · session principale · Réserves du test persona-pm du lot 9 traitées (accord de Walid, « Oui, vas-y ») : dossier retouché par l'expert SAP (phrase à retenir par cas, 6 puces au plus, temps longs coupés, « (fictif) » complétés, termes expliqués), page régénérée ; légende des statuts et ordre des numéros expliqués ; « Les cas servent aussi… » sur l'accueil ; `?etape=` dans les frises et liens des cas vers l'étape de la frise brownfield ; terme C_ACT ajouté (378) ; nom complet des trois extensions in-app précisé, FR et EN. Point 5 (liens retour depuis la frise brownfield et le schéma des rôles) laissé pour une story à part. Non publié.

@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maquette · Lot 9 « Mises en situation » (US-103 à US-107)</title>
+<link rel="icon" href="../shared/marque/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/theme.css">
+<link rel="stylesheet" href="../shared/ecc.css">
+<style>
+/* Maquette statique du lot 9. Charge theme.css et ecc.css (gabarit du schéma 3) et n'ajoute que le neuf.
+   Couleurs, tailles et rayons : uniquement les variables de shared/theme.css.
+   Réponse modèle : --c1. « Ce que je ne promets jamais » : --risk (comme « Risques d'échec » des frises).
+   Statuts de « À retenir » : Règle SAP --c1, Fait daté --c5, Usage --c0 en pointillés, À vérifier --c3 ; toujours avec le mot.
+   Phases sans couleur. Ambre (--jalon) : logotype seulement, pas de repère fil rouge (Q5 du lot 9). */
+html,body{margin:0}
+body{background:var(--bg)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* ---------- habillage de la maquette ---------- */
+.mq{max-width:1100px;margin:0 auto;padding:16px 16px 8px}
+.mq-banner{border:1px dashed var(--muted);background:var(--soft);border-radius:var(--r-14);padding:14px 16px}
+.mq-tag{font:500 var(--t-12) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mq-banner h1{font-size:var(--t-20);line-height:1.25;margin:4px 0 8px}
+.mq-banner p,.mq-banner li{font-size:var(--t-14);margin:0 0 6px;max-width:96ch}
+.mq-banner ul,.mq-banner ol{margin:0 0 8px;padding-left:18px}
+.mq-banner h2{font:500 var(--t-12) var(--mono);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mq-d summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:var(--t-14);font-weight:600}
+.mq-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px;font-size:var(--t-13);color:var(--muted)}
+.mq-ctl .seg button{min-width:0}
+.mq-ctl .seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.mq-q{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-10);padding:10px 14px;margin:8px 0 0}
+.mq-q li{margin-bottom:8px}
+.mq-ecran{max-width:1100px;margin:28px auto 0;padding:0 16px}
+.mq-ecran>h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 4px;font-size:var(--t-17)}
+.mq-ecran>h2 span{font:500 var(--t-12) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mq-ecran>p.mq-n{margin:0 0 10px;font-size:var(--t-13);color:var(--muted);max-width:96ch}
+.mq-var{display:inline-flex;font:500 var(--t-12) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--muted);border-radius:var(--r-pastille);padding:0 8px;line-height:20px}
+.mq-note{font-size:var(--t-13);color:var(--muted);border:1px dashed var(--line);border-radius:var(--r-10);padding:8px 12px;margin:0}
+.mq-exist{opacity:.6}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:calc(100vw - 32px);background:var(--ink);color:var(--surface);border-radius:var(--r-10);padding:8px 14px;font-size:var(--t-14);box-shadow:var(--shadow);z-index:5}
+dialog #toast{position:sticky;bottom:8px;left:auto;transform:none;margin:0 20px 10px;display:block}
+
+/* cadre d'écran : bureau (largeur libre) ou téléphone (375 px) */
+.cadre{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-14);overflow:hidden;box-shadow:var(--page-shadow)}
+.tel375{width:min(375px,100%);flex:none}
+.duo-cadres{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.duo-cadres>.col{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 320px}
+.duo-cadres>.col.fix{flex:0 1 375px}
+body.tel .vue-bureau .cadre{width:min(375px,100%);margin:0 auto}
+body.tel dialog.pop{width:375px;max-width:100vw;margin:auto auto 0;border-radius:var(--r-14) var(--r-14) 0 0;max-height:92vh}
+body.tel .pop-f .cnt{order:-1;width:100%;margin:0}
+body.tel .pop-f .b{flex:1;justify-content:center}
+body.tel .duo{grid-template-columns:1fr}
+
+/* en-tête commun (simplifié) */
+.ent{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--surface);font-size:var(--t-14)}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:var(--t-17)}
+.logo i{width:11px;height:11px;background:var(--jalon);transform:rotate(45deg);display:inline-block}
+.ari{display:flex;gap:6px;flex-wrap:wrap;align-items:center;color:var(--muted);min-width:0}
+.ari a{color:var(--accent);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
+.ari b{color:var(--ink);font-weight:500}
+.lg{margin-left:auto;font:500 var(--t-12) var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:var(--r-6);padding:0 8px;line-height:28px}
+
+/* page : même boîte que <main> d'ecc.css */
+.pg{max-width:1100px;margin:0 auto;padding:24px 16px 40px;container-type:inline-size}
+
+/* ================= 1. ACCUEIL (classes reprises d'index.html) ================= */
+.acc{font-size:var(--t-15);line-height:1.55;padding:4px 16px 24px;container-type:inline-size}
+.acc h2{font-size:var(--t-24);line-height:1.25;margin:28px 0 2px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.acc h2 .ct{font-family:var(--mono);font-size:var(--t-12);font-weight:500;color:var(--muted);letter-spacing:.06em}
+.acc .sub{color:var(--muted);margin:0 0 14px;font-size:var(--t-14)}
+.acc .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.acc .g4>li{display:flex;min-width:0}
+.acc .card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-10);overflow:hidden;min-width:0;width:100%}
+.acc .card:hover{border-color:var(--kc)}
+.acc .k-prat{--kc:var(--k-prat)}.acc .k-schema{--kc:var(--k-doc)}
+.acc .thumb{display:block;aspect-ratio:16/10;background:var(--mat);padding:10px 10px 0;overflow:hidden;border-bottom:1px solid var(--line)}
+.acc .cb{display:block;padding:12px 14px 14px;min-width:0}
+.acc .kl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.acc .kind{font-family:var(--mono);font-size:var(--t-12);letter-spacing:.06em;text-transform:uppercase;color:var(--kc)}
+.acc .card b{display:block;font-size:var(--t-15);line-height:1.35;margin:4px 0 2px}
+.acc .card .d{display:block;color:var(--muted);font-size:var(--t-14);line-height:1.45}
+.acc .rows{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r-10);background:var(--surface);overflow:hidden}
+.acc .rows li+li{border-top:1px solid var(--line)}
+.acc .rows a{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;text-decoration:none;color:inherit}
+.acc .rows a:hover{background:var(--soft)}
+.acc .rows .kind{width:120px;flex:none;color:var(--muted)}
+.acc .rows .t{flex:1;min-width:0}
+.acc .rows .t b{display:block;font-size:var(--t-15);line-height:1.3}
+.acc .rows .t span{display:block;color:var(--muted);font-size:var(--t-13);line-height:1.4}
+.acc .rows .go{color:var(--muted);font-size:18px}
+.acc .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+/* nouveau : la section « Mises en situation » = une grande carte couchée + trois accès directs */
+.mes-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.mes-g .card{flex-direction:row}
+.mes-g .thumb{width:42%;flex:none;aspect-ratio:auto;min-height:170px;border-bottom:0;border-right:1px solid var(--line);padding:12px}
+.mes-g .cnt13{display:inline-block;margin-top:8px;font:500 var(--t-12) var(--mono);color:var(--muted)}
+.mes-acc{display:flex;flex-direction:column;gap:6px;min-width:0}
+.mes-acc h3{margin:0;font:500 var(--t-12) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mes-ex{margin:10px 0 0;font-size:var(--t-14);color:var(--muted)}
+/* vignette schématique (l'aperçu réel apercus/mes.jpg sera une capture de la page) */
+.vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;height:100%;align-content:start}
+.vg i{display:block;height:26px;border-radius:3px;background:var(--surface);border:1px solid var(--line)}
+.vg i:nth-child(2){border-color:var(--c1)}
+.vg b{grid-column:1/-1;height:8px;width:60%;border-radius:2px;background:var(--line);margin:2px 0}
+@container (max-width:820px){.acc .g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:720px){.mes-g,.acc .g2{grid-template-columns:1fr}}
+@container (max-width:520px){
+  .acc h2{font-size:var(--t-20);margin-top:22px}
+  .acc .sub{font-size:var(--t-13);margin-bottom:10px}
+  .mes-g .thumb{width:72px;min-height:0;padding:6px;border-right:0}
+  .mes-g .vg i{height:8px}.mes-g .vg b{display:none}
+  .mes-g .card{align-items:center;gap:10px;padding:8px 12px}
+  .mes-g .cb{padding:0}
+  .mes-g .card .d,.mes-g .cnt13{display:none}
+  .acc .rows a{flex-wrap:wrap;gap:0 12px}
+  .acc .rows .kind{width:auto}
+  .acc .g4.demo{grid-template-columns:1fr}
+}
+
+/* ================= 2. LA PAGE ================= */
+.nb3[aria-live]{min-height:20px}
+.grp{margin:18px 0 0}
+.grp-h{display:flex;align-items:baseline;gap:10px;border-top:2px solid var(--ink);padding:8px 2px 8px}
+.grp-h h2{margin:0;font:600 var(--t-13) var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.grp-h span{font:500 var(--t-12) var(--mono);color:var(--muted)}
+.gcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gcards>li{display:flex;min-width:0}
+.c3.cas{margin:0;min-height:100%;gap:6px}
+.c3 .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.c3 .num{font:600 var(--t-12) var(--mono);letter-spacing:.04em;color:var(--muted)}
+.tag.qui{text-transform:uppercase;font-weight:700}
+.c3 .ctx{font-size:var(--t-13);color:var(--muted);line-height:1.4}
+.c3 .ouv{margin-top:auto;font-size:var(--t-13);font-weight:600;color:var(--accent)}
+.aide{margin:-4px 0 8px;font-size:var(--t-13);color:var(--muted)}
+@container (max-width:900px){.gcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:560px){.gcards{grid-template-columns:minmax(0,1fr)}}
+
+/* ================= 3. LA POPUP D'UN CAS ================= */
+.popc{background:var(--surface);color:var(--ink);font-size:var(--t-15);line-height:1.55;overflow-wrap:anywhere}
+.popc .pop-h .eb{margin:0}
+.rub.qs3 ol{margin:4px 0 0;padding:0;list-style:none;counter-reset:q;display:grid;gap:8px}
+.rub.qs3 li{counter-increment:q;position:relative;margin:0;padding:8px 12px 8px 40px;border-left:3px solid var(--c0);background:var(--soft);border-radius:0 var(--r-10) var(--r-10) 0}
+.rub.qs3 li::before{content:counter(q);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 var(--t-12) var(--mono);background:var(--surface);border:1px solid var(--line)}
+.inv{border:1px dashed var(--muted);border-radius:var(--r-10);padding:12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.inv p{margin:0;font-size:var(--t-17);font-weight:600;flex:1 1 220px}
+.b.rev{background:var(--c1);color:var(--surface);border-color:var(--c1)}
+.b.rev:hover{border-color:var(--ink)}
+.b.rev[aria-expanded="true"]{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.rep{display:grid;gap:12px}
+.rep>h3{margin:4px 0 0;font-size:var(--t-17);color:var(--c1)}
+.rep>h3:focus{outline:none}
+.rep>h3:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px}
+.tps .n{width:28px;height:28px;border-radius:50%;border:2px solid var(--c1);background:var(--t1);display:grid;place-items:center;font:700 var(--t-13) var(--mono)}
+.tps h4{margin:3px 0 2px;font:500 var(--t-12) var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--c1)}
+.tps p{margin:0}
+.tps blockquote{margin:0;border-left:3px solid var(--c1);padding:0 0 0 12px}
+.rub.dec{border-left:4px solid var(--c0);padding-left:12px}
+.rub.jam{border-left:4px solid var(--risk);padding-left:12px}
+.rub.jam h3{color:var(--risk)}
+.ret{background:var(--accent-soft);border-radius:var(--r-10);padding:10px 12px}
+.ret h3{margin:0 0 6px;font:500 var(--t-12) var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.ret ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ret li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:2px 10px;align-items:start;font-size:var(--t-14)}
+.st{display:inline-flex;justify-content:center;font:600 var(--t-12) var(--mono);letter-spacing:.02em;border:1px solid var(--line);border-radius:var(--r-pastille);padding:0 8px;line-height:20px;background:var(--surface);white-space:nowrap}
+.st.regle{border-color:var(--c1);color:var(--c1)}
+.st.fait{border-color:var(--c5);color:var(--c5)}
+.st.usage{border-style:dashed;border-color:var(--c0);color:var(--c0)}
+.st.verif{border-style:dashed;border-color:var(--c3);color:var(--c3)}
+.exam{border:1px solid var(--line);border-radius:var(--r-10);padding:8px 12px;font-size:var(--t-14)}
+.exam h3{margin:0 0 2px;font:500 var(--t-12) var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.exam p{margin:0}
+.popc .plus{margin-top:2px;padding-top:10px}
+.popc .plus h3{margin:0 0 6px;font:500 var(--t-12) var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.popc .pop-f{background:var(--surface)}
+.etat{font:500 var(--t-12) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.etat b{color:var(--ink)}
+.cadre.popw{max-width:720px}
+@media (max-width:560px){.ret li{grid-template-columns:1fr}.ret li .st{justify-self:start}}
+body.tel .ret li{grid-template-columns:1fr}
+body.tel .ret li .st{justify-self:start}
+/* dans un cadre téléphone, la popup suit la règle « téléphone » d'ecc.css */
+.tel375 .duo,.tel375 .ret li{grid-template-columns:1fr}
+.tel375 .ret li .st{justify-self:start}
+.tel375 .pop-f .cnt{order:-1;width:100%;margin:0}
+.tel375 .pop-f .b{flex:1;justify-content:center}
+.tel375 .pop-h{padding:14px 56px 10px 16px}
+.tel375 .pop-b{padding:12px 16px}
+
+/* ================= 4. LIEN DEPUIS UNE PAGE (US-106) ================= */
+.mes-l{margin:-6px 0 14px;font-size:var(--t-14)}
+.mes-l a{color:var(--accent);font-weight:600;display:inline-flex;align-items:center;min-height:40px}
+.trou{border:1px dashed var(--line);border-radius:var(--r-10);padding:18px 12px;text-align:center;font-size:var(--t-13);color:var(--muted)}
+
+/* ================= 5. TÉLÉPHONE : panneau du bas ================= */
+.ecr{position:relative;height:740px;overflow:hidden;background:var(--bg)}
+.ecr .fond{padding:0 0 0}
+.ecr .voile{position:absolute;inset:0;background:var(--voile)}
+.ecr .panneau{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;border-radius:var(--r-14) var(--r-14) 0 0;border-top:1px solid var(--line);box-shadow:var(--shadow-fort)}
+.ecr .poignee{display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:8px auto 0}
+</style>
+</head>
+<body>
+
+<!-- ===================== BANDEAU DE LA MAQUETTE ===================== -->
+<div class="mq">
+  <div class="mq-banner">
+    <div class="mq-tag">Maquette US-103 à US-107 · lot 9 · 21/12/2026</div>
+    <h1>Mises en situation : section d'accueil, page des 13 cas, popup à réponse masquée</h1>
+    <p><b>Ce qui change.</b> Une dixième section sur l'accueil, après « Démarrer sans casse ». Une page <code>schemas/mises-en-situation.html</code> (clé <code>mes</code>, type <code>prat</code>). Treize cartes rangées par phase, un filtre par phase, une popup par cas. La réponse modèle reste cachée jusqu'au clic. <code>?cas=N</code> ouvre un cas. Les pages du portail renvoient vers leur cas.</p>
+    <p><b>Choix faits.</b> Gabarit du schéma 3 repris tel quel : cartes <code>.c3</code>, pastilles <code>.chipb</code>, popup <code>dialog.pop</code> d'<code>ecc.css</code>, Précédent / Suivant, panneau du bas sur téléphone. Phases sans couleur : selon la frise, Deploy prendrait le rouge, ici réservé à « Ce que je ne promets jamais ». Réponse en trois temps numérotés, en bleu (<code>--c1</code>). Chaque ligne de « À retenir » porte son statut en toutes lettres. « Pour l'examen » est à part, en gris. Textes repris de <code>contenus/mises-en-situation.md</code> sans réécriture.</p>
+    <p><b>Décisions de Walid appliquées (21/12/2026).</b> Pas de zone de saisie. Accès directs aux cas 2, 9 et 8. « Qui décide » et « Ce que je ne promets jamais en séance » à la place de « En comité ». Pas de repère ambre, mention « (fictif) ». Pas de pastille « Nouveau ».</p>
+    <p><b>Variantes écartées.</b> Une page par cas (pas de vue d'ensemble). Trois filtres (trop pour 13 cas). Montrer « Qui décide » avant la réponse : il fait partie de la réponse. Des cartes de cas sur l'accueil : quatre cartes à aperçu pour une seule page, c'est trop lourd.</p>
+    <h2>Questions pour Walid</h2>
+    <ol class="mq-q">
+      <li><b>Q-A · Sous-titre de la section d'accueil.</b> Recommandé : celui du dossier (persona-pm), « Ce que vous répondez quand on vous met la pression. » Autre : celui de l'ux-ui, « Treize cas de terrain… » ; le mot « terrain » peut laisser croire à des cas vécus.</li>
+      <li><b>Q-B · Place du lien « Mise en situation » sur les pages du portail</b> (écran 4). A : une ligne sous l'introduction. B : premier lien de « Pour aller plus loin », en bas de page. <b>Recommandé : B.</b> On s'exerce après avoir lu, et aucun élément nouveau n'apparaît.</li>
+      <li><b>Q-C · « Pour aller plus loin » dans la popup.</b> Recommandé : visible dès l'ouverture, sous l'invite. Ce sont des liens de cours, pas la réponse. Autre : le cacher avec la réponse.</li>
+    </ol>
+    <div class="mq-ctl">
+      <span>Thème</span>
+      <div class="seg" id="ctl-theme" role="group" aria-label="Thème"><button type="button" aria-pressed="true" data-v="auto">Système</button><button type="button" aria-pressed="false" data-v="light">Clair</button><button type="button" aria-pressed="false" data-v="dark">Sombre</button></div>
+      <span>Largeur des écrans 1 à 3</span>
+      <div class="seg" id="ctl-vue" role="group" aria-label="Largeur"><button type="button" aria-pressed="true" data-v="bureau">Grand écran</button><button type="button" aria-pressed="false" data-v="tel">Téléphone 375 px</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 1. ACCUEIL ===================== -->
+<section class="mq-ecran vue-bureau" aria-labelledby="e1">
+  <h2 id="e1"><span>Écran 1 · US-107</span>Accueil : la section « Mises en situation »</h2>
+  <p class="mq-n">Après « Démarrer sans casse », avant « Certification SAP Activate ». Une grande carte vers la page, trois accès directs (cas 2, 9 et 8), une ligne sur l'examen. Les sections voisines sont grisées : elles existent déjà. Sur téléphone, la carte devient une ligne compacte, comme le parcours.</p>
+  <div class="cadre">
+    <div class="acc">
+      <div class="mq-exist" aria-hidden="true">
+        <h2>Démarrer sans casse<span class="ct">4 schémas</span></h2>
+        <p class="sub">Ce qui fait échouer un démarrage, et comment le voir venir : la migration des données, la bascule et les premières semaines. Dans l'ordre où ils arrivent.</p>
+        <ul class="g4 demo">
+          <li><span class="card k-schema"><span class="cb"><span class="kl"><span class="kind">Schéma</span></span><b>La migration des données</b></span></span></li>
+          <li><span class="card k-schema"><span class="cb"><span class="kl"><span class="kind">Schéma</span></span><b>Les données ouvertes de la logistique</b></span></span></li>
+          <li><span class="card k-schema"><span class="cb"><span class="kl"><span class="kind">Schéma</span></span><b>Le cutover logistique et l'hypercare</b></span></span></li>
+          <li><span class="card k-schema"><span class="cb"><span class="kl"><span class="kind">Schéma</span></span><b>Le tableau de bord d'hypercare</b></span></span></li>
+        </ul>
+      </div>
+
+      <section aria-labelledby="t-mes">
+        <h2 id="t-mes">Mises en situation<span class="ct">13 cas</span></h2>
+        <p class="sub">Ce que vous répondez quand on vous met la pression.</p>
+        <div class="mes-g">
+          <a class="card k-prat" href="#e2" data-toast="Ouvre schemas/mises-en-situation.html">
+            <span class="thumb" aria-hidden="true"><span class="vg"><b></b><i></i><i></i><i></i><i></i><i></i><i></i><b></b><i></i><i></i><i></i></span></span>
+            <span class="cb"><span class="kl"><span class="kind">Pratique</span></span>
+              <b>Mises en situation</b>
+              <span class="d">Treize cas de comité difficiles. Lisez la situation et les questions, réfléchissez, puis comparez avec la réponse modèle.</span>
+              <span class="cnt13">13 cas · de Discover à Run</span>
+            </span>
+          </a>
+          <div class="mes-acc">
+            <h3 id="t-mes-dep">Pour commencer</h3>
+            <ul class="rows" aria-labelledby="t-mes-dep" id="acces"></ul>
+          </div>
+        </div>
+        <p class="mes-ex">Ils servent aussi pour l'examen C_ACT : les lignes « Pour l'examen » le signalent.</p>
+      </section>
+
+      <div class="g2 mq-exist" aria-hidden="true">
+        <div><h2>Certification SAP Activate</h2><p class="sub">Les livres de révision des certifications ACT100 et ACT200.</p></div>
+        <div><h2>Supports annexes</h2><p class="sub">La simulation d'entretien.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 2. LA PAGE ===================== -->
+<section class="mq-ecran vue-bureau" aria-labelledby="e2">
+  <h2 id="e2"><span>Écran 2 · US-103</span>La page : en-tête, filtre par phase, 13 cartes</h2>
+  <p class="mq-n">Cartes rangées par phase, puis par numéro (tableau du dossier). Le filtre masque les autres phases et annonce le nombre de cas. Chaque carte ouvre sa popup. Toutes les cartes s'ouvrent ici ; seul le cas 2 a son texte complet dans la maquette.</p>
+  <div class="cadre">
+    <div class="ent"><span class="logo"><i aria-hidden="true"></i>Jalon</span><nav class="ari" aria-label="Fil d'Ariane"><a href="#e1">Accueil</a><span aria-hidden="true">›</span><b>Mises en situation</b></nav><span class="lg">FR | EN</span></div>
+    <div class="pg">
+      <div class="eb">Mises en situation</div>
+      <h1>Treize cas de comité</h1>
+      <p class="lead">Treize cas construits, pas vécus. Ils entraînent au comité de pilotage et à l'entretien. Ils servent aussi pour l'examen C_ACT : les lignes « Pour l'examen » le signalent. Entreprises et chiffres fictifs.</p>
+      <div class="flt">
+        <span class="lbl" id="lbl-ph">Phase</span>
+        <div class="chips" role="group" aria-labelledby="lbl-ph" id="chips"></div>
+        <span class="nb3" id="nb" aria-live="polite"></span>
+      </div>
+      <p class="aide">Ouvrez un cas, lisez les questions, prenez une minute, puis ouvrez la réponse modèle.</p>
+      <div id="grps"></div>
+      <div class="plus">
+        <h2>Pour aller plus loin</h2>
+        <div class="pop-l">
+          <a class="b" href="#" data-toast="Ouvre le lecteur sur ACT100 (document act), sans numéro de page">ACT100 · Livre de révision</a>
+          <a class="b" href="#" data-toast="Ouvre le lecteur sur la simulation d'entretien (simu)">Simulation d'entretien</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3. LA POPUP ===================== -->
+<section class="mq-ecran vue-bureau" aria-labelledby="e3">
+  <h2 id="e3"><span>Écran 3 · US-104, US-105</span>La popup du cas 2, en deux états</h2>
+  <p class="mq-n">À gauche, la popup à l'ouverture : la réponse n'est ni visible ni lue par un lecteur d'écran (<code>hidden</code>). À droite, après « Voir la réponse modèle » : le focus va au titre « La réponse modèle ». Précédent / Suivant referment la réponse et mettent à jour <code>?cas=</code>. Les termes soulignés en pointillés ouvrent leur définition dans la popup (<code>data-gl-popup</code>). Pour l'essayer en vrai, ouvrez la carte du cas 2 à l'écran 2.</p>
+  <div class="duo-cadres">
+    <div class="col"><span class="etat">État 1 · <b>réponse masquée</b></span><div class="cadre popw"><div class="popc" id="pop-a"></div></div></div>
+    <div class="col"><span class="etat">État 2 · <b>réponse ouverte</b></span><div class="cadre popw"><div class="popc" id="pop-b"></div></div></div>
+  </div>
+</section>
+
+<!-- ===================== 4. LIEN DEPUIS UNE PAGE ===================== -->
+<section class="mq-ecran" aria-labelledby="e4">
+  <h2 id="e4"><span>Écran 4 · US-106</span>Le lien « Mise en situation » sur une page existante : le tableau de bord d'hypercare (cas 7)</h2>
+  <p class="mq-n">Un lien texte, sans couleur ni élément nouveau. Même place sur toutes les pages concernées. Une page liée à plusieurs cas (ECC et S/4HANA en un coup d'œil : cas 1, 12 et 13) aligne plusieurs liens, dans l'ordre du dossier. Les pages anglaises attendent US-108.</p>
+  <div class="duo-cadres">
+    <div class="col">
+      <span class="mq-var">Variante A · sous l'introduction</span>
+      <div class="cadre">
+        <div class="ent"><span class="logo"><i aria-hidden="true"></i>Jalon</span><nav class="ari" aria-label="Fil d'Ariane"><a href="#e1">Accueil</a><span aria-hidden="true">›</span><b>Le tableau de bord d'hypercare</b></nav></div>
+        <div class="pg">
+          <div class="eb">Démarrer sans casse</div>
+          <h1>Le tableau de bord d'hypercare</h1>
+          <p class="lead">Six indicateurs, regardés chaque matin. Valeurs fictives de la semaine 1 chez Ternova. Un indicateur sans seuil ne déclenche rien : chacun a son <button type="button" class="gl-mot" data-gl="Seuil d'alerte">Seuil d'alerte</button>. En semaine 1, quatre indicateurs sur six sont en alerte : c'est normal juste après une bascule, à condition que chacun ait un responsable et une action.</p>
+          <p class="mes-l">Mise en situation : <a href="#" data-cas="7">La sortie d'hypercare et le support SAP (cas 7) →</a></p>
+          <div class="trou">Les six tuiles d'indicateurs (inchangées)</div>
+          <div class="plus"><h2>Pour aller plus loin</h2><div class="pop-l"><a class="b" href="#" data-toast="Page existante">Le cutover logistique et l'hypercare</a><a class="b" href="#" data-toast="Page existante">Les données ouvertes de la logistique</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <span class="mq-var">Variante B · dans « Pour aller plus loin » (recommandée)</span>
+      <div class="cadre">
+        <div class="ent"><span class="logo"><i aria-hidden="true"></i>Jalon</span><nav class="ari" aria-label="Fil d'Ariane"><a href="#e1">Accueil</a><span aria-hidden="true">›</span><b>Le tableau de bord d'hypercare</b></nav></div>
+        <div class="pg">
+          <div class="eb">Démarrer sans casse</div>
+          <h1>Le tableau de bord d'hypercare</h1>
+          <p class="lead">Six indicateurs, regardés chaque matin. Valeurs fictives de la semaine 1 chez Ternova. Un indicateur sans seuil ne déclenche rien : chacun a son <button type="button" class="gl-mot" data-gl="Seuil d'alerte">Seuil d'alerte</button>. En semaine 1, quatre indicateurs sur six sont en alerte : c'est normal juste après une bascule, à condition que chacun ait un responsable et une action.</p>
+          <div class="trou">Les six tuiles d'indicateurs (inchangées)</div>
+          <div class="plus"><h2>Pour aller plus loin</h2><div class="pop-l"><a class="b" href="#" data-cas="7">Mise en situation : la sortie d'hypercare (cas 7)</a><a class="b" href="#" data-toast="Page existante">Le cutover logistique et l'hypercare</a><a class="b" href="#" data-toast="Page existante">Les données ouvertes de la logistique</a></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5. TÉLÉPHONE ===================== -->
+<section class="mq-ecran" aria-labelledby="e5">
+  <h2 id="e5"><span>Écran 5 · 375 px</span>Téléphone : la page, puis la popup en panneau du bas</h2>
+  <p class="mq-n">Les pastilles passent à la ligne, les cartes s'empilent. La popup monte du bas, comme le schéma 3 ; elle défile à l'intérieur, sans défilement horizontal. Précédent / Suivant prennent chacun la moitié de la largeur.</p>
+  <div class="duo-cadres">
+    <div class="col fix"><span class="etat">La page</span>
+      <div class="cadre tel375"><div class="ecr" style="overflow-y:auto">
+        <div class="ent"><span class="logo"><i aria-hidden="true"></i>Jalon</span><nav class="ari" aria-label="Fil d'Ariane"><a href="#e1">Accueil</a><span aria-hidden="true">›</span><b>Mises en situation</b></nav></div>
+        <div class="pg">
+          <div class="eb">Mises en situation</div>
+          <h1 style="font-size:var(--t-24)">Treize cas de comité</h1>
+          <p class="lead">Treize cas construits, pas vécus. Ils entraînent au comité de pilotage et à l'entretien. Ils servent aussi pour l'examen C_ACT : les lignes « Pour l'examen » le signalent. Entreprises et chiffres fictifs.</p>
+          <div class="flt"><span class="lbl">Phase</span><div class="chips" id="chips-t" role="group" aria-label="Phase (aperçu téléphone)"></div></div>
+          <div id="grps-t"></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="col fix"><span class="etat">La popup du cas 2, réponse ouverte</span>
+      <div class="cadre tel375"><div class="ecr">
+        <div class="fond" aria-hidden="true">
+          <div class="ent"><span class="logo"><i></i>Jalon</span></div>
+          <div class="pg"><div class="eb">Mises en situation</div><h1 style="font-size:var(--t-24)">Treize cas de comité</h1></div>
+        </div>
+        <div class="voile" aria-hidden="true"></div>
+        <div class="panneau"><span class="poignee" aria-hidden="true"></span><div class="popc" id="pop-t"></div></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<div style="height:48px"></div>
+
+<!-- popup vivante (gabarit d'ecc.js) -->
+<dialog class="pop" id="dlg" aria-labelledby="dlg-t" data-gl-popup><div class="popc" id="dlg-c"></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+/* ---------- données : contenus/mises-en-situation.md, sans réécriture ---------- */
+const PHASES=['Discover','Prepare','Explore','Realize','Deploy','Run'];
+const CAS=[
+ {n:1,ph:'Discover',qui:'DSI',court:`Le cloud public en gardant l'ECC`,ctx:`Ternova · avant le choix du chemin`,titre:`Le DSI qui veut le cloud public en gardant son ECC`,ent:'Ternova',
+  cas:`Ternova (fictif) tourne sur un ECC 6.0 depuis 2009. Le système est très spécifique : environ 1 500 objets de code maison (fictif). Le contrat d'étude avec l'intégrateur est signé. Premier atelier de cadrage avec le DSI.`},
+ {n:4,ph:'Prepare',qui:'Architecte',court:`Pas des outils SAP`,ctx:`Ternova · RISE · conversion`,titre:`L'architecte qui ne veut pas des outils SAP`,ent:'Ternova',
+  cas:`Ternova (fictif), fin de Prepare. Le contrat RISE de Ternova comprend une partie de **SAP Signavio** et de **SAP LeanIX** ; le périmètre exact se lit dans le bon de commande. **SAP Cloud ALM** est fourni avec l'**Enterprise Support** et avec les abonnements cloud, dont RISE. Mais l'équipe tient son backlog dans un outil de tickets, ses processus dans un logiciel de dessin, et l'architecte d'entreprise sa cartographie dans un tableur depuis dix ans.`},
+ {n:6,ph:'Prepare',qui:'Achats',court:`Un prix ferme, tout de suite`,ctx:`Ternova · RISE · conversion · agile`,titre:`Le directeur des achats qui veut un prix ferme`,ent:'Ternova',
+  cas:`Ternova (fictif). Le chemin est validé : RISE en cloud privé, conversion. Le programme sera conduit en agile. L'intégrateur doit remettre son offre. Le SAP Readiness Check a compté 1 500 objets spécifiques, dont environ 600 inutilisés, à supprimer (fictif). Restent environ 900 objets à adapter. Le périmètre exact ne sera connu qu'à la fin d'Explore.`},
+ {n:3,ph:'Explore',qui:'Métier',court:`Le fit-to-standard refusé`,ctx:`Ternova · projet EWM`,titre:`Le responsable métier qui refuse le fit-to-standard`,ent:'Ternova',
+  cas:`Après sa conversion, Ternova (fictif) lance un second projet : passer son entrepôt central (TN10) de **LE-WM** à l'**EWM embarqué**. Phase Explore de ce projet. Après deux ateliers de **Fit-to-standard**, le directeur supply chain bloque tout. Il demande 23 écarts (fictif), dont un processus de préparation de commandes entièrement spécifique et 15 états de reporting maison. Ses key users n'osent pas le contredire.`},
+ {n:9,ph:'Explore',qui:'Métier',court:`Big bang ou par vagues`,ctx:`Ternova · RISE · conversion · 5 sites`,titre:`Big bang ou par vagues`,ent:'Ternova',
+  cas:`Ternova (fictif), fin d'Explore, RISE en cloud privé, conversion. La quality gate vers Realize est dans 3 semaines. L'équipe a proposé un **Déploiement par vagues** : l'entrepôt central en pilote, puis l'atelier kits et les deux agences françaises, puis l'agence du Maroc. Les 5 sites partagent les mêmes stocks et s'échangent des pièces tous les jours. L'agence du Maroc a la plus faible maturité informatique.`},
+ {n:10,ph:'Explore',qui:'Contrôle de gestion',court:`Les données et l'historique`,ctx:`Ternova · RISE · conversion`,titre:`Les données et l'historique`,ent:'Ternova',
+  cas:`Ternova (fictif), Explore, RISE en cloud privé, conversion. L'ECC contient plus de quinze ans de données, jamais archivées. Le SAP Readiness Check et les tests sur la sandbox montrent un dimensionnement **HANA** nettement plus élevé que prévu, et une conversion de test de près de 3 jours (fictif). Ternova n'accepte qu'un week-end d'arrêt. L'architecte technique propose d'archiver une partie des données avant la conversion.`},
+ {n:2,ph:'Realize',qui:'Sponsor',court:`Sauter l'UAT`,ctx:`Ternova · RISE · conversion · go-live à 5 semaines`,titre:`La sponsor qui veut sauter l'UAT`,ent:'Ternova',
+  cas:`Ternova (fictif), RISE en cloud privé, conversion, fin de Realize. Les tests d'intégration (**SIT**) ont 3 semaines de retard. 40 anomalies sont ouvertes, dont 6 bloquantes sur l'assemblage des kits (fictif). L'**UAT** devait durer 3 semaines. Le go-live est prévu dans 5 semaines, sur un week-end prolongé de mai.`,
+  qTitre:`Les questions de la sponsor`,
+  q:[`« Le go-live n'est pas négociable : nos grands clients sont prévenus. Mes équipes sont en pleine activité. La recette, on la saute, ou on la fait en une semaine : vos consultants ont testé. Les anomalies, vous les corrigerez après. Vous me confirmez la date ? »`,
+     `« Il me faut une position aujourd'hui, pas dans une semaine. Pourquoi vos consultants ne feraient pas la recette à la place de mes équipes ? Et votre renfort, vous allez me le facturer ? Le retard vient de chez vous. »`],
+  rep:[[`Ce que je reconnais`,`« Vos équipes sont en pleine activité et vos clients attendent la date. Je l'entends. Et une partie du retard vient de chez nous. »`],
+       [`Ma position`,`« Je ne peux pas recommander un démarrage avec 6 anomalies bloquantes sur l'assemblage des kits. L'UAT, c'est votre acceptation, signée à la **Quality gate**. Mes consultants ne peuvent pas valider leur propre travail à votre place. »`],
+       [`Ce que je propose`,`« Pour ménager vos équipes : une UAT ciblée de 7 jours sur les scénarios critiques, avec 2 ou 3 key users par flux. Mes équipes préparent scripts et données et les accompagnent. En parallèle, on prépare deux options pour un **Comité de pilotage** exceptionnel cette semaine. Un : démarrer à la date, avec un contournement manuel validé pour chaque flux pas prêt. Deux : décaler de quelques semaines, sans contournement. Pour chacune : le coût, le risque, l'impact sur vos clients. Sur le renfort, je regarde d'où vient le retard. Ce qui relève de nous, nous l'absorberons. Je vous le confirme jeudi. »`]],
+  decide:`La sponsor et ses key users signent l'UAT. Le comité de pilotage arbitre la date et le périmètre, puis prononce le **Go / no-go**. Le directeur de programme prépare les options, il ne tranche pas.`,
+  jamais:`La date de go-live. Un renfort gratuit ou facturé : l'argent se confirme après analyse, pas en séance.`,
+  retenir:[['usage',`zéro anomalie bloquante au go-live. C'est un critère usuel, à écrire dans les **Critères d'entrée et de sortie** du projet ; ce n'est pas une règle écrite de SAP Activate.`],
+           ['regle',`l'UAT est faite et signée par le métier.`],
+           ['regle',`le comité de pilotage arbitre le périmètre et le planning.`],
+           ['regle',`une conversion fait basculer tout le système d'un coup. « Réduire le périmètre » ne veut pas dire laisser une partie dans l'ECC : on démarre avec des contournements.`],
+           ['usage',`UAT ciblée de 7 jours, 2 ou 3 key users par flux : exemples de terrain.`]],
+  examen:`L'UAT est menée par le métier ; elle conditionne le passage de la quality gate de fin de Realize.`,
+  plus:[[`Scénario brownfield (Ternova)`,`frises/brownfield.html`],[`Le cutover logistique et l'hypercare`,`schemas/demarrer-bascule.html`]]},
+ {n:5,ph:'Realize',qui:'DAF',court:`Le correctif perdu`,ctx:`Ternova · RISE · conversion · gel de l'ECC`,titre:`La DAF, le correctif perdu et le retrofit`,ent:'Ternova',
+  cas:`Ternova (fictif), RISE en cloud privé, conversion, en plein Realize. Go-live dans 4 mois. Un gel des évolutions de l'ECC est en place depuis 3 mois : urgences et obligations légales seulement, chacune reportée dans S/4HANA par *Retrofit*. Un correctif de juin sur le calcul du prix des pièces de rechange, dont la vanne de carburant, n'a jamais été reporté. Il est découvert par hasard en tests d'intégration. La directrice financière demande 12 évolutions dans l'ECC (fictif), dont 3 liées à la *Facturation électronique*.`},
+ {n:8,ph:'Realize',qui:'DG',court:`Le nouveau directeur général`,ctx:`Ternova · RISE · conversion · sprint 4 sur 8`,titre:`Le nouveau directeur général`,ent:'Ternova',
+  cas:`Ternova (fictif), milieu de Realize, sprint 4 sur 8. Le budget dépasse de 12 % la prévision (fictif) : 40 écarts ont été acceptés en Explore au lieu des 25 prévus. Le directeur général qui avait lancé le programme est parti. Son remplaçant arrive de l'automobile, où il a vécu un projet ERP raté. Il reçoit le directeur de programme 15 minutes avant le comité de direction.`},
+ {n:11,ph:'Realize',qui:'Site',court:`La résistance au changement`,ctx:`Ternova · agence du Maroc · go-live à 2 mois`,titre:`La résistance au changement`,ent:'Ternova',
+  cas:`Ternova (fictif), fin de Realize, RISE en cloud privé, conversion. Go-live en big bang dans 2 mois. À l'agence du Maroc : sessions de formation à moitié vides ; magasiniers qui trouvent les nouveaux écrans plus lents que leurs anciennes transactions ; rumeur de réduction d'effectifs ; deux key users sur cinq qui demandent à quitter le projet.`},
+ {n:7,ph:'Deploy',qui:'Exploitation',court:`La sortie d'hypercare`,ctx:`Ternova · 6 semaines après le go-live`,titre:`La sortie d'hypercare et le support SAP`,ent:'Ternova',
+  cas:`Ternova (fictif) est en production depuis 6 semaines. L'**Hypercare** devait se terminer vendredi. Il reste 25 anomalies ouvertes, aucune bloquante : 18 mineures et 7 moyennes (fictif). Les consultants d'hypercare quittent le projet lundi. Les équipes de Ternova ouvrent beaucoup de tickets chez SAP, et SAP en a renvoyé plusieurs comme relevant du « consulting ».`},
+ {n:12,ph:'Run',qui:'DSI',court:`Clean Core en cloud public`,ctx:`Filiale de Calvane · cloud public`,titre:`Clean Core en cloud public`,ent:'Filiale de Calvane',
+  cas:`Calvane (fictif), fabricant de pompes, tourne au siège sur S/4HANA en cloud privé (RISE). Sa filiale de distribution, 150 personnes (fictif), est sur S/4HANA Cloud Public Edition depuis 8 mois : c'est un *ERP à deux niveaux*. La dernière mise à jour de SAP a modifié l'écran de saisie des commandes, et les commerciaux se plaignent. Le métier demande un calcul de remise spécifique pour les collectivités publiques. L'équipe de l'intégrateur propose une extension key user pour la partie simple, et **BTP** pour la partie complexe.`},
+ {n:13,ph:'Run',qui:'DSI',court:`L'upgrade « purement technique »`,ctx:`Ternova · RISE · montée de version`,titre:`L'upgrade « purement technique »`,ent:'Ternova',
+  cas:`Quelques années après le go-live, la version de S/4HANA de Ternova (fictif, RISE en cloud privé) approche de sa fin de maintenance standard. Il faut monter de version. Le système compte environ 150 extensions, dont une trentaine en ABAP classique, et 45 interfaces, dont 12 avec ses grands clients (fictif). La logistique veut une nouvelle fonction EWM de la version cible. Les tests automatisés du go-live n'ont pas été tenus à jour : la régression se ferait presque toute à la main.`}
+];
+const ST={regle:'Règle SAP',fait:'Fait daté',usage:'Usage',verif:'À vérifier'};
+
+/* ---------- outils ---------- */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// **terme** : bouton du glossaire ; *terme* (à créer au glossaire, US-101) : texte simple
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,(m,t)=>`<button type="button" class="gl-mot" data-gl="${t}">${t}</button>`).replace(/\*(.+?)\*/g,'$1');
+const toast=t=>{const e=document.getElementById('toast'),d=document.getElementById('dlg');(d.open?d:document.body).appendChild(e);e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,2600);};
+const parN=n=>CAS.find(c=>c.n===n);
+let filtre='Toutes';
+const visibles=()=>CAS.filter(c=>filtre==='Toutes'||c.ph===filtre);
+
+/* ---------- carte ---------- */
+const carte=c=>`<li><button type="button" class="c3 cas" data-cas="${c.n}" aria-label="Cas ${c.n}, ${esc(c.ph)}, ${esc(c.qui)} : ${esc(c.titre)}">
+  <span class="hd"><span class="num">Cas ${c.n} · ${c.ph}</span><span class="tag qui">${esc(c.qui)}</span></span>
+  <b>${esc(c.court)}</b><span class="ctx">${esc(c.ctx)}</span><span class="ouv" aria-hidden="true">Ouvrir le cas →</span></button></li>`;
+function groupes(el,liste){
+  el.innerHTML=PHASES.map(p=>{const l=liste.filter(c=>c.ph===p);if(!l.length)return '';
+    return `<section class="grp" aria-labelledby="g-${el.id}-${p}"><div class="grp-h"><h2 id="g-${el.id}-${p}">${p}</h2><span>${l.length} cas</span></div><ul class="gcards">${l.map(carte).join('')}</ul></section>`;}).join('');
+}
+function pastilles(el,live){
+  const nb=p=>p==='Toutes'?CAS.length:CAS.filter(c=>c.ph===p).length;
+  el.innerHTML=['Toutes',...PHASES].filter(p=>nb(p)).map(p=>`<button type="button" class="chipb" aria-pressed="${p===filtre}" data-ph="${p}">${p} <span aria-hidden="true">&nbsp;${nb(p)}</span></button>`).join('');
+}
+function rendrePage(){
+  pastilles(document.getElementById('chips'));
+  groupes(document.getElementById('grps'),visibles());
+  const n=visibles().length;document.getElementById('nb').textContent=n+(n>1?' cas affichés':' cas affiché');
+}
+
+/* ---------- popup ---------- */
+function popHTML(c,ouvert,id,liste){
+  const L=liste||visibles(),i=L.indexOf(c);
+  const complet=!!c.rep;
+  let h=`<div class="pop-h"><div class="eb">Mise en situation · Cas ${c.n}</div><h2 id="${id}-t">${esc(c.titre)}</h2>
+   <div class="tags"><span class="tag">${c.ph}</span><span class="tag qui">${esc(c.qui)}</span><span class="tag">${esc(c.ent)} (fictif)</span></div>
+   <button type="button" class="pop-x" data-fermer aria-label="Fermer">×</button></div><div class="pop-b">
+   <div class="rub"><h3>Le cas</h3><p>${md(c.cas)}</p></div>`;
+  if(!complet){h+=`<p class="mq-note">Maquette : seul le cas 2 a son texte complet. Questions, réponse modèle et « À retenir » de ce cas : <code>contenus/mises-en-situation.md</code>.</p>`;}
+  else{
+    h+=`<div class="rub qs3"><h3>${esc(c.qTitre)}</h3><ol>${c.q.map(q=>`<li>${md(q)}</li>`).join('')}</ol></div>
+    <div class="inv"><p>Prenez une minute. Que répondez-vous ?</p>
+     <button type="button" class="b rev" data-rev aria-expanded="${ouvert}" aria-controls="${id}-rep">${ouvert?'Masquer la réponse modèle':'Voir la réponse modèle'}</button></div>
+    <div class="rep" id="${id}-rep"${ouvert?'':' hidden'}>
+     <h3 tabindex="-1" id="${id}-rt">La réponse modèle</h3>
+     <ol class="tps">${c.rep.map((r,k)=>`<li><span class="n" aria-hidden="true">${k+1}</span><div><h4>${esc(r[0])}</h4><blockquote><p>${md(r[1])}</p></blockquote></div></li>`).join('')}</ol>
+     <div class="duo"><div class="rub dec"><h3>Qui décide</h3><p>${md(c.decide)}</p></div><div class="rub jam"><h3>Ce que je ne promets jamais en séance</h3><p>${md(c.jamais)}</p></div></div>
+     <div class="ret"><h3>À retenir</h3><ul>${c.retenir.map(r=>`<li><span class="st ${r[0]}">${ST[r[0]]}</span><span>${md(r[1])}</span></li>`).join('')}</ul></div>
+     <div class="exam"><h3>Pour l'examen C_ACT</h3><p>${md(c.examen)}</p></div>
+    </div>
+    <div class="plus"><h3>Pour aller plus loin</h3><div class="pop-l">${c.plus.map(p=>`<a class="b" href="#" data-toast="Ouvre ${esc(p[1])}">${esc(p[0])}</a>`).join('')}</div>
+     <p class="plus-n">La page « Tests » (sous-lot 8b) s'ajoutera ici une fois publiée.</p></div>`;
+  }
+  h+=`</div><div class="pop-f"><button type="button" class="b" data-nav="-1"${i<=0?' disabled':''}>← Précédent</button><button type="button" class="b" data-nav="1"${i>=L.length-1?' disabled':''}>Suivant →</button><span class="cnt">Cas ${c.n} · ${i+1} sur ${L.length}</span></div>`;
+  return h;
+}
+
+/* popups figées des écrans 3 et 5 */
+document.getElementById('pop-a').innerHTML=popHTML(parN(2),false,'pa',CAS);
+document.getElementById('pop-b').innerHTML=popHTML(parN(2),true,'pb',CAS);
+document.getElementById('pop-t').innerHTML=popHTML(parN(2),true,'pt',CAS);
+
+/* popup vivante */
+const dlg=document.getElementById('dlg'),dc=document.getElementById('dlg-c');
+let courant=null,retour=null;
+function ouvrir(n,src){
+  const c=parN(n);if(!c)return;
+  if(!visibles().includes(c)){filtre='Toutes';rendrePage();}
+  courant=c;dc.innerHTML=popHTML(c,false,'dlg',visibles());
+  dc.querySelector('h2').id='dlg-t';
+  if(src)retour=src;
+  if(!dlg.open)dlg.showModal();
+  toast('Adresse : schemas/mises-en-situation.html?cas='+n);
+}
+dlg.addEventListener('close',()=>{if(retour&&document.contains(retour))retour.focus();});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+
+/* ---------- événements ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.matches('[data-ph]')){filtre=t.dataset.ph;rendrePage();document.querySelector(`#chips [data-ph="${filtre}"]`).focus();return;}
+  if(t.matches('[data-cas]')){e.preventDefault();ouvrir(+t.dataset.cas,t);return;}
+  if(t.matches('[data-rev]')){
+    const box=t.closest('.popc'),rep=box.querySelector('.rep'),ouv=t.getAttribute('aria-expanded')!=='true';
+    rep.hidden=!ouv;t.setAttribute('aria-expanded',ouv);t.textContent=ouv?'Masquer la réponse modèle':'Voir la réponse modèle';
+    if(ouv)rep.querySelector('h3').focus();return;}
+  if(t.matches('[data-nav]')){
+    if(!dlg.contains(t)){toast('Maquette : Précédent / Suivant changent de cas et referment la réponse.');return;}
+    const L=visibles(),i=L.indexOf(courant)+(+t.dataset.nav);if(L[i])ouvrir(L[i].n);
+    const nav=dc.querySelector(`[data-nav="${t.dataset.nav}"]`);(nav&&!nav.disabled?nav:dc.querySelector('h2')).focus();return;}
+  if(t.matches('[data-fermer]')){if(dlg.contains(t))dlg.close();else toast('Maquette : ferme la popup (aussi avec Échap).');return;}
+  if(t.matches('[data-gl]')){toast(`Glossaire : la définition de « ${t.dataset.gl} » s'affiche dans la popup, avec « Ouvrir dans le glossaire ».`);return;}
+  if(t.matches('[data-toast]')){e.preventDefault();if(t.getAttribute('href')==='#e2'){document.getElementById('e2').scrollIntoView();}toast(t.dataset.toast);return;}
+});
+
+/* ---------- accueil : trois accès directs (Q3 du lot 9) ---------- */
+document.getElementById('acces').innerHTML=[2,9,8].map(n=>{const c=parN(n);
+  return `<li><a href="#" data-cas="${n}"><span class="kind">Cas ${n} · ${c.ph}</span><span class="t"><b>${esc(c.titre)}</b><span>${esc(c.qui)} · ${esc(c.ctx)}</span></span><span class="go" aria-hidden="true">→</span></a></li>`;}).join('');
+
+/* ---------- page, version bureau et aperçu téléphone ---------- */
+rendrePage();
+pastilles(document.getElementById('chips-t'));
+document.querySelectorAll('#chips-t button').forEach(b=>{b.removeAttribute('data-ph');b.tabIndex=-1;});
+groupes(document.getElementById('grps-t'),CAS.filter(c=>['Discover','Prepare'].includes(c.ph)));
+
+/* ---------- commandes de la maquette ---------- */
+const seg=(id,f)=>document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));f(b.dataset.v);});
+seg('ctl-theme',v=>{if(v==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',v);});
+seg('ctl-vue',v=>document.body.classList.toggle('tel',v==='tel'));
+</script>
+</body>
+</html>

@@ -23,19 +23,19 @@ Ce fichier donne à Claude Code tout le contexte du projet. Le lire en entier av
 1. **Aucune information propre à un client.** Pas de nom de client, de système interne (SID), d'interface interne, de site ou d'organisation réelle. Les exemples utilisent des entreprises fictives : Nordval (roll-out), Calvane (greenfield), Ternova (brownfield), Alvéa (bluefield). Le site peut devenir public un jour : tout doit pouvoir être montré à un recruteur.
 2. **Exactitude.** Les faits SAP datés (fins de maintenance, noms de produits, outils) sont à vérifier avant publication. En cas de doute, le dire plutôt qu'inventer. Les chiffres des exemples fil rouge sont fictifs et doivent rester présentés comme tels.
 3. **Style d'écriture.** Phrases courtes, voix active, termes techniques expliqués ou présents dans le glossaire. Pas d'emoji.
-4. **Design.** Police IBM Plex Sans (texte) et IBM Plex Mono (étiquettes), hébergées sur le site (`shared/polices/`, version 1.1.0, licence OFL) : aucun CDN ni Google Fonts. Toutes les couleurs sont dans `shared/theme.css`, thème clair et sombre (`prefers-color-scheme`) ; `verifier.mjs` refuse une couleur écrite ailleurs. `theme.css` déclare aussi l'échelle de 8 tailles (`--t-12` à `--t-32`) et les rayons (`--r-6`, `--r-10`, `--r-14`, `--r-pastille`). Pages utilisables sur téléphone (pas de défilement horizontal de la page), cibles d'au moins 40 px, contraste AA.
+4. **Design.** Police IBM Plex Sans (texte) et IBM Plex Mono (étiquettes), hébergées sur le site (`shared/polices/`, version 1.1.0, licence OFL) : aucun CDN ni Google Fonts. Toutes les couleurs sont dans `shared/theme.css`, thème clair seulement (le sombre est retiré sur décision de Walid du 21/12/2026) ; une popup ouverte bloque le défilement de la page derrière (`theme.css`) ; `verifier.mjs` refuse une couleur écrite ailleurs. `theme.css` déclare aussi l'échelle de 8 tailles (`--t-12` à `--t-32`) et les rayons (`--r-6`, `--r-10`, `--r-14`, `--r-pastille`). Pages utilisables sur téléphone (pas de défilement horizontal de la page), cibles d'au moins 40 px, contraste AA.
 
 ## Structure actuelle
 
 ```
-index.html                 accueil : parcours conseillé, De ECC à S/4HANA, les données de l'entreprise, principaux flux logistiques, zoom sur l'entrepôt, scénarios de mise en œuvre, démarrer sans casse, certification SAP Activate, supports annexes
-shared/theme.css           toutes les couleurs (clair, sombre), polices, tailles et rayons
+index.html                 accueil : parcours conseillé, De ECC à S/4HANA, les données de l'entreprise, principaux flux logistiques, zoom sur l'entrepôt, scénarios de mise en œuvre, démarrer sans casse, mises en situation, certification SAP Activate, supports annexes
+shared/theme.css           toutes les couleurs (thème clair), polices, tailles et rayons
 shared/polices/            IBM Plex Sans et Mono (woff2) et leur licence
 shared/entete.js           en-tête commun : logotype, fil d'Ariane, sélecteur FR / EN (data-entete sur chaque page)
 shared/marque/             logotype, monogramme, favicon (SVG et PNG), image de partage partage.png (refaite depuis outils/partage.html)
 documents.json             manifeste : la liste des documents et l'ordre des sections de l'accueil
 shared/documents.js        chargeur du manifeste (SAP_DOCUMENTS) et SAP_HREF
-glossaire.json             les 366 termes du glossaire, un terme par ligne
+glossaire.json             les 378 termes du glossaire, un terme par ligne
 shared/glossaire.js        composant glossaire, inclus sur toutes les pages
 shared/libelles.js         chargeur des textes d'interface (SAP_T, attributs data-t), inclus avant glossaire.js
 shared/libelles/fr.json    textes d'interface (accueil, glossaire, lecteur, frises) ; en.json pour l'anglais
@@ -56,6 +56,7 @@ schemas/flux-reception.html, flux-expedition.html   zooms de l'entrepôt (lot 6,
 schemas/ecc-<nom>.html      De ECC à S/4HANA : ecc-s4hana (schéma 0), ecc-entrepot (schéma 2), ecc-changements (schéma 3), FR ; contenu en JSON dans la page (id ecc-data), affichage et popup commune dans shared/ecc.js et ecc.css
 schemas/donnees-<nom>.html  les données de l'entreprise (lot 7) : donnees-familles, donnees-organisation, donnees-base, FR et -en.html ; contenu en JSON dans la page (id donnees-data), affichage dans shared/donnees.js et donnees.css (popup du même gabarit qu'ecc.js) ; textes repris de contenus/donnees-*.md
 schemas/demarrer-<nom>.html  démarrer sans casse (lot 8a) : demarrer-migration (cycle, cycles, signaux, outils), demarrer-donnees-ouvertes (liste imprimable, scénarios), demarrer-bascule (ligne de temps à trois segments jours / heures / semaines, hors frise.js), demarrer-hypercare (tuiles d'indicateurs, réutilisables pour la recette), FR et -en.html ; contenu en JSON dans la page (id demarrer-data), affichage dans shared/demarrer.js et demarrer.css (popup du même gabarit que donnees.js) ; textes repris de contenus/demarrer-migration.md et demarrer-cutover.md
+schemas/mises-en-situation.html  mises en situation (lot 9) : 13 cas de comité, cartes par phase, popup à réponse masquée, ?cas=N ouvre un cas ; FR seulement pour l'instant ; contenu en JSON dans la page (id ecc-data, data-schema="mes"), affichage dans shared/ecc.js (schemaMes) et ecc.css ; textes repris de contenus/mises-en-situation.md (dossier de l'expert SAP), contrôlés par verifier.mjs (champs, phases, numéros, liens, noms retirés : INTERDITS_MES)
 contenus/ecc-vs-s4hana.md  dossier de l'expert SAP, source des textes des quatre schémas ECC / S/4HANA (toute retouche de fond passe par l'expert)
 lecteur.html               lecteur PDF page par page (PDF.js), lecteur.html?doc=documents/<fichier>.pdf
 apercus/<clé>.jpg          aperçu de chaque carte (1re page du PDF via `qlmanage -t`, réduit à 720 px de haut ; frises et schéma des rôles : Chrome headless 1080 × 673 sur `?lang=fr`, avec `--blink-settings=preferredColorScheme=1` pour forcer le thème clair, réduit à 720 de large), à refaire si le support change
@@ -78,7 +79,7 @@ Le site ne demande aucune compilation, mais il doit être servi par un serveur, 
 
 - `documents` : une entrée par support, sous une clé courte (`synth`, `mig`…). Champs : `type` (`deck`, `doc`, `frise`, `schema`, `act`, `prat`, libellés dans `shared/libelles/fr.json` sous `types`), `titre`, `description`, `fichier` (chemin depuis la racine du site), `langue` (`fr`, `en` ou `fr en`), `versionEn` (clé de la version anglaise), `en` (titre et description en anglais).
 - `vueS4` (facultatif) : `true` pour un flux qui a la vue « ECC → S/4HANA » ; sa carte d'accueil porte l'étiquette.
-- `accueil` : l'ordre des cartes dans les neuf sections de l'accueil (`parcours`, `ecc`, `donnees`, `flux`, `zoom`, `frises`, `demarrer`, `certification`, `autres`), par clé. Le champ `zoom` d'un document (`p2p` ou `o2c`) dit de quel flux il est le détail (étiquette « Détail de P2P »). Une nouvelle section demande aussi son bloc dans `index.html`, ses libellés et son ancre dans `ANCRES` de `shared/entete.js`.
+- `accueil` : l'ordre des cartes dans les dix sections de l'accueil (`parcours`, `ecc`, `donnees`, `flux`, `zoom`, `frises`, `demarrer`, `mes`, `certification`, `autres`), par clé. Le champ `zoom` d'un document (`p2p` ou `o2c`) dit de quel flux il est le détail (étiquette « Détail de P2P »). Une nouvelle section demande aussi son bloc dans `index.html`, ses libellés et son ancre dans `ANCRES` de `shared/entete.js`.
 
 Ajouter un document :
 
@@ -155,7 +156,7 @@ Ajouter une frise :
 4. Déclarer la frise dans `documents.json` (type `frise`) et l'ajouter à la section `frises` de l'accueil.
 5. Faire un aperçu `apercus/<clé>.jpg`, puis vérifier la page dans un navigateur.
 
-Les popups ont une navigation Précédent / Suivant, un bouton « Suivre l'exemple pas à pas » et l'en-tête commun de Jalon en haut de page (logotype, fil d'Ariane, FR / EN). Clavier : Entrée ou Espace sur un élément de la chronologie, Échap pour fermer.
+Les popups ont une navigation Précédent / Suivant, un bouton « Suivre l'exemple pas à pas » et l'en-tête commun de Jalon en haut de page (logotype, fil d'Ariane, FR / EN). Clavier : Entrée ou Espace sur un élément de la chronologie, Échap pour fermer. `?etape=<clé>` ouvre directement la popup d'une étape (liens des mises en situation).
 
 ## Les autres supports (à récupérer en PDF)
 
@@ -203,6 +204,7 @@ Quand Walid dit « fais avancer US-XXX », la session principale lit le statut e
 - Contrôler l'aperçu de partage avec LinkedIn Post Inspector.
 - Lot 5 (De ECC à S/4HANA) : le deck `mig` n'est pas à jour sur deux points (transition option jusqu'en 2035 sous conditions ; compatibility packs arrêtés le 31/05/2026 hors contrat cloud), alors que le schéma 0 y renvoie. Publié quand même sur décision de Walid du 27/11/2026 ; à corriger par Walid (US-058). Versions anglaises à faire (US-055 à US-057). Durée de la pastille « Nouveau » : selon Q8 du lot 4, pas encore tranchée. Publié sur main le 30/11/2026 (FR et EN). Phrase provisoire sous le lien du deck au schéma 0 (`plusNote`) : à retirer quand US-058 sera faite.
 - Lot 4 : Walid choisit parmi les besoins B-003 à B-010 de `besoins.md` (B-007, flux logistiques, en partie couvert par la section « Principaux flux logistiques »).
+- Lot 9 (Mises en situation, US-101 à US-108) : maquette validée par Walid le 21/12/2026 ; français développé le 21/12/2026 (US-101 à US-107), non publié. Section après « Démarrer sans casse », sans pastille « Nouveau » ; accès directs aux cas 2, 9, 8 (champ `acces` de `mes` dans `documents.json`) ; lien « Mise en situation » en tête de « Pour aller plus loin » sur hypercare, bascule, migration, données ouvertes, ECC et S/4HANA en un coup d'œil, entrepôt. Entreprises Ternova et Calvane, aucune entreprise réelle. Anglais (US-108) à faire.
 - Lot 8a (Démarrer sans casse : migration, données ouvertes, bascule, hypercare) : publié sur main le 01/12/2026, FR et EN.
 - Lot 8b (tests, interfaces, autorisations, US-089 à US-100) : maquette `maquettes/demarrer-recette.html` validée par Walid le 01/12/2026, avec toutes les recommandations de l'ux-ui. Q-I : pages `schemas/demarrer-tests.html`, `demarrer-interfaces.html`, `demarrer-autorisations.html`, clés `tst`, `itf`, `aut`. Q-J : tableau de bord en variante A, tuile et graphique ; le composant `tuiles()` de `demarrer.js` reçoit un emplacement pour le graphique. Q-K : demander à l'expert les séries de projection et les champs des tuiles. Q-L : accueil en variante B, dans l'ordre du programme : migration, données ouvertes, interfaces, autorisations, tests, bascule, hypercare. Q-M : garder le bloc « Ce qui est propre à l'entrepôt » sur la page. Q-N : scénarios 5 et 6, écrire « pas encore de flux sur le portail ». Q-O : ajouter `?etape=` aux pages bascule, interfaces et autorisations, puis activer les liens masqués du 8a. Glossaire : 15 termes à créer (381 au total) et les deux retouches de l'expert, sur PI/PO et sur Business Roles / Business Catalogs. **Rien n'est développé : ne pas commencer sans une demande explicite de Walid.** Les statuts du backlog n'ont pas encore été passés en « Validée ».
 - Les PDF sont des copies anonymisées des supports claude.ai (les originaux citent le client, l'employeur et des sites réels). Si un original change, il faut refaire l'export puis l'anonymisation avant de remplacer le PDF.

@@ -35,9 +35,11 @@ function popRender(){
   dlg.innerHTML=`<div class="pop-h"><div class="eb">${esc(r.eb)}</div><h2 id="pop-t">${esc(r.titre)}</h2><div class="tags">${r.tags||''}</div><button type="button" class="pop-x" aria-label="${esc(T('ecc.fermer'))}">×</button></div>
   <div class="pop-b">${r.corps}</div>
   <div class="pop-f"><button type="button" class="b" data-pop="-1"${P.i===0?' disabled':''}>← ${esc(P.i>0?P.nom(P.liste[P.i-1]):T('ecc.precedent'))}</button><button type="button" class="b" data-pop="1"${P.i===P.liste.length-1?' disabled':''}>${esc(P.i<P.liste.length-1?P.nom(P.liste[P.i+1]):T('ecc.suivant'))} →</button><span class="cnt">${esc(T('ecc.surN',{i:P.i+1,n:P.liste.length}))}</span></div>`;
+  if(P.apres)P.apres(it);
 }
-function ouvrir(liste,i,origine,rendu,nom){
-  P={liste,i,origine,rendu,nom};popRender();
+// opts facultatif : apres(élément) après chaque rendu, ferme() à la fermeture (mises en situation : adresse ?cas=)
+function ouvrir(liste,i,origine,rendu,nom,opts){
+  P=Object.assign({liste,i,origine,rendu,nom},opts);popRender();
   if(!dlg.open)dlg.showModal();
   dlg.querySelector('.pop-x').focus();
 }
@@ -49,7 +51,7 @@ dlg.addEventListener('click',e=>{
     const n=dlg.querySelector(`[data-pop="${b.dataset.pop}"]`);(n&&!n.disabled?n:dlg.querySelector('.pop-x')).focus();}
 });
 // le focus revient à l'élément cliqué, sauf si le glossaire vient de le prendre
-dlg.addEventListener('close',()=>{const gl=document.getElementById('gl');
+dlg.addEventListener('close',()=>{if(P&&P.ferme)P.ferme();const gl=document.getElementById('gl');
   if(gl&&gl.contains(document.activeElement))return;
   if(P&&P.origine&&document.contains(P.origine))P.origine.focus();});
 
@@ -161,8 +163,70 @@ function schema3(){
   render();
 }
 
+/* ---------- Mises en situation (lot 9) ----------
+   Cartes rangées par phase, filtre par phase, popup à réponse masquée, ?cas=N ouvre un cas.
+   Les liens « Pour aller plus loin » sont des clés de documents.json (titre et fichier dans la langue de la page). */
+async function schemaMes(){
+  const M=window.SAP_DOCUMENTS?await window.SAP_DOCUMENTS.catch(()=>null):null;
+  const C=D.cas,S={ph:null,vis:C};
+  // une clé peut porter un paramètre : « brown?etape=s8 » ouvre la frise brownfield sur cette étape
+  const doc=x=>{const [k,q]=x.split('?'),d=M&&M.doc(k);return d?`<a class="b" href="${href(d.fichier)}${q?'?'+esc(q):''}">${esc(d.titre)}</a>`:'';};
+  const nb=p=>p?C.filter(c=>c.ph===p).length:C.length;
+  const ph=[''].concat(D.phases.filter(nb));
+  root.innerHTML=`<div class="eb">${esc(D.eb)}</div><h1>${esc(D.titre)}</h1><p class="lead">${md(D.intro)}</p>
+  <div class="flt"><span class="lbl" id="ph-l">${esc(T('mes.phase'))}</span>
+    <span class="chips" id="ph" role="group" aria-labelledby="ph-l">${ph.map(p=>`<button type="button" class="chipb" data-ph="${esc(p)}" aria-pressed="${p===''}">${esc(p||T('mes.toutes'))}<span aria-hidden="true">&nbsp;${nb(p)}</span></button>`).join('')}</span>
+    <span class="nb3" id="nb" aria-live="polite"></span></div>
+  <p class="aide">${esc(T('mes.aide'))}</p><p class="aide">${esc(T('mes.legende'))}</p><div id="grps"></div>
+  ${D.plus&&D.plus.length?`<nav class="plus" aria-labelledby="plus-t"><h2 id="plus-t">${esc(T('ecc.plus'))}</h2><div class="pop-l">${D.plus.map(doc).join('')}</div></nav>`:''}`;
+  const carte=c=>`<li><button type="button" class="c3 cas" data-cas="${c.n}" aria-label="${esc(T('mes.carteAria',{n:c.n,ph:c.ph,qui:c.qui,titre:c.titre}))}"><span class="hd"><span class="num">${esc(T('mes.cas',{n:c.n}))} · ${esc(c.ph)}</span><span class="tag qui">${esc(c.qui)}</span></span><b>${esc(c.court)}</b><span class="ctx">${esc(c.ctx)}</span><span class="ouv" aria-hidden="true">${esc(T('mes.ouvrir'))} →</span></button></li>`;
+  function render(){
+    S.vis=C.filter(c=>!S.ph||c.ph===S.ph);
+    document.getElementById('nb').textContent=T(S.vis.length>1?'mes.compte':'mes.compteUn',{n:S.vis.length});
+    document.getElementById('grps').innerHTML=D.phases.map(p=>{const l=S.vis.filter(c=>c.ph===p);if(!l.length)return '';
+      return `<section class="grp" aria-labelledby="g-${p}"><div class="grp-h"><h2 id="g-${p}">${esc(p)}</h2><span>${esc(T('mes.nbCas',{n:l.length}))}</span></div><ul class="gcards">${l.map(carte).join('')}</ul></section>`;}).join('');
+  }
+  // un paragraphe par ligne du dossier (la position du cas 1 énumère ses options)
+  const paras=s=>s.split('\n').map(x=>`<p>${md(x)}</p>`).join('');
+  const rendu=c=>({eb:T('mes.eb',{n:c.n}),titre:c.titre,
+    tags:`<span class="tag">${esc(c.ph)}</span><span class="tag qui">${esc(c.qui)}</span><span class="tag">${esc(c.ctx.split(' · ')[0])} ${esc(T('mes.fictif'))}</span>`,
+    corps:rub('',T('mes.leCas'),md(c.cas))
+      +`<div class="rub qs3"><h3>${esc(c.qTitre)}</h3><ol>${c.q.map(q=>`<li>${md(q)}</li>`).join('')}</ol></div>`
+      +`<div class="inv"><p>${esc(T('mes.invite'))}</p><button type="button" class="b rev" data-rev aria-expanded="false" aria-controls="rep">${esc(T('mes.voir'))}</button></div>`
+      +`<div class="rep" id="rep" hidden><h3 tabindex="-1" id="rep-t">${esc(T('mes.reponse'))}</h3>`
+      +`<ol class="tps">${c.rep.map(([t,x],k)=>`<li><span class="n" aria-hidden="true">${k+1}</span><div><h4>${esc(t)}</h4><blockquote>${paras(x)}</blockquote></div></li>`).join('')}</ol>`
+      +`<div class="duo"><div class="rub dec"><h3>${esc(T('mes.decide'))}</h3><p>${md(c.decide)}</p></div><div class="rub jam"><h3>${esc(T('mes.jamais'))}</h3><p>${md(c.jamais)}</p></div></div>`
+      +`<div class="ret"><h3>${esc(T('mes.retenir'))}</h3>${c.cle?`<p class="cle">${md(c.cle)}</p>`:''}<ul>${c.retenir.map(([k,l,x])=>`<li><span class="st ${esc(k)}">${esc(l)}</span><span>${md(x)}</span></li>`).join('')}</ul></div>`
+      +`<div class="exam"><h3>${esc(T('mes.examen'))}</h3><p>${md(c.examen)}</p></div></div>`
+      +`<div class="plus"><h3>${esc(T('ecc.plus'))}</h3><div class="pop-l">${c.plus.map(doc).join('')}${c.renvoi&&C.some(x=>x.n===c.renvoi)?`<a class="b" href="?cas=${c.renvoi}" data-renvoi="${c.renvoi}">${esc(T('mes.renvoi',{n:c.renvoi,titre:C.find(x=>x.n===c.renvoi).titre}))}</a>`:''}</div></div>`});
+  // l'adresse suit le cas ouvert, pour copier le lien d'un cas
+  const adresse=n=>{const u=new URL(location.href);if(n)u.searchParams.set('cas',n);else u.searchParams.delete('cas');history.replaceState(null,'',u);};
+  const opts={apres:c=>adresse(c.n),ferme:()=>adresse(null)};
+  function ouvrirCas(n,origine){
+    if(!S.vis.some(c=>c.n===n)){S.ph=null;root.querySelectorAll('#ph button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ph===''));render();}
+    const i=S.vis.findIndex(c=>c.n===n);if(i<0)return;
+    ouvrir(S.vis,i,origine||root.querySelector(`[data-cas="${n}"]`),rendu,x=>T('mes.cas',{n:x.n}),opts);
+  }
+  root.addEventListener('click',e=>{
+    const p=e.target.closest('[data-ph]');
+    if(p){S.ph=p.dataset.ph||null;root.querySelectorAll('#ph button').forEach(x=>x.setAttribute('aria-pressed',x===p));render();return;}
+    const c=e.target.closest('[data-cas]');if(c)ouvrirCas(+c.dataset.cas,c);
+  });
+  dlg.addEventListener('click',e=>{
+    const r=e.target.closest('[data-renvoi]');
+    if(r){e.preventDefault();ouvrirCas(+r.dataset.renvoi);return;}
+    const b=e.target.closest('[data-rev]');if(!b)return;
+    const z=dlg.querySelector('#rep'),ouvre=z.hidden;z.hidden=!ouvre;
+    b.setAttribute('aria-expanded',ouvre);b.textContent=T(ouvre?'mes.masquer':'mes.voir');
+    if(ouvre)dlg.querySelector('#rep-t').focus();
+  });
+  render();
+  const n=+new URLSearchParams(location.search).get('cas');
+  if(n&&C.some(c=>c.n===n))ouvrirCas(n);
+}
+
 (window.SAP_LIBELLES||Promise.resolve(k=>k)).then(t=>{
   T=t;document.body.appendChild(dlg);
-  ({0:schema0,2:schema2,3:schema3})[root.dataset.schema]();
+  ({0:schema0,2:schema2,3:schema3,mes:schemaMes})[root.dataset.schema]();
 });
 })();

@@ -34,6 +34,12 @@
     "donneesSousTitre": "What the flows run on: the company's framework, the long-lived master records and the day-to-day documents. Read before the flows.",
     "demarrerTitre": "Starting without breakage",
     "demarrerSousTitre": "What makes a go-live fail, and how to see it coming: data migration, cutover and the first weeks. In the order they come.",
+    "mesTitre": "Role plays",
+    "mesSousTitre": "What you answer when you are put under pressure.",
+    "mesCompte": "{n} cases",
+    "mesDepuis": "{n} cases · from Discover to Run",
+    "mesCommencer": "To start with",
+    "mesExamen": "The cases also help with the C_ACT exam: the “For the exam” lines point it out.",
     "compteSchemas": "{n} diagrams",
     "nouveau": "New",
     "eccFlux": "Step by step: open {p2p} or {o2c} and choose the “ECC → S/4HANA” view.",
@@ -150,7 +156,8 @@
     "signature": "Running SAP® programs",
     "ecc": "From ECC to S/4HANA",
     "donnees": "Data",
-    "demarrer": "Starting without breakage"
+    "demarrer": "Starting without breakage",
+    "mes": "Role plays"
   },
   "categoriesCourtes": {
     "meth": "Method",
@@ -484,5 +491,29 @@
       "valeurS1": "Week 1",
       "tendance": "Trend"
     }
+  },
+  "mes": {
+    "phase": "Phase",
+    "toutes": "All",
+    "compte": "{n} cases shown",
+    "compteUn": "{n} case shown",
+    "nbCas": "{n} cases",
+    "aide": "Open a case, read the questions, take a minute, then open the model answer. Cases are sorted by phase; their number does not change.",
+    "cas": "Case {n}",
+    "carteAria": "Case {n}, {ph}, {qui}: {titre}",
+    "ouvrir": "Open the case",
+    "eb": "Role play · Case {n}",
+    "fictif": "(fictional)",
+    "leCas": "The case",
+    "invite": "Take a minute. What do you answer?",
+    "voir": "See the model answer",
+    "masquer": "Hide the model answer",
+    "reponse": "The model answer",
+    "decide": "Who decides",
+    "jamais": "What I never promise in the meeting",
+    "retenir": "Key takeaways",
+    "examen": "For the C_ACT exam",
+    "renvoi": "Case {n} · {titre}",
+    "legende": "In “Key takeaways”: SAP rule, written by SAP; Dated fact, checked on a given date; Practice, field practice; To be checked, not settled yet."
   }
 }

@@ -118,6 +118,8 @@ svg.addEventListener('keydown',e=>{const g=e.target.closest('[data-k]');if(g&&(e
 body.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&g.dataset.go)open(g.dataset.go,last);});
 $('start').addEventListener('click',e=>open(SEQ[0],e.currentTarget));
 ov.addEventListener('click',e=>{if(e.target===ov)close();});
+// ?etape=<clé> ouvre la popup de cette étape (liens des mises en situation, par exemple)
+{const k=new URLSearchParams(location.search).get('etape');if(k&&S[k])open(k,document.querySelector(`[data-k="${k}"]`));}
 document.addEventListener('keydown',e=>{if(ov.hidden||document.querySelector('#gl.open'))return;if(e.key==='Escape'){close();return}
   // Tab boucle dans la popup : le focus ne repart pas derrière le voile
   if(e.key==='Tab'&&(dlg.contains(e.target)||e.target===document.body)){const f=[...dlg.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];

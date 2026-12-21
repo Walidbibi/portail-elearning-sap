@@ -43,6 +43,9 @@
       "basc",
       "hyp"
     ],
+    "mes": [
+      "mes"
+    ],
     "autres": [
       "simu"
     ]
@@ -532,6 +535,18 @@
         "titre": "The hypercare dashboard",
         "description": "Six indicators read every morning, each with its alert threshold, and when to exit hypercare."
       }
+    },
+    "mes": {
+      "type": "prat",
+      "titre": "Mises en situation",
+      "description": "Treize cas de comité difficiles. Lisez la situation et les questions, réfléchissez, puis comparez avec la réponse modèle.",
+      "fichier": "schemas/mises-en-situation.html",
+      "langue": "fr",
+      "acces": [
+        2,
+        9,
+        8
+      ]
     }
   }
 }

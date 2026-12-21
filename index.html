@@ -22,7 +22,7 @@
 <style>html,body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title data-t="accueil.titreOnglet"></title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="shared/theme.css?v=202612031131">
+<link rel="stylesheet" href="shared/theme.css?v=202612212228">
 <style>
 /* Accueil de Jalon : bandeau d'entrée, grilles à 4 colonnes, lignes ; téléphone compact (US-032 à US-034). Couleurs : shared/theme.css. */
 *{box-sizing:border-box}
@@ -87,7 +87,7 @@ h2 .ct{font-family:var(--mono);font-size:var(--t-12);font-weight:500;color:var(-
 .rows .t b{display:block;font-size:var(--t-15);line-height:1.3}
 .rows .t span.d{display:block;color:var(--muted);font-size:var(--t-13);line-height:1.4}
 .rows .go{color:var(--muted);font-size:18px}
-#path,#passage,#donnees,#flux,#entrepot,#certification,#frises,#demarrer,#other{scroll-margin-top:90px}
+#path,#passage,#donnees,#flux,#entrepot,#certification,#frises,#demarrer,#mes,#other{scroll-margin-top:90px}
 ul.parcours{list-style:none}
 /* section « De ECC à S/4HANA » : pastille « Nouveau », renvoi vers la vue ECC → S/4HANA des flux */
 .new{font-family:var(--mono);font-size:var(--t-12);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:var(--r-pastille);padding:0 8px;line-height:20px}
@@ -100,6 +100,15 @@ ul.parcours{list-style:none}
 .zoomg .card{flex-direction:row}
 .zoomg .thumb{width:42%;flex:none;aspect-ratio:auto;min-height:150px;border-bottom:0;border-right:1px solid var(--line)}
 .bas{align-self:flex-start;display:inline-block;margin-top:6px;font-family:var(--mono);font-size:var(--t-12);color:var(--c1);border:1px solid var(--c1);border-radius:var(--r-pastille);padding:0 8px;line-height:20px}
+/* mises en situation : une grande carte couchée vers la page, et trois accès directs à des cas */
+.mes-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.mes-g .card{flex-direction:row}
+.mes-g .thumb{width:42%;flex:none;aspect-ratio:auto;min-height:170px;border-bottom:0;border-right:1px solid var(--line)}
+.mes-g .nbc{display:block;margin-top:8px;font-family:var(--mono);font-size:var(--t-12);color:var(--muted)}
+.mes-acc{display:flex;flex-direction:column;gap:6px;min-width:0}
+.mes-acc h3{margin:0;font-family:var(--mono);font-size:var(--t-12);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mes-ex{margin:10px 0 0;font-size:var(--t-14);color:var(--muted)}
+@container (max-width:720px){.mes-g{grid-template-columns:1fr}}
 /* pied de page */
 .foot{margin-top:36px;padding:16px 0 28px;border-top:1px solid var(--line);font-size:var(--t-13);color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .foot p{margin:0;max-width:70ch}
@@ -132,6 +141,11 @@ ul.parcours{list-style:none}
   .rows .kind{width:auto}
   .rows .t span.d{display:none}
   .foot{display:block}.foot p+p{margin-top:8px}
+  .mes-g .card{align-items:center;gap:10px;min-height:56px;padding:8px 12px}
+  .mes-g .thumb{width:72px;min-height:0;aspect-ratio:16/10;padding:4px 4px 0;border:0;border-radius:4px}
+  .mes-g .cb{padding:0}
+  .mes-g .card .d,.mes-g .nbc{display:none}
+  .mes-g .card b{font-size:var(--t-14);margin:0}
 }
 </style>
 </head>
@@ -189,6 +203,12 @@ ul.parcours{list-style:none}
     <p class="sub" data-t="accueil.demarrerSousTitre"></p>
     <ul class="g4 parcours" id="demarrer"></ul>
   </section>
+  <section class="sec" aria-labelledby="t-mes">
+    <h2 id="t-mes"><span data-t="accueil.mesTitre"></span><span class="ct" id="ct-mes"></span></h2>
+    <p class="sub" data-t="accueil.mesSousTitre"></p>
+    <div class="mes-g" id="mes"></div>
+    <p class="mes-ex" data-t="accueil.mesExamen"></p>
+  </section>
   <div class="sec"><div class="g2">
     <section aria-labelledby="t-certif">
       <h2 id="t-certif" data-t="accueil.certificationTitre"></h2>
@@ -208,10 +228,10 @@ ul.parcours{list-style:none}
 </div></main>
 
 
-<script src="shared/libelles.js?v=202612031131"></script>
-<script src="shared/documents.js?v=202612031131"></script>
-<script src="shared/entete.js?v=202612031131"></script>
-<script src="shared/glossaire.js?v=202612031131"></script>
+<script src="shared/libelles.js?v=202612212228"></script>
+<script src="shared/documents.js?v=202612212228"></script>
+<script src="shared/entete.js?v=202612212228"></script>
+<script src="shared/glossaire.js?v=202612212228"></script>
 <script>
 Promise.all([SAP_LIBELLES,SAP_DOCUMENTS]).then(async([T,M])=>{
 const en=window.SAP_LANGUE==='en';
@@ -244,6 +264,18 @@ document.getElementById('ct-donnees').textContent=T('accueil.compteSchemas',{n:d
 const demarrer=M.section('demarrer');
 document.getElementById('demarrer').innerHTML=demarrer.map(carte).join('');
 document.getElementById('ct-demarrer').textContent=T('accueil.compteSchemas',{n:demarrer.length});
+// mises en situation : une carte vers la page, puis les accès directs (champ « acces » du manifeste),
+// titres lus dans le contenu de la page elle-même (une seule source)
+const mesD=M.section('mes').map(k=>M.doc(k)).filter(Boolean)[0];
+if(mesD){
+  const html=await fetch(mesD.fichier,{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'');
+  const m=html.match(/id="ecc-data">([\s\S]*?)<\/script>/);let cas=[];
+  try{cas=m?JSON.parse(m[1].replace(/<\\\//g,'</')).cas:[];}catch(e){}
+  const acces=((M.documents[mesD.cle]||{}).acces||[]).map(n=>cas.find(c=>c.n===n)).filter(Boolean);
+  document.getElementById('ct-mes').textContent=cas.length?T('accueil.mesCompte',{n:cas.length}):'';
+  document.getElementById('mes').innerHTML=`<a class="card k-${mesD.type}" href="${window.SAP_HREF(mesD.fichier)}"><span class="thumb">${apercu(mesD)}</span><span class="cb"><span class="kl">${kind(mesD)}</span><b>${esc(mesD.titre)}</b><span class="d">${esc(mesD.description)}</span>${cas.length?`<span class="nbc">${esc(T('accueil.mesDepuis',{n:cas.length}))}</span>`:''}</span></a>`
+    +(acces.length?`<div class="mes-acc"><h3 id="t-mes-acc">${esc(T('accueil.mesCommencer'))}</h3><ul class="rows" aria-labelledby="t-mes-acc">${acces.map(c=>`<li><a class="k-${mesD.type}" href="${esc(mesD.fichier)}?cas=${c.n}"><span class="kind">${esc(T('mes.cas',{n:c.n}))} · ${esc(c.ph)}</span><span class="t"><b>${esc(c.titre)}</b><span class="d">${esc(c.qui)}</span></span><span class="go" aria-hidden="true">→</span></a></li>`).join('')}</ul></div>`:'');
+}
 // principaux flux logistiques : les quatre flux de bout en bout
 const flux=M.section('flux');
 document.getElementById('flux').innerHTML=flux.map(carte).join('');
@@ -274,7 +306,7 @@ document.getElementById('certification').innerHTML=M.section('certification').ma
 document.getElementById('other').innerHTML=M.section('autres').map(ligne).join('');
 // chiffres du bandeau, calculés : supports affichés hors frises, frises, termes du glossaire
 const G=await lire('glossaire.json');const termes=G&&G.termes?G.termes.length:0;
-const supports=['parcours','ecc','donnees','flux','zoom','demarrer','certification','autres'].reduce((n,s)=>n+M.section(s).length,0);
+const supports=['parcours','ecc','donnees','flux','zoom','demarrer','mes','certification','autres'].reduce((n,s)=>n+M.section(s).length,0);
 document.getElementById('stats').textContent=T('accueil.stats',{supports,frises:frises.length,termes});
 document.getElementById('intro-courte').textContent=T('accueil.introCourte',{n:termes});
 });
