@@ -179,7 +179,7 @@ async function schemaMes(){
     <span class="nb3" id="nb" aria-live="polite"></span></div>
   <p class="aide">${esc(T('mes.aide'))}</p><p class="aide">${esc(T('mes.legende'))}</p><div id="grps"></div>
   ${D.plus&&D.plus.length?`<nav class="plus" aria-labelledby="plus-t"><h2 id="plus-t">${esc(T('ecc.plus'))}</h2><div class="pop-l">${D.plus.map(doc).join('')}</div></nav>`:''}`;
-  const carte=c=>`<li><button type="button" class="c3 cas" data-cas="${c.n}" aria-label="${esc(T('mes.carteAria',{n:c.n,titre:c.titre}))}"><span class="num">${esc(T('mes.cas',{n:c.n}))}</span><b>${esc(c.court)}</b><span class="ctx">${esc(c.ctx)}</span><span class="ouv" aria-hidden="true">${esc(T('mes.ouvrir'))} →</span></button></li>`;
+  const carte=c=>`<li><button type="button" class="c3 cas" data-cas="${c.n}" aria-label="${esc(c.titre)}"><b>${esc(c.court)}</b><span class="ctx">${esc(c.ctx)}</span><span class="ouv" aria-hidden="true">${esc(T('mes.ouvrir'))} →</span></button></li>`;
   function render(){
     S.vis=C.filter(c=>!S.ph||c.ph===S.ph);
     document.getElementById('nb').textContent=T(S.vis.length>1?'mes.compte':'mes.compteUn',{n:S.vis.length});
@@ -188,7 +188,7 @@ async function schemaMes(){
   }
   // un paragraphe par ligne du dossier (la position du cas 1 énumère ses options)
   const paras=s=>s.split('\n').map(x=>`<p>${md(x)}</p>`).join('');
-  const rendu=c=>({eb:T('mes.eb',{n:c.n}),titre:c.titre,
+  const rendu=c=>({eb:T('mes.eb'),titre:c.titre,
     tags:`<span class="tag">${esc(c.ph)}</span><span class="tag qui">${esc(c.qui)}</span><span class="tag">${esc(c.ctx.split(' · ')[0])} ${esc(T('mes.fictif'))}</span>`,
     corps:rub('',T('mes.leCas'),md(c.cas))
       +`<div class="rub qs3"><h3>${esc(c.qTitre)}</h3><ol>${c.q.map(q=>`<li>${md(q)}</li>`).join('')}</ol></div>`
@@ -198,14 +198,14 @@ async function schemaMes(){
       +`<div class="duo"><div class="rub dec"><h3>${esc(T('mes.decide'))}</h3><p>${md(c.decide)}</p></div><div class="rub jam"><h3>${esc(T('mes.jamais'))}</h3><p>${md(c.jamais)}</p></div></div>`
       +`<div class="ret"><h3>${esc(T('mes.retenir'))}</h3>${c.cle?`<p class="cle">${md(c.cle)}</p>`:''}<ul>${c.retenir.map(([k,l,x])=>`<li><span class="st ${esc(k)}">${esc(l)}</span><span>${md(x)}</span></li>`).join('')}</ul></div>`
       +`<div class="exam"><h3>${esc(T('mes.examen'))}</h3><p>${md(c.examen)}</p></div></div>`
-      +`<div class="plus"><h3>${esc(T('ecc.plus'))}</h3><div class="pop-l">${c.plus.map(doc).join('')}${c.renvoi&&C.some(x=>x.n===c.renvoi)?`<a class="b" href="?cas=${c.renvoi}" data-renvoi="${c.renvoi}">${esc(T('mes.renvoi',{n:c.renvoi,titre:C.find(x=>x.n===c.renvoi).titre}))}</a>`:''}</div></div>`});
+      +`<div class="plus"><h3>${esc(T('ecc.plus'))}</h3><div class="pop-l">${c.plus.map(doc).join('')}${c.renvoi&&C.some(x=>x.n===c.renvoi)?`<a class="b" href="?cas=${c.renvoi}" data-renvoi="${c.renvoi}">${esc(T('mes.renvoi',{titre:C.find(x=>x.n===c.renvoi).titre}))}</a>`:''}</div></div>`});
   // l'adresse suit le cas ouvert, pour copier le lien d'un cas
   const adresse=n=>{const u=new URL(location.href);if(n)u.searchParams.set('cas',n);else u.searchParams.delete('cas');history.replaceState(null,'',u);};
   const opts={apres:c=>adresse(c.n),ferme:()=>adresse(null)};
   function ouvrirCas(n,origine){
     if(!S.vis.some(c=>c.n===n)){S.ph=null;root.querySelectorAll('#ph button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ph===''));render();}
     const i=S.vis.findIndex(c=>c.n===n);if(i<0)return;
-    ouvrir(S.vis,i,origine||root.querySelector(`[data-cas="${n}"]`),rendu,x=>T('mes.cas',{n:x.n}),opts);
+    ouvrir(S.vis,i,origine||root.querySelector(`[data-cas="${n}"]`),rendu,x=>x.court,opts);
   }
   root.addEventListener('click',e=>{
     const p=e.target.closest('[data-ph]');

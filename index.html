@@ -22,7 +22,7 @@
 <style>html,body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title data-t="accueil.titreOnglet"></title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="shared/theme.css?v=202612220947">
+<link rel="stylesheet" href="shared/theme.css?v=202612221004">
 <style>
 /* Accueil de Jalon : bandeau d'entrée, grilles à 4 colonnes, lignes ; téléphone compact (US-032 à US-034). Couleurs : shared/theme.css. */
 *{box-sizing:border-box}
@@ -228,10 +228,10 @@ ul.parcours{list-style:none}
 </div></main>
 
 
-<script src="shared/libelles.js?v=202612220947"></script>
-<script src="shared/documents.js?v=202612220947"></script>
-<script src="shared/entete.js?v=202612220947"></script>
-<script src="shared/glossaire.js?v=202612220947"></script>
+<script src="shared/libelles.js?v=202612221004"></script>
+<script src="shared/documents.js?v=202612221004"></script>
+<script src="shared/entete.js?v=202612221004"></script>
+<script src="shared/glossaire.js?v=202612221004"></script>
 <script>
 Promise.all([SAP_LIBELLES,SAP_DOCUMENTS]).then(async([T,M])=>{
 const en=window.SAP_LANGUE==='en';
@@ -274,7 +274,7 @@ if(mesD){
   const acces=((M.documents[mesD.cle]||{}).acces||[]).map(n=>cas.find(c=>c.n===n)).filter(Boolean);
   document.getElementById('ct-mes').textContent=cas.length?T('accueil.mesCompte',{n:cas.length}):'';
   document.getElementById('mes').innerHTML=`<a class="card k-${mesD.type}" href="${window.SAP_HREF(mesD.fichier)}"><span class="thumb">${apercu(mesD)}</span><span class="cb"><span class="kl">${kind(mesD)}</span><b>${esc(mesD.titre)}</b><span class="d">${esc(mesD.description)}</span>${cas.length?`<span class="nbc">${esc(T('accueil.mesDepuis',{n:cas.length}))}</span>`:''}</span></a>`
-    +(acces.length?`<div class="mes-acc"><h3 id="t-mes-acc">${esc(T('accueil.mesCommencer'))}</h3><ul class="rows" aria-labelledby="t-mes-acc">${acces.map(c=>`<li><a class="k-${mesD.type}" href="${esc(mesD.fichier)}?cas=${c.n}"><span class="kind">${esc(T('mes.cas',{n:c.n}))} · ${esc(c.ph)}</span><span class="t"><b>${esc(c.titre)}</b><span class="d">${esc(c.qui)}</span></span><span class="go" aria-hidden="true">→</span></a></li>`).join('')}</ul></div>`:'');
+    +(acces.length?`<div class="mes-acc"><h3 id="t-mes-acc">${esc(T('accueil.mesCommencer'))}</h3><ul class="rows" aria-labelledby="t-mes-acc">${acces.map(c=>`<li><a class="k-${mesD.type}" href="${esc(mesD.fichier)}?cas=${c.n}"><span class="kind">${esc(c.ph)}</span><span class="t"><b>${esc(c.titre)}</b><span class="d">${esc(c.qui)}</span></span><span class="go" aria-hidden="true">→</span></a></li>`).join('')}</ul></div>`:'');
 }
 // principaux flux logistiques : les quatre flux de bout en bout
 const flux=M.section('flux');

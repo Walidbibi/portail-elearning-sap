@@ -498,11 +498,9 @@
     "compte": "{n} cases shown",
     "compteUn": "{n} case shown",
     "nbCas": "{n} cases",
-    "aide": "Open a case, read the questions, take a minute, then open the model answer. Cases are sorted by phase; their number does not change.",
-    "cas": "Case {n}",
-    "carteAria": "Case {n}: {titre}",
+    "aide": "Open a case, read the questions, take a minute, then open the model answer. Cases are sorted by phase.",
     "ouvrir": "Open the case",
-    "eb": "Role play · Case {n}",
+    "eb": "Role play",
     "fictif": "(fictional)",
     "leCas": "The case",
     "invite": "Take a minute. What do you answer?",
@@ -513,7 +511,7 @@
     "jamais": "What I never promise in the meeting",
     "retenir": "Key takeaways",
     "examen": "For the C_ACT exam",
-    "renvoi": "Case {n} · {titre}",
+    "renvoi": "Role play: {titre}",
     "legende": "In “Key takeaways”: SAP rule, written by SAP; Dated fact, checked on a given date; Practice, field practice; To be checked, not settled yet."
   }
 }

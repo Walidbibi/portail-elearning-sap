@@ -498,11 +498,9 @@
     "compte": "{n} cas affichés",
     "compteUn": "{n} cas affiché",
     "nbCas": "{n} cas",
-    "aide": "Ouvrez un cas, lisez les questions, prenez une minute, puis ouvrez la réponse modèle. Les cas sont rangés par phase ; leur numéro ne change pas.",
-    "cas": "Cas {n}",
-    "carteAria": "Cas {n} : {titre}",
+    "aide": "Ouvrez un cas, lisez les questions, prenez une minute, puis ouvrez la réponse modèle. Les cas sont rangés par phase.",
     "ouvrir": "Ouvrir le cas",
-    "eb": "Mise en situation · Cas {n}",
+    "eb": "Mise en situation",
     "fictif": "(fictif)",
     "leCas": "Le cas",
     "invite": "Prenez une minute. Que répondez-vous ?",
@@ -513,7 +511,7 @@
     "jamais": "Ce que je ne promets jamais en séance",
     "retenir": "À retenir",
     "examen": "Pour l'examen C_ACT",
-    "renvoi": "Cas {n} · {titre}",
+    "renvoi": "Mise en situation : {titre}",
     "legende": "Dans « À retenir » : Règle SAP, écrite par SAP ; Fait daté, vérifié à une date donnée ; Usage, pratique de terrain ; À vérifier, pas encore tranché."
   }
 }
