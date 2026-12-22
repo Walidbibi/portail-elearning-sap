@@ -277,6 +277,43 @@ if (G?.data?.termes) {
   }
 }
 
+// 4 nonies. SAP Activate en schémas : 7 chapitres, cartes complètes, id uniques, pages du livre, titres des mises en situation à jour
+{
+  const f = 'schemas/activate-en-schemas.html';
+  if (existsSync(join(RACINE, f))) {
+    const t = readFileSync(join(RACINE, f), 'utf8'), m = t.match(/<script type="application\/json" id="ecc-data">([\s\S]*?)<\/script>/);
+    let D = null;
+    if (!m) erreur(f, 1, 'contenu des chapitres (id="ecc-data") introuvable');
+    else try { D = JSON.parse(m[1]); } catch (e) { erreur(f, ligneDe(t, 'ecc-data'), `JSON des chapitres mal formé : ${e.message}`); }
+    if (D) {
+      // les quatre premiers interdits sont des noms ; les renvois au livre par page sont voulus ici
+      for (const re of INTERDITS_MES.slice(0, 4)) { const x = t.match(re); if (x) erreur(f, ligneDe(t, x[0]), `« ${x[0]} » : nom retiré du site`); }
+      let cas = []; try { cas = JSON.parse(readFileSync(join(RACINE, 'schemas/mises-en-situation.html'), 'utf8').match(/id="ecc-data">([\s\S]*?)<\/script>/)[1]).cas; } catch { /* signalé en 4 octies */ }
+      const cartesDe = b => b.groups ? b.groups.flatMap(g => g[1]) : b.items || [];
+      const toutes = D.chapitres.flatMap(c => c.blocks.flatMap(cartesDe)), vus = new Set();
+      if (D.chapitres.length !== 7) erreur(f, ligneDe(t, 'ecc-data'), `${D.chapitres.length} chapitres au lieu de 7`);
+      for (const c of [D.gate, ...toutes]) {
+        const l = ligneDe(t, `["${c[0]}",`);
+        if (vus.has(c[0])) erreur(f, l, `la carte « ${c[0]} » est en double`); vus.add(c[0]);
+        if (!c[1] || !c[3] || !c[4]) erreur(f, l, `la carte « ${c[0]} » n'a pas de titre, de texte ou de piège d'examen`);
+        if (!/^p\. \d+(-\d+)?(, \d+(-\d+)?)*$/.test(c[5] || '')) erreur(f, l, `la carte « ${c[0]} » a une page mal écrite : « ${c[5]} » (attendu : p. 10-11, 54)`);
+        if (!c[6]) continue;
+        const x = cas.find(k => k.n === c[6]);
+        if (!x) erreur(f, l, `la carte « ${c[0]} » renvoie au cas ${c[6]}, qui n'existe pas`);
+        else if (D.mes[c[6]] !== x.titre) erreur(f, ligneDe(t, '"mes":'), `le titre du cas ${c[6]} a changé dans les mises en situation : « ${x.titre} »`);
+      }
+      for (const b of D.chapitres.flatMap(c => c.blocks)) {
+        const l = ligneDe(t, `"h":${JSON.stringify(b.h)}`);
+        if (!['row', 'grid', 'stack', 'groups'].includes(b.kind)) erreur(f, l, `« ${b.h} » : type de schéma « ${b.kind} » inconnu`);
+        if (b.hot && !cartesDe(b).some(x => x[0] === b.hot)) erreur(f, l, `« ${b.h} » met en avant la carte « ${b.hot} », absente du schéma`);
+        if (b.niv && b.niv.length !== cartesDe(b).length) erreur(f, l, `« ${b.h} » : il faut autant de niveaux (niv) que de cartes`);
+      }
+      const n = (docs.actS?.description || '').match(/(\d+) cartes/);
+      if (n && +n[1] !== toutes.length) erreur('documents.json', M ? ligneDe(M.texte, '"actS": {') : 1, `la description annonce ${n[1]} cartes, la page en compte ${toutes.length}`);
+    }
+  }
+}
+
 // 5. Chaque texte d'interface utilisé existe dans shared/libelles/fr.json
 const sources = ['index.html', 'lecteur.html', ...['frises', 'schemas'].flatMap(d => readdirSync(join(RACINE, d)).filter(f => f.endsWith('.html')).map(f => `${d}/${f}`)),
   ...readdirSync(join(RACINE, 'shared')).filter(f => f.endsWith('.js')).map(f => `shared/${f}`)];

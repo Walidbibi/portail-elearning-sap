@@ -1,5 +1,5 @@
 /* De ECC à S/4HANA (lot 5) : popup commune et affichage des schémas 0, 2 et 3.
-   Chaque page porte <main id="ecc" data-schema="0|2|3"></main> et son contenu dans
+   Chaque page porte <main id="ecc" data-schema="0|2|3|mes|act"></main> et son contenu dans
    <script type="application/json" id="ecc-data">. Textes d'interface : libellés « ecc » de shared/libelles.
    Dans les textes, **terme** devient un bouton qui ouvre le glossaire sur ce terme.
    Liens du JSON : chemins depuis la racine du site (un PDF passe par SAP_HREF, donc par le lecteur).
@@ -32,7 +32,7 @@ const dlg=document.createElement('dialog');dlg.className='pop';dlg.setAttribute(
 let P=null;
 function popRender(){
   const it=P.liste[P.i],r=P.rendu(it,P.i,P.liste);
-  dlg.innerHTML=`<div class="pop-h"><div class="eb">${esc(r.eb)}</div><h2 id="pop-t">${esc(r.titre)}</h2><div class="tags">${r.tags||''}</div><button type="button" class="pop-x" aria-label="${esc(T('ecc.fermer'))}">×</button></div>
+  dlg.innerHTML=`<div class="pop-h">${r.eb?`<div class="eb">${esc(r.eb)}</div>`:''}<h2 id="pop-t">${esc(r.titre)}</h2><div class="tags">${r.tags||''}</div><button type="button" class="pop-x" aria-label="${esc(T('ecc.fermer'))}">×</button></div>
   <div class="pop-b">${r.corps}</div>
   <div class="pop-f"><button type="button" class="b" data-pop="-1"${P.i===0?' disabled':''}>← ${esc(P.i>0?P.nom(P.liste[P.i-1]):T('ecc.precedent'))}</button><button type="button" class="b" data-pop="1"${P.i===P.liste.length-1?' disabled':''}>${esc(P.i<P.liste.length-1?P.nom(P.liste[P.i+1]):T('ecc.suivant'))} →</button><span class="cnt">${esc(T('ecc.surN',{i:P.i+1,n:P.liste.length}))}</span></div>`;
   if(P.apres)P.apres(it);
@@ -225,8 +225,120 @@ async function schemaMes(){
   if(n&&C.some(c=>c.n===n))ouvrirCas(n);
 }
 
+/* ---------- SAP Activate en schémas ----------
+   Sept chapitres de cartes. Le détail s'affiche dans un panneau à droite si la page a au moins 1 000 px utiles
+   (activate.css), sinon dans la popup commune. Adresse : ?ch=2&carte=c2explore ; la carte l'emporte sur le chapitre.
+   Une carte : [id, titre, sous-titre, corps HTML, piège d'examen, pages du livre, numéro de mise en situation]. */
+async function schemaAct(){
+  const M=window.SAP_DOCUMENTS?await window.SAP_DOCUMENTS.catch(()=>null):null;
+  const livre=M&&M.doc('act'),mes=M&&M.doc('mes');
+  const CH=D.chapitres,de=c=>c.blocks.flatMap(b=>b.groups?b.groups.flatMap(g=>g[1]):b.items);
+  const L=CH.map(de),aGate=c=>c.blocks.some(b=>b.gates);
+  const S={ch:0,carte:null};
+  root.innerHTML=`<h1>${esc(D.titre)}</h1><p class="lead">${esc(D.intro)} <span class="indep">${esc(D.independant)}</span></p>
+  <nav class="chn" aria-label="${esc(T('act.chapitres'))}"></nav>
+  <div class="chs"><label for="chs">${esc(T('act.chapitre'))}</label><select id="chs">${CH.map((c,i)=>`<option value="${i}">${i+1}. ${esc(c.nom)}</option>`).join('')}</select></div>
+  <div class="lay"><div class="sch"></div><section class="pan" aria-label="${esc(T('act.detail'))}"><div class="hd" aria-live="polite"></div><div class="bd" tabindex="0" role="group" aria-label="${esc(T('act.texte'))}"></div><div class="ft"><button type="button" class="b" data-pas="-1">← ${esc(T('ecc.precedent'))}</button><span class="cnt"></span><button type="button" class="b" data-pas="1">${esc(T('ecc.suivant'))} →</button></div></section></div>`;
+  const $=q=>root.querySelector(q),pan=$('.pan');
+  const large=()=>getComputedStyle(pan).display!=='none';
+  const url=(ch,k)=>{const u=new URL(location.href);u.searchParams.set('ch',ch+1);if(k)u.searchParams.set('carte',k);else u.searchParams.delete('carte');return u.search;};
+
+  /* dessin d'un chapitre */
+  const bouton=(c,b)=>`<button type="button" class="k${b.hot===c[0]?' hot':''}" data-k="${c[0]}"><b>${esc(c[1])}</b>${c[2]?`<span>${esc(c[2])}</span>`:''}</button>`;
+  function bloc(b){
+    let h;const li=c=>`<li>${bouton(c,b)}</li>`;
+    if(b.kind==='groups')h=b.groups.map(g=>`<div class="fam"><h4>${esc(g[0])}</h4><ul class="g">${g[1].map(li).join('')}</ul></div>`).join('');
+    else if(b.kind==='stack'){const n=b.niv||b.items.map((_,i)=>i); // niv : marche de chaque carte (deux cartes peuvent partager la même)
+      h=`<ul class="g stack${b.indent?' esc':''}">${b.items.map((c,i)=>`<li${i&&n[i]===n[i-1]?' class="pair"':''} style="--d:${b.indent?n[i]:0}">${bouton(c,b)}</li>`).join('')}</ul>`;}
+    else h=`<ul class="g ${b.kind}${b.gates?' gates':''}" style="--n:${b.kind==='row'?b.cols:b.items.length%4?3:4}">${b.items.map(li).join('')}</ul>`;
+    return `<section class="bl"><div class="bl-h"><h3>${esc(b.h)}</h3>${b.gates?`<button type="button" class="b lgq" data-k="${D.gate[0]}"><i class="dia" aria-hidden="true"></i>${esc(D.gate[1])}</button>`:''}</div>${b.lead?`<p class="ld">${esc(b.lead)}</p>`:''}<div class="gr">${h}</div></section>`;
+  }
+  const lienCh=(i,t)=>CH[i]?`<a class="b" href="${url(i)}" data-ch="${i}">${t}</a>`:'<span></span>';
+  function chapitre(){
+    const c=CH[S.ch],i=S.ch;
+    $('.chn').innerHTML=CH.map((x,n)=>`<a href="${url(n)}" data-ch="${n}"${n===i?' aria-current="page"':''}><i>${n+1}</i>${esc(x.nom)}</a>`).join('');
+    $('.chs select').value=i;
+    $('.sch').innerHTML=`<h2>${esc(c.title)}</h2><p class="int">${esc(c.intro)}</p>${c.blocks.map(bloc).join('')}<nav class="chf" aria-label="${esc(T('act.suite'))}">${lienCh(i-1,`← ${i}. ${esc((CH[i-1]||{}).nom||'')}`)}${lienCh(i+1,`${i+2}. ${esc((CH[i+1]||{}).nom||'')} →`)}</nav>`;
+  }
+
+  /* contenu d'une carte, le même dans le panneau et dans la popup */
+  function corps(c){
+    const pages=livre?c[5].replace('p. ','').split(', ').map(p=>`<a href="${href(livre.fichier)}&page=${parseInt(p,10)}">p. ${esc(p)}</a>`).join(''):esc(c[5]);
+    const cas=c[6]&&mes?`<div><a href="${href(mes.fichier)}?cas=${c[6]}">${esc(T('mes.renvoi',{titre:D.mes[c[6]]}))}</a></div>`:'';
+    return `<div class="corps">${GL(c[3].replace(/&(?!\w+;)/g,'&amp;'))}</div><div class="piege"><h3>${esc(T('act.piege'))}</h3><p>${GL(esc(c[4]))}</p></div><div class="src"><div><span>${esc(T('act.livre'))}</span>${pages}</div>${cas}</div>`;
+  }
+  // le Q-Gate n'est pas une carte du chapitre : il s'ouvre seul
+  const liste=k=>k===D.gate[0]?[D.gate]:L[S.ch];
+  const marquer=k=>{root.querySelectorAll('.k[aria-current],.lgq[aria-current]').forEach(x=>x.removeAttribute('aria-current'));
+    const b=k&&root.querySelector(`.sch [data-k="${k}"]`);if(b)b.setAttribute('aria-current','true');return b;};
+  const suivre=k=>{S.carte=k;history.replaceState(null,'',url(S.ch,k));};
+  const rendu=c=>({eb:'',titre:c[1],tags:c[2]?`<span class="sou">${esc(c[2])}</span>`:'',corps:corps(c)});
+  // adresse : la carte est choisie par le lecteur, elle entre dans l'adresse
+  function montrer(k,adresse){
+    const l=liste(k),i=l.findIndex(c=>c[0]===k),c=l[i];
+    if(large()){
+      const b=marquer(k);
+      $('.hd').innerHTML=`<h2>${esc(c[1])}</h2>${c[2]?`<p>${esc(c[2])}</p>`:''}`;
+      $('.bd').innerHTML=corps(c);$('.bd').scrollTop=0;
+      $('.pan .cnt').textContent=l.length>1?`${i+1} / ${l.length}`:'';
+      root.querySelectorAll('[data-pas]').forEach(x=>{x.disabled=!l[i+ +x.dataset.pas];});
+      S.vue=k;if(adresse){suivre(k);if(b)b.scrollIntoView({block:'nearest'});}
+      return;
+    }
+    ouvrir(l,i,null,rendu,x=>x[1],{
+      apres:x=>{P.origine=marquer(x[0]);suivre(x[0]);},
+      // la popup se ferme aussi quand le panneau prend le relais : la carte reste alors choisie
+      ferme:()=>{if(dlg.open||large())return;marquer(null);suivre(null);}});
+  }
+  function defaut(){const b=CH[S.ch].blocks[0];return b.hot||L[S.ch][0][0];}
+  function lire(){
+    const q=new URLSearchParams(location.search),k=q.get('carte');
+    const parCarte=L.findIndex(l=>l.some(c=>c[0]===k)),n=(parseInt(q.get('ch'),10)||1)-1;
+    S.ch=parCarte>=0?parCarte:CH[n]?n:0;
+    S.carte=parCarte>=0||(k===D.gate[0]&&aGate(CH[S.ch]))?k:null;
+  }
+  function tout(){
+    if(dlg.open)dlg.close();
+    chapitre();hauteur();
+    if(S.carte)montrer(S.carte,true);else if(large())montrer(defaut(),false);
+  }
+  function aller(n){
+    S.ch=n;S.carte=null;history.pushState(null,'',url(n));tout();window.scrollTo(0,0);
+    const f=$('.chn a[aria-current]');if(f&&f.offsetParent)f.focus({preventScroll:true});
+  }
+  // le bas du panneau reste visible, et au-dessus du bouton « Glossaire » quand le glossaire est masqué
+  function hauteur(){
+    if(!large())return;
+    const haut=Math.max(16,$('.lay').getBoundingClientRect().top);
+    pan.style.setProperty('--pan-h',Math.max(280,innerHeight-haut-(document.body.classList.contains('gl-pinned')?16:76))+'px');
+  }
+  root.addEventListener('click',e=>{
+    const n=e.target.closest('[data-ch]');
+    if(n){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();aller(+n.dataset.ch);return;}
+    const k=e.target.closest('[data-k]');if(k){montrer(k.dataset.k,true);return;}
+    const p=e.target.closest('[data-pas]');
+    if(p&&!p.disabled){const l=liste(S.vue),c=l[l.findIndex(x=>x[0]===S.vue)+ +p.dataset.pas];if(c)montrer(c[0],true);
+      if(p.disabled)root.querySelector(`[data-pas="${-p.dataset.pas}"]`).focus();}
+  });
+  $('.chs select').addEventListener('change',e=>aller(+e.target.value));
+  window.addEventListener('popstate',()=>{lire();tout();});
+  window.addEventListener('scroll',hauteur,{passive:true});window.addEventListener('resize',hauteur);
+  lire();tout();
+  // la largeur utile change (fenêtre, glossaire masqué) : le détail passe du panneau à la popup, ou l'inverse
+  let avant=large();
+  new ResizeObserver(()=>{hauteur();const l=large();if(l===avant)return;avant=l;
+    if(l){const k=S.carte;if(dlg.open)dlg.close();montrer(k||defaut(),!!k);}else{marquer(null);suivre(null);}
+  }).observe(root);
+  // le glossaire arrive après la page : il prend sa place à droite et donne les liens des termes
+  document.addEventListener('sap-glossaire-pret',()=>{
+    avant=large();hauteur();
+    if(dlg.open&&!avant){popRender();dlg.querySelector('.pop-x').focus();return;}
+    if(avant)montrer(S.carte||defaut(),!!S.carte);else{marquer(null);if(S.carte)montrer(S.carte,true);}
+  });
+}
+
 (window.SAP_LIBELLES||Promise.resolve(k=>k)).then(t=>{
   T=t;document.body.appendChild(dlg);
-  ({0:schema0,2:schema2,3:schema3,mes:schemaMes})[root.dataset.schema]();
+  ({0:schema0,2:schema2,3:schema3,mes:schemaMes,act:schemaAct})[root.dataset.schema]();
 });
 })();

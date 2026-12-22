@@ -12,7 +12,7 @@
     "fluxTitre": "Main logistics flows",
     "fluxSousTitre": "The four core flows of an SAP ERP, step by step: who acts, which document is created, which accounting entry follows.",
     "certificationTitre": "SAP Activate Certification",
-    "certificationSousTitre": "Revision books for the ACT100 and ACT200 certifications.",
+    "certificationSousTitre": "Revise on screen, then read the ACT100 and ACT200 books.",
     "frisesTitre": "Implementation scenarios",
     "frisesSousTitre": "The four ways to run an SAP project, each on a timeline, with a running example, how AI helps, and the main failure risks.",
     "autresTitre": "Other resources",
@@ -92,7 +92,7 @@
     "deck": "Deck",
     "doc": "Doc",
     "frise": "Scenario",
-    "act": "Certification",
+    "act": "PDF book",
     "prat": "Practice",
     "schema": "Diagram"
   },
@@ -491,6 +491,15 @@
       "valeurS1": "Week 1",
       "tendance": "Trend"
     }
+  },
+  "act": {
+    "chapitres": "Chapters",
+    "chapitre": "Chapter",
+    "suite": "Previous or next chapter",
+    "detail": "Card details",
+    "texte": "Card text",
+    "piege": "Exam trap",
+    "livre": "Revision book:"
   },
   "mes": {
     "phase": "Phase",

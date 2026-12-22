@@ -28,6 +28,7 @@
       "outb"
     ],
     "certification": [
+      "actS",
       "act",
       "act2"
     ],
@@ -136,6 +137,17 @@
       "en": {
         "titre": "Bluefield",
         "description": "Selective transition: keep part, redesign the rest."
+      }
+    },
+    "actS": {
+      "type": "schema",
+      "titre": "SAP Activate en schémas",
+      "description": "La méthode en 7 chapitres et 162 cartes à cliquer, avec les pièges de l'examen ACT100.",
+      "fichier": "schemas/activate-en-schemas.html",
+      "langue": "fr",
+      "en": {
+        "titre": "SAP Activate in diagrams",
+        "description": "The method in 7 chapters and 162 cards to click, with the ACT100 exam traps."
       }
     },
     "act": {

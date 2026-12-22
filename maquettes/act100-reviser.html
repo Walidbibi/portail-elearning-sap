@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maquette · SAP Activate en schémas</title>
+<link rel="icon" href="../shared/marque/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/theme.css">
+<link rel="stylesheet" href="../shared/ecc.css">
+<style>
+/* Maquette statique. Charge theme.css et ecc.css (boutons, popup commune), n'ajoute que le neuf.
+   Couleurs, tailles et rayons : uniquement les variables de theme.css. Ambre : logotype seulement. */
+html,body{margin:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* ---------- habillage de la maquette ---------- */
+.mq{max-width:1100px;margin:0 auto;padding:16px 16px 0}
+.mq-banner{border:1px dashed var(--muted);background:var(--soft);border-radius:var(--r-14);padding:14px 16px}
+.mq-tag{font:500 var(--t-12) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mq-banner h1{font-size:var(--t-20);line-height:1.25;margin:4px 0 8px}
+.mq-banner p,.mq-banner li{font-size:var(--t-14);margin:0 0 6px;max-width:96ch}
+.mq-banner ul{margin:0;padding-left:18px}
+.mq-banner summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:var(--t-14);font-weight:600}
+.mq-banner summary::before{content:"+";font-family:var(--mono);margin-right:8px}
+.mq-banner details[open] summary::before{content:"−"}
+.mq-tab{border-collapse:collapse;font-size:var(--t-13);width:100%;max-width:760px;background:var(--surface)}
+.mq-tab th,.mq-tab td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.mq-e{max-width:1440px;margin:30px auto 0;padding:0 16px}
+.mq-e>.tx{max-width:1068px;margin:0 auto 10px}
+.mq-e .tx h2{margin:0 0 2px;font-size:var(--t-17)}
+.mq-e .tx p{margin:0 0 8px;font-size:var(--t-14);color:var(--muted);max-width:96ch}
+.mq-e h3.v{margin:0 0 6px;font-size:var(--t-14)}
+.mq-e h3.v em{font-style:normal;color:var(--accent)}
+.mq-e .seg button[aria-pressed="true"]{background:var(--ink)}
+.mq-tels{display:flex;flex-wrap:wrap;gap:24px;justify-content:center}
+.mq-tels>div{flex:0 1 375px;min-width:0}
+.mq-acc{max-width:1068px;margin:0 auto 20px}
+.boite{border:1px solid var(--line);border-radius:var(--r-14);background:var(--bg);overflow:hidden}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;background:var(--ink);color:var(--surface);border-radius:var(--r-10);padding:8px 14px;font-size:var(--t-14);z-index:50}
+
+/* écran simulé : largeur réelle, réduit pour tenir dans la page */
+.hote{overflow:hidden;margin:0 auto}
+.ecr{display:flex;flex-direction:column;transform-origin:0 0;background:var(--bg);border:1px solid var(--muted);border-radius:var(--r-14);overflow:hidden}
+.url{flex:none;font:500 var(--t-12) var(--mono);color:var(--muted);background:var(--soft);border-bottom:1px solid var(--line);padding:6px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vp{position:relative;flex:1;min-height:0;display:flex}
+.defile{flex:1;min-width:0;overflow-y:auto;overscroll-behavior:auto}
+.glo{flex:none;width:380px;background:var(--surface);border-left:1px solid var(--line);padding:18px;overflow:hidden}
+.glo h4{margin:0 0 10px;font-size:var(--t-17);display:flex;justify-content:space-between}
+.glo h4 span,.glo .m{font-weight:400;font-size:var(--t-13);color:var(--muted)}
+.glo .q{border:1px solid var(--line);border-radius:var(--r-6);background:var(--bg);padding:9px 12px;color:var(--muted)}
+.glo ul{list-style:none;margin:14px 0 0;padding:0}
+.glo li{padding:8px 0;font-weight:600}
+.glb{position:absolute;right:16px;bottom:16px;background:var(--ink);color:var(--surface);border-radius:var(--r-pastille);padding:11px 16px;font-weight:600;box-shadow:var(--shadow)}
+.ent{display:flex;align-items:center;gap:12px;min-height:60px;box-sizing:border-box;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--surface);font-size:var(--t-14)}
+.ent .logo{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:var(--t-20);flex:none}
+.ent .logo i{width:11px;height:11px;background:var(--jalon);transform:rotate(45deg)}
+.ent .ari{color:var(--muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ent .ari b{color:var(--ink);font-weight:600}
+.ent .lg{margin-left:auto;flex:none;font:500 var(--t-12) var(--mono);border:1px solid var(--line);border-radius:var(--r-6);padding:0 8px;line-height:28px}
+
+/* ================= LA PAGE (à reprendre au développement) ================= */
+.pg{max-width:1240px;margin:0 auto;padding:20px 16px 72px;container:pg/inline-size}
+.pg h1{font-size:var(--t-32);line-height:1.15;margin:0 0 6px}
+.pg .lead{margin-bottom:14px}
+/* chapitres : liens sur une ligne, liste déroulante quand la place manque */
+.chn{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:0 0 18px;gap:0 2px}
+.chn a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 11px;font-size:var(--t-14);font-weight:600;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.chn a i{font:500 var(--t-12) var(--mono)}
+.chn a:hover{color:var(--ink);background:var(--soft)}
+.chn a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+.chn a:focus-visible{outline-offset:-3px}
+.chs{display:none;margin:0 0 16px}
+.chs label{display:block;font:500 var(--t-12) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.chs select{width:100%;min-height:44px;font:600 16px var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--muted);border-radius:var(--r-6);padding:0 10px}
+@container pg (max-width:820px){.chn{display:none}.chs{display:block}}
+
+.lay{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.pan{display:none}
+.sch{min-width:0;container:sch/inline-size}
+.sch>h2{font-size:var(--t-24);line-height:1.2;margin:0 0 4px}
+.sch>.int{margin:0;color:var(--muted);max-width:76ch}
+.bl{margin-top:22px;border-top:2px solid var(--ink);padding-top:8px}
+.bl-h{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.bl h3{margin:0;font-size:var(--t-17);line-height:1.3}
+.bl .ld{margin:2px 0 10px;font-size:var(--t-14);color:var(--muted);max-width:80ch}
+.bl h3+.gr{margin-top:8px}
+.lgq{display:inline-flex;align-items:center;gap:8px;font:500 var(--t-12) var(--mono);color:var(--muted);margin-left:auto}
+.dia{display:block;width:11px;height:11px;background:var(--gate);transform:rotate(45deg);flex:none}
+
+/* carte */
+.k{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;min-width:0;min-height:52px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-10);padding:9px 11px;overflow-wrap:break-word}
+.k b{display:block;font-size:var(--t-14);line-height:1.3;font-weight:600}
+.k span{display:block;font-size:var(--t-12);line-height:1.35;color:var(--muted);margin-top:2px}
+.k:hover{border-color:var(--accent)}
+.k:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.k.hot{background:var(--accent-soft);border-color:var(--accent)}
+.k[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.k[aria-current] span{color:var(--surface)}
+ul.g{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.g>li{display:flex;min-width:0;position:relative}
+.g.row{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.g.row.gates{gap:18px}
+.g.row.gates .k{padding:9px 7px}
+.g.row.gates>li+li::before{content:"";position:absolute;left:-14.5px;top:50%;width:11px;height:11px;margin-top:-6px;background:var(--gate);transform:rotate(45deg)}
+.g.grid{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.g.stack{gap:6px;max-width:620px}
+.g.stack>li{padding-left:calc(var(--d,0) * 30px)}
+.g.stack.esc>li:not(:first-child)::before{content:"";position:absolute;left:calc(var(--d) * 30px - 16px);top:-6px;width:10px;height:30px;border-left:2px solid var(--muted);border-bottom:2px solid var(--muted)}
+.g.stack.esc>li.pair::before{height:62px;top:-38px}
+.fam{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 14px;padding:8px 0}
+.fam+.fam{border-top:1px solid var(--line)}
+.fam h4{margin:0;padding-top:9px;font-size:var(--t-13);line-height:1.35;font-weight:600}
+.fam .g{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
+@container sch (max-width:600px){
+  .g.row{grid-template-columns:minmax(0,1fr)}
+  .g.row.gates>li+li::before{left:50%;top:-14.5px;margin:0 0 0 -6px}
+  .g.row.gates .k{padding:9px 11px}
+  .g.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g.stack>li{padding-left:calc(var(--d,0) * 14px)}
+  .g.stack.esc>li:not(:first-child)::before{left:calc(var(--d) * 14px - 9px);width:5px}
+  .fam{grid-template-columns:minmax(0,1fr)}
+  .fam h4{padding-top:2px}
+  .fam .g{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.chf{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+
+/* détail : même contenu dans le panneau et dans la popup */
+.corps{font-size:var(--t-15);line-height:1.5;overflow-wrap:break-word}
+.corps>*{margin:0 0 8px}.corps>:last-child{margin:0}
+.corps ul,.corps ol{padding-left:20px}.corps li{margin-bottom:3px}
+.corps table{border-collapse:collapse;width:100%;font-size:var(--t-13)}
+.corps th,.corps td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+.corps th{background:var(--soft)}
+.piege{background:var(--t4);border-left:4px solid var(--risk);border-radius:0 var(--r-10) var(--r-10) 0;padding:9px 12px;font-size:var(--t-14);line-height:1.45}
+.piege h3{margin:0 0 2px;font:500 var(--t-12) var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--risk)}
+.piege p{margin:0}
+.src{font-size:var(--t-14);border-top:1px solid var(--line);padding-top:6px}
+.src div{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
+.src a{color:var(--accent);font-weight:600;display:inline-flex;align-items:center;min-height:40px;min-width:40px}
+
+@container pg (min-width:1000px){
+  .lay{grid-template-columns:minmax(0,1fr) 340px}
+  .pan{display:flex;flex-direction:column;position:sticky;top:16px;max-height:var(--pan-h);background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--r-10)}
+  .pan .hd{padding:12px 16px 8px;flex:none}
+  .pan .hd h2{margin:0;font-size:var(--t-20);line-height:1.25}
+  .pan .hd p{margin:2px 0 0;font-size:var(--t-13);color:var(--muted)}
+  .pan .bd{padding:2px 16px 10px;overflow-y:auto;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+  .pan .ft{flex:none;display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 12px}
+  .ft .cnt{margin:0 auto;font:500 var(--t-13) var(--mono);color:var(--muted)}
+}
+/* popup : gabarit d'ecc.js (ici dans l'écran simulé ; dans le site, un vrai <dialog class="pop">) */
+.voi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--voile);z-index:3}
+.pp{display:flex;flex-direction:column;box-sizing:border-box;width:min(720px,calc(100% - 24px));max-height:calc(100% - 32px);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-14);box-shadow:var(--shadow-fort)}
+.pp .pop-h h2{margin-bottom:0}
+.pp .pop-h p{margin:2px 0 0;font-size:var(--t-13);color:var(--muted)}
+.pp .pop-b{overflow-y:auto;overscroll-behavior:contain;grid-template-columns:minmax(0,1fr)}
+.pp .pop-f{flex-wrap:nowrap}
+.tel .voi{align-items:flex-end}
+.tel .pp{width:100%;max-height:88%;border-radius:var(--r-14) var(--r-14) 0 0}
+.tel .pp .pop-f{padding:10px 16px}
+.tel .pp .pop-f .cnt{order:0;width:auto;margin:0 auto}
+.tel .pp .pop-f .b{flex:0 1 auto}
+.tel .pp .pop-h{padding-left:16px}.tel .pp .pop-b{padding:12px 16px}
+.tel .pg h1{font-size:var(--t-24)}
+.tel .sch>h2{font-size:var(--t-20)}
+.tel .glb{width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center}
+
+/* ================= ACCUEIL (classes d'index.html) ================= */
+.acc{padding:2px 16px 22px;container-type:inline-size}
+.acc h2{font-size:var(--t-24);line-height:1.25;margin:22px 0 2px}
+.acc .sub{color:var(--muted);margin:0 0 14px;font-size:var(--t-14)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.g2.gb{gap:14px}
+.rows{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r-10);background:var(--surface);overflow:hidden}
+.rows li+li{border-top:1px solid var(--line)}
+.rows a{display:flex;align-items:center;gap:12px;min-height:56px;box-sizing:border-box;padding:8px 14px;text-decoration:none}
+.rows a:hover{background:var(--soft)}
+.rows a:focus-visible{outline-offset:-3px}
+.kind{font:500 var(--t-12) var(--mono);letter-spacing:.06em;text-transform:uppercase;width:92px;flex:none}
+.kind.s{color:var(--k-doc)}.kind.l{color:var(--k-act)}.kind.p{color:var(--k-prat)}
+.rows .t{flex:1;min-width:0}
+.rows .t b{display:block;line-height:1.3}
+.rows .t span{display:block;color:var(--muted);font-size:var(--t-13);line-height:1.4}
+.rows .go{color:var(--muted);font-size:18px}
+.gc{display:flex;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-10);overflow:hidden}
+.gc .vg{width:42%;flex:none;box-sizing:border-box;background:var(--mat);border-right:1px solid var(--line);padding:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;align-content:center;min-height:140px}
+.gc .vg i{height:28px;border-radius:4px;background:var(--surface);border:1px solid var(--line)}
+.gc .vg i:nth-child(3){background:var(--accent)}
+.gc .cb{padding:14px}.gc .cb b{display:block;margin:4px 0 2px}
+.gc .cb .d{font-size:var(--t-14);color:var(--muted);line-height:1.45}
+@container (max-width:720px){
+  .g2{grid-template-columns:minmax(0,1fr)}
+  .acc h2{font-size:var(--t-20)}
+  .acc .rows a{flex-wrap:wrap;gap:0 12px}
+  .acc .rows .t span{display:none}
+  .acc .rows .t{flex:1 1 200px}
+  .acc .kind{width:100%}
+}
+@media (max-width:480px){.mq-e{padding:0}.mq-e>.tx{padding:0 16px}.mq-acc{padding:0 16px}.boite{border-radius:var(--r-10)}}
+</style>
+</head>
+<body>
+
+<div class="mq"><div class="mq-banner">
+  <div class="mq-tag">Maquette · ACT100 en schémas cliquables</div>
+  <h1>Votre artefact « Réviser en cliquant », intégré à Jalon</h1>
+  <p>Le principe reste le même : un chapitre, des schémas, un détail à côté avec le piège d'examen. Le panneau à droite est gardé dès que la place existe. Sinon, le même contenu s'ouvre dans la popup du site.</p>
+  <p>Les chapitres 2 et 5 sont complets et cliquables. Leurs textes sont ceux relus par l'expert SAP le 22/12/2026. Pour les cinq autres, seuls les titres sont repris.</p>
+  <details><summary>Choix faits et variantes écartées</summary>
+  <ul>
+    <li><b>Panneau ou popup.</b> Panneau de 340 px si la page dispose d'au moins 1 000 px utiles, popup commune sinon. Écarté : la popup partout, qui cache le schéma ; le panneau partout, qui laisse 508 px au schéma sur un écran de 1 280 px.</li>
+    <li><b>Q-Gate.</b> Losange sombre, comme dans les scénarios de mise en œuvre. L'ambre reste au logotype. Le losange n'est pas cliquable : le fichier ne contient aucun texte pour lui.</li>
+    <li><b>Chapitres.</b> Sept liens sur une ligne, puis une liste déroulante sous 820 px. Écarté : une bande qui défile de côté, car elle cache une partie des chapitres au téléphone. Un lien vers le chapitre suivant termine chaque page.</li>
+    <li><b>Adresse.</b> <code>?ch=2&amp;carte=c2explore</code>. Elle suit chaque clic. Si les deux se contredisent, la carte l'emporte. Une adresse inconnue ouvre le chapitre 1. Changer de chapitre crée une étape pour le bouton Retour, changer de carte non.</li>
+    <li><b>Carte ouverte au départ.</b> Avec le panneau, la carte mise en avant ou la première du chapitre. Avec la popup, aucune, sauf si l'adresse en demande une.</li>
+    <li><b>Renvois.</b> Un lien par page du livre, vers le lecteur. « Jeu de rôle » devient « Mise en situation : titre », sans numéro.</li>
+    <li><b>Gouvernance.</b> Les deux comités de niveau 3 sont sur la même marche. Un escalier de cinq marches contredirait « 4 niveaux ».</li>
+    <li><b>Titre.</b> « SAP Activate en schémas », choisi par Walid le 22/12/2026 sur avis de l’expert SAP. Le code ACT100 passe dans le sous-titre ; la page rappelle que le site est indépendant de SAP.</li>
+    <li><b>Répétitions retirées.</b> Pas d'étiquette de chapitre dans le détail, pas de « Chapitre 2 : » devant le titre, pas de mot « Certification » sur chaque ligne de cette section.</li>
+  </ul></details>
+  <details><summary>Largeur réellement disponible</summary>
+  <table class="mq-tab"><thead><tr><th>Écran</th><th>Glossaire</th><th>Place utile</th><th>Détail</th></tr></thead><tbody>
+    <tr><td>1 920 px</td><td>épinglé</td><td>1 208 px (maximum de la page)</td><td>panneau</td></tr>
+    <tr><td>1 440 px</td><td>épinglé</td><td>1 028 px, dont 668 pour le schéma</td><td>panneau</td></tr>
+    <tr><td>1 280 px</td><td>épinglé</td><td>868 px</td><td>popup</td></tr>
+    <tr><td>1 280 px</td><td>masqué</td><td>1 208 px</td><td>panneau</td></tr>
+    <tr><td>1 024 px</td><td>tiroir</td><td>992 px</td><td>popup</td></tr>
+    <tr><td>375 px</td><td>tiroir</td><td>343 px</td><td>popup en bas</td></tr>
+  </tbody></table></details>
+</div></div>
+
+<section class="mq-e" aria-labelledby="e1">
+  <div class="tx"><h2 id="e1">1. La page sur ordinateur, carte ouverte</h2>
+  <p>Changez la largeur pour voir le détail passer du panneau à la popup. À 1 280 px, cliquez sur une carte pour ouvrir la popup.</p>
+  <div class="seg" role="group" aria-label="Largeur simulée" id="modes">
+    <button type="button" data-w="1440" data-g="1" aria-pressed="true">1 440 px, glossaire</button>
+    <button type="button" data-w="1280" data-g="1" aria-pressed="false">1 280 px, glossaire</button>
+    <button type="button" data-w="1280" data-g="0" aria-pressed="false">1 280 px, glossaire masqué</button>
+  </div></div>
+  <div class="hote" id="grand"></div>
+</section>
+
+<section class="mq-e" aria-labelledby="e2">
+  <div class="tx"><h2 id="e2">2. Le téléphone, 375 px</h2>
+  <p>À gauche, le chapitre 2 avec la carte Explore ouverte. À droite, le chapitre 5 fermé, avec l'escalier et les familles. Les deux sont cliquables.</p></div>
+  <div class="mq-tels"><div><div class="hote" id="tel1"></div></div><div><div class="hote" id="tel2"></div></div></div>
+</section>
+
+<section class="mq-e" aria-labelledby="e3">
+  <div class="tx"><h2 id="e3">3. L'accueil, section « Certification SAP Activate »</h2>
+  <p>La page passe en premier, le livre ACT100 en deuxième, ACT200 en troisième. Le livre garde son rôle : lire en continu et imprimer.</p></div>
+  <div class="mq-acc"><h3 class="v">Variante A, une ligne en tête · <em>recommandée</em></h3><div class="boite"><div class="acc" id="accA"></div></div></div>
+  <div class="mq-acc"><h3 class="v">Variante B, une grande carte et les livres à côté</h3><div class="boite"><div class="acc" id="accB"></div></div></div>
+  <div class="mq-acc"><h3 class="v">Variante A au téléphone</h3><div class="boite" style="max-width:375px"><div class="acc" id="accT"></div></div></div>
+</section>
+<div style="height:60px"></div>
+<div id="toast" role="status" hidden></div>
+
+<script>
+/* Titres des mises en situation, dans la page du site ; le numéro ne sert qu'à l'adresse, il n'est jamais affiché. */
+const MES={1:"Le DSI qui veut le cloud public en gardant son ECC",2:"La sponsor qui veut sauter l'UAT",3:"Le responsable métier qui refuse le fit-to-standard",4:"L'architecte qui ne veut pas des outils SAP",5:"La DAF, le correctif perdu et le retrofit",6:"Le directeur des achats qui veut un prix ferme",7:"La sortie d'hypercare et le support SAP",8:"Le nouveau directeur général",9:"Big bang ou par vagues",10:"Les données et l'historique",11:"La résistance au changement",12:"Clean Core en cloud public",13:"L'upgrade « purement technique »"};
+/* Textes de contenus/act100-reviser.json relu par l'expert SAP le 22/12/2026. Seul changement : « Cliquez sur une phase ou sur un losange » retiré (losange sans texte). */
+const CH=[
+{nom:"Découvrir",title:"Découvrir SAP Activate",intro:"Partir du standard et ne traiter que les écarts : l’idée, les 3 piliers et la configuration selon le type de système.",titres:["Ce qui change avec Activate","Les 3 piliers","Configurer selon le type de système","Une même notion, trois noms","Les pièges du chapitre"]},
+{nom:"Fondations",title:"Les fondations de la méthode",intro:"Les 6 phases, les 4 niveaux de la méthode, les 11 workstreams et les sites où trouver le contenu.",blocks:[
+ {h:"Les 6 phases",lead:"Chaque phase se termine par un Q-Gate.",kind:"row",cols:6,gates:true,hot:"c2explore",items:[
+  ["c2discover","Discover","Explorer sans s’engager","<p>Le client étudie ce que SAP peut lui apporter, avant toute signature : la phase est <b>sans engagement</b> (non-committal).</p><p>Ses 4 livrables :</p><ul><li>une stratégie d’innovation ;</li><li>une analyse de la valeur ;</li><li>une stratégie de mise en œuvre : New Implementation ou conversion d’un ECC ;</li><li>l’architecture technique cible.</li></ul>","On vérifie que l’ECC peut être converti dès Discover, pas en Prepare. Discover ne vaut pas engagement : le projet démarre en Prepare.","p. 10",1],
+  ["c2prepare","Prepare","Lancer le projet","<ul><li>objectifs, périmètre, sponsor, gouvernance et rôles ;</li><li>plans de pilotage : risques, qualité, périmètre ;</li><li>kick-off ;</li><li>un premier système pour les démos ;</li><li>l’équipe du client commence à se former.</li></ul><p>Accélérateurs : document de périmètre (solution scope), WBS et planning, plans de management.</p>","C’est Prepare, et non Discover, qui lance officiellement le projet.","p. 10",6],
+  ["c2explore","Explore","Le cœur : fit-to-standard","<p>On forme d’abord les métiers, puis chaque atelier suit 6 étapes :</p><ol><li>présenter le processus standard (schéma du scope item) ;</li><li>le démontrer dans un système d’essai ;</li><li>discuter de ce qui correspond ou non ;</li><li>noter les écarts (delta requirements) dans le backlog ;</li><li>fixer les valeurs avec le Business Driven Configuration Questionnaire, déjà rempli une première fois en Prepare ;</li><li>le métier refait le processus lui-même.</li></ol><p>Principes : partir du standard, justifier chaque écart par sa valeur, montrer plutôt qu’expliquer, faire participer les métiers, simplicité, acceptation formelle de la conception.</p><p>Sorties : backlog priorisé, questionnaire à jour, liste des interfaces, schémas à jour, décisions signées. Puis le Q-Gate vers Realize.</p>","Un atelier compte 6 étapes. Si l’on vous parle de 7 activités, la 7e est la planification des sprints et des releases.","p. 10-11",3],
+  ["c2realize","Realize","Construire par sprints","<table><tr><th>Terme</th><th>Durée</th><th>Clôture</th></tr><tr><td>Sprint</td><td>2 à 4 semaines</td><td>démo au métier</td></tr><tr><td>Wave</td><td>1 à 3 mois</td><td>revue (walkthrough)</td></tr><tr><td>Release</td><td>variable</td><td>un go-live</td></tr></table><p>Le <b>Product Owner</b> (le métier) priorise le backlog. Équipes Scrum de 5 à 9, coordonnées en Scrum of Scrums.</p><p>Tests dans l’ordre : unitaire, string test (firm-up sprint), intégration, UAT. La bascule est planifiée ici.</p>","Les priorités sont fixées par le Product Owner, pas par le chef de projet. Une wave ressemble à un PI SAFe, mais à l’examen on dit wave.","p. 11-12",2],
+  ["c2deploy","Deploy","Basculer et accompagner","<ul><li>la bascule (cutover) : arrêt de l’ancien système, données définitives, activation des interfaces, ouverture aux utilisateurs ;</li><li>le go-live ;</li><li>l’hypercare, un support renforcé ;</li><li>le passage à la maintenance et la clôture du projet.</li></ul><p>En plusieurs releases : dans le modèle de référence, la release 2 commence après l’hypercare de la release 1.</p>","L’hypercare n’est pas une phase, c’est une activité de Deploy. La bascule est planifiée en Realize et exécutée en Deploy.","p. 12",7],
+  ["c2run","Run","Le système en production","<p>SAP fournit <b>16 standards d’exploitation</b> : gestion des incidents, des changements, surveillance du système, mises à jour…</p><p>Le client peut créer un <b>CCoE</b> (Customer Center of Expertise), une équipe interne d’experts SAP chargée de faire évoluer le système.</p>","16 standards d’exploitation.","p. 12",13]]},
+ {h:"Les 4 niveaux de la méthode",lead:"Du plus général au plus précis, comme les intercalaires d’un classeur, plus les accélérateurs.",kind:"stack",indent:true,items:[
+  ["c2l1","Phase","une étape dans le temps","<p>Il y en a 6 : Discover, Prepare, Explore, Realize, Deploy, Run. Chacune se termine par un Q-Gate.</p>","L’hypercare n’est pas une phase : c’est une activité de Deploy.","p. 7"],
+  ["c2l2","Workstream","un domaine de travail","<p>Un domaine pris en charge par une équipe : tests, données, formation… Il traverse plusieurs phases.</p><p>Exemple, l’équipe data : en Explore elle repère les données, en Realize elle fait des chargements d’essai, en Deploy le chargement final.</p>","Un workstream ne commence ni ne s’arrête forcément avec une phase.","p. 7"],
+  ["c2l3","Deliverable","le « quoi »","<p>Un résultat concret à produire, par exemple le plan de bascule. Chaque livrable est rattaché à un workstream.</p>","Livrable = le « quoi », tâche = le « comment ».","p. 7, 13"],
+  ["c2l4","Task","le « comment »","<p>Une action pour produire le livrable : lister les étapes de la bascule, fixer les horaires, désigner les responsables.</p>","Dans le Roadmap Viewer : phases, puis livrables, puis tâches.","p. 7, 13"],
+  ["c2l5","Accelerator","l’aide pour le faire","<p>Un modèle ou un guide fourni par SAP, pour ne pas partir de zéro. Exemple : un modèle Excel de plan de bascule.</p><p>En résumé : en Realize, le workstream Data Management produit le livrable « plan de bascule » par des tâches qui s’appuient sur un accélérateur.</p>","Un accélérateur est rattaché à une tâche, pas directement à une phase.","p. 7, 13"]]},
+ {h:"Les 11 workstreams",lead:"Les phases découpent le projet dans le temps, les workstreams le découpent par métier.",kind:"groups",groups:[
+  ["Pilotage",[["c2w1","Project Management","","<p>Planning, gouvernance, budget, suivi. Aligné sur le PMBOK du PMI.</p>","Les workstreams traversent les phases.","p. 8",8]]],
+  ["Construction de la solution",[
+   ["c2w2","Design & Configuration","","<p>Ateliers fit-to-standard, conception, paramétrage, démos aux métiers : les fonctionnels.</p>","C’est dans ce workstream que le Business Process Owner décide.","p. 8"],
+   ["c2w3","Extensibility","","<p>Tout ce qu’il faut développer parce que le standard ne le fait pas : les développeurs.</p>","Les extensions doivent résister aux montées de version (Clean Core).","p. 8"],
+   ["c2w4","Integration","","<p>Les interfaces entre SAP et les autres systèmes.</p>","Interfaces propres = API standard du Business Accelerator Hub.","p. 8"],
+   ["c2w5","Analytics","","<p>Le reporting et l’analyse des données.</p>","Analytics est un workstream, mais pas un pilier.","p. 8"],
+   ["c2w6","Testing","","<p>Stratégie de test, tests d’intégration et de non-régression, recette utilisateur (UAT).</p>","Le workstream le plus lourd lors d’une montée de version.","p. 8",2]]],
+  ["Données et technique",[
+   ["c2w7","Data Management","","<p>La reprise des données depuis l’ancien système.</p>","3 sous-flux : Migration, DVM, MDM (chapitre 5).","p. 8",10],
+   ["c2w8","Technical Architecture & Infrastructure","","<p>Serveurs, environnements, installation : l’équipe Basis.</p>","« Technical Landscape » n’est pas un workstream : c’est un faux nom.","p. 8"]]],
+  ["Personnes",[
+   ["c2w9","Customer Team Enablement","","<p>Former l’équipe projet du client (key users) pour qu’elle puisse participer aux ateliers.</p>","Ne pas confondre avec Solution Adoption, qui prépare les utilisateurs finaux.","p. 8"],
+   ["c2w10","Solution Adoption","","<p>Conduite du changement et formation des utilisateurs finaux.</p>","« Training » n’est pas un workstream. La formation des utilisateurs finaux est un sous-flux de Solution Adoption.","p. 8",11]]],
+  ["Après le go-live",[["c2w11","Operations & Support","","<p>Helpdesk, gestion des incidents, maintenance.</p>","L’hypercare reste dans Deploy.","p. 8",7]]]]},
+ {h:"Où trouver le contenu",lead:"Le Roadmap Viewer concerne le projet, le Process Navigator concerne le processus métier.",kind:"row",cols:3,hot:"c2rv",items:[
+  ["c2rv","Roadmap Viewer","Comment conduire le projet ?","<p>Le mode d’emploi du projet : des plans types phase par phase, découpés en livrables puis en tâches, avec les accélérateurs rattachés aux tâches. Filtres par phase, workstream, produit, mots-clés ; plans de projet téléchargeables.</p><p>Les 4 types de roadmaps : <b>Cloud, On-premise, Upgrade, General</b>.</p>","« Hybrid » n’est pas un type de roadmap. Les plans de projet et le WBS sont dans le Roadmap Viewer.","p. 13-14"],
+  ["c2pn","Process Navigator","Que fait le processus standard ?","<p>Le catalogue des processus SAP, du plus général au plus détaillé : solution package, scope item group (un module), business area (un scénario), scope item (un processus, ex. BD9), building block (un paquet de réglages et son document de paramétrage).</p><p>Pour chaque processus : fiche descriptive, schéma (BPMN2), scripts de test, instructions de mise en place, tutoriels.</p>","Scope item = processus ; building block = réglages et leur document de paramétrage. Les schémas BPMN se modifient dans Cloud ALM ou Signavio.","p. 14"],
+  ["c2com","Community","Que disent les autres praticiens ?","<p>Blogs, forum de questions-réponses, experts SAP Activate, sessions en ligne (community calls). On peut y transmettre ses remarques sur la méthode à SAP.</p>","Les scripts de test sont dans le Process Navigator, pas dans le Roadmap Viewer.","p. 13-14"]]}
+]},
+{nom:"Clean Core",title:"Le Clean Core",intro:"Garder le cœur de l’ERP propre pour que chaque montée de version reste simple : pourquoi, les 6 dimensions et comment Activate l’intègre.",titres:["Le problème et la réponse","Les 6 dimensions","Ce que SAP Activate ajoute pour les clients RISE","Le Clean Core dans une conversion ECC vers S/4"]},
+{nom:"Outils",title:"La chaîne d’outils intégrée",intro:"Les 3 chemins vers S/4, les outils et qui gère quelle donnée, puis ce qu’ils font phase par phase et dans une conversion.",titres:["Les 3 chemins vers S/4","Outil maître et sens des synchronisations","Les autres outils de la chaîne","Qui fait quoi, phase par phase","Le cas de la conversion"]},
+{nom:"Workstreams",title:"Les workstreams en détail",intro:"Gouvernance, formation et adoption, tests, extensions, données, exploitation, et ce qui change selon le type de projet.",blocks:[
+ {h:"La gouvernance à 4 niveaux",lead:"Le niveau 1 finance, le 2 approuve, le 3 coordonne, le 4 gère le quotidien. Elle s’aligne sur celle du client : SAP n’impose pas de modèle.",kind:"stack",indent:true,niv:[0,1,2,2,3],items:[
+  ["c5g1","Executive Board","niveau 1","<p>Fixe la vision et les objectifs, <b>finance</b> le projet, délègue au Steering Committee.</p>","Le financement relève du niveau 1.","p. 29",8],
+  ["c5g2","Steering Committee","niveau 2","<p><b>Approuve</b> les objectifs, les résultats et les <b>changements</b>, dans la limite de ses délégations. Escalade au niveau 1. Tout changement qui touche budget ou planning remonte ici.</p>","C’est le Steering Committee qui approuve les changements. Activate ne prévoit pas de CCB dédié.","p. 29",8],
+  ["c5g3","Operating Committee","niveau 3","<p><b>Coordonne</b> tous les workstreams d’un projet. Escalade au niveau 2.</p>","Il coordonne et escalade, il n’approuve pas.","p. 29"],
+  ["c5g4","Integrating Committee","niveau 3","<p>Assure la cohérence <b>entre plusieurs projets</b> : intégration, données de base, registre des points d’intégration, stratégie de release.</p>","Operating et Integrating Committee sont tous deux au niveau 3.","p. 29"],
+  ["c5g5","Ongoing Meetings","niveau 4","<p>Traitent les sujets du quotidien. Escaladent au niveau 3.</p>","Niveau 4 = le quotidien.","p. 29"]]},
+ {h:"Les rôles pièges et les 6 sujets du pilotage",lead:"",kind:"groups",groups:[
+  ["Rôles côté client",[
+   ["c5r1","Business Process Owner","métier, décide","<p>C’est lui qui <b>décide</b>, dans le workstream Design & Configuration.</p>","Le BPO décide ; le key user ne décide pas.","p. 30",3],
+   ["c5r2","Key User","métier, participe","<p>Il participe et valide, mais ne décide pas.</p>","Il valide sans décider.","p. 30"],
+   ["c5r3","Business Data Owner","métier, data custodian","<p>Responsable de ses données.</p>","C’est lui qui décide de ce qu’on supprime.","p. 30",10],
+   ["c5r4","Master Data Manager","IT, data steward","<p>Gère les données de base au quotidien.</p>","Data custodian = métier ; data steward = IT.","p. 30"]]],
+  ["Project Management",[
+   ["c5s1","Les 6 sujets","organisation, gouvernance, standards…","<table><tr><td>Organisation</td><td>structurer les équipes</td></tr><tr><td>Gouvernance</td><td>débloquer, escalader</td></tr><tr><td>Standards</td><td>documenter, incidents, changements</td></tr><tr><td>Budget</td><td>ressources, chiffrer un changement</td></tr><tr><td>Planning</td><td>agile, waterfall ou mélange</td></tr><tr><td>Validation</td><td>critères de passage : les Q-Gates</td></tr></table>","Les 11 workstreams sont un cadre à adapter : on peut en découper ou en fusionner.","p. 28"],
+   ["c5s2","Outils de pilotage","Solution Manager, Cloud ALM","<p><b>Solution Manager</b> : outil historique, on-premise ; Focused Build pour les grands projets agiles. <b>Cloud ALM</b> : recommandé pour le cloud, inclus dans Enterprise Support et dans les abonnements cloud. <b>Cloud Appliance Library</b> : monter vite un système de démonstration.</p><p>En pratique : la maintenance standard de Solution Manager 7.2 s’arrête fin 2027, et un contrat RISE ne donne pas le droit de l’utiliser. Pour un nouveau projet, partez sur Cloud ALM.</p>","Cloud ALM sert à implémenter et exploiter des solutions cloud et hybrides. C’est un service cloud, pas un logiciel à installer chez le client.","p. 28-29"]]]]},
+ {h:"Former et faire adopter",lead:"Deux workstreams, deux publics : l’équipe projet du client, puis les utilisateurs finaux.",kind:"row",cols:4,hot:"c5a4",items:[
+  ["c5a1","Customer Team Enablement","l’équipe projet du client","<p>Forme key users et IT <b>avant les ateliers</b> (appelés ici « Solution Validation »).</p><p>4 options : partner-led, autoformation (Learning Hub, Process Navigator, Roadmap Viewer), ateliers publics SAP Education, ateliers sur mesure.</p><p>3 domaines : expertise solution, expertise technique, gestion de projet. Toute l’équipe suit une présentation de SAP Activate ; une Learning Needs Analysis construit le plan.</p>","C’est un workstream à part entière, pas un sous-flux de Solution Adoption. « Workstream enablement » est un distracteur.","p. 30"],
+  ["c5a2","End User Training","sous-flux de Solution Adoption","<p>Préparer les utilisateurs finaux : de la stratégie de formation jusqu’aux sessions avant le go-live, en Deploy. Prévoir aussi les futurs nouveaux arrivants.</p>","Solution Adoption = former, valoriser, faire accepter.","p. 31"],
+  ["c5a3","Value Management","sous-flux de Solution Adoption","<p>Fonder chaque décision sur la valeur métier : Business Transformation Reviews, puis Value Audits tout au long du projet.</p>","Pas de sous-flux « Communication » ou « Training » distinct.","p. 31"],
+  ["c5a4","OCM","sous-flux de Solution Adoption","<p>Identifier les parties prenantes, les associer, leur faire accepter le changement.</p><p>4 analyses : impact du changement, besoins de communication, besoins de formation, parties prenantes. Leviers : change agents et Train the Trainer.</p>","L’analyse d’impact OCM se fait en Explore, quelle que soit la roadmap.","p. 31",11]]},
+ {h:"Les 8 types de tests",lead:"L’examen interroge souvent sur qui mène chaque test : les cartes donnent la réponse d’examen. Sur le terrain, l’intégrateur mène souvent aussi les tests string et d’intégration, avec les key users. Le contrat tranche.",kind:"grid",items:[
+  ["c5t1","Unit Test","l’intégrateur","<p>Chaque transaction et chaque développement RICEFW, un par un, est correctement paramétré. En DEV, pendant les sprints.</p>","À l’examen, c’est le seul test mené par l’intégrateur. Sur le terrain, il en mène souvent d’autres.","p. 32-33"],
+  ["c5t2","String Test","IT client","<p>Les composants sont conformes à la Solution Documentation. En QA, pendant le firm-up sprint.</p>","Ne pas confondre avec l’UAT : le string test vérifie la conformité à la documentation, l’UAT vérifie que le métier peut travailler.","p. 32-33"],
+  ["c5t3","Integration Test","IT client","<p>Les dépendances entre modules fonctionnent et les données restent cohérentes de bout en bout. En QA.</p>","Intégration = dépendances et cohérence ; non-régression = le nouveau ne casse pas l’existant.","p. 32-33"],
+  ["c5t4","UAT","métier client","<p>Le système permet au métier de faire son travail quotidien. En QA.</p>","Seul test mené par le métier. L’UAT a lieu même quand une roadmap ne la mentionne pas.","p. 32-33",2],
+  ["c5t5","Regression Test","IT client","<p>Une nouveauté ne casse pas ce qui fonctionnait.</p>","Sans intérêt sur une construction neuve ; central en conversion et en upgrade.","p. 32-33",13],
+  ["c5t6","Security Test","IT client","<p>Les rôles et habilitations permettent d’exécuter chaque étape des processus.</p>","Les rôles de sécurité sont adaptés en Realize, à partir des besoins d’Explore.","p. 32, 35"],
+  ["c5t7","Performance Test","IT client","<p>Le système tient la charge, reste fiable, consomme raisonnablement. En cloud, un échec se corrige en ajustant l’abonnement ; en on-premise, il faut acheter du matériel.</p>","L’architecture est validée en Realize par un test de performance.","p. 32, 37"],
+  ["c5t8","Technical Infrastructure Test","IT client","<p>Haute disponibilité, reprise après sinistre, sauvegarde et restauration.</p>","Enchaînement type : unitaire, string, intégration, conversion des données, UAT. La répétition générale se fait en QA.","p. 32-33"]]},
+ {h:"Extensions, données et exploitation",lead:"",kind:"groups",groups:[
+  ["Extensions",[
+   ["c5e1","Key User Extensibility","in-app, cloud et on-premise","<p>Un utilisateur avancé ajoute champs, tables ou règles métier, sans développeur.</p>","Disponible en cloud et en on-premise.","p. 34",12],
+   ["c5e2","Managed Extensibility","in-app, ABAP Cloud","<p>Développement en ABAP Cloud, version restreinte qui résiste aux montées de version.</p>","Disponible en cloud et en on-premise.","p. 34"],
+   ["c5e3","Classic Extensibility","in-app, ABAP classique","<p>L’ABAP classique, avec un accès complet. Disponible en on-premise et en cloud privé, jamais en cloud public.</p><p>Chaque extension classique est à retester à chaque montée de version : à réduire.</p>","À l’examen, la réponse attendue peut être « on-premise uniquement ». En réalité, le cloud privé l’accepte aussi. Seul le cloud public l’exclut.","p. 34"],
+   ["c5e4","Side-by-side (BTP)","à côté de S/4","<p>Applications Fiori et mobiles, intégration avec d’autres clouds, Java ou HANA. Interfaces : Business Accelerator Hub (API testables en sandbox), Process Navigator, SAP Help, Cloud Integration Automation Service. Un S-User est nécessaire.</p>","Pour relier deux solutions cloud : SAP Cloud Integration, pas Process Orchestration.","p. 34"]]],
+  ["Données",[
+   ["c5d1","3 sous-flux","Migration, DVM, MDM","<p><b>Data Migration</b> : données de base et un minimum de transactionnel en nouvelle implémentation (une conversion garde tout l’historique). <b>DVM</b> : performances et TCO en stockant chaque donnée au bon endroit. <b>MDM</b> : données de base de qualité et homogènes.</p>","« Data aging » est un distracteur.","p. 35",10],
+   ["c5d2","4 leviers du DVM","éviter, agréger, supprimer, archiver","<ol><li>Éviter : ne pas créer la donnée.</li><li>Agréger : un total plutôt que le détail.</li><li>Supprimer : ce qui ne sert plus, sans obligation légale.</li><li>Archiver : sortir de la base active, tout en pouvant consulter.</li></ol><p>Appliqué dans l’ECC avant la conversion, il réduit le volume à migrer.</p>","« Data cleansing » n’est pas un levier du DVM.","p. 35",10]]],
+  ["Exploitation",[
+   ["c5x1","Modèles de service, CCoE","qui exploite quoi","<p>Plus on va vers le SaaS, plus le fournisseur prend de couches techniques. Même en cloud, le client garde une partie, surtout la gestion des processus métier.</p><p>Le CCoE relie IT et métiers et pilote l’amélioration continue, avec un OCC (exploitation) et un ICC (innovation).</p>","Même en SaaS, le client garde une partie de l’exploitation.","p. 35"],
+   ["c5x2","Hypercare","stabilisation, dans Deploy","<p>Deux problèmes types : habilitations urgentes et questions d’utilisation. Réponses : procédure d’habilitation d’urgence, consultants dans les bureaux, espace où l’on travaille avec un consultant.</p>","L’hypercare fait partie de Deploy.","p. 35",7],
+   ["c5x3","Guided Configuration","cloud public","<p>Configuration initiale et mises à jour, test des processus, migration des données, évaluation des processus et versions pays.</p>","Guided Configuration ne permet pas de faire une System Conversion.","p. 36"]]]]},
+ {h:"Ce qui change selon le type de projet",lead:"Les workstreams sont les mêmes ; c’est leur poids qui change. Un projet RISE est classé avec l’on-premise.",kind:"grid",items:[
+  ["c5p1","Projet cloud","roadmap Intelligent Enterprise","<p>Une roadmap pour les scénarios à plusieurs produits SAP : Hire-to-Retire, External Workforce, Source-to-Pay, Total Workforce Management (S/4HANA Cloud, SuccessFactors, Fieldglass, Concur).</p><p>Le fit-to-standard s’applique aussi à l’analytique (Implementation Design Principles). Strategic Advisory Service for Analytics : Baseline, Enhanced, Extended.</p>","4 scénarios pour la roadmap Intelligent Enterprise.","p. 37"],
+  ["c5p2","Readiness Check","6 résultats","<p>Analyse l’ECC et montre l’effort d’une conversion. Il éclaire le choix entre conversion et nouvelle implémentation, mais ne chiffre ni l’une ni l’autre. Résultats : simplification items, code spécifique, applications Fiori recommandées, sizing, add-ons, business functions.</p>","Les 6 points du Readiness Check.","p. 37"],
+  ["c5p3","Custom Code Adoption","4 étapes","<ol><li>Analyse de l’existant.</li><li>Suppression du code inutilisé (avant, pendant, après la conversion).</li><li>Retour au standard.</li><li>Adaptation à S/4 (re-design ou re-platform), parfois par Quick Fixes.</li></ol><p>Revue en Explore, corrections en Realize.</p>","À l’examen, garder tout le code tel quel n’est pas une option. En réalité, un programme utile et compatible peut rester inchangé, après analyse et test.","p. 37-38"],
+  ["c5p4","Operations impact evaluation","créer, modifier, supprimer","<p>À créer : administrer le serveur Fiori. À modifier : sauvegardes, supervision. À supprimer : la supervision de l’ancienne base (« AnyDB »).</p><p>Question : ce qu’elle surveille existera-t-il après le go-live ?</p>","La supervision de l’ancienne base est à supprimer, pas à modifier : S/4 ne tourne que sur HANA.","p. 38"],
+  ["c5p5","Montée de version","3 scénarios, une roadmap","<p>Purely Technical, Leverage Innovations, Embed LoB Products, couverts par une seule roadmap. Workstream critique : Testing (non-régression). Formation facultative si les écrans ne changent pas.</p><p>En cloud public : réviser Business Roles et Business Catalogs ; un catalogue déprécié disparaît deux releases plus tard.</p>","« Implementation of new SAP S/4HANA » est un distracteur.","p. 39",13]]}
+]},
+{nom:"Transitions",title:"Les chemins de transition",intro:"RISE, cloud public ou privé, la New Implementation dans les 3 modèles, la conversion technique et la Selective Data Transition.",titres:["RISE with SAP","Cloud public ou cloud privé","La New Implementation dans les 3 modèles","Les 5 Golden Rules","Conversion technique et Selective Data Transition"]},
+{nom:"Contrats et support",title:"Contrats, stratégies, critères de phase et support",intro:"Les formes de contrat, les 3 familles de stratégies ERP, les critères de sortie de chaque phase et le support SAP.",titres:["Contrats","Les 3 familles de stratégies ERP","Critères de sortie de phase","Le support SAP"]}
+];
+const esc=s=>String(s).replace(/&(?!amp;)/g,'&amp;').replace(/</g,'&lt;');
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600);};
+const cartes=c=>(c.blocks||[]).flatMap(b=>b.groups?b.groups.flatMap(g=>g[1]):b.items);
+let NI=0;
+
+function ecran(hote,o){
+  const id='e'+(++NI);
+  const S={w:o.w,h:o.h,gl:o.gl,ch:o.ch,carte:o.carte||null};
+  hote.innerHTML=`<div class="ecr${o.tel?' tel':''}"><div class="url"></div><div class="vp"><div class="defile">
+    <div class="ent"><span class="logo"><i></i>Jalon</span>${o.tel?'':'<span class="ari">/ Certification / <b>Activate en schémas</b></span>'}<span class="lg">FR / EN</span></div>
+    <div class="pg"><h1>SAP Activate en schémas</h1><p class="lead">Les sept chapitres du livre de révision, en schémas. Cliquez sur une carte pour lire l'explication et le piège d'examen.</p><p class="lead">Site indépendant, ni affilié à SAP ni approuvé par SAP.</p>
+    <nav class="chn" aria-label="Chapitres"></nav><div class="chs"><label for="${id}s">Chapitre</label><select id="${id}s">${CH.map((c,i)=>`<option value="${i+1}">${i+1}. ${c.nom}</option>`).join('')}</select></div>
+    <div class="lay"><div class="sch"></div><section class="pan" aria-label="Détail de la carte"><div class="hd" aria-live="polite"></div><div class="bd" tabindex="0" aria-label="Texte de la carte"></div><div class="ft"><button type="button" class="b pr" aria-label="Carte précédente">←</button><span class="cnt"></span><button type="button" class="b su">Suivant →</button></div></section></div></div></div>
+    <aside class="glo" aria-label="Glossaire (simulé)"><h4>Glossaire <span>Masquer</span></h4><div class="q">Rechercher un terme</div><ul><li>ABAP</li><li>Accelerator</li><li>Backlog</li><li>Big Bang</li><li>Building Block</li><li>Clean Core</li><li>Cloud ALM</li><li>Cutover</li><li>Fit-to-standard</li><li>Hypercare</li></ul><p class="m">Panneau existant, à sa largeur réelle de 380 px.</p></aside>
+    <span class="glb" aria-hidden="true">${o.tel?'Gl.':'Glossaire'}</span>
+    <div class="voi" hidden><div class="pp" role="dialog" aria-modal="true" aria-labelledby="${id}t"><div class="pop-h"><h2 id="${id}t"></h2><p></p><button type="button" class="pop-x" aria-label="Fermer">×</button></div><div class="pop-b" tabindex="0" aria-label="Texte de la carte"></div><div class="pop-f"><button type="button" class="b pr">← Précédent</button><span class="cnt"></span><button type="button" class="b su">Suivant →</button></div></div></div>
+  </div></div>`;
+  const $=q=>hote.querySelector(q),E=$('.ecr'),D=$('.defile'),V=$('.voi'),P=$('.pan');
+  const panneau=()=>getComputedStyle(P).display!=='none';
+  function taille(){
+    const dispo=hote.parentElement.clientWidth-(getComputedStyle(hote.parentElement).paddingLeft.replace('px','')*2);
+    const z=Math.min(1,dispo/S.w);
+    E.style.cssText=`width:${S.w}px;height:${S.h}px;box-sizing:border-box;transform:scale(${z});--pan-h:${S.h-285-(S.gl?0:60)}px`; // bas du panneau toujours visible, et sous lui le bouton Glossaire
+    hote.style.width=S.w*z+'px';hote.style.height=S.h*z+'px';
+    $('.glo').style.display=S.gl?'':'none';$('.glb').style.display=S.gl?'none':'';
+  }
+  const k=(c,b)=>`<button type="button" class="k${b.hot===c[0]?' hot':''}" data-k="${c[0]}"><b>${esc(c[1])}</b>${c[2]?`<span>${esc(c[2])}</span>`:''}</button>`;
+  function bloc(b){
+    let h='';
+    if(b.kind==='groups')h=b.groups.map(g=>`<div class="fam"><h4>${g[0]}</h4><ul class="g">${g[1].map(c=>`<li>${k(c,b)}</li>`).join('')}</ul></div>`).join('');
+    else if(b.kind==='stack'){const n=b.niv||b.items.map((_,i)=>i);
+      h=`<ul class="g stack${b.indent?' esc':''}">${b.items.map((c,i)=>`<li class="${i&&n[i]===n[i-1]?'pair':''}" style="--d:${b.indent?n[i]:0}">${k(c,b)}</li>`).join('')}</ul>`;}
+    else{const n=b.kind==='row'?b.cols:(b.items.length%4?3:4);
+      h=`<ul class="g ${b.kind}${b.gates?' gates':''}" style="--n:${n}">${b.items.map(c=>`<li>${k(c,b)}</li>`).join('')}</ul>`;}
+    return `<section class="bl"><div class="bl-h"><h3>${b.h}</h3>${b.gates?'<span class="lgq"><i class="dia" aria-hidden="true"></i>Q-Gate</span>':''}</div>${b.lead?`<p class="ld">${b.lead}</p>`:'<div style="height:6px"></div>'}<div class="gr">${h}</div></section>`;
+  }
+  function chapitre(){
+    const c=CH[S.ch-1];
+    $('.chn').innerHTML=CH.map((x,i)=>`<a href="#" data-c="${i+1}"${i+1===S.ch?' aria-current="page"':''}><i>${i+1}</i>${x.nom}</a>`).join('');
+    $('.chs select').value=S.ch;
+    const av=CH[S.ch-2],ap=CH[S.ch];
+    $('.sch').innerHTML=`<h2>${c.title}</h2><p class="int">${c.intro}</p>`
+      +(c.blocks?c.blocks.map(bloc).join(''):c.titres.map(t=>`<section class="bl"><h3>${t}</h3></section>`).join('')+'<p class="pq" style="margin-top:20px">Maquette : les cartes de ce chapitre ne sont pas reprises ici. Voyez les chapitres 2 et 5.</p>')
+      +`<div class="chf">${av?`<button type="button" class="b" data-c="${S.ch-1}">← ${S.ch-1}. ${av.nom}</button>`:'<span></span>'}${ap?`<button type="button" class="b" data-c="${S.ch+1}">${S.ch+1}. ${ap.nom} →</button>`:''}</div>`;
+  }
+  const src=c=>{
+    const pages=c[5].replace('p. ','').split(', ').map(p=>`<a href="../lecteur.html?doc=documents/act100-livre-de-revision.pdf&page=${parseInt(p)}">p. ${p}</a>`).join('');
+    return `<div class="src"><div><span>Livre de révision :</span>${pages}</div>${c[6]?`<div><a href="../schemas/mises-en-situation.html?cas=${c[6]}">Mise en situation : ${esc(MES[c[6]])}</a></div>`:''}</div>`;};
+  const corps=c=>`<div class="corps">${c[3].replace(/ & /g,' &amp; ')}</div><div class="piege"><h3>Piège d'examen</h3><p>${esc(c[4])}</p></div>${src(c)}`;
+  function montrer(kid,ouvrir,focus){
+    const L=cartes(CH[S.ch-1]),i=L.findIndex(c=>c[0]===kid),c=L[i],p=panneau();
+    hote.querySelectorAll('.k[aria-current]').forEach(x=>x.removeAttribute('aria-current'));
+    P.style.visibility=c?'':'hidden';
+    if(!c){S.carte=null;V.hidden=true;adresse();return;}
+    S.carte=ouvrir?kid:S.carte;
+    const z=p?P:V,hd=z.querySelector(p?'.hd':'.pop-h'),bd=z.querySelector(p?'.bd':'.pop-b');
+    if(p){hd.innerHTML=`<h2>${esc(c[1])}</h2>${c[2]?`<p>${esc(c[2])}</p>`:''}`;}
+    else{hd.querySelector('h2').textContent=c[1];hd.querySelector('p').textContent=c[2];}
+    bd.innerHTML=corps(c);bd.scrollTop=0;
+    z.querySelector('.cnt').textContent=(i+1)+' / '+L.length;
+    z.querySelector('.pr').disabled=i===0;z.querySelector('.su').disabled=i===L.length-1;
+    const b=hote.querySelector(`.k[data-k="${kid}"]`);b.setAttribute('aria-current','true');
+    if(!p&&ouvrir){V.hidden=false;D.inert=true;$('.glo').inert=true;if(focus)$('.pop-x').focus({preventScroll:true});}
+    // garde la carte visible dans l'écran simulé quand on avance avec Suivant
+    const e=E.getBoundingClientRect().width/S.w,r=b.getBoundingClientRect(),d=D.getBoundingClientRect();
+    if(ouvrir&&r.bottom>d.bottom)D.scrollTop+=(r.bottom-d.bottom)/e+24;
+    else if(ouvrir&&r.top<d.top)D.scrollTop-=(d.top-r.top)/e+24;
+    adresse();
+  }
+  function fermer(){V.hidden=true;D.inert=false;$('.glo').inert=false;const b=S.carte&&hote.querySelector(`.k[data-k="${S.carte}"]`);S.carte=null;hote.querySelectorAll('.k[aria-current]').forEach(x=>x.removeAttribute('aria-current'));if(b)b.focus({preventScroll:true});adresse();}
+  const adresse=()=>{$('.url').textContent=(o.tel?'':'…/schemas/')+`act100-reviser.html?ch=${S.ch}${S.carte?'&carte='+S.carte:''}`;};
+  function defaut(){const c=CH[S.ch-1];return c.blocks?(c.blocks[0].hot||cartes(c)[0][0]):null;}
+  function tout(focus){
+    taille();chapitre();V.hidden=true;D.inert=false;$('.glo').inert=false;
+    if(S.carte)montrer(S.carte,true,focus);else if(panneau())montrer(defaut(),false);else{P.style.visibility='';adresse();}
+  }
+  function aller(n){S.ch=n;S.carte=null;tout();D.scrollTop=0;const f=$('.chn a[aria-current]');if(f&&f.offsetParent)f.focus({preventScroll:true});}
+  hote.addEventListener('click',e=>{
+    const t=e.target.closest('[data-c],[data-k],.pr,.su,.pop-x,.src a');
+    if(!t){if(e.target===V)fermer();return;}
+    if(t.dataset.c){e.preventDefault();aller(+t.dataset.c);}
+    else if(t.dataset.k)montrer(t.dataset.k,true,true);
+    else if(t.classList.contains('pop-x'))fermer();
+    else if(t.matches('.src a')){e.preventDefault();toast('Ouvre '+t.getAttribute('href').replace('../',''));}
+    else{const L=cartes(CH[S.ch-1]),cur=hote.querySelector('.k[aria-current]').dataset.k,i=L.findIndex(c=>c[0]===cur)+(t.classList.contains('su')?1:-1);if(L[i])montrer(L[i][0],true,false);}
+  });
+  $('.chs select').addEventListener('change',e=>aller(+e.target.value));
+  hote.addEventListener('keydown',e=>{if(e.key==='Escape'&&!V.hidden)fermer();});
+  window.addEventListener('resize',taille);
+  tout();
+  return {regler(w,g){S.w=w;S.gl=g;S.carte=null;tout();D.scrollTop=0;}};
+}
+const G=ecran(document.getElementById('grand'),{w:1440,h:860,gl:true,ch:2,carte:'c2explore'});
+ecran(document.getElementById('tel1'),{w:375,h:740,gl:false,tel:true,ch:2,carte:'c2explore'});
+ecran(document.getElementById('tel2'),{w:375,h:740,gl:false,tel:true,ch:5});
+document.getElementById('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#modes button').forEach(x=>x.setAttribute('aria-pressed',x===b));G.regler(+b.dataset.w,b.dataset.g==='1');});
+
+/* accueil */
+const li=(c,k,t,d)=>`<li><a href="#e3"><span class="kind ${c}">${k}</span><span class="t"><b>${t}</b><span>${d}</span></span><span class="go" aria-hidden="true">→</span></a></li>`;
+const L1=li('s','Schémas','SAP Activate en schémas','La méthode en 7 chapitres et 162 cartes à cliquer, avec les pièges de l\'examen ACT100.');
+const L2=li('l','Livre PDF','ACT100 · Livre de révision','Les 7 chapitres en un seul document, à imprimer.')+li('l','Livre PDF','ACT200 · Livre de révision','SAP Activate Agile : le livre de révision complet.');
+const tete='<h2>Certification SAP Activate</h2><p class="sub">Révisez à l\'écran, puis relisez le livre.</p>';
+const autres=`<section><h2>Autres supports</h2><p class="sub">Section existante, sans changement.</p><ul class="rows">${li('p','Pratique','Simulation d\'entretien','Les questions types et les bonnes réponses, dont les seuils d\'alerte.')}</ul></section>`;
+const A=`<section>${tete}<ul class="rows">${L1}${L2}</ul></section>`;
+document.getElementById('accA').innerHTML=`<div class="g2">${A}${autres}</div>`;
+document.getElementById('accT').innerHTML=A;
+document.getElementById('accB').innerHTML=`<section>${tete}<div class="g2 gb"><a class="gc" href="#e3"><span class="vg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="cb"><span class="kind s">Schémas</span><b>SAP Activate en schémas</b><span class="d">La méthode en 7 chapitres et 162 cartes à cliquer, avec les pièges de l'examen ACT100.</span></span></a><ul class="rows">${L2}</ul></div></section>`;
+</script>
+</body>
+</html>

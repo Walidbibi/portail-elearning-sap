@@ -12,7 +12,7 @@
     "fluxTitre": "Principaux flux logistiques",
     "fluxSousTitre": "Les quatre grands flux d'un ERP SAP, étape par étape : qui agit, quel document naît, quelle écriture comptable suit.",
     "certificationTitre": "Certification SAP Activate",
-    "certificationSousTitre": "Les livres de révision des certifications ACT100 et ACT200.",
+    "certificationSousTitre": "Révisez à l'écran, puis relisez les livres ACT100 et ACT200.",
     "frisesTitre": "Les scénarios de mise en œuvre",
     "frisesSousTitre": "Les quatre façons de mener un projet SAP, chacune sur une chronologie, avec un exemple fil rouge, l'apport de l'IA et les risques d'échec.",
     "autresTitre": "Supports annexes",
@@ -92,7 +92,7 @@
     "deck": "Deck",
     "doc": "Doc",
     "frise": "Scénario",
-    "act": "Certification",
+    "act": "Livre PDF",
     "prat": "Pratique",
     "schema": "Schéma"
   },
@@ -491,6 +491,15 @@
       "valeurS1": "Semaine 1",
       "tendance": "Tendance"
     }
+  },
+  "act": {
+    "chapitres": "Chapitres",
+    "chapitre": "Chapitre",
+    "suite": "Chapitre précédent ou suivant",
+    "detail": "Détail de la carte",
+    "texte": "Texte de la carte",
+    "piege": "Piège d'examen",
+    "livre": "Livre de révision :"
   },
   "mes": {
     "phase": "Phase",
