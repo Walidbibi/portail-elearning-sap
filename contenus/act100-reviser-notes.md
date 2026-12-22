@@ -73,6 +73,25 @@ Tous les renvois sont comparés aux 13 cas. Une correction : c5g2 (Steering Comm
 12. **c2run (16 standards), c7p3 à c7p5 (canaux, outils d'IA, 2 à 5 contacts Concur)** : repris du livre, non relus en ligne. Ces noms changent souvent.
 13. **c5e3** : je n'ai pas pu lire la réponse d'examen officielle ; la carte dit « peut être ».
 
+### Décisions de Walid, 22/12/2026
+
+Points 2 à 13, traités avec le skill SAP Activate. Ces décisions disent quoi écrire sur les cartes ; elles ne confirment pas les faits, qui restent à vérifier.
+
+| Point | Cartes | Décision appliquée |
+|---|---|---|
+| 2, QG0 | c3r1, c3c2 | Gardé pour l'examen ; en projet, gates à vérifier dans le contrat |
+| 3, Signavio et WalkMe | c4o5 | Gardé ; ne pas promettre d'intégration |
+| 4, Tricentis | c4o3 | Gardé ; confirmation écrite de SAP si les tests dépassent le 31/07/2027 |
+| 5, Syniti | c4o4 | Gardé ; vendeur et prix à confirmer avant chiffrage |
+| 6, EML | c6n3 | Gardé ; contrôler chaque pays du périmètre |
+| 7, hébergement du cloud public | c6c1 | « SAP par défaut » à l'examen ; lieu à écrire au contrat |
+| 8, 25 secteurs | c6c2 | « selon le cours » ; vérifier le secteur du client |
+| 9, Intelligent Enterprise | c5p1 | « selon le cours » ; à vérifier avant de la citer |
+| 10, sortie de Realize | c7q3 | Gardé ; frontière hypercare / run à écrire au contrat |
+| 11, plan de bascule | c2l5 | Gardé ; nommer un responsable de la bascule |
+| 12, Run et support | c2run, c7p3 à c7p5 | « selon le cours » ; se fier au contrat de support |
+| 13, Classic Extensibility | c5e3 | À l'examen : « on-premise uniquement » ; en projet : aussi en cloud privé, à limiter |
+
 ## 3. Glossaire
 
 ### Termes proposés (9)

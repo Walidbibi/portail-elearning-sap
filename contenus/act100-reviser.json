@@ -238,8 +238,8 @@
       "c2run",
       "Run",
       "Le système en production",
-      "<p>SAP fournit <b>16 standards d’exploitation</b> : gestion des incidents, des changements, surveillance du système, mises à jour…</p><p>Le client peut créer un <b>CCoE</b> (Customer Center of Expertise), une équipe interne d’experts SAP chargée de faire évoluer le système.</p>",
-      "16 standards d’exploitation.",
+      "<p>Selon le cours, SAP fournit <b>16 standards d’exploitation</b> : gestion des incidents, des changements, surveillance du système, mises à jour…</p><p>Le client peut créer un <b>CCoE</b> (Customer Center of Expertise), une équipe interne d’experts SAP chargée de faire évoluer le système.</p>",
+      "À l’examen : 16 standards d’exploitation. En projet, fiez-vous au contrat de support.",
       "p. 12",
       "Jeu de rôle 13"
      ]
@@ -287,7 +287,7 @@
       "c2l5",
       "Accelerator",
       "l’aide pour le faire",
-      "<p>Un modèle ou un guide fourni par SAP, pour ne pas partir de zéro. Exemple : un modèle Excel de plan de bascule.</p><p>En résumé : en Realize, le workstream Data Management produit le livrable « plan de bascule » par des tâches qui s’appuient sur un accélérateur.</p>",
+      "<p>Un modèle ou un guide fourni par SAP, pour ne pas partir de zéro. Exemple : un modèle Excel de plan de bascule.</p><p>En résumé : en Realize, le workstream Data Management produit le livrable « plan de bascule » par des tâches qui s’appuient sur un accélérateur.</p><p>En projet : nommez un responsable de la bascule, car elle dépasse la reprise des données.</p>",
       "Un accélérateur est rattaché à une tâche, pas directement à une phase.",
       "p. 7, 13"
      ]
@@ -558,7 +558,7 @@
       "c3r1",
       "Clean Core Quality Gates",
       "QG0 à QG5",
-      "<p>Un point de contrôle Clean Core à chaque phase, de QG0 en Prepare jusqu’à QG5 en Run. SAP analyse les résultats et formule des recommandations.</p>",
+      "<p>Un point de contrôle Clean Core à chaque phase, de QG0 en Prepare jusqu’à QG5 en Run. SAP analyse les résultats et formule des recommandations.</p><p>En projet : le nombre et le nom des gates se vérifient dans le contrat.</p>",
       "C’est par ces Q-Gates que le Clean Core est ancré dans la méthode. Il ne se limite ni au Run, ni à Prepare et Deploy.",
       "p. 17"
      ],
@@ -616,7 +616,7 @@
       "Prepare",
       "QG0, QG1",
       "<p>Définir l’approche Clean Core, créer le SSB, mettre en place Cloud ALM, ouvrir le Runbook. Lancer les nettoyages : CVI (clients et fournisseurs fusionnés en Business Partner), réconciliation financière, archivage.</p>",
-      "QG0 et QG1 en Prepare.",
+      "À l’examen : QG0 et QG1 en Prepare. En projet, vérifiez les gates prévus au contrat.",
       "p. 17-18"
      ],
      [
@@ -756,7 +756,7 @@
       "c4o3",
       "Tricentis",
       "partenaire",
-      "<p>Automatiser les tests : la non-régression automatisée.</p><p>En pratique : Tricentis Test Automation for SAP est inclus dans Enterprise Support, à ce jour jusqu’au 31/07/2027 (suite à vérifier).</p>",
+      "<p>Automatiser les tests : la non-régression automatisée.</p><p>En pratique : Tricentis Test Automation for SAP est inclus dans Enterprise Support, à ce jour jusqu’au 31/07/2027. Si vos tests vont au-delà, demandez une confirmation écrite à SAP et prévoyez le coût.</p>",
       "Tricentis et Syniti sont des éditeurs partenaires : leurs outils ne sont pas développés par SAP. On teste d’abord à la main, puis on automatise.",
       "p. 20, 27"
      ],
@@ -764,7 +764,7 @@
       "c4o4",
       "Syniti ADMM",
       "partenaire",
-      "<p>Nettoyer et migrer les données. ADMM : Advanced Data Migration and Management.</p><p>En pratique : Syniti appartient à Capgemini depuis décembre 2024. Vérifiez l’offre et son nom actuels avant de la proposer.</p>",
+      "<p>Nettoyer et migrer les données. ADMM : Advanced Data Migration and Management.</p><p>En pratique : Syniti appartient à Capgemini depuis décembre 2024. Confirmez le nom de l’offre, le vendeur et le prix avant tout chiffrage.</p>",
       "Solution de partenaire.",
       "p. 20"
      ],
@@ -773,7 +773,7 @@
       "WalkMe",
       "adoption à l’écran",
       "<p>Guider l’utilisateur directement à l’écran (visites guidées, pas-à-pas) et mesurer l’adoption. Intervient à toutes les phases.</p><p>WalkMe appartient à SAP depuis le 12/09/2024 : ce n’est plus un partenaire.</p>",
-      "À l’examen : Signavio et WalkMe se complètent, sans lien technique entre eux. Ce point évolue : à vérifier avant d’en parler à un client.",
+      "À l’examen : Signavio et WalkMe se complètent, sans lien technique entre eux. Ce point évolue : ne promettez pas d’intégration à un client sans l’avoir vérifiée.",
       "p. 20, 25"
      ]
     ]
@@ -1134,8 +1134,8 @@
         "c5e3",
         "Classic Extensibility",
         "in-app, ABAP classique",
-        "<p>L’ABAP classique, avec un accès complet. Disponible en on-premise et en cloud privé, jamais en cloud public.</p><p>Chaque extension classique est à retester à chaque montée de version : à réduire.</p>",
-        "À l’examen, la réponse attendue peut être « on-premise uniquement ». En réalité, le cloud privé l’accepte aussi. Seul le cloud public l’exclut.",
+        "<p>L’ABAP classique, avec un accès complet. Disponible en on-premise et en cloud privé, jamais en cloud public.</p><p>En projet : à limiter, pour garder un Clean Core. Chaque extension classique est à retester à chaque montée de version.</p>",
+        "À l’examen, répondez « on-premise uniquement ». En réalité, le cloud privé l’accepte aussi. Seul le cloud public l’exclut.",
         "p. 34"
        ],
        [
@@ -1212,8 +1212,8 @@
       "c5p1",
       "Projet cloud",
       "roadmap Intelligent Enterprise",
-      "<p>Une roadmap pour les scénarios à plusieurs produits SAP : Hire-to-Retire, External Workforce, Source-to-Pay, Total Workforce Management (S/4HANA Cloud, SuccessFactors, Fieldglass, Concur).</p><p>Le fit-to-standard s’applique aussi à l’analytique (Implementation Design Principles). Strategic Advisory Service for Analytics : Baseline, Enhanced, Extended.</p>",
-      "4 scénarios pour la roadmap Intelligent Enterprise.",
+      "<p>Selon le cours, une roadmap pour les scénarios à plusieurs produits SAP : Hire-to-Retire, External Workforce, Source-to-Pay, Total Workforce Management (S/4HANA Cloud, SuccessFactors, Fieldglass, Concur).</p><p>Le fit-to-standard s’applique aussi à l’analytique (Implementation Design Principles). Strategic Advisory Service for Analytics : Baseline, Enhanced, Extended.</p>",
+      "À l’examen : 4 scénarios pour la roadmap Intelligent Enterprise. En projet, vérifiez qu’elle figure encore dans le Roadmap Viewer avant de la citer.",
       "p. 37"
      ],
      [
@@ -1309,7 +1309,7 @@
       "c6c1",
       "Public edition",
       "un appartement",
-      "<p>Multi-tenant. Uniquement la New Implementation. Périmètre plus réduit qu’en cloud privé : un cœur d’ERP standard et quelques secteurs. Extensions : key user (Custom Fields, Custom Logic, Custom Business Objects), ABAP Cloud dans le paysage à 3 systèmes, puis BTP. Montées de version au calendrier de SAP. Infrastructure choisie par SAP. TCO souvent le plus bas.</p><p>Recommandé si le client est prêt à se transformer, avec un paysage simple.</p>",
+      "<p>Multi-tenant. Uniquement la New Implementation. Périmètre plus réduit qu’en cloud privé : un cœur d’ERP standard et quelques secteurs. Extensions : key user (Custom Fields, Custom Logic, Custom Business Objects), ABAP Cloud dans le paysage à 3 systèmes, puis BTP. Montées de version au calendrier de SAP. Infrastructure : « SAP par défaut » à l’examen ; en projet, faites écrire le lieu d’hébergement au contrat. TCO souvent le plus bas.</p><p>Recommandé si le client est prêt à se transformer, avec un paysage simple.</p>",
       "Le cloud public n’offre ni la flexibilité traditionnelle ni le périmètre complet.",
       "p. 41",
       "Jeu de rôle 12"
@@ -1318,7 +1318,7 @@
       "c6c2",
       "Private edition",
       "une maison",
-      "<p>Single-tenant. New Implementation, System Conversion ou Selective Data Transition. Tout S/4, 25 secteurs. Modifier le code SAP est techniquement possible, mais contraire à la Golden Rule 4 ; accès complet à l’IMG et à SAP GUI. Montées de version au calendrier convenu avec le client. Hyperscaler ou SAP ; data center client dans des cas particuliers.</p><p>Recommandé pour une évolution progressive, avec un paysage complexe et très personnalisé.</p>",
+      "<p>Single-tenant. New Implementation, System Conversion ou Selective Data Transition. Tout S/4, avec 25 secteurs selon le cours : en projet, vérifiez celui du client. Modifier le code SAP est techniquement possible, mais contraire à la Golden Rule 4 ; accès complet à l’IMG et à SAP GUI. Montées de version au calendrier convenu avec le client. Hyperscaler ou SAP ; data center client dans des cas particuliers.</p><p>Recommandé pour une évolution progressive, avec un paysage complexe et très personnalisé.</p>",
       "La conversion n’est possible qu’en cloud privé ou en on-premise.",
       "p. 41",
       "Jeu de rôle 1"
@@ -1359,7 +1359,7 @@
       "c6n3",
       "Cloud privé",
       "SBX, DEV, QAS, PRD",
-      "<p>SAP fournit l’instance, puis active un contenu au choix : Best Practices, <b>EML</b> (modèles de core par pays, 43 versions pays selon le cours, chiffre à vérifier ; successeur de Model Company for Multinational Corporations) ou modèles partenaires validés. Données de base et postes ouverts chargés avec le Migration Cockpit.</p><p>Coordination avec l’équipe d’exploitation cloud de SAP, appelée HEC à l’examen et SAP Enterprise Cloud Services aujourd’hui (Fiori, SAP Notes, SUM) via le document Roles & Responsibilities.</p>",
+      "<p>SAP fournit l’instance, puis active un contenu au choix : Best Practices, <b>EML</b> (modèles de core par pays, 43 versions pays selon le cours, chiffre à vérifier : en projet, contrôlez chaque pays du périmètre ; successeur de Model Company for Multinational Corporations) ou modèles partenaires validés. Données de base et postes ouverts chargés avec le Migration Cockpit.</p><p>Coordination avec l’équipe d’exploitation cloud de SAP, appelée HEC à l’examen et SAP Enterprise Cloud Services aujourd’hui (Fiori, SAP Notes, SUM) via le document Roles & Responsibilities.</p>",
       "L’EML ne dispense pas des ateliers fit-to-standard. Démos en SBX en cloud privé.",
       "p. 46-47"
      ]
@@ -1667,7 +1667,7 @@
       "Realize",
       "prêt à basculer",
       "<ul><li>Plan de formation détaillé.</li><li>Configuration testée.</li><li>Intégrations en place dans Q, planifiées dans P.</li><li>Extensions transportées en production.</li><li>Migration entièrement testée, qualité des données évaluée.</li><li>Plans de test exécutés avec succès.</li><li>Organisation du support après go-live définie.</li><li>Formation déployée.</li><li>Stratégie de bascule documentée.</li></ul>",
-      "L’organisation du support après le go-live se définit avant de sortir de Realize.",
+      "L’organisation du support après le go-live se définit avant de sortir de Realize. En projet, écrivez au contrat où finit l’hypercare et où commence le run.",
       "p. 55",
       "Jeu de rôle 2"
      ],
@@ -1709,7 +1709,7 @@
       "Les canaux en direct",
       "5 canaux",
       "<ul><li>Customer Interaction Center : point de contact central de tous les clients, 24 h/24, sujets non techniques.</li><li>Expert Chat : gratuit, tous niveaux.</li><li>Schedule an Expert : rendez-vous, gratuit.</li><li>Ask an Expert Peer : expert externe à SAP, questions « comment faire ? ».</li><li>Schedule a Manager : 15 minutes, non technique, priorité moyenne ou haute.</li></ul>",
-      "Le point de contact central pour tous les clients est le Customer Interaction Center.",
+      "Le point de contact central pour tous les clients est le Customer Interaction Center. Liste des canaux selon le cours : en projet, fiez-vous au contrat de support.",
       "p. 56-57"
      ],
      [
@@ -1717,14 +1717,14 @@
       "Les outils d’IA",
       "6 outils",
       "<p>Get Support (résoudre en temps réel ou joindre un expert), Bi-directional support, Guided Answers, Support Assistant, Support Log Assistant, Incident Solution Matching. Diagnostic : Automated Search for Notes, Performance Assistant, Kernel Snapshot Analyzer, Flexible Log Reader, BI Support Tool.</p>",
-      "Get Support a deux usages : résoudre seul en temps réel, ou joindre un expert.",
+      "Get Support a deux usages : résoudre seul en temps réel, ou joindre un expert. Liste des outils selon le cours : elle change souvent.",
       "p. 56-57"
      ],
      [
       "c7p5",
       "Le partenaire ouvre les tickets",
       "Service Partner User Management",
-      "<p>Le client invite le S-user du partenaire, qui accepte ; le client attribue les droits ; le partenaire gère les tickets en son nom. Tableau de bord Support Collaboration Analytics dans SAP for Me.</p><p>Ariba et Fieldglass ont leur help center ; pour Concur, 2 à 5 Authorized Support Contacts.</p>",
+      "<p>Le client invite le S-user du partenaire, qui accepte ; le client attribue les droits ; le partenaire gère les tickets en son nom. Tableau de bord Support Collaboration Analytics dans SAP for Me.</p><p>Ariba et Fieldglass ont leur help center ; pour Concur, 2 à 5 Authorized Support Contacts selon le cours.</p>",
       "Le partenaire utilise son propre S-user : le client n’a plus à lui en créer un.",
       "p. 57"
      ]
