@@ -500,7 +500,7 @@
     "nbCas": "{n} cases",
     "aide": "Open a case, read the questions, take a minute, then open the model answer. Cases are sorted by phase; their number does not change.",
     "cas": "Case {n}",
-    "carteAria": "Case {n}, {ph}, {qui}: {titre}",
+    "carteAria": "Case {n}: {titre}",
     "ouvrir": "Open the case",
     "eb": "Role play · Case {n}",
     "fictif": "(fictional)",

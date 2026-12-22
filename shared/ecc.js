@@ -179,7 +179,7 @@ async function schemaMes(){
     <span class="nb3" id="nb" aria-live="polite"></span></div>
   <p class="aide">${esc(T('mes.aide'))}</p><p class="aide">${esc(T('mes.legende'))}</p><div id="grps"></div>
   ${D.plus&&D.plus.length?`<nav class="plus" aria-labelledby="plus-t"><h2 id="plus-t">${esc(T('ecc.plus'))}</h2><div class="pop-l">${D.plus.map(doc).join('')}</div></nav>`:''}`;
-  const carte=c=>`<li><button type="button" class="c3 cas" data-cas="${c.n}" aria-label="${esc(T('mes.carteAria',{n:c.n,ph:c.ph,qui:c.qui,titre:c.titre}))}"><span class="hd"><span class="num">${esc(T('mes.cas',{n:c.n}))} · ${esc(c.ph)}</span><span class="tag qui">${esc(c.qui)}</span></span><b>${esc(c.court)}</b><span class="ctx">${esc(c.ctx)}</span><span class="ouv" aria-hidden="true">${esc(T('mes.ouvrir'))} →</span></button></li>`;
+  const carte=c=>`<li><button type="button" class="c3 cas" data-cas="${c.n}" aria-label="${esc(T('mes.carteAria',{n:c.n,titre:c.titre}))}"><span class="num">${esc(T('mes.cas',{n:c.n}))}</span><b>${esc(c.court)}</b><span class="ctx">${esc(c.ctx)}</span><span class="ouv" aria-hidden="true">${esc(T('mes.ouvrir'))} →</span></button></li>`;
   function render(){
     S.vis=C.filter(c=>!S.ph||c.ph===S.ph);
     document.getElementById('nb').textContent=T(S.vis.length>1?'mes.compte':'mes.compteUn',{n:S.vis.length});

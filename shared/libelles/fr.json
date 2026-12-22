@@ -500,7 +500,7 @@
     "nbCas": "{n} cas",
     "aide": "Ouvrez un cas, lisez les questions, prenez une minute, puis ouvrez la réponse modèle. Les cas sont rangés par phase ; leur numéro ne change pas.",
     "cas": "Cas {n}",
-    "carteAria": "Cas {n}, {ph}, {qui} : {titre}",
+    "carteAria": "Cas {n} : {titre}",
     "ouvrir": "Ouvrir le cas",
     "eb": "Mise en situation · Cas {n}",
     "fictif": "(fictif)",

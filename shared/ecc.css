@@ -233,7 +233,6 @@ dialog.pop::backdrop{background:var(--marque);opacity:.55}
 .gcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .gcards>li{display:flex;min-width:0}
 .c3.cas{margin:0;min-height:100%;gap:6px}
-.c3 .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .c3 .num{font:600 var(--t-12) var(--mono);letter-spacing:.04em;color:var(--muted)}
 .tag.qui{text-transform:uppercase;font-weight:700}
 .c3 .ctx{font-size:var(--t-13);color:var(--muted);line-height:1.4}
