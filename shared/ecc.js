@@ -184,7 +184,7 @@ async function schemaMes(){
     S.vis=C.filter(c=>!S.ph||c.ph===S.ph);
     document.getElementById('nb').textContent=T(S.vis.length>1?'mes.compte':'mes.compteUn',{n:S.vis.length});
     document.getElementById('grps').innerHTML=D.phases.map(p=>{const l=S.vis.filter(c=>c.ph===p);if(!l.length)return '';
-      return `<section class="grp" aria-labelledby="g-${p}"><div class="grp-h"><h2 id="g-${p}">${esc(p)}</h2><span>${esc(T('mes.nbCas',{n:l.length}))}</span></div><ul class="gcards">${l.map(carte).join('')}</ul></section>`;}).join('');
+      return `<section class="grp" aria-labelledby="g-${p}"><div class="grp-h"><h2 id="g-${p}">${esc(p)}</h2><span>${esc(T(l.length>1?'mes.nbCas':'mes.nbCasUn',{n:l.length}))}</span></div><ul class="gcards">${l.map(carte).join('')}</ul></section>`;}).join('');
   }
   // un paragraphe par ligne du dossier (la position du cas 1 énumère ses options)
   const paras=s=>s.split('\n').map(x=>`<p>${md(x)}</p>`).join('');
@@ -263,9 +263,13 @@ async function schemaAct(){
 
   /* contenu d'une carte, le même dans le panneau et dans la popup */
   function corps(c){
-    const pages=livre?c[5].replace('p. ','').split(', ').map(p=>`<a href="${href(livre.fichier)}&page=${parseInt(p,10)}">p. ${esc(p)}</a>`).join(''):esc(c[5]);
+    // « p. 41 · FR p. 45-46 » : le livre anglais est plus court, la suite est dans le livre français
+    const [ici,enFr]=c[5].startsWith('FR ')?['',c[5].slice(3)]:c[5].split(' · FR ');
+    const liens=(l,f)=>f?l.replace('p. ','').split(', ').map(p=>`<a href="${href(f)}&page=${parseInt(p,10)}">p. ${esc(p)}</a>`).join(''):esc(l);
+    const fr=M&&M.documents.act&&M.documents.act.fichier;
+    const pages=(ici?`<div><span>${esc(T('act.livre'))}</span>${liens(ici,livre&&livre.fichier)}</div>`:'')+(enFr?`<div><span>${esc(T('act.livreFr'))}</span>${liens(enFr,fr)}</div>`:'');
     const cas=c[6]&&mes?`<div><a href="${href(mes.fichier)}?cas=${c[6]}">${esc(T('mes.renvoi',{titre:D.mes[c[6]]}))}</a></div>`:'';
-    return `<div class="corps">${GL(c[3].replace(/&(?!\w+;)/g,'&amp;'))}</div><div class="piege"><h3>${esc(T('act.piege'))}</h3><p>${GL(esc(c[4]))}</p></div><div class="src"><div><span>${esc(T('act.livre'))}</span>${pages}</div>${cas}</div>`;
+    return `<div class="corps">${GL(c[3].replace(/&(?!\w+;)/g,'&amp;'))}</div><div class="piege"><h3>${esc(T('act.piege'))}</h3><p>${GL(esc(c[4]))}</p></div><div class="src">${pages}${cas}</div>`;
   }
   // le Q-Gate n'est pas une carte du chapitre : il s'ouvre seul
   const liste=k=>k===D.gate[0]?[D.gate]:L[S.ch];

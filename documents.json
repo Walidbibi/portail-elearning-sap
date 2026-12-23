@@ -145,9 +145,17 @@
       "description": "La méthode en 7 chapitres et 162 cartes à cliquer, avec les pièges de l'examen ACT100.",
       "fichier": "schemas/activate-en-schemas.html",
       "langue": "fr",
+      "versionEn": "actSEN"
+    },
+    "actSEN": {
+      "type": "schema",
+      "titre": "SAP Activate en schémas (EN)",
+      "description": "Version anglaise du schéma.",
+      "fichier": "schemas/activate-en-schemas-en.html",
+      "langue": "en",
       "en": {
         "titre": "SAP Activate in diagrams",
-        "description": "The method in 7 chapters and 162 cards to click, with the ACT100 exam traps."
+        "description": "The methodology in 7 chapters and 162 cards to click, with the ACT100 exam traps."
       }
     },
     "act": {
@@ -554,11 +562,28 @@
       "description": "Treize cas de comité difficiles. Lisez la situation et les questions, réfléchissez, puis comparez avec la réponse modèle.",
       "fichier": "schemas/mises-en-situation.html",
       "langue": "fr",
+      "versionEn": "mesEN",
       "acces": [
         2,
         9,
         8
       ]
+    },
+    "mesEN": {
+      "type": "prat",
+      "titre": "Mises en situation (EN)",
+      "description": "Version anglaise des mises en situation.",
+      "fichier": "schemas/mises-en-situation-en.html",
+      "langue": "en",
+      "acces": [
+        2,
+        9,
+        8
+      ],
+      "en": {
+        "titre": "Practice cases",
+        "description": "Thirteen difficult steering committee cases. Read the situation and the questions, think, then compare with the model answer."
+      }
     }
   }
 }

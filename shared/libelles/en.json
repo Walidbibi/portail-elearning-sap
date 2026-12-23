@@ -34,12 +34,12 @@
     "donneesSousTitre": "What the flows run on: the company's framework, the long-lived master records and the day-to-day documents. Read before the flows.",
     "demarrerTitre": "Starting without breakage",
     "demarrerSousTitre": "What makes a go-live fail, and how to see it coming: data migration, cutover and the first weeks. In the order they come.",
-    "mesTitre": "Role plays",
+    "mesTitre": "Practice cases",
     "mesSousTitre": "What you answer when you are put under pressure.",
     "mesCompte": "{n} cases",
     "mesDepuis": "{n} cases · from Discover to Run",
     "mesCommencer": "To start with",
-    "mesExamen": "The cases also help with the C_ACT exam: the “For the exam” lines point it out.",
+    "mesExamen": "The cases also help with the C_ACT exam: look for the “For the C_ACT exam” lines.",
     "compteSchemas": "{n} diagrams",
     "eccFlux": "Step by step: open {p2p} or {o2c} and choose the “ECC → S/4HANA” view.",
     "eccBascule": "ECC → S/4HANA",
@@ -169,7 +169,7 @@
     "ecc": "From ECC to S/4HANA",
     "donnees": "Data",
     "demarrer": "Starting without breakage",
-    "mes": "Role plays"
+    "mes": "Practice cases"
   },
   "categoriesCourtes": {
     "meth": "Method",
@@ -511,7 +511,8 @@
     "detail": "Card details",
     "texte": "Card text",
     "piege": "Exam trap",
-    "livre": "Revision book:"
+    "livre": "Revision book:",
+    "livreFr": "Book in French:"
   },
   "mes": {
     "phase": "Phase",
@@ -519,9 +520,10 @@
     "compte": "{n} cases shown",
     "compteUn": "{n} case shown",
     "nbCas": "{n} cases",
+    "nbCasUn": "{n} case",
     "aide": "Open a case, read the questions, take a minute, then open the model answer. Cases are sorted by phase.",
     "ouvrir": "Open the case",
-    "eb": "Role play",
+    "eb": "Practice case",
     "fictif": "(fictional)",
     "leCas": "The case",
     "invite": "Take a minute. What do you answer?",
@@ -532,7 +534,7 @@
     "jamais": "What I never promise in the meeting",
     "retenir": "Key takeaways",
     "examen": "For the C_ACT exam",
-    "renvoi": "Role play: {titre}",
+    "renvoi": "Practice case: {titre}",
     "legende": "In “Key takeaways”: SAP rule, written by SAP; Dated fact, checked on a given date; Practice, field practice; To be checked, not settled yet."
   }
 }

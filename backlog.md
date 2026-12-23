@@ -3309,7 +3309,7 @@ Journal
 ### Bloc C · Anglais
 
 ### US-108 · Mises en situation en anglais
-- Statut : À affiner
+- Statut : À tester
 - Priorité : moyenne (proposée)
 - Taille : M
 - Maquette nécessaire : non (traduction ; mise en page de US-103 à US-105, US-107)
@@ -3330,6 +3330,7 @@ Critères d'acceptation
 
 Journal
 - 2026-12-21 · po · story créée ; sans maquette propre, peut passer en « Validée » sur accord de Walid (règle Q7 du lot 5)
+- 2026-12-23 · session principale · traduite et livrée sur demande de Walid, avec la page anglaise de « SAP Activate en schémas » ; relue par l'expert SAP (`rapports/2026-12-23-relecture-en-mises-en-situation.md`), corrections appliquées en FR et EN. Titre : « Practice cases ». Aperçu : `apercus/mesEN.jpg`. Publiée sur accord de Walid. Suite : test par `persona-pm`
 
 ### Questions du lot 9 (tranchées par Walid le 2026-12-21)
 

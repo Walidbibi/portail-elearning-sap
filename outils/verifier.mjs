@@ -9,7 +9,10 @@ import { fileURLToPath } from 'node:url';
 // Mises en situation (lot 9) : noms et renvois retirés à la demande de Walid le 21/12/2026.
 // Entreprises réelles (règle 1 de CLAUDE.md), anciens noms fictifs remplacés par Ternova et Calvane,
 // renvois au livre ACT100 par chapitre ou par page (le site renvoie au livre entier).
-const INTERDITS_MES = [/\bAirbus\b/i, /\bSafran\b/i, /Méca-Sud/i, /Distrimed/i, /chapitre \d+/i, /\bp\. ?\d+/];
+const INTERDITS_MES = [/\bAirbus\b/i, /\bSafran\b/i, /Méca-Sud/i, /Distrimed/i, /chapitre \d+/i, /\bp\. ?\d+/, /\bchapter \d+/i];
+// Pages du livre ACT100 citées par les cartes ; en anglais, « FR » désigne le livre français, plus complet aux chapitres 6 et 7
+const LISTE_PAGES = 'p\\. \\d+(?:-\\d+)?(?:, \\d+(?:-\\d+)?)*';
+const PAGES = new RegExp(`^${LISTE_PAGES}$`), PAGES_EN = new RegExp(`^(?:${LISTE_PAGES}(?: · FR ${LISTE_PAGES})?|FR ${LISTE_PAGES})$`);
 const PHASES_MES = ['Discover', 'Prepare', 'Explore', 'Realize', 'Deploy', 'Run'];
 
 const RACINE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -263,8 +266,15 @@ if (G?.data?.termes) {
   }
   const fr = parPage['mises-en-situation.html'], en = parPage['mises-en-situation-en.html'];
   if (fr && en) {
-    const cle = l => JSON.stringify(l.map(c => [c.n, c.ph]).sort((a, b) => a[0] - b[0]));
-    if (cle(fr) !== cle(en)) erreur('schemas/mises-en-situation-en.html', 1, 'les numéros de cas ou leurs phases diffèrent de la page française');
+    const f = 'schemas/mises-en-situation-en.html', t = readFileSync(join(RACINE, f), 'utf8');
+    if (JSON.stringify(fr.map(c => c.n)) !== JSON.stringify(en.map(c => c.n))) erreur(f, 1, 'les numéros de cas ou leur ordre diffèrent de la page française');
+    // tout ce qui ne se traduit pas : phase, liens, renvoi, nombre de questions et de paragraphes, statuts de « À retenir »
+    const forme = c => ({ phase: c.ph, 'Pour aller plus loin': c.plus, renvoi: c.renvoi, questions: c.q?.length, 'réponse modèle': c.rep?.map(r => r[1].split('\n').length), 'À retenir': c.retenir?.map(r => r[0]) });
+    for (const c of en) {
+      const x = fr.find(k => k.n === c.n); if (!x) continue;
+      const a = forme(c), b = forme(x);
+      for (const k of Object.keys(a)) if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) erreur(f, ligneDe(t, `"n":${c.n},`), `cas ${c.n} : « ${k} » diffère de la page française`);
+    }
   }
   // liens « ?cas=N » des autres pages et accès directs de l'accueil : le cas doit exister
   if (fr) {
@@ -277,9 +287,11 @@ if (G?.data?.termes) {
   }
 }
 
-// 4 nonies. SAP Activate en schémas : 7 chapitres, cartes complètes, id uniques, pages du livre, titres des mises en situation à jour
+// 4 nonies. SAP Activate en schémas (FR et EN) : 7 chapitres, cartes complètes, id uniques, pages du livre, titres des mises en situation à jour
 {
-  const f = 'schemas/activate-en-schemas.html';
+  const parLangue = {};
+  for (const en of [false, true]) {
+  const suf = en ? '-en' : '', f = `schemas/activate-en-schemas${suf}.html`;
   if (existsSync(join(RACINE, f))) {
     const t = readFileSync(join(RACINE, f), 'utf8'), m = t.match(/<script type="application\/json" id="ecc-data">([\s\S]*?)<\/script>/);
     let D = null;
@@ -288,7 +300,7 @@ if (G?.data?.termes) {
     if (D) {
       // les quatre premiers interdits sont des noms ; les renvois au livre par page sont voulus ici
       for (const re of INTERDITS_MES.slice(0, 4)) { const x = t.match(re); if (x) erreur(f, ligneDe(t, x[0]), `« ${x[0]} » : nom retiré du site`); }
-      let cas = []; try { cas = JSON.parse(readFileSync(join(RACINE, 'schemas/mises-en-situation.html'), 'utf8').match(/id="ecc-data">([\s\S]*?)<\/script>/)[1]).cas; } catch { /* signalé en 4 octies */ }
+      let cas = []; try { cas = JSON.parse(readFileSync(join(RACINE, `schemas/mises-en-situation${suf}.html`), 'utf8').match(/id="ecc-data">([\s\S]*?)<\/script>/)[1]).cas; } catch { /* signalé en 4 octies */ }
       const cartesDe = b => b.groups ? b.groups.flatMap(g => g[1]) : b.items || [];
       const toutes = D.chapitres.flatMap(c => c.blocks.flatMap(cartesDe)), vus = new Set();
       if (D.chapitres.length !== 7) erreur(f, ligneDe(t, 'ecc-data'), `${D.chapitres.length} chapitres au lieu de 7`);
@@ -296,7 +308,7 @@ if (G?.data?.termes) {
         const l = ligneDe(t, `["${c[0]}",`);
         if (vus.has(c[0])) erreur(f, l, `la carte « ${c[0]} » est en double`); vus.add(c[0]);
         if (!c[1] || !c[3] || !c[4]) erreur(f, l, `la carte « ${c[0]} » n'a pas de titre, de texte ou de piège d'examen`);
-        if (!/^p\. \d+(-\d+)?(, \d+(-\d+)?)*$/.test(c[5] || '')) erreur(f, l, `la carte « ${c[0]} » a une page mal écrite : « ${c[5]} » (attendu : p. 10-11, 54)`);
+        if (!(en ? PAGES_EN : PAGES).test(c[5] || '')) erreur(f, l, `la carte « ${c[0]} » a une page mal écrite : « ${c[5]} » (attendu : p. 10-11, 54${en ? ' · FR p. 45' : ''})`);
         if (!c[6]) continue;
         const x = cas.find(k => k.n === c[6]);
         if (!x) erreur(f, l, `la carte « ${c[0]} » renvoie au cas ${c[6]}, qui n'existe pas`);
@@ -308,9 +320,35 @@ if (G?.data?.termes) {
         if (b.hot && !cartesDe(b).some(x => x[0] === b.hot)) erreur(f, l, `« ${b.h} » met en avant la carte « ${b.hot} », absente du schéma`);
         if (b.niv && b.niv.length !== cartesDe(b).length) erreur(f, l, `« ${b.h} » : il faut autant de niveaux (niv) que de cartes`);
       }
-      const n = (docs.actS?.description || '').match(/(\d+) cartes/);
-      if (n && +n[1] !== toutes.length) erreur('documents.json', M ? ligneDe(M.texte, '"actS": {') : 1, `la description annonce ${n[1]} cartes, la page en compte ${toutes.length}`);
+      parLangue[en ? 'en' : 'fr'] = { D, t, f, toutes };
+      const cle = en ? 'actSEN' : 'actS', n = ((en ? docs.actSEN?.en?.description : docs.actS?.description) || '').match(/(\d+) (?:cartes|cards)/);
+      if (n && +n[1] !== toutes.length) erreur('documents.json', M ? ligneDe(M.texte, `"${cle}": {`) : 1, `la description annonce ${n[1]} cartes, la page en compte ${toutes.length}`);
     }
+  }
+  }
+  // la page anglaise garde les identifiants, l'ordre, le dessin et les mises en situation de la page française
+  const { fr, en } = parLangue;
+  if (fr && en) {
+    const cartes = x => [x.D.gate, ...x.toutes], a = cartes(fr), b = cartes(en);
+    if (JSON.stringify(a.map(c => c[0])) !== JSON.stringify(b.map(c => c[0]))) erreur(en.f, 1, 'les cartes ou leur ordre diffèrent de la page française');
+    const balises = h => ['p', 'li', 'tr', 'td', 'b'].map(x => h.split(`<${x}>`).length).join();
+    for (const c of b) {
+      const x = a.find(k => k[0] === c[0]); if (!x) continue;
+      const l = ligneDe(en.t, `["${c[0]}",`);
+      if (c[6] !== x[6]) erreur(en.f, l, `la carte « ${c[0]} » ne renvoie pas à la même mise en situation qu'en français`);
+      if (!c[2] !== !x[2] || balises(c[3]) !== balises(x[3])) erreur(en.f, l, `la carte « ${c[0]} » n'a pas la même structure qu'en français (sous-titre, paragraphes, listes ou tableau)`);
+    }
+    const dessin = x => x.D.chapitres.map(c => [c.id, c.blocks.map(({ h, lead, items, groups, ...m }) => [m, !!lead, (groups || []).map(g => g[1].length)])]);
+    if (JSON.stringify(dessin(fr)) !== JSON.stringify(dessin(en))) erreur(en.f, 1, 'le dessin des chapitres (blocs, colonnes, familles) diffère de la page française');
+  }
+}
+
+// 4 decies. Pages en une seule langue : chaque page de schemas/ et son équivalent se renvoient l'un à l'autre (sélecteur FR / EN)
+for (const d of Object.values(docs)) {
+  if (!d.versionEn || !docs[d.versionEn] || !/^schemas\//.test(d.fichier)) continue;
+  for (const [f, g, l] of [[d.fichier, docs[d.versionEn].fichier, 'en'], [docs[d.versionEn].fichier, d.fichier, 'fr']]) {
+    if (!existsSync(join(RACINE, f))) continue;
+    if (!readFileSync(join(RACINE, f), 'utf8').includes(`<link rel="alternate" hreflang="${l}" href="${g.replace('schemas/', '')}">`)) erreur(f, 1, `pas de lien vers « ${g} » (rel="alternate" hreflang="${l}") : le sélecteur FR / EN resterait sur la même page`);
   }
 }
 

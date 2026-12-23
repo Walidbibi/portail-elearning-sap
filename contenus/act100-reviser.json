@@ -25,7 +25,7 @@
       "au lieu du cycle en V",
       "<p>Des sprints dans la phase Realize, encadrés par des phases et des Q-Gates.</p>",
       "SAFe n’est pas SAP Activate : ni PI Planning ni ART dans la méthode. À l’examen, on répond selon la méthode SAP Activate, pas selon ses pratiques de terrain.",
-      "p. 1, 5"
+      "p. 2, 5"
      ],
      [
       "c1c",
@@ -33,7 +33,7 @@
       "développer le moins possible",
       "<p>SAP se règle plus qu’il ne se code. On paramètre d’abord, et on ne développe que ce que le standard ne sait pas faire.</p>",
       "Delta configuration : après l’activation du standard, on ne paramètre que les écarts.",
-      "p. 1, 3"
+      "p. 2-3"
      ],
      [
       "c1d",
@@ -41,7 +41,7 @@
       "et non le consultant",
       "<p>Le métier est propriétaire de la solution, le consultant ne la pilote plus.</p><p>But affiché par SAP : réduire le <b>TCI</b> (coût de mise en place) grâce aux accélérateurs, puis le <b>TCO</b> (coût sur toute la durée de vie) grâce aux outils de cycle de vie.</p>",
       "TCI = le projet ; TCO = toute la vie du système, exploitation comprise.",
-      "p. 1-2"
+      "p. 2"
      ]
     ]
    },
@@ -57,7 +57,7 @@
       "(Content)",
       "<p>Des processus standard déjà configurés par SAP, plus des contenus d’intégration et de migration : un système <b>ready-to-run</b>.</p><p>Deux formes, comme un meuble IKEA : la <b>Documentation</b> (la notice, dans Process Navigator : fiche, schéma, scripts de test, instructions) et la <b>Configuration</b> (le meuble en carton : réglages présents mais désactivés).</p><p>Un processus standard = un <b>scope item</b>, avec un code (BD9 = vente sur stock). Contenu mis à jour à chaque Release to Customer (RTC). Un S-User ID est nécessaire pour tout voir.</p>",
       "Le distracteur habituel pour les piliers est « Analytics ».",
-      "p. 2"
+      "p. 2-3"
      ],
      [
       "c1p2",
@@ -73,7 +73,7 @@
       "phases, livrables, tâches",
       "<p>Les phases, les livrables, les tâches et les accélérateurs (modèles de documents, plans de projet).</p><p>Une seule méthode agile pour tous les types de déploiement.</p>",
       "4 ou 6 phases ? Le projet en compte 4 (Prepare à Deploy), la méthode 6 avec Discover et Run.",
-      "p. 2, 4"
+      "p. 3-4"
      ]
     ]
    },
@@ -97,7 +97,7 @@
       "dédié, hébergé par SAP ou un hyperscaler",
       "<p>Configuration dans l’IMG via SPRO, comme en on-premise.</p><p>L’activation des Best Practices est faite par SAP.</p>",
       "Le cloud privé est hébergé par SAP et pourtant il a SPRO : l’hébergement n’est pas la bonne question.",
-      "p. 3"
+      "p. 3-4"
      ],
      [
       "c1s3",
@@ -152,7 +152,7 @@
       "Final Preparation + Go-Live Support",
       "<p>Deploy regroupe deux phases qu’ASAP séparait : Final Preparation et Go-Live Support. L’hypercare fait partie du projet (Deploy), pas du Run.</p>",
       "Il n’existe pas de phase « Go-live » séparée.",
-      "p. 4-5",
+      "p. 5, 7",
       "Jeu de rôle 7"
      ],
      [
@@ -167,7 +167,7 @@
       "c1t3",
       "Avec un core model existant",
       "le fit-to-standard reste utile",
-      "<p>Quand un groupe a déjà un core model, l’activation des Best Practices compte peu, car les processus existent déjà. Mais le fit-to-standard reste utile pour chaque nouvelle demande : montrer le standard, puis justifier chaque écart.</p><p>Dans un déploiement par vagues, les phases se chevauchent : la première vague peut être en Deploy pendant que la suivante est en Realize.</p>",
+      "<p>Quand un groupe a déjà un core model, l’activation des Best Practices compte peu, car les processus existent déjà. Mais le fit-to-standard reste utile pour chaque nouvelle demande : montrer le standard, puis justifier chaque écart.</p><p>Sur le terrain, un déploiement par vagues fait se chevaucher les phases : le premier site peut être en Deploy pendant que le suivant est en Realize.</p>",
       "À l’examen, on répond selon le cas type de la méthode : une nouvelle implémentation (greenfield).",
       "p. 5"
      ]
@@ -257,7 +257,7 @@
       "une étape dans le temps",
       "<p>Il y en a 6 : Discover, Prepare, Explore, Realize, Deploy, Run. Chacune se termine par un Q-Gate.</p>",
       "L’hypercare n’est pas une phase : c’est une activité de Deploy.",
-      "p. 7"
+      "p. 8-9"
      ],
      [
       "c2l2",
@@ -265,7 +265,7 @@
       "un domaine de travail",
       "<p>Un domaine pris en charge par une équipe : tests, données, formation… Il traverse plusieurs phases.</p><p>Exemple, l’équipe data : en Explore elle repère les données, en Realize elle fait des chargements d’essai, en Deploy le chargement final.</p>",
       "Un workstream ne commence ni ne s’arrête forcément avec une phase.",
-      "p. 7"
+      "p. 8-9"
      ],
      [
       "c2l3",
@@ -273,7 +273,7 @@
       "le « quoi »",
       "<p>Un résultat concret à produire, par exemple le plan de bascule. Chaque livrable est rattaché à un workstream.</p>",
       "Livrable = le « quoi », tâche = le « comment ».",
-      "p. 7, 13"
+      "p. 8, 14"
      ],
      [
       "c2l4",
@@ -281,7 +281,7 @@
       "le « comment »",
       "<p>Une action pour produire le livrable : lister les étapes de la bascule, fixer les horaires, désigner les responsables.</p>",
       "Dans le Roadmap Viewer : phases, puis livrables, puis tâches.",
-      "p. 7, 13"
+      "p. 8, 13-14"
      ],
      [
       "c2l5",
@@ -289,7 +289,7 @@
       "l’aide pour le faire",
       "<p>Un modèle ou un guide fourni par SAP, pour ne pas partir de zéro. Exemple : un modèle Excel de plan de bascule.</p><p>En résumé : en Realize, le workstream Data Management produit le livrable « plan de bascule » par des tâches qui s’appuient sur un accélérateur.</p><p>En projet : nommez un responsable de la bascule, car elle dépasse la reprise des données.</p>",
       "Un accélérateur est rattaché à une tâche, pas directement à une phase.",
-      "p. 7, 13"
+      "p. 8, 14-15"
      ]
     ]
    },
@@ -345,7 +345,7 @@
         "",
         "<p>Le reporting et l’analyse des données.</p>",
         "Analytics est un workstream, mais pas un pilier.",
-        "p. 8"
+        "p. 9"
        ],
        [
         "c2w6",
@@ -353,7 +353,7 @@
         "",
         "<p>Stratégie de test, tests d’intégration et de non-régression, recette utilisateur (UAT).</p>",
         "Le workstream le plus lourd lors d’une montée de version.",
-        "p. 8",
+        "p. 9",
         "Jeu de rôle 2"
        ]
       ]
@@ -367,7 +367,7 @@
         "",
         "<p>La reprise des données depuis l’ancien système.</p>",
         "3 sous-flux : Migration, DVM, MDM (chapitre 5).",
-        "p. 8",
+        "p. 9",
         "Jeu de rôle 10"
        ],
        [
@@ -376,7 +376,7 @@
         "",
         "<p>Serveurs, environnements, installation : l’équipe Basis.</p>",
         "« Technical Landscape » n’est pas un workstream : c’est un faux nom.",
-        "p. 8"
+        "p. 9"
        ]
       ]
      ],
@@ -389,7 +389,7 @@
         "",
         "<p>Former l’équipe projet du client (key users) pour qu’elle puisse participer aux ateliers.</p>",
         "Ne pas confondre avec Solution Adoption, qui prépare les utilisateurs finaux.",
-        "p. 8"
+        "p. 9"
        ],
        [
         "c2w10",
@@ -397,7 +397,7 @@
         "",
         "<p>Conduite du changement et formation des utilisateurs finaux.</p>",
         "« Training » n’est pas un workstream. La formation des utilisateurs finaux est un sous-flux de Solution Adoption.",
-        "p. 8",
+        "p. 9",
         "Jeu de rôle 11"
        ]
       ]
@@ -411,7 +411,7 @@
         "",
         "<p>Helpdesk, gestion des incidents, maintenance.</p>",
         "L’hypercare reste dans Deploy.",
-        "p. 8",
+        "p. 9",
         "Jeu de rôle 7"
        ]
       ]
@@ -673,7 +673,7 @@
       "greenfield",
       "<p>Un S/4 neuf, construit à partir des Best Practices. On reprend seulement les données nécessaires (données de base, en-cours). Processus redessinés en fit-to-standard, piloté par le métier.</p><p>Go-live possible par vagues. Outils clés : Best Practices, Migration Cockpit.</p><p>Image : une maison neuve où l’on transporte les meubles.</p>",
       "Le déploiement par vagues correspond à la New Implementation.",
-      "p. 19, 22",
+      "p. 19, 22-23",
       "Jeu de rôle 1"
      ],
      [
@@ -682,7 +682,7 @@
       "brownfield",
       "<p>L’ECC lui-même converti : paramétrage, code spécifique et historique conservés. Processus modifiés le moins possible (éléments obligatoires et simplification items). Souvent piloté par l’IT.</p><p><b>Big bang obligatoire</b> : un seul système, donc une seule date. Outil clé : Readiness Check.</p><p>Image : on rénove la maison avec tout ce qu’elle contient.</p>",
       "Une conversion se fait en big bang. « System Upgrade » est la réponse piège pour les 3 chemins.",
-      "p. 19, 22",
+      "p. 19, 22-23",
       "Jeu de rôle 9"
      ],
      [
@@ -691,7 +691,7 @@
       "parfois « bluefield »",
       "<p>On choisit ce qu’on garde : certaines sociétés, données, paramétrages, développements. Système neuf ou converti selon la variante. Outil clé : SAP LT.</p><p>Image : une maison neuve où l’on remonte certaines pièces de l’ancienne.</p>",
       "Les 3 chemins : New Implementation, System Conversion, Selective Data Transition.",
-      "p. 19, 22"
+      "p. 19, 22-23"
      ]
     ]
    },
@@ -717,7 +717,7 @@
       "maître des applications",
       "<p>Cartographier le paysage applicatif : applications, capacités métier, interfaces, responsables, dates de remplacement.</p><p>Recopie les applications vers <b>Signavio</b>. Produit les rapports (doublons entre sites, standardisation, hébergement) pour choisir un pilote.</p>",
       "Les applications non SAP s’ajoutent dans LeanIX par import Excel ou Inventory Builder. Les initiatives de niveaux 2 et 3 créées dans LeanIX ne remontent pas dans Cloud ALM.",
-      "p. 20, 24",
+      "p. 20, 24-25, 27",
       "Jeu de rôle 4"
      ],
      [
@@ -894,7 +894,7 @@
       "niveau 2",
       "<p><b>Approuve</b> les objectifs, les résultats et les <b>changements</b>, dans la limite de ses délégations. Escalade au niveau 1. Tout changement qui touche budget ou planning remonte ici.</p>",
       "C’est le Steering Committee qui approuve les changements. Activate ne prévoit pas de CCB dédié.",
-      "p. 29",
+      "p. 30",
       "Jeu de rôle 8"
      ],
      [
@@ -903,7 +903,7 @@
       "niveau 3",
       "<p><b>Coordonne</b> tous les workstreams d’un projet. Escalade au niveau 2.</p>",
       "Il coordonne et escalade, il n’approuve pas.",
-      "p. 29"
+      "p. 30"
      ],
      [
       "c5g4",
@@ -911,7 +911,7 @@
       "niveau 3",
       "<p>Assure la cohérence <b>entre plusieurs projets</b> : intégration, données de base, registre des points d’intégration, stratégie de release.</p>",
       "Operating et Integrating Committee sont tous deux au niveau 3.",
-      "p. 29"
+      "p. 30"
      ],
      [
       "c5g5",
@@ -919,7 +919,7 @@
       "niveau 4",
       "<p>Traitent les sujets du quotidien. Escaladent au niveau 3.</p>",
       "Niveau 4 = le quotidien.",
-      "p. 29"
+      "p. 30"
      ]
     ]
    },
@@ -976,7 +976,7 @@
         "organisation, gouvernance, standards…",
         "<table><tr><td>Organisation</td><td>structurer les équipes</td></tr><tr><td>Gouvernance</td><td>débloquer, escalader</td></tr><tr><td>Standards</td><td>documenter, incidents, changements</td></tr><tr><td>Budget</td><td>ressources, chiffrer un changement</td></tr><tr><td>Planning</td><td>agile, waterfall ou mélange</td></tr><tr><td>Validation</td><td>critères de passage : les Q-Gates</td></tr></table>",
         "Les 11 workstreams sont un cadre à adapter : on peut en découper ou en fusionner.",
-        "p. 28"
+        "p. 28-29"
        ],
        [
         "c5s2",
@@ -1003,7 +1003,7 @@
       "l’équipe projet du client",
       "<p>Forme key users et IT <b>avant les ateliers</b> (appelés ici « Solution Validation »).</p><p>4 options : partner-led, autoformation (Learning Hub, Process Navigator, Roadmap Viewer), ateliers publics SAP Education, ateliers sur mesure.</p><p>3 domaines : expertise solution, expertise technique, gestion de projet. Toute l’équipe suit une présentation de SAP Activate ; une Learning Needs Analysis construit le plan.</p>",
       "C’est un workstream à part entière, pas un sous-flux de Solution Adoption. « Workstream enablement » est un distracteur.",
-      "p. 30"
+      "p. 30-31"
      ],
      [
       "c5a2",
@@ -1027,7 +1027,7 @@
       "sous-flux de Solution Adoption",
       "<p>Identifier les parties prenantes, les associer, leur faire accepter le changement.</p><p>4 analyses : impact du changement, besoins de communication, besoins de formation, parties prenantes. Leviers : change agents et Train the Trainer.</p>",
       "L’analyse d’impact OCM se fait en Explore, quelle que soit la roadmap.",
-      "p. 31",
+      "p. 31-32",
       "Jeu de rôle 11"
      ]
     ]
@@ -1085,7 +1085,7 @@
       "IT client",
       "<p>Les rôles et habilitations permettent d’exécuter chaque étape des processus.</p>",
       "Les rôles de sécurité sont adaptés en Realize, à partir des besoins d’Explore.",
-      "p. 32, 35"
+      "p. 33, 36"
      ],
      [
       "c5t7",
@@ -1093,7 +1093,7 @@
       "IT client",
       "<p>Le système tient la charge, reste fiable, consomme raisonnablement. En cloud, un échec se corrige en ajustant l’abonnement ; en on-premise, il faut acheter du matériel.</p>",
       "L’architecture est validée en Realize par un test de performance.",
-      "p. 32, 37"
+      "p. 33, 36-37"
      ],
      [
       "c5t8",
@@ -1166,7 +1166,7 @@
         "éviter, agréger, supprimer, archiver",
         "<ol><li>Éviter : ne pas créer la donnée.</li><li>Agréger : un total plutôt que le détail.</li><li>Supprimer : ce qui ne sert plus, sans obligation légale.</li><li>Archiver : sortir de la base active, tout en pouvant consulter.</li></ol><p>Appliqué dans l’ECC avant la conversion, il réduit le volume à migrer.</p>",
         "« Data cleansing » n’est pas un levier du DVM.",
-        "p. 35",
+        "p. 35-36",
         "Jeu de rôle 10"
        ]
       ]
@@ -1221,8 +1221,8 @@
       "Readiness Check",
       "6 résultats",
       "<p>Analyse l’ECC et montre l’effort d’une conversion. Il éclaire le choix entre conversion et nouvelle implémentation, mais ne chiffre ni l’une ni l’autre. Résultats : simplification items, code spécifique, applications Fiori recommandées, sizing, add-ons, business functions.</p>",
-      "Les 6 points du Readiness Check.",
-      "p. 37"
+      "À l’examen, le Readiness Check aide à comparer le coût d’une conversion aux bénéfices d’une nouvelle implémentation. En réalité, il ne chiffre pas : il montre l’effort.",
+      "p. 37-38"
      ],
      [
       "c5p3",
@@ -1246,7 +1246,7 @@
       "3 scénarios, une roadmap",
       "<p>Purely Technical, Leverage Innovations, Embed LoB Products, couverts par une seule roadmap. Workstream critique : Testing (non-régression). Formation facultative si les écrans ne changent pas.</p><p>En cloud public : réviser Business Roles et Business Catalogs ; un catalogue déprécié disparaît deux releases plus tard.</p>",
       "« Implementation of new SAP S/4HANA » est un distracteur.",
-      "p. 39",
+      "p. 39-40",
       "Jeu de rôle 13"
      ]
     ]
@@ -1271,7 +1271,7 @@
       "l’infrastructure cloud",
       "<p>Obtenir le TCO le plus bas possible.</p>",
       "RISE n’est pas une montée de version.",
-      "p. 40"
+      "p. 41"
      ],
      [
       "c6r2",
@@ -1279,7 +1279,7 @@
       "la suite applicative",
       "<p>Rendre les processus plus efficaces et capables de monter en charge.</p>",
       "3 axes : Modernizing, Standardizing, Digitizing.",
-      "p. 40"
+      "p. 41"
      ],
      [
       "c6r3",
@@ -1287,7 +1287,7 @@
       "la plateforme",
       "<p>Innover plus vite que la concurrence.</p>",
       "4 profils de clients : entreprises installées, clients déjà en cloud ERP, entreprises numériques, innovateurs.",
-      "p. 40"
+      "p. 41"
      ],
      [
       "c6r4",
@@ -1295,7 +1295,7 @@
       "hyperscalers, services…",
       "<p>Hyperscalers (infrastructure), partenaires de services (conseil, implémentation, AMS), revendeurs, éditeurs sur BTP. L’intégrateur fait partie de l’offre.</p>",
       "SAP ne livre pas RISE seul : l’offre s’appuie sur les partenaires de services et les hyperscalers.",
-      "p. 40"
+      "p. 41"
      ]
     ]
    },
@@ -1311,7 +1311,7 @@
       "un appartement",
       "<p>Multi-tenant. Uniquement la New Implementation. Périmètre plus réduit qu’en cloud privé : un cœur d’ERP standard et quelques secteurs. Extensions : key user (Custom Fields, Custom Logic, Custom Business Objects), ABAP Cloud dans le paysage à 3 systèmes, puis BTP. Montées de version au calendrier de SAP. Infrastructure : « SAP par défaut » à l’examen ; en projet, faites écrire le lieu d’hébergement au contrat. TCO souvent le plus bas.</p><p>Recommandé si le client est prêt à se transformer, avec un paysage simple.</p>",
       "Le cloud public n’offre ni la flexibilité traditionnelle ni le périmètre complet.",
-      "p. 41",
+      "p. 41-43",
       "Jeu de rôle 12"
      ],
      [
@@ -1320,7 +1320,7 @@
       "une maison",
       "<p>Single-tenant. New Implementation, System Conversion ou Selective Data Transition. Tout S/4, avec 25 secteurs selon le cours : en projet, vérifiez celui du client. Modifier le code SAP est techniquement possible, mais contraire à la Golden Rule 4 ; accès complet à l’IMG et à SAP GUI. Montées de version au calendrier convenu avec le client. Hyperscaler ou SAP ; data center client dans des cas particuliers.</p><p>Recommandé pour une évolution progressive, avec un paysage complexe et très personnalisé.</p>",
       "La conversion n’est possible qu’en cloud privé ou en on-premise.",
-      "p. 41",
+      "p. 41-43",
       "Jeu de rôle 1"
      ],
      [
@@ -1329,7 +1329,7 @@
       "la carte prépayée",
       "<p>BTP, la plateforme PaaS : données, analytique, développement et intégration, technologies intelligentes. Inclus dans RISE, mais certains services restent payants.</p><p>CPEA : crédits négociés à la vente, services activables librement, relevé mensuel, facture annuelle à l’avance.</p><p>En pratique : depuis avril 2024, un nouveau modèle, le BTPEA (SAP BTP Enterprise Agreement), prend la suite du CPEA. Le principe des crédits reste le même. Le CPEA concerne surtout les contrats existants.</p>",
       "Un dépassement de crédits CPEA est facturé a posteriori, au prix catalogue.",
-      "p. 42"
+      "p. 42-43"
      ]
     ]
    },
@@ -1359,9 +1359,9 @@
       "c6n3",
       "Cloud privé",
       "SBX, DEV, QAS, PRD",
-      "<p>SAP fournit l’instance, puis active un contenu au choix : Best Practices, <b>EML</b> (modèles de core par pays, 43 versions pays selon le cours, chiffre à vérifier : en projet, contrôlez chaque pays du périmètre ; successeur de Model Company for Multinational Corporations) ou modèles partenaires validés. Données de base et postes ouverts chargés avec le Migration Cockpit.</p><p>Coordination avec l’équipe d’exploitation cloud de SAP, appelée HEC à l’examen et SAP Enterprise Cloud Services aujourd’hui (Fiori, SAP Notes, SUM) via le document Roles & Responsibilities.</p>",
+      "<p>SAP fournit l’instance, puis active un contenu au choix : Best Practices, <b>EML</b> (modèles de core par pays, 43 versions pays selon le cours : en projet, contrôlez chaque pays du périmètre ; successeur de Model Company for Multinational Corporations) ou modèles partenaires validés. Données de base et postes ouverts chargés avec le Migration Cockpit.</p><p>Coordination avec l’équipe d’exploitation cloud de SAP, appelée HEC à l’examen et SAP Enterprise Cloud Services aujourd’hui (Fiori, SAP Notes, SUM) via le document Roles & Responsibilities.</p>",
       "L’EML ne dispense pas des ateliers fit-to-standard. Démos en SBX en cloud privé.",
-      "p. 46-47"
+      "p. 46-48"
      ]
     ]
    },
@@ -1384,7 +1384,7 @@
       "Best Practices, EML, partenaires",
       "<p>Partir de Best Practices, de l’EML ou de modèles partenaires.</p>",
       "Les modèles se déploient depuis SAP Cloud Appliance Library.",
-      "p. 47"
+      "p. 47-48"
      ],
      [
       "c6g3",
@@ -1398,7 +1398,7 @@
       "c6g4",
       "4. Extension moderne",
       "key user, BTP",
-      "<p>Key User Extensibility en in-app, BTP en side-by-side. Éviter enhancement points, BAdI, user exits, et ne jamais modifier le code SAP.</p><p>En pratique : depuis août 2025, SAP classe les extensions en quatre niveaux, de A (API publiées) à D (à proscrire, dont les modifications). Les interfaces classiques documentées, niveau B, restent admises.</p>",
+      "<p>Extensibilité key user et développeur (ABAP Cloud) en in-app, BTP en side-by-side. Éviter enhancement points, BAdI, user exits, et ne jamais modifier le code SAP.</p><p>En pratique : depuis août 2025, SAP classe les extensions en quatre niveaux, de A (API publiées) à D (à proscrire, dont les modifications). Les interfaces classiques documentées, niveau B, restent admises.</p>",
       "La Golden Rule 4 interdit de modifier le code SAP.",
       "p. 47",
       "Jeu de rôle 12"
@@ -1441,7 +1441,7 @@
       "l’outil Basis",
       "<p>SUM exécute migration, mise à jour et conversion, avec un shadow system. Lancé d’abord sur une sandbox, il s’arrête et liste les incompatibilités ; puis DEV, QAS, PRD.</p><p>DMO enchaîne tout en une étape ; la base source n’est pas modifiée et sert de repli. Si l’ECC est déjà sur HANA, pas de DMO : le repli repose sur une sauvegarde. System Move ajoute un déménagement de data center.</p>",
       "DMO est une option de SUM, pas un outil à part.",
-      "p. 49",
+      "p. 49-50",
       "Jeu de rôle 9"
      ],
      [
@@ -1465,9 +1465,9 @@
       "c6t6",
       "Selective Data Transition",
       "Shell Conversion ou Mix and Match",
-      "<p>Revoir les processus en gardant l’historique utile, avec SAP LT : référentiel ABAP, paramétrage, données de base, postes ouverts et une période d’historique.</p><p><b>Shell Conversion</b> : copie vidée de la production, convertie, puis données migrées (on réutilise la plupart des processus). <b>Mix and Match</b> : S/4 neuf où l’on reprend une partie du paramétrage (on redessine la plupart des processus).</p>",
+      "<p>Revoir les processus en gardant l’historique utile, avec SAP LT : référentiel ABAP, paramétrage, données de base, postes ouverts et une période d’historique.</p><p><b>Shell Conversion</b> : copie vidée de la production, convertie, puis données migrées (on réutilise la plupart des processus). <b>Mix and Match</b> : S/4 neuf où l’on reprend une partie du paramétrage et des développements (on redessine la plupart des processus).</p>",
       "La SDT s’utilise avec la New Implementation comme avec la conversion. Shell part de l’ancien, Mix and Match du neuf.",
-      "p. 51"
+      "p. 51-52"
      ]
     ]
    }
@@ -1547,7 +1547,7 @@
         "c7k7",
         "5. Cadre + forfait par release",
         "",
-        "<p>Contrat-cadre vide, puis un forfait par release, epic ou sprint : adapté à l’agile, paiements liés aux résultats. Limite : avenants à négocier.</p>",
+        "<p>Contrat-cadre vide, puis un forfait par release, epic ou sprint : adapté à l’agile, paiements liés aux résultats. Limites : budget moins prévisible, avenants à négocier.</p>",
         "Le modèle adapté à l’agile.",
         "p. 53",
         "Jeu de rôle 6"
@@ -1677,7 +1677,7 @@
       "clôture",
       "<ul><li>Livrables terminés, projet clôturé.</li><li>Critères de sortie d’hypercare atteints, problèmes restants acceptés par l’exploitation.</li><li>Documentation centralisée, rôles attribués, escalade définie.</li><li>Gestion des cycles de release en place.</li><li>Utilisateurs formés au Cloud Availability Center et à Enterprise Support.</li><li>Kit d’accueil des nouveaux arrivants.</li></ul>",
       "Sortir de l’hypercare ne veut pas dire zéro bug : l’exploitation accepte de prendre la suite.",
-      "p. 56",
+      "p. 55-56",
       "Jeu de rôle 7"
      ]
     ]
@@ -1710,7 +1710,7 @@
       "5 canaux",
       "<ul><li>Customer Interaction Center : point de contact central de tous les clients, 24 h/24, sujets non techniques.</li><li>Expert Chat : gratuit, tous niveaux.</li><li>Schedule an Expert : rendez-vous, gratuit.</li><li>Ask an Expert Peer : expert externe à SAP, questions « comment faire ? ».</li><li>Schedule a Manager : 15 minutes, non technique, priorité moyenne ou haute.</li></ul>",
       "Le point de contact central pour tous les clients est le Customer Interaction Center. Liste des canaux selon le cours : en projet, fiez-vous au contrat de support.",
-      "p. 56-57"
+      "p. 57-58"
      ],
      [
       "c7p4",
@@ -1726,7 +1726,7 @@
       "Service Partner User Management",
       "<p>Le client invite le S-user du partenaire, qui accepte ; le client attribue les droits ; le partenaire gère les tickets en son nom. Tableau de bord Support Collaboration Analytics dans SAP for Me.</p><p>Ariba et Fieldglass ont leur help center ; pour Concur, 2 à 5 Authorized Support Contacts selon le cours.</p>",
       "Le partenaire utilise son propre S-user : le client n’a plus à lui en créer un.",
-      "p. 57"
+      "p. 57-58"
      ]
     ]
    }

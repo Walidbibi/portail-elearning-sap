@@ -346,20 +346,20 @@ Je vous fais une fiche d'une page avec ce circuit, et deux sessions de transfert
 
 *Ma position.* « Qui décide : vous siégez au niveau le plus haut, l'**Executive Board**. Il finance et fixe le cap. En dessous, le **Comité de pilotage** approuve tout changement de budget, de planning ou de périmètre.
 Le comité opérationnel et le comité d'intégration coordonnent les équipes. Les réunions courantes gèrent le quotidien. Les responsables métier décident de leurs processus : c'est un rôle, pas un niveau.
-Les +12 % ne sont pas une dérive cachée. Le comité de pilotage a accepté 40 écarts au lieu de 25, et chaque décision est tracée. Chaque écart coûte aussi en tests, et à chaque montée de version.
+Les +12 % ne sont pas une dérive cachée. Le comité de pilotage a financé 40 écarts au lieu de 25, et chaque décision est tracée. Chaque écart coûte aussi en tests, et à chaque montée de version.
 L'agile, ici, n'est pas du flou. La date et le budget ont été fixés à la fin d'Explore, avec le **Plan de release** validé à la quality gate. Ce qui bouge, c'est le contenu des sprints. Jamais la date sans décision du comité. »
 
 *Ce que je propose.* « On revoit ensemble les 40 écarts : certains peuvent être reportés après le go-live. Vous recevrez chaque mois cinq indicateurs : avancement par sprint, budget consommé contre travail réalisé, taux de tests réussis, risques principaux, prochaine quality gate.
 L'audit est votre droit. Mais arrêter coûterait plus cher que vérifier en continuant. Je vous propose une revue indépendante de deux semaines, sans arrêter les équipes, et une réestimation complète du reste à faire au prochain comité. »
 
-**Qui décide.** L'Executive Board finance, fixe le cap et peut arrêter le programme. Le comité de pilotage approuve écarts et changements. Les process owners décident de leurs processus.
+**Qui décide.** L'Executive Board finance, fixe le cap et peut arrêter le programme. Le comité de pilotage finance les écarts validés et approuve les changements. Les process owners décident de leurs processus.
 
 **Ce que je ne promets jamais en séance.** Que le reste à faire tiendra dans le budget, avant la réestimation.
 
 **À retenir**
 > Phrase à retenir : Le comité de pilotage approuve chaque changement de budget, de planning ou de périmètre ; en agile, le contenu bouge, pas la date.
 - Règle SAP : **Gouvernance à 4 niveaux**. Niveau 1, Executive Board : finance et vision. Niveau 2, **Comité de pilotage** (Steering Committee) : approuve objectifs et changements. Niveau 3, **Operating Committee** et **Integrating Committee** : coordination. Niveau 4 : réunions courantes. Le process owner est un rôle, pas un niveau.
-- Règle SAP : une quality gate valide la sortie d'une phase. Les écarts sont approuvés en comité de pilotage.
+- Règle SAP : une quality gate valide la sortie d'une phase. Un écart est validé par la gouvernance Clean Core ; le comité de pilotage le finance et approuve son effet sur le budget, le planning ou le périmètre.
 - Usage : en fin d'Explore, le plan de release fixe la date et le budget de référence. Ensuite, on priorise le contenu des sprints ; la date ne flotte pas.
 - Règle SAP : chaque écart accepté crée de la **Dette technique** : il coûte en tests et à chaque montée de version.
 - Usage : cinq indicateurs mensuels, revue indépendante de deux semaines : exemples de terrain.
@@ -402,7 +402,7 @@ Pour le Maroc : des key users formés sur place et une présence renforcée pend
 - Règle SAP : adoption = big bang ou **Phased** ; transition = Passthrough ou Exhaustive. Ce sont deux choix distincts.
 - Règle SAP : la conversion d'un seul système est un big bang. Des vagues supposent une transition sélective ou une nouvelle implémentation (voir **Phased vs Big Bang en conversion**).
 - Règle SAP : le retour arrière n'est possible qu'avant l'ouverture aux utilisateurs. Après, les saisies faites dans S/4HANA seraient perdues.
-- Règle SAP : avec **DMO** (la base change, par exemple d'Oracle vers HANA), la base source reste en l'état et permet un retour arrière. Si l'ECC est déjà sur HANA, il n'y a pas de DMO : le repli repose sur une sauvegarde.
+- Règle SAP : avec **DMO** (la base change, par exemple d'Oracle vers HANA), les données de la base source restent en l'état et permettent un retour arrière. Si l'ECC est déjà sur HANA et reste sur place, il n'y a en général pas de DMO : le repli repose sur une sauvegarde. Un DMO de HANA vers HANA existe pour déménager vers S/4HANA, sous conditions à vérifier (note SAP 3296427).
 - Usage (probable) : en RISE, la conversion inclut souvent le déménagement vers le centre de données choisi par SAP, ce qui change le scénario de repli.
 - Usage : deux répétitions générales au moins : exemple de terrain, pas un chiffre SAP.
 
@@ -525,7 +525,7 @@ Vos key users présentent ensuite les changements aux commerciaux, avant la mise
 - Règle SAP : en cloud public, les mises à jour suivent le calendrier de SAP et ne se bloquent pas. Le système de test est mis à jour avant la production, ce qui laisse une fenêtre de test.
 - À vérifier : le délai exact entre la mise à jour du système de test et celle de la production, dans le calendrier publié par SAP.
 - Règle SAP : en cloud public, deux façons d'étendre dans le système lui-même (« in-app », par opposition à « side-by-side », à côté) ; la troisième, l'ABAP classique, n'existe pas en cloud public. **Key User Extensibility** : champs et logique personnalisés, sans développeur (deux applications depuis la version 2105 : « Custom Fields » ajoute des champs, « Custom Logic » des règles). **Managed Extensibility** : développement en ABAP Cloud, avec le paysage à trois systèmes, disponible depuis la version 2208. À côté du système : l'**Extension side-by-side** sur BTP. BTP n'est donc pas le seul recours pour la partie complexe.
-- Usage (probable) : l'offre cloud (**GROW with SAP** ou RISE en cloud public) comprend des crédits BTP ; au-delà, la consommation est facturée (**CPEA**). Montant selon le contrat.
+- Usage (probable) : l'offre cloud (**GROW with SAP** ou RISE en cloud public) comprend des crédits BTP ; au-delà, la consommation est facturée (contrat BTPEA, qui succède au **CPEA** pour les nouveaux clients). Montant selon le contrat.
 - Usage (probable) : en cloud public, le **Test Automation Tool** réutilise les scénarios du **SAP Signavio Process Navigator** pour la non-régression.
 
 **Pour l'examen.** Extensions in-app (key user, développeur en ABAP Cloud) et side-by-side sur BTP, selon les **5 Golden Rules**. Configuration par CBC et SSCUI en cloud public.

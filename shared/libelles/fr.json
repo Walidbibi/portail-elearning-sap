@@ -511,7 +511,8 @@
     "detail": "Détail de la carte",
     "texte": "Texte de la carte",
     "piege": "Piège d'examen",
-    "livre": "Livre de révision :"
+    "livre": "Livre de révision :",
+    "livreFr": "Livre en français :"
   },
   "mes": {
     "phase": "Phase",
@@ -519,6 +520,7 @@
     "compte": "{n} cas affichés",
     "compteUn": "{n} cas affiché",
     "nbCas": "{n} cas",
+    "nbCasUn": "{n} cas",
     "aide": "Ouvrez un cas, lisez les questions, prenez une minute, puis ouvrez la réponse modèle. Les cas sont rangés par phase.",
     "ouvrir": "Ouvrir le cas",
     "eb": "Mise en situation",
