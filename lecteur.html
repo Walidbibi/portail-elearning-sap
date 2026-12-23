@@ -20,7 +20,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <title></title>
-<link rel="stylesheet" href="shared/theme.css?v=202612221925">
+<link rel="stylesheet" href="shared/theme.css?v=202612231019">
 <style>
 /* Lecteur PDF : une page à la fois, flèches pour naviguer, bouton de téléchargement. */
 *{box-sizing:border-box}
@@ -58,6 +58,28 @@ canvas{display:block;background:var(--page-blanc);box-shadow:var(--page-shadow);
 .langnote{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:0;padding:6px 16px;background:var(--soft);border-bottom:1px solid var(--line);font-size:var(--t-14);line-height:1.4;min-width:0}
 .langnote .fr{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:3px;padding:0 5px;line-height:16px}
 .langnote a{color:var(--accent);font-weight:600;text-underline-offset:2px;display:inline-flex;align-items:center;min-height:32px}
+/* recherche dans tout le document : panneau à gauche sur bureau, sous la barre sur téléphone */
+.corps{flex:1;min-height:0;display:flex}
+.rech{width:320px;flex:none;min-height:0;display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--line)}
+.rech[hidden],.feuille[hidden]{display:none}
+.rech-haut{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.rech-l{display:flex;align-items:center;gap:6px}
+.rech input{flex:1;min-width:0;height:40px;font:inherit;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:var(--r-6);background:var(--bg);color:var(--ink)}
+.rech input::-webkit-search-cancel-button{display:none}
+.rech-etat{flex:1;min-width:0;margin:0;font-size:var(--t-13);color:var(--muted)}
+.rech-liste{list-style:none;margin:0;padding:6px;overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0}
+.rech-liste button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:8px 10px;border-radius:var(--r-6);font-size:var(--t-14);line-height:1.4;overflow-wrap:anywhere}
+.rech-liste button:hover{background:var(--soft)}
+.rech-liste button[aria-current]{background:var(--accent-soft)}
+.rech-p{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:var(--t-12);color:var(--muted)}
+.rech-liste mark{background:var(--mark);color:inherit;font-weight:600}
+.rech :focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.rech-liste button:focus-visible{outline-offset:-3px}
+#chercher[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.feuille{position:relative;flex:none}
+.surl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.surl i{position:absolute;transform-origin:0 80%;border-radius:2px;background:color-mix(in srgb,var(--focus) 26%,transparent)}
+.surl i.actif{background:color-mix(in srgb,var(--focus) 38%,transparent);outline:2px solid var(--focus)}
 /* boutons de page et téléchargement : dans la barre sur bureau, barre du bas sur téléphone (US-036) */
 .commandes{display:contents}
 .lbl-court,.astuce{display:none}
@@ -77,6 +99,11 @@ canvas{display:block;background:var(--page-blanc);box-shadow:var(--page-shadow);
   .stage{padding:12px 8px;overflow-y:auto;align-items:flex-start}
   canvas{max-height:none}
   .side{display:none}
+  .corps{flex-direction:column}
+  .rech{width:auto;max-height:55%;border-right:0;border-bottom:1px solid var(--line)}
+  .rech-haut{padding:8px 12px}
+  /* un résultat choisi : la liste se replie pour laisser voir la page */
+  .rech.replie .rech-liste{display:none}
   .hint{display:none}
   .astuce{display:block;font-size:var(--t-13);color:var(--muted);text-align:center;margin:0;padding:6px 16px 8px}
   .langnote{padding:6px 12px}
@@ -100,6 +127,7 @@ canvas{display:block;background:var(--page-blanc);box-shadow:var(--page-shadow);
     <span class="count"><input id="pg" type="text" inputmode="numeric" value="1" data-t-aria="lecteur.numeroPage"> / <span id="total">…</span></span>
     <button class="ib" id="next" type="button" data-t-aria="lecteur.pageSuivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
   </div>
+  <button class="ib" id="chercher" type="button" aria-expanded="false" aria-controls="rech" data-t-aria="lecteur.chercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg></button>
   <a class="btn" id="dl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lbl" data-t="lecteur.telecharger"></span><span class="lbl-court" data-t="lecteur.pdf"></span></a>
   </div>
   <span class="sep" aria-hidden="true"></span>
@@ -109,17 +137,33 @@ canvas{display:block;background:var(--page-blanc);box-shadow:var(--page-shadow);
 <p class="langnote" id="langnote" lang="en" hidden></p>
 
 <p class="astuce" data-t="lecteur.astuce"></p>
+<div class="corps">
+<section class="rech" id="rech" role="search" data-t-aria="lecteur.chercher" hidden>
+  <div class="rech-haut">
+    <div class="rech-l">
+      <input id="rq" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-t-placeholder="lecteur.chercher" data-t-aria="lecteur.chercher">
+      <button class="ib" id="rfermer" type="button" data-t-aria="lecteur.chercherFermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="rech-l">
+      <p class="rech-etat" id="retat" role="status"></p>
+      <button class="ib" id="rprec" type="button" disabled data-t-aria="lecteur.resultatPrecedent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+      <button class="ib" id="rsuiv" type="button" disabled data-t-aria="lecteur.resultatSuivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+  </div>
+  <ol class="rech-liste" id="rliste"></ol>
+</section>
 <main class="stage" id="stage">
   <button class="side prev" id="sprev" type="button" data-t-aria="lecteur.pagePrecedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-  <canvas id="cv" data-t-aria="lecteur.pageDuDocument"></canvas>
+  <div class="feuille" id="feuille"><canvas id="cv" data-t-aria="lecteur.pageDuDocument"></canvas><div class="surl" id="surl" aria-hidden="true"></div></div>
   <p class="msg" id="msg" hidden></p>
   <button class="side next" id="snext" type="button" data-t-aria="lecteur.pageSuivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
 </main>
+</div>
 <p class="hint" data-t="lecteur.aide"></p>
 
-<script src="shared/libelles.js?v=202612221925"></script>
-<script src="shared/documents.js?v=202612221925"></script>
-<script src="shared/entete.js?v=202612221925"></script>
+<script src="shared/libelles.js?v=202612231019"></script>
+<script src="shared/documents.js?v=202612231019"></script>
+<script src="shared/entete.js?v=202612231019"></script>
 <script src="shared/pdfjs/pdf.min.js"></script>
 <script>
 Promise.all([SAP_LIBELLES,SAP_DOCUMENTS]).then(function([T,M]){
@@ -127,7 +171,7 @@ const portail=T('portail.nom');
 document.title=T('lecteur.titreOnglet',{portail});
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d'),msg=$('msg');
-const fail=t=>{cv.hidden=true;msg.hidden=false;msg.innerHTML=t;$('doc-title').textContent=T('lecteur.introuvable');};
+const fail=t=>{$('feuille').hidden=true;$('chercher').disabled=true;msg.hidden=false;msg.innerHTML=t;$('doc-title').textContent=T('lecteur.introuvable');};
 
 /* Seuls les PDF déclarés dans documents.json, sous documents/, sont ouverts. */
 const src=new URLSearchParams(location.search).get('doc')||'';
@@ -160,7 +204,7 @@ const store={get(){try{return +localStorage.getItem(KEY)||1}catch(e){return 1}},
 
 async function render(n){
   if(busy){queued=n;return;}
-  busy=true;page=n;
+  busy=true;page=n;$('surl').textContent='';
   const p=await pdf.getPage(n);
   const stage=$('stage'),cs=getComputedStyle(stage);
   const availW=stage.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
@@ -179,7 +223,8 @@ async function render(n){
   for(const id of ['prev','sprev'])$(id).disabled=n<=1;
   for(const id of ['next','snext'])$(id).disabled=n>=pdf.numPages;
   store.set(n);busy=false;
-  if(queued!==null){const q=queued;queued=null;if(q!==page)render(q);}
+  if(queued!==null){const q=queued;queued=null;render(q);return;}
+  surligner();
 }
 const go=n=>{if(!pdf)return;n=Math.min(pdf.numPages,Math.max(1,n|0));if(n!==page||busy)render(n);};
 
@@ -193,6 +238,123 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(page-1);}
   else if(e.key==='Home'){go(1);} else if(e.key==='End'&&pdf){go(pdf.numPages);}
 });
+/* Recherche dans toutes les pages. Le texte de chaque page est lu une seule fois, à la première ouverture.
+   Comme dans le glossaire : sans accents ni majuscules, et le texte cherché commence un mot (« MM » ne trouve pas « programme »). */
+let textes=null,occ=[],cur=-1,reTour=0;
+const rech=$('rech'),rq=$('rq');
+/* texte : brut ; norme : version comparée ; pos[i] : place dans le texte brut du caractère i de norme */
+const plier=c=>c.normalize('NFKD').replace(/[\u0300-\u036f\u00ad]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[‘’]/g,"'").replace(/[‐‑]/g,'-');
+async function lirePage(n){
+  const c=await (await pdf.getPage(n)).getTextContent();
+  let texte='',norme='';const pos=[],morceaux=[];
+  for(const it of c.items){
+    if(typeof it.str!=='string')continue;
+    if(it.str)morceaux.push({d:texte.length,it,famille:(c.styles[it.fontName]||{}).fontFamily||'sans-serif'});
+    texte+=it.str+(it.hasEOL?'\n':'');
+  }
+  for(let i=0;i<texte.length;i++)for(const x of plier(texte[i])){norme+=x;pos.push(i);}
+  return {texte,norme,pos,morceaux};
+}
+const lireTout=()=>textes||(textes=(async()=>{const t=[];for(let n=1;n<=pdf.numPages;n++)t[n]=await lirePage(n);return t;})().catch(e=>{textes=null;throw e;}));
+/* espace et tiret se valent, et un mot peut être coupé par un tiret en fin de ligne */
+function motif(q){
+  const m=q.split(/[\s-]+/).filter(Boolean).map(w=>[...w].map(c=>c.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('(?:-\\s+)?'));
+  return m.length?new RegExp(m.join('[\\s-]+'),'g'):null;
+}
+const lettre=c=>!!c&&/[\p{L}\p{N}]/u.test(c);
+async function chercher(){
+  const tour=++reTour,q=plier(rq.value).trim();
+  occ=[];cur=-1;rech.classList.remove('replie');
+  const re=q.length>1?motif(q):null;
+  if(!re){$('rliste').textContent='';$('retat').textContent=T('lecteur.chercherAide');majRecherche();return;}
+  $('retat').textContent=T('lecteur.chercherLecture');
+  let t;try{t=await lireTout();}catch(e){if(tour===reTour)$('retat').textContent=T('lecteur.chercherErreur');return;}
+  if(tour!==reTour)return;
+  const li=[];
+  for(let n=1;n<t.length;n++){
+    const p=t[n],debut=occ.length;let m;re.lastIndex=0;
+    while((m=re.exec(p.norme))){
+      if(lettre(m[0][0])&&lettre(p.norme[m.index-1])){re.lastIndex=m.index+1;continue;}
+      occ.push({n,d:p.pos[m.index],f:p.pos[m.index+m[0].length-1]+1});
+    }
+    if(occ.length>debut)li.push(ligne(p,debut,occ.length-debut));
+  }
+  $('rliste').replaceChildren(...li);$('rliste').scrollTop=0;majRecherche();
+}
+function ligne(p,i,nb){
+  const o=occ[i],li=document.createElement('li'),b=document.createElement('button'),tete=document.createElement('span'),ex=document.createElement('span'),mk=document.createElement('mark');
+  b.type='button';b.dataset.i=i;b.dataset.n=o.n;tete.className='rech-p';
+  const g=document.createElement('span'),dr=document.createElement('span');
+  g.textContent=T('lecteur.resultatPage',{n:o.n});dr.textContent=nb>1?'× '+nb:'';tete.append(g,dr);
+  const net=x=>x.replace(/\s+/g,' ');
+  let av=net(p.texte.slice(Math.max(0,o.d-40),o.d)),ap=net(p.texte.slice(o.f,o.f+70));
+  if(o.d>40)av='…'+av.replace(/^\S*\s/,'');if(o.f+70<p.texte.length)ap=ap.replace(/\s\S*$/,'')+'…';
+  mk.textContent=net(p.texte.slice(o.d,o.f));ex.append(av,mk,ap);
+  b.append(tete,ex);b.onclick=()=>aller(i);li.append(b);return li;
+}
+function majRecherche(){
+  const pages=new Set(occ.map(o=>o.n)).size;
+  $('rprec').disabled=$('rsuiv').disabled=!occ.length;
+  if(occ.length)$('retat').textContent=cur>=0?T('lecteur.resultatSur',{n:cur+1,total:occ.length}):occ.length===1?T('lecteur.resultatUn'):T(pages===1?'lecteur.resultatsUnePage':'lecteur.resultats',{n:occ.length,pages});
+  else if(plier(rq.value).trim().length>1)$('retat').textContent=T('lecteur.resultatAucun');
+  for(const b of $('rliste').querySelectorAll('button')){
+    if(cur>=0&&+b.dataset.n===occ[cur].n){b.setAttribute('aria-current','true');b.scrollIntoView({block:'nearest'});}else b.removeAttribute('aria-current');
+  }
+  if(!busy)surligner();
+}
+function aller(i){cur=i;rech.classList.add('replie');majRecherche();if(occ[i].n!==page||busy)go(occ[i].n);}
+/* suivant et précédent partent de la page affichée si le lecteur a tourné les pages entre-temps */
+function pas(s){
+  if(!occ.length)return;
+  let i;
+  if(cur>=0&&occ[cur].n===page)i=cur+s;
+  else if(s>0){i=occ.findIndex(o=>o.n>=page);if(i<0)i=0;}
+  else{i=occ.length-1;while(i>=0&&occ[i].n>page)i--;}
+  aller((i+occ.length)%occ.length);
+}
+const mesure=document.createElement('canvas').getContext('2d');
+async function surligner(){
+  const calque=$('surl');calque.textContent='';
+  if(rech.hidden||!occ.length||!textes)return;
+  const n=page,tour=reTour,t=(await textes)[n],p=await pdf.getPage(n);
+  if(n!==page||busy||tour!==reTour||rech.hidden)return;
+  calque.textContent='';
+  const vp=p.getViewport({scale:parseFloat(cv.style.width)/p.getViewport({scale:1}).width});
+  let vise=null;
+  occ.forEach((o,k)=>{
+    if(o.n!==n)return;
+    for(const {d,it,famille} of t.morceaux){
+      const a=Math.max(o.d,d)-d,b=Math.min(o.f,d+it.str.length)-d;
+      if(a>=b||!it.str.slice(a,b).trim())continue;
+      mesure.font=`100px "${it.fontName}", ${famille}`;
+      const tot=mesure.measureText(it.str).width||1,x0=mesure.measureText(it.str.slice(0,a)).width/tot,x1=mesure.measureText(it.str.slice(0,b)).width/tot;
+      const m=pdfjsLib.Util.transform(vp.transform,it.transform),h=Math.hypot(m[2],m[3]),ang=Math.atan2(m[1],m[0]),w=it.width*vp.scale;
+      const e=document.createElement('i');if(k===cur)e.className='actif';
+      e.style.cssText=`left:${m[4]+Math.cos(ang)*w*x0}px;top:${m[5]+Math.sin(ang)*w*x0-h*.96}px;width:${w*(x1-x0)}px;height:${h*1.2}px;transform:rotate(${ang}rad)`;
+      calque.append(e);if(k===cur&&!vise)vise=e;
+    }
+  });
+  if(vise){const s=$('stage'),r=vise.getBoundingClientRect(),z=s.getBoundingClientRect();if(s.scrollHeight>s.clientHeight)s.scrollTop+=r.top-z.top-s.clientHeight/3;}
+}
+function ouvrirRecherche(){
+  if(!pdf)return;
+  if(rech.hidden){rech.hidden=false;$('chercher').setAttribute('aria-expanded','true');lireTout().catch(()=>{});if(!rq.value)$('retat').textContent=T('lecteur.chercherAide');render(page);}
+  rech.classList.remove('replie');rq.focus();rq.select();
+}
+function fermerRecherche(){rech.hidden=true;$('chercher').setAttribute('aria-expanded','false');$('chercher').focus();render(page);}
+$('chercher').onclick=()=>rech.hidden?ouvrirRecherche():fermerRecherche();
+$('rfermer').onclick=fermerRecherche;
+$('rprec').onclick=()=>pas(-1);$('rsuiv').onclick=()=>pas(1);
+let ft;rq.addEventListener('input',()=>{clearTimeout(ft);ft=setTimeout(()=>{ft=0;chercher();},150);});
+rq.addEventListener('focus',()=>rech.classList.remove('replie'));
+rq.addEventListener('keydown',async e=>{
+  if(e.key!=='Enter'||e.isComposing)return;
+  e.preventDefault();const s=e.shiftKey?-1:1;if(ft){clearTimeout(ft);ft=0;await chercher();}
+  pas(s);if(window.matchMedia('(max-width:700px)').matches)rq.blur();
+});
+rech.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();fermerRecherche();}});
+/* Ctrl/Cmd + F ouvre cette recherche ; un second appui, dans le champ, laisse celle du navigateur */
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='f'&&pdf&&document.activeElement!==rq){e.preventDefault();ouvrirRecherche();}});
 /* balayage sur téléphone */
 let sx=null;
 $('stage').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
@@ -206,6 +368,6 @@ pdfjsLib.getDocument({url:src,isEvalSupported:false}).promise.then(d=>{
 }).catch(()=>fail(T('lecteur.erreurOuverture',{src})));
 });
 </script>
-<script src="shared/glossaire.js?v=202612221925"></script>
+<script src="shared/glossaire.js?v=202612231019"></script>
 </body>
 </html>
